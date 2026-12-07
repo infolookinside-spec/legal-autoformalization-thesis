@@ -1,0 +1,1370 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - AfscheidingDakterras",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden naast vlakbij monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - AfscheidingDakterras",
+      "inputs": [
+        "Toestemmingen - Vergunningvrij - AfscheidingDakterras"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningvrij - AfscheidingDakterras",
+          "typeRef": "feel:boolean",
+          "id": "_5490913"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4059303"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_5627045"
+        },
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_2019875"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - AfscheidingDakterras",
+      "inputs": [
+        "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g",
+        "toestemmingvrij monument AfscheidingDakterras",
+        "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras",
+        "voorbehoud AfscheidingDakterras GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g",
+          "typeRef": "feel:boolean",
+          "id": "_2341503"
+        },
+        {
+          "expression": "toestemmingvrij monument AfscheidingDakterras",
+          "typeRef": "feel:boolean",
+          "id": "_1273431"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras",
+          "typeRef": "feel:boolean",
+          "id": "_1303063"
+        },
+        {
+          "expression": "voorbehoud AfscheidingDakterras GS",
+          "typeRef": "feel:boolean",
+          "id": "_2091412"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3180082"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4059739"
+        },
+        {
+          "when": {
+            "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5560629"
+        },
+        {
+          "when": {
+            "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2258891"
+        },
+        {
+          "when": {
+            "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5082321"
+        },
+        {
+          "when": {
+            "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_693159"
+        }
+      ]
+    },
+    {
+      "id": "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_1073336"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8816775"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1089011"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1401414"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument AfscheidingDakterras",
+      "inputs": [
+        "aanwezigheid monument AfscheidingDakterras GS",
+        "vergunningvrij AfscheidingDakterras monument aanwezig"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument AfscheidingDakterras GS",
+          "typeRef": "feel:boolean",
+          "id": "_4910635"
+        },
+        {
+          "expression": "vergunningvrij AfscheidingDakterras monument aanwezig",
+          "typeRef": "feel:boolean",
+          "id": "_9890337"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4704464"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij AfscheidingDakterras monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6042001"
+        },
+        {
+          "when": {
+            "aanwezigheid monument AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij AfscheidingDakterras monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6071491"
+        },
+        {
+          "when": {
+            "aanwezigheid monument AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij AfscheidingDakterras monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7397783"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument AfscheidingDakterras GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_3351940"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7074019"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4653411"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4243822"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij AfscheidingDakterras monument aanwezig",
+      "inputs": [
+        "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS",
+        "AfscheidingDakterras werkzaamheden bij monument GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS",
+          "typeRef": "feel:boolean",
+          "id": "_7766364"
+        },
+        {
+          "expression": "AfscheidingDakterras werkzaamheden bij monument GS",
+          "typeRef": "feel:boolean",
+          "id": "_542325"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2291655"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "AfscheidingDakterras werkzaamheden bij monument GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5396645"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "AfscheidingDakterras werkzaamheden bij monument GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5344723"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "AfscheidingDakterras werkzaamheden bij monument GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1160895"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_6688694"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6419455"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3305917"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9636857"
+        }
+      ]
+    },
+    {
+      "id": "AfscheidingDakterras werkzaamheden bij monument GS",
+      "inputs": [
+        "werkzaamheden naast vlakbij monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden naast vlakbij monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_4477816"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5571436"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2896033"
+        },
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2363637"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS",
+          "typeRef": "feel:boolean",
+          "id": "_3869591"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras",
+          "typeRef": "feel:boolean",
+          "id": "_5922845"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7419989"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6938099"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9737048"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5927917"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_1328757"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9016931"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7009957"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8222933"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS",
+        "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS",
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS",
+        "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS",
+          "typeRef": "feel:boolean",
+          "id": "_3133490"
+        },
+        {
+          "expression": "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS",
+          "typeRef": "feel:boolean",
+          "id": "_8885579"
+        },
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS",
+          "typeRef": "feel:boolean",
+          "id": "_7970957"
+        },
+        {
+          "expression": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS",
+          "typeRef": "feel:boolean",
+          "id": "_7813838"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9825209"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1090576"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4654688"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3926779"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9258245"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4398920"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_8052520"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7828719"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3212139"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2350076"
+        }
+      ]
+    },
+    {
+      "id": "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS",
+      "inputs": [
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_1118783"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7089645"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3724839"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1920023"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS",
+      "inputs": [
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_3178750"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4954063"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_642735"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5932712"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS",
+      "inputs": [
+        "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_8894777"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9223300"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4572032"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3738236"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud AfscheidingDakterras GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_4140394"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3485494"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9344387"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1259313"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningvrij - AfscheidingDakterras",
+      "Outcome - AfscheidingDakterras"
+    ],
+    [
+      "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g",
+      "Toestemmingen - Vergunningvrij - AfscheidingDakterras"
+    ],
+    [
+      "toestemmingvrij monument AfscheidingDakterras",
+      "Toestemmingen - Vergunningvrij - AfscheidingDakterras"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras",
+      "Toestemmingen - Vergunningvrij - AfscheidingDakterras"
+    ],
+    [
+      "voorbehoud AfscheidingDakterras GS",
+      "Toestemmingen - Vergunningvrij - AfscheidingDakterras"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "afscheiding tussen balkons _of dakterrassen BBL Artikel 2.15f g"
+    ],
+    [
+      "aanwezigheid monument AfscheidingDakterras GS",
+      "toestemmingvrij monument AfscheidingDakterras"
+    ],
+    [
+      "vergunningvrij AfscheidingDakterras monument aanwezig",
+      "toestemmingvrij monument AfscheidingDakterras"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument AfscheidingDakterras GS"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS",
+      "vergunningvrij AfscheidingDakterras monument aanwezig"
+    ],
+    [
+      "AfscheidingDakterras werkzaamheden bij monument GS",
+      "vergunningvrij AfscheidingDakterras monument aanwezig"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument AfscheidingDakterras GS"
+    ],
+    [
+      "werkzaamheden naast vlakbij monument UR",
+      "AfscheidingDakterras werkzaamheden bij monument GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras",
+      "toestemmingvrij beschermd stads _of dorpsgezicht AfscheidingDakterras"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AfscheidingDakterras GS"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras"
+    ],
+    [
+      "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras"
+    ],
+    [
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AfscheidingDakterras"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak AfscheidingDakterras GS"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "AfscheidingDakterras werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak AfscheidingDakterras GS"
+    ],
+    [
+      "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied AfscheidingDakterras GS"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud AfscheidingDakterras GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

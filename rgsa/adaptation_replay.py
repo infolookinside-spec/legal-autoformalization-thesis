@@ -7,8 +7,8 @@ old adaptation review history. Experimental output is NOT a normal audit/export.
 from __future__ import annotations
 import argparse, fcntl, hashlib, json, os, uuid
 from pathlib import Path
-import v50_runtime as v
-import v50_joint as joint
+import pipeline as v
+import joint_grounding as joint
 import runtime
 
 OLD_POLICIES = {'RGSA_V50_COMPRESSED_JOINT_RUNTIME_V8_CONDITIONAL_ADAPTATION', 'RGSA_V50_COMPRESSED_JOINT_RUNTIME_V9_REVIEW_CONSISTENCY', 'RGSA_V50_COMPRESSED_JOINT_RUNTIME_V10_CONDITIONAL_COMPLETENESS'}

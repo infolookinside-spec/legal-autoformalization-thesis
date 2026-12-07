@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_7720528" name="Outcome - Afvalwater, afkomstig van het reinigen van bouwwerken, lozen in het riool of op of in de bodem" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_4312_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:vasteWaarde>
+          <uitv:waardeVraag>vaste waarde FALSE</uitv:waardeVraag>
+          <uitv:waarde>false</uitv:waarde>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+        </uitv:vasteWaarde>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_5492_Concept" name="vaste waarde FALSE">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_4312_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_7359213" name="vaste waarde FALSE" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:decision id="_64d17d77-73d3-473a-bf4a-bdac4974d9e7" name="Outcome - LozenReinigenBouww">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/Outcome${code}LozenReinigenBouww" />
+    </semantic:extensionElements>
+    <semantic:variable id="_64d17d77-73d3-473a-bf4a-bdac4974d9e7_var" name="Outcome - LozenReinigenBouww" typeRef="feel:string" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_017eeaba-630c-4764-a1b0-4c8089a147fa_0ad89ed1-6d75-45fa-a242-6152304c475a" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_64d17d77-73d3-473a-bf4a-bdac4974d9e7_td" hitPolicy="COLLECT" outputLabel="Outcome - LozenReinigenBouww">
+      <semantic:input id="_1135064">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toestemmingen - Vergunningplicht - LozenReinigenBouww</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3641173" />
+      <semantic:rule id="_9825682">
+        <semantic:inputEntry id="_878778">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4377067">
+          <semantic:extensionElements>
+            <content:conclusieToelichting>
+              <content:toelichting><![CDATA[U moet zich wel houden aan de algemene regels voor deze activiteit\. In [Maatregelen op Maat](/maatregelen) vindt u de maatregelen waarmee u aan deze regels kunt voldoen\.]]></content:toelichting>
+            </content:conclusieToelichting>
+          </semantic:extensionElements>
+          <semantic:text>"Toestemmingsvrij"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_017eeaba-630c-4764-a1b0-4c8089a147fa_0ad89ed1-6d75-45fa-a242-6152304c475a" name="Toestemmingen - Vergunningplicht - LozenReinigenBouww">
+    <semantic:variable id="_017eeaba-630c-4764-a1b0-4c8089a147fa_0ad89ed1-6d75-45fa-a242-6152304c475a_var" name="Toestemmingen - Vergunningplicht - LozenReinigenBouww" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_27864_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_017eeaba-630c-4764-a1b0-4c8089a147fa_0ad89ed1-6d75-45fa-a242-6152304c475a_td" hitPolicy="ANY" outputLabel="Toestemmingen - Vergunningplicht - LozenReinigenBouww">
+      <semantic:input id="_9429742">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>vaste waarde vergunningplichtig LozenReinigenBouww</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4720563" />
+      <semantic:rule id="_6091409">
+        <semantic:inputEntry id="_1841115">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_357519">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5077100">
+        <semantic:inputEntry id="_5046367">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6139678">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_27864_BizRule" name="vaste waarde vergunningplichtig LozenReinigenBouww">
+    <semantic:variable id="_27864_BizRule_var" name="vaste waarde vergunningplichtig LozenReinigenBouww" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_5492_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_27864_BizRule_td" hitPolicy="UNIQUE" outputLabel="vaste waarde vergunningplichtig LozenReinigenBouww">
+      <semantic:input id="_5667625">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>vaste waarde FALSE</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7227994" />
+      <semantic:rule id="_7948344">
+        <semantic:inputEntry id="_6748036">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5668659">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6178106">
+        <semantic:inputEntry id="_3578031">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2440177">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

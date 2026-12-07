@@ -1,0 +1,3656 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - DierlijkeMestOpslaan",
+  "external_variables": [
+    {
+      "id": "Soort mest DierlijkeMestOpslaan UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "minimale hoeveelheid vaste mest opslaan UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "hoeveelheid m3 vaste mest UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "vaste mest opslaan bij een bedrijf UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "soort bedrijf DierlijkeMestOpslaan UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "vaste mest korter dan twee weken op dezelfde plek opslaan UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "dunne mest _of digestaat opslaan _in mestbassin UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "oppervlakte van de mestbassins meer dan 750m2 UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "inhoud van de mestbassins meer dan 2500 m3 UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - DierlijkeMestOpslaan",
+      "inputs": [
+        "Toepassingsbereik - DierlijkeMestOpslaan",
+        "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan",
+        "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_3080799"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_5114110"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_5238202"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8128720"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_2422122"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_5138482"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_8444604"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_2145885"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - DierlijkeMestOpslaan",
+      "inputs": [
+        "variant DierlijkeMestOpslaan",
+        "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b",
+        "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b",
+        "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b",
+        "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b",
+        "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b",
+        "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b"
+      ],
+      "input_columns": [
+        {
+          "expression": "variant DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_7966711"
+        },
+        {
+          "expression": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b",
+          "typeRef": "feel:boolean",
+          "id": "_2165092"
+        },
+        {
+          "expression": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b",
+          "typeRef": "feel:boolean",
+          "id": "_2088452"
+        },
+        {
+          "expression": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b",
+          "typeRef": "feel:boolean",
+          "id": "_4970794"
+        },
+        {
+          "expression": "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b",
+          "typeRef": "feel:boolean",
+          "id": "_5114425"
+        },
+        {
+          "expression": "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b",
+          "typeRef": "feel:boolean",
+          "id": "_7344026"
+        },
+        {
+          "expression": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b",
+          "typeRef": "feel:boolean",
+          "id": "_4658389"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5491682"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2327105"
+        },
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2636815"
+        },
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5462219"
+        },
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_557030"
+        },
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6560577"
+        },
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8531980"
+        },
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2638384"
+        },
+        {
+          "when": {
+            "variant DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5130859"
+        }
+      ]
+    },
+    {
+      "id": "variant DierlijkeMestOpslaan",
+      "inputs": [
+        "vaste mest DierlijkeMestOpslaan",
+        "andere dierlijke mest dan vast DierlijkeMestOpslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste mest DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_4276111"
+        },
+        {
+          "expression": "andere dierlijke mest dan vast DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_2165890"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2480451"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "andere dierlijke mest dan vast DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5713019"
+        },
+        {
+          "when": {
+            "vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "andere dierlijke mest dan vast DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9927441"
+        },
+        {
+          "when": {
+            "vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "andere dierlijke mest dan vast DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2396794"
+        }
+      ]
+    },
+    {
+      "id": "vaste mest DierlijkeMestOpslaan",
+      "inputs": [
+        "vaste mest Op Artikel 22.240 Lid 1",
+        "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1",
+        "vaste mest varianten DierlijkeMestOpslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste mest Op Artikel 22.240 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_545505"
+        },
+        {
+          "expression": "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_7250398"
+        },
+        {
+          "expression": "vaste mest varianten DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_2791926"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3543773"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste mest Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vaste mest varianten DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2111862"
+        },
+        {
+          "when": {
+            "vaste mest Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vaste mest varianten DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4402835"
+        },
+        {
+          "when": {
+            "vaste mest Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vaste mest varianten DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1044427"
+        },
+        {
+          "when": {
+            "vaste mest Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vaste mest varianten DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1863106"
+        }
+      ]
+    },
+    {
+      "id": "vaste mest Op Artikel 22.240 Lid 1",
+      "inputs": [
+        "keuze vaste mest DierlijkeMestOpslaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze vaste mest DierlijkeMestOpslaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_6875306"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3214315"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze vaste mest DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3422446"
+        },
+        {
+          "when": {
+            "keuze vaste mest DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7265577"
+        }
+      ]
+    },
+    {
+      "id": "keuze vaste mest DierlijkeMestOpslaan CR",
+      "inputs": [
+        "Soort mest DierlijkeMestOpslaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Soort mest DierlijkeMestOpslaan UR",
+          "typeRef": "feel:string",
+          "id": "_5028231"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_548208"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Soort mest DierlijkeMestOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Vaste mest\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7397110"
+        },
+        {
+          "when": {
+            "Soort mest DierlijkeMestOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Vaste mest\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6248853"
+        }
+      ]
+    },
+    {
+      "id": "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1",
+      "inputs": [
+        "minimale hoeveelheid vaste mest opslaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "minimale hoeveelheid vaste mest opslaan UR",
+          "typeRef": "feel:boolean",
+          "id": "_1738882"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5897459"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "minimale hoeveelheid vaste mest opslaan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5785015"
+        },
+        {
+          "when": {
+            "minimale hoeveelheid vaste mest opslaan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2882453"
+        }
+      ]
+    },
+    {
+      "id": "vaste mest varianten DierlijkeMestOpslaan",
+      "inputs": [
+        "meer den 600 m3 vaste mest DierlijkeMestOpslaan",
+        "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "meer den 600 m3 vaste mest DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_3249485"
+        },
+        {
+          "expression": "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_5443263"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5800269"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "meer den 600 m3 vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1898789"
+        },
+        {
+          "when": {
+            "meer den 600 m3 vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2491369"
+        },
+        {
+          "when": {
+            "meer den 600 m3 vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8897547"
+        }
+      ]
+    },
+    {
+      "id": "meer den 600 m3 vaste mest DierlijkeMestOpslaan",
+      "inputs": [
+        "hoeveelheid m3 vaste mest UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoeveelheid m3 vaste mest UR",
+          "typeRef": "feel:boolean",
+          "id": "_9429859"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3462186"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5815574"
+        },
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3792254"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan",
+      "inputs": [
+        "voorwaarden vaste mest DierlijkeMestOpslaan",
+        "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a",
+        "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden vaste mest DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_6533214"
+        },
+        {
+          "expression": "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a",
+          "typeRef": "feel:boolean",
+          "id": "_9944931"
+        },
+        {
+          "expression": "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_1827601"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_424223"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4418456"
+        },
+        {
+          "when": {
+            "voorwaarden vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6535266"
+        },
+        {
+          "when": {
+            "voorwaarden vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9341859"
+        },
+        {
+          "when": {
+            "voorwaarden vaste mest DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9246786"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden vaste mest DierlijkeMestOpslaan",
+      "inputs": [
+        "opslaan van _ mest Op Artikel 22.240 Lid 1",
+        "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "opslaan van _ mest Op Artikel 22.240 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_7669606"
+        },
+        {
+          "expression": "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_7228435"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6355155"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "opslaan van _ mest Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8147997"
+        },
+        {
+          "when": {
+            "opslaan van _ mest Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5545822"
+        },
+        {
+          "when": {
+            "opslaan van _ mest Op Artikel 22.240 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1953857"
+        }
+      ]
+    },
+    {
+      "id": "opslaan van _ mest Op Artikel 22.240 Lid 1",
+      "inputs": [
+        "vaste mest opslaan bij een bedrijf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste mest opslaan bij een bedrijf UR",
+          "typeRef": "feel:boolean",
+          "id": "_9922248"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5009851"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste mest opslaan bij een bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4211621"
+        },
+        {
+          "when": {
+            "vaste mest opslaan bij een bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6378590"
+        }
+      ]
+    },
+    {
+      "id": "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan",
+      "inputs": [
+        "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_7964551"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4120327"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4835546"
+        },
+        {
+          "when": {
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8586512"
+        }
+      ]
+    },
+    {
+      "id": "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR",
+      "inputs": [
+        "soort bedrijf DierlijkeMestOpslaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort bedrijf DierlijkeMestOpslaan UR",
+          "typeRef": "feel:string",
+          "id": "_6952828"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8289406"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort bedrijf DierlijkeMestOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Ander bedrijf\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9078199"
+        },
+        {
+          "when": {
+            "soort bedrijf DierlijkeMestOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Ander bedrijf\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6213965"
+        }
+      ]
+    },
+    {
+      "id": "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a",
+      "inputs": [
+        "vaste mest korter dan twee weken op dezelfde plek opslaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste mest korter dan twee weken op dezelfde plek opslaan UR",
+          "typeRef": "feel:boolean",
+          "id": "_4378403"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4763359"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste mest korter dan twee weken op dezelfde plek opslaan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8838548"
+        },
+        {
+          "when": {
+            "vaste mest korter dan twee weken op dezelfde plek opslaan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2498252"
+        }
+      ]
+    },
+    {
+      "id": "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1",
+      "inputs": [
+        "hoeveelheid m3 vaste mest UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoeveelheid m3 vaste mest UR",
+          "typeRef": "feel:boolean",
+          "id": "_6509301"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5393865"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5283493"
+        },
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7204770"
+        }
+      ]
+    },
+    {
+      "id": "andere dierlijke mest dan vast DierlijkeMestOpslaan",
+      "inputs": [
+        "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a",
+        "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a"
+      ],
+      "input_columns": [
+        {
+          "expression": "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a",
+          "typeRef": "feel:boolean",
+          "id": "_9418799"
+        },
+        {
+          "expression": "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a",
+          "typeRef": "feel:boolean",
+          "id": "_1015553"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8390604"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4327670"
+        },
+        {
+          "when": {
+            "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6959309"
+        },
+        {
+          "when": {
+            "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3664450"
+        }
+      ]
+    },
+    {
+      "id": "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a",
+      "inputs": [
+        "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_4008283"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7542668"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7357682"
+        },
+        {
+          "when": {
+            "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7540042"
+        }
+      ]
+    },
+    {
+      "id": "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR",
+      "inputs": [
+        "Soort mest DierlijkeMestOpslaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Soort mest DierlijkeMestOpslaan UR",
+          "typeRef": "feel:string",
+          "id": "_5766298"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6432325"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Soort mest DierlijkeMestOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Drijfmest, dunne fractie of digestaat\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6883351"
+        },
+        {
+          "when": {
+            "Soort mest DierlijkeMestOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Drijfmest, dunne fractie of digestaat\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3603019"
+        }
+      ]
+    },
+    {
+      "id": "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a",
+      "inputs": [
+        "dunne mest _of digestaat opslaan _in mestbassin UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "dunne mest _of digestaat opslaan _in mestbassin UR",
+          "typeRef": "feel:boolean",
+          "id": "_9748058"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8996162"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dunne mest _of digestaat opslaan _in mestbassin UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3007388"
+        },
+        {
+          "when": {
+            "dunne mest _of digestaat opslaan _in mestbassin UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7823360"
+        }
+      ]
+    },
+    {
+      "id": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_6575303"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6986786"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2179238"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9884025"
+        }
+      ]
+    },
+    {
+      "id": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_4916565"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7065944"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1575210"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8907558"
+        }
+      ]
+    },
+    {
+      "id": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_5209582"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2444414"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2924306"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2201051"
+        }
+      ]
+    },
+    {
+      "id": "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_2462165"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7160605"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2866168"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8556918"
+        }
+      ]
+    },
+    {
+      "id": "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_4403156"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5753816"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2021908"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_618678"
+        }
+      ]
+    },
+    {
+      "id": "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_2408774"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3180790"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1285483"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_994622"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan",
+      "inputs": [
+        "vergunningplicht vaste mest opslaan",
+        "vergunningplicht andere mest dan vaste mest opslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningplicht vaste mest opslaan",
+          "typeRef": "feel:boolean",
+          "id": "_7601838"
+        },
+        {
+          "expression": "vergunningplicht andere mest dan vaste mest opslaan",
+          "typeRef": "feel:boolean",
+          "id": "_4176619"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8126234"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningplicht vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningplicht andere mest dan vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4330053"
+        },
+        {
+          "when": {
+            "vergunningplicht vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningplicht andere mest dan vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4674252"
+        },
+        {
+          "when": {
+            "vergunningplicht vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningplicht andere mest dan vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4690418"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht vaste mest opslaan",
+      "inputs": [
+        "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen",
+        "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen"
+      ],
+      "input_columns": [
+        {
+          "expression": "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen",
+          "typeRef": "feel:boolean",
+          "id": "_6359646"
+        },
+        {
+          "expression": "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen",
+          "typeRef": "feel:boolean",
+          "id": "_5212492"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5390287"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2891109"
+        },
+        {
+          "when": {
+            "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3469965"
+        },
+        {
+          "when": {
+            "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5786570"
+        }
+      ]
+    },
+    {
+      "id": "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen",
+      "inputs": [
+        "hoeveelheid m3 vaste mest UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoeveelheid m3 vaste mest UR",
+          "typeRef": "feel:boolean",
+          "id": "_1628480"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1767542"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9466371"
+        },
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7365625"
+        }
+      ]
+    },
+    {
+      "id": "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen",
+      "inputs": [
+        "keuze vaste mest DierlijkeMestOpslaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze vaste mest DierlijkeMestOpslaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_1285869"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8858989"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze vaste mest DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2516669"
+        },
+        {
+          "when": {
+            "keuze vaste mest DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7137854"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht andere mest dan vaste mest opslaan",
+      "inputs": [
+        "voorwaarden vergunningplicht andere mest dan vaste mest opslaan",
+        "andere mest dan vaste mest Dierlijkemestopslaan",
+        "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden vergunningplicht andere mest dan vaste mest opslaan",
+          "typeRef": "feel:boolean",
+          "id": "_8564414"
+        },
+        {
+          "expression": "andere mest dan vaste mest Dierlijkemestopslaan",
+          "typeRef": "feel:boolean",
+          "id": "_2753512"
+        },
+        {
+          "expression": "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan",
+          "typeRef": "feel:boolean",
+          "id": "_720474"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4925836"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden vergunningplicht andere mest dan vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6923030"
+        },
+        {
+          "when": {
+            "voorwaarden vergunningplicht andere mest dan vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7119649"
+        },
+        {
+          "when": {
+            "voorwaarden vergunningplicht andere mest dan vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9757596"
+        },
+        {
+          "when": {
+            "voorwaarden vergunningplicht andere mest dan vaste mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_560829"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden vergunningplicht andere mest dan vaste mest opslaan",
+      "inputs": [
+        "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen",
+        "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen",
+          "typeRef": "feel:boolean",
+          "id": "_5928961"
+        },
+        {
+          "expression": "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen",
+          "typeRef": "feel:boolean",
+          "id": "_7389093"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4404418"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4032119"
+        },
+        {
+          "when": {
+            "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6332110"
+        },
+        {
+          "when": {
+            "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3333058"
+        }
+      ]
+    },
+    {
+      "id": "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen",
+      "inputs": [
+        "oppervlakte van de mestbassins meer dan 750m2 UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "oppervlakte van de mestbassins meer dan 750m2 UR",
+          "typeRef": "feel:boolean",
+          "id": "_4690958"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3664029"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "oppervlakte van de mestbassins meer dan 750m2 UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7854203"
+        },
+        {
+          "when": {
+            "oppervlakte van de mestbassins meer dan 750m2 UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6658970"
+        }
+      ]
+    },
+    {
+      "id": "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen",
+      "inputs": [
+        "inhoud van de mestbassins meer dan 2500 m3 UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "inhoud van de mestbassins meer dan 2500 m3 UR",
+          "typeRef": "feel:boolean",
+          "id": "_3128848"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9101393"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "inhoud van de mestbassins meer dan 2500 m3 UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4465451"
+        },
+        {
+          "when": {
+            "inhoud van de mestbassins meer dan 2500 m3 UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9943386"
+        }
+      ]
+    },
+    {
+      "id": "andere mest dan vaste mest Dierlijkemestopslaan",
+      "inputs": [
+        "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_3272225"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9864699"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5325783"
+        },
+        {
+          "when": {
+            "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2833103"
+        }
+      ]
+    },
+    {
+      "id": "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan",
+      "inputs": [
+        "dunne mest _of digestaat opslaan _in mestbassin UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "dunne mest _of digestaat opslaan _in mestbassin UR",
+          "typeRef": "feel:boolean",
+          "id": "_4116855"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9437912"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dunne mest _of digestaat opslaan _in mestbassin UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4674543"
+        },
+        {
+          "when": {
+            "dunne mest _of digestaat opslaan _in mestbassin UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9679401"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan",
+      "inputs": [
+        "meer dan 600 m3 vaste dierlijke mest",
+        "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht",
+        "opslaan van vaste mest korter dan twee weken op een plek informatieplicht",
+        "vaste dierlijke mest opslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "meer dan 600 m3 vaste dierlijke mest",
+          "typeRef": "feel:boolean",
+          "id": "_7468953"
+        },
+        {
+          "expression": "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1255548"
+        },
+        {
+          "expression": "opslaan van vaste mest korter dan twee weken op een plek informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_2803509"
+        },
+        {
+          "expression": "vaste dierlijke mest opslaan",
+          "typeRef": "feel:boolean",
+          "id": "_6896799"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7369843"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "meer dan 600 m3 vaste dierlijke mest": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "opslaan van vaste mest korter dan twee weken op een plek informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vaste dierlijke mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7521371"
+        },
+        {
+          "when": {
+            "meer dan 600 m3 vaste dierlijke mest": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opslaan van vaste mest korter dan twee weken op een plek informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vaste dierlijke mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4930726"
+        },
+        {
+          "when": {
+            "meer dan 600 m3 vaste dierlijke mest": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "opslaan van vaste mest korter dan twee weken op een plek informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vaste dierlijke mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5688954"
+        },
+        {
+          "when": {
+            "meer dan 600 m3 vaste dierlijke mest": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opslaan van vaste mest korter dan twee weken op een plek informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vaste dierlijke mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2157854"
+        },
+        {
+          "when": {
+            "meer dan 600 m3 vaste dierlijke mest": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opslaan van vaste mest korter dan twee weken op een plek informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vaste dierlijke mest opslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9960621"
+        }
+      ]
+    },
+    {
+      "id": "meer dan 600 m3 vaste dierlijke mest",
+      "inputs": [
+        "hoeveelheid m3 vaste mest UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoeveelheid m3 vaste mest UR",
+          "typeRef": "feel:boolean",
+          "id": "_1072804"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7439877"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1732678"
+        },
+        {
+          "when": {
+            "hoeveelheid m3 vaste mest UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7222686"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht",
+      "inputs": [
+        "opslaan van mest bij een bedrijf",
+        "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "opslaan van mest bij een bedrijf",
+          "typeRef": "feel:boolean",
+          "id": "_1362487"
+        },
+        {
+          "expression": "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1557534"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9440667"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "opslaan van mest bij een bedrijf": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8646828"
+        },
+        {
+          "when": {
+            "opslaan van mest bij een bedrijf": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9263613"
+        },
+        {
+          "when": {
+            "opslaan van mest bij een bedrijf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3546091"
+        }
+      ]
+    },
+    {
+      "id": "opslaan van mest bij een bedrijf",
+      "inputs": [
+        "vaste mest opslaan bij een bedrijf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste mest opslaan bij een bedrijf UR",
+          "typeRef": "feel:boolean",
+          "id": "_7604164"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7562412"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste mest opslaan bij een bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3567409"
+        },
+        {
+          "when": {
+            "vaste mest opslaan bij een bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8772986"
+        }
+      ]
+    },
+    {
+      "id": "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht",
+      "inputs": [
+        "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_2553871"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8220254"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9829006"
+        },
+        {
+          "when": {
+            "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6538441"
+        }
+      ]
+    },
+    {
+      "id": "opslaan van vaste mest korter dan twee weken op een plek informatieplicht",
+      "inputs": [
+        "vaste mest korter dan twee weken op dezelfde plek opslaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste mest korter dan twee weken op dezelfde plek opslaan UR",
+          "typeRef": "feel:boolean",
+          "id": "_6245672"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3449608"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste mest korter dan twee weken op dezelfde plek opslaan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7029588"
+        },
+        {
+          "when": {
+            "vaste mest korter dan twee weken op dezelfde plek opslaan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9851968"
+        }
+      ]
+    },
+    {
+      "id": "vaste dierlijke mest opslaan",
+      "inputs": [
+        "keuze vaste mest DierlijkeMestOpslaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze vaste mest DierlijkeMestOpslaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_7024358"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3998606"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze vaste mest DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_997008"
+        },
+        {
+          "when": {
+            "keuze vaste mest DierlijkeMestOpslaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9120676"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - DierlijkeMestOpslaan",
+      "Outcome - DierlijkeMestOpslaan"
+    ],
+    [
+      "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan",
+      "Outcome - DierlijkeMestOpslaan"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan",
+      "Outcome - DierlijkeMestOpslaan"
+    ],
+    [
+      "variant DierlijkeMestOpslaan",
+      "Toepassingsbereik - DierlijkeMestOpslaan"
+    ],
+    [
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b",
+      "Toepassingsbereik - DierlijkeMestOpslaan"
+    ],
+    [
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b",
+      "Toepassingsbereik - DierlijkeMestOpslaan"
+    ],
+    [
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b",
+      "Toepassingsbereik - DierlijkeMestOpslaan"
+    ],
+    [
+      "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b",
+      "Toepassingsbereik - DierlijkeMestOpslaan"
+    ],
+    [
+      "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b",
+      "Toepassingsbereik - DierlijkeMestOpslaan"
+    ],
+    [
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b",
+      "Toepassingsbereik - DierlijkeMestOpslaan"
+    ],
+    [
+      "vaste mest DierlijkeMestOpslaan",
+      "variant DierlijkeMestOpslaan"
+    ],
+    [
+      "andere dierlijke mest dan vast DierlijkeMestOpslaan",
+      "variant DierlijkeMestOpslaan"
+    ],
+    [
+      "vaste mest Op Artikel 22.240 Lid 1",
+      "vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1",
+      "vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "vaste mest varianten DierlijkeMestOpslaan",
+      "vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "keuze vaste mest DierlijkeMestOpslaan CR",
+      "vaste mest Op Artikel 22.240 Lid 1"
+    ],
+    [
+      "Soort mest DierlijkeMestOpslaan UR",
+      "keuze vaste mest DierlijkeMestOpslaan CR"
+    ],
+    [
+      "minimale hoeveelheid vaste mest opslaan UR",
+      "met _ totaal volume van ten minste 3 m 3 Op Artikel 22.240 Lid 1"
+    ],
+    [
+      "meer den 600 m3 vaste mest DierlijkeMestOpslaan",
+      "vaste mest varianten DierlijkeMestOpslaan"
+    ],
+    [
+      "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan",
+      "vaste mest varianten DierlijkeMestOpslaan"
+    ],
+    [
+      "hoeveelheid m3 vaste mest UR",
+      "meer den 600 m3 vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "voorwaarden vaste mest DierlijkeMestOpslaan",
+      "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a",
+      "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1",
+      "voorwaarden 600 _of minder m3 vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "opslaan van _ mest Op Artikel 22.240 Lid 1",
+      "voorwaarden vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan",
+      "voorwaarden vaste mest DierlijkeMestOpslaan"
+    ],
+    [
+      "vaste mest opslaan bij een bedrijf UR",
+      "opslaan van _ mest Op Artikel 22.240 Lid 1"
+    ],
+    [
+      "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR",
+      "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan"
+    ],
+    [
+      "soort bedrijf DierlijkeMestOpslaan UR",
+      "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR"
+    ],
+    [
+      "vaste mest korter dan twee weken op dezelfde plek opslaan UR",
+      "opslaan van vaste mest _ korter dan twee weken op één plek Op Artikel 22.240 Lid 2 a"
+    ],
+    [
+      "hoeveelheid m3 vaste mest UR",
+      "met _ totaal volume _ ten hoogste 600 m 3 Op Artikel 22.240 Lid 1"
+    ],
+    [
+      "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a",
+      "andere dierlijke mest dan vast DierlijkeMestOpslaan"
+    ],
+    [
+      "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a",
+      "andere dierlijke mest dan vast DierlijkeMestOpslaan"
+    ],
+    [
+      "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR",
+      "drijfmest _ digestaat _of dunne fractie op te slaan Op Artikel 22.262 Lid 1 a"
+    ],
+    [
+      "Soort mest DierlijkeMestOpslaan UR",
+      "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR"
+    ],
+    [
+      "dunne mest _of digestaat opslaan _in mestbassin UR",
+      "_in een _of meer mestbassins Op Artikel 22.267 Lid 1 a"
+    ],
+    [
+      "vaste waarde FALSE",
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.208 Op Artikel 22.240 Lid 2 b"
+    ],
+    [
+      "vaste waarde FALSE",
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.215 Op Artikel 22.240 Lid 2 b"
+    ],
+    [
+      "vaste waarde FALSE",
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.211 Op Artikel 22.240 Lid 2 b"
+    ],
+    [
+      "vaste waarde FALSE",
+      "een milieubelastende activiteit die is aangewezen _in _ 3.200 Op Artikel 22.240 Lid 2 b"
+    ],
+    [
+      "vaste waarde FALSE",
+      "een milieubelastende activiteit die is aangewezen _in artikel 3.90 Op Artikel 22.240 Lid 2 b"
+    ],
+    [
+      "vaste waarde FALSE",
+      "een milieubelastende activiteit die is aangewezen _in artikel _ 3.225 Op Artikel 22.240 Lid 2 b"
+    ],
+    [
+      "vergunningplicht vaste mest opslaan",
+      "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan"
+    ],
+    [
+      "vergunningplicht andere mest dan vaste mest opslaan",
+      "Toestemmingen - Vergunningplicht - DierlijkeMestOpslaan"
+    ],
+    [
+      "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen",
+      "vergunningplicht vaste mest opslaan"
+    ],
+    [
+      "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen",
+      "vergunningplicht vaste mest opslaan"
+    ],
+    [
+      "hoeveelheid m3 vaste mest UR",
+      "meer dan 600 Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen"
+    ],
+    [
+      "keuze vaste mest DierlijkeMestOpslaan CR",
+      "vaste mest op te slaan Op 5 Artikel 22.267 Lid 1 b Relevant voor voorschriften en maatregelen"
+    ],
+    [
+      "voorwaarden vergunningplicht andere mest dan vaste mest opslaan",
+      "vergunningplicht andere mest dan vaste mest opslaan"
+    ],
+    [
+      "andere mest dan vaste mest Dierlijkemestopslaan",
+      "vergunningplicht andere mest dan vaste mest opslaan"
+    ],
+    [
+      "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan",
+      "vergunningplicht andere mest dan vaste mest opslaan"
+    ],
+    [
+      "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen",
+      "voorwaarden vergunningplicht andere mest dan vaste mest opslaan"
+    ],
+    [
+      "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen",
+      "voorwaarden vergunningplicht andere mest dan vaste mest opslaan"
+    ],
+    [
+      "oppervlakte van de mestbassins meer dan 750m2 UR",
+      "met _ gezamenlijke oppervlakte groter dan 750 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen"
+    ],
+    [
+      "inhoud van de mestbassins meer dan 2500 m3 UR",
+      "met _ gezamenlijke inhoud groter dan 2.500 Op 5 Artikel 22.267 Lid 1 a Relevant voor voorschriften en maatregelen"
+    ],
+    [
+      "keuze drijfmest digestaat _of dunne fractie DierlijkeMestOpslaan CR",
+      "andere mest dan vaste mest Dierlijkemestopslaan"
+    ],
+    [
+      "dunne mest _of digestaat opslaan _in mestbassin UR",
+      "_in een _of meer mestbassins andere mest dan vaste mest Dierlijkemestopslaan"
+    ],
+    [
+      "meer dan 600 m3 vaste dierlijke mest",
+      "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan"
+    ],
+    [
+      "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht",
+      "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan"
+    ],
+    [
+      "opslaan van vaste mest korter dan twee weken op een plek informatieplicht",
+      "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan"
+    ],
+    [
+      "vaste dierlijke mest opslaan",
+      "Verplichtingen - Informatieplicht - DierlijkeMestOpslaan"
+    ],
+    [
+      "hoeveelheid m3 vaste mest UR",
+      "meer dan 600 m3 vaste dierlijke mest"
+    ],
+    [
+      "opslaan van mest bij een bedrijf",
+      "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht"
+    ],
+    [
+      "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht",
+      "voorwaarden vaste mest DierlijkeMestOpslaan informatieplicht"
+    ],
+    [
+      "vaste mest opslaan bij een bedrijf UR",
+      "opslaan van mest bij een bedrijf"
+    ],
+    [
+      "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan CR",
+      "keuze ander bedrijf bij soort bedrijf DierlijkeMestOpslaan informatieplicht"
+    ],
+    [
+      "vaste mest korter dan twee weken op dezelfde plek opslaan UR",
+      "opslaan van vaste mest korter dan twee weken op een plek informatieplicht"
+    ],
+    [
+      "keuze vaste mest DierlijkeMestOpslaan CR",
+      "vaste dierlijke mest opslaan"
+    ]
+  ],
+  "conversion_warnings": []
+}

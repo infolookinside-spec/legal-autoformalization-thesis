@@ -1,0 +1,686 @@
+{
+  "type": "SR_Permit",
+  "top_node": "Indieningsvereisten Vergunning - AlarminstallatieHebben",
+  "external_variables": [
+    {
+      "id": "beschrijving soort alarm en werking UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "opgave contactgegevens contactpersonen _of instanties UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "locatie alarminstallatie UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Indieningsvereisten Vergunning - AlarminstallatieHebben",
+      "inputs": [
+        "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning",
+        "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning",
+        "aanduiding alarminstallatie",
+        "Herbruikbare set overige gegevens Omgevingsplan"
+      ],
+      "input_columns": [
+        {
+          "expression": "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning",
+          "typeRef": "feel:boolean",
+          "id": "_3805274"
+        },
+        {
+          "expression": "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning",
+          "typeRef": "feel:boolean",
+          "id": "_4803609"
+        },
+        {
+          "expression": "aanduiding alarminstallatie",
+          "typeRef": "feel:boolean",
+          "id": "_2464524"
+        },
+        {
+          "expression": "Herbruikbare set overige gegevens Omgevingsplan",
+          "typeRef": "feel:boolean",
+          "id": "_2578917"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4802620"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "aanduiding alarminstallatie": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Herbruikbare set overige gegevens Omgevingsplan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4977224"
+        },
+        {
+          "when": {
+            "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aanduiding alarminstallatie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Herbruikbare set overige gegevens Omgevingsplan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1128030"
+        },
+        {
+          "when": {
+            "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "aanduiding alarminstallatie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Herbruikbare set overige gegevens Omgevingsplan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1378087"
+        },
+        {
+          "when": {
+            "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aanduiding alarminstallatie": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Herbruikbare set overige gegevens Omgevingsplan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4591690"
+        },
+        {
+          "when": {
+            "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aanduiding alarminstallatie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Herbruikbare set overige gegevens Omgevingsplan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5410544"
+        }
+      ]
+    },
+    {
+      "id": "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning",
+      "inputs": [
+        "beschrijving soort alarm en werking beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "beschrijving soort alarm en werking beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1367329"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5777446"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "beschrijving soort alarm en werking beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9573612"
+        },
+        {
+          "when": {
+            "beschrijving soort alarm en werking beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2381880"
+        }
+      ]
+    },
+    {
+      "id": "beschrijving soort alarm en werking beantwoord CR",
+      "inputs": [
+        "beschrijving soort alarm en werking UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "beschrijving soort alarm en werking UR",
+          "typeRef": "feel:string",
+          "id": "_1639058"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9794584"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "beschrijving soort alarm en werking UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7777749"
+        }
+      ]
+    },
+    {
+      "id": "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning",
+      "inputs": [
+        "opgave contactgegevens contactpersonen _of instanties beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "opgave contactgegevens contactpersonen _of instanties beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_781912"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1889386"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "opgave contactgegevens contactpersonen _of instanties beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5769675"
+        },
+        {
+          "when": {
+            "opgave contactgegevens contactpersonen _of instanties beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9712671"
+        }
+      ]
+    },
+    {
+      "id": "opgave contactgegevens contactpersonen _of instanties beantwoord CR",
+      "inputs": [
+        "opgave contactgegevens contactpersonen _of instanties UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "opgave contactgegevens contactpersonen _of instanties UR",
+          "typeRef": "feel:string",
+          "id": "_1597583"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7872833"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "opgave contactgegevens contactpersonen _of instanties UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4194358"
+        }
+      ]
+    },
+    {
+      "id": "aanduiding alarminstallatie",
+      "inputs": [
+        "locatie alarminstallatie beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "locatie alarminstallatie beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_7649428"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8377999"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "locatie alarminstallatie beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_362650"
+        },
+        {
+          "when": {
+            "locatie alarminstallatie beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4735811"
+        }
+      ]
+    },
+    {
+      "id": "locatie alarminstallatie beantwoord CR",
+      "inputs": [
+        "locatie alarminstallatie UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "locatie alarminstallatie UR",
+          "typeRef": "feel:boolean",
+          "id": "_2702025"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1420774"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "locatie alarminstallatie UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9326585"
+        }
+      ]
+    },
+    {
+      "id": "Herbruikbare set overige gegevens Omgevingsplan",
+      "inputs": [
+        "overige gegevens omgevingsplan GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "overige gegevens omgevingsplan GS",
+          "typeRef": "feel:boolean",
+          "id": "_3170747"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5492697"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "overige gegevens omgevingsplan GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3679172"
+        },
+        {
+          "when": {
+            "overige gegevens omgevingsplan GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_906809"
+        }
+      ]
+    },
+    {
+      "id": "overige gegevens omgevingsplan GS",
+      "inputs": [
+        "overige gegevens toetsing omgevingsplan beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "overige gegevens toetsing omgevingsplan beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_9465543"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8892470"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "overige gegevens toetsing omgevingsplan beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9640868"
+        },
+        {
+          "when": {
+            "overige gegevens toetsing omgevingsplan beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6679547"
+        }
+      ]
+    },
+    {
+      "id": "overige gegevens toetsing omgevingsplan beantwoord CR",
+      "inputs": [
+        "overige gegevens toetsing omgevingsplan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "overige gegevens toetsing omgevingsplan UR",
+          "typeRef": "feel:boolean",
+          "id": "_9769746"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7904613"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "overige gegevens toetsing omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5679253"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning",
+      "Indieningsvereisten Vergunning - AlarminstallatieHebben"
+    ],
+    [
+      "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning",
+      "Indieningsvereisten Vergunning - AlarminstallatieHebben"
+    ],
+    [
+      "aanduiding alarminstallatie",
+      "Indieningsvereisten Vergunning - AlarminstallatieHebben"
+    ],
+    [
+      "Herbruikbare set overige gegevens Omgevingsplan",
+      "Indieningsvereisten Vergunning - AlarminstallatieHebben"
+    ],
+    [
+      "beschrijving soort alarm en werking beantwoord CR",
+      "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning"
+    ],
+    [
+      "beschrijving soort alarm en werking UR",
+      "beschrijving soort alarm en werking beantwoord CR"
+    ],
+    [
+      "opgave contactgegevens contactpersonen _of instanties beantwoord CR",
+      "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning"
+    ],
+    [
+      "opgave contactgegevens contactpersonen _of instanties UR",
+      "opgave contactgegevens contactpersonen _of instanties beantwoord CR"
+    ],
+    [
+      "locatie alarminstallatie beantwoord CR",
+      "aanduiding alarminstallatie"
+    ],
+    [
+      "locatie alarminstallatie UR",
+      "locatie alarminstallatie beantwoord CR"
+    ],
+    [
+      "overige gegevens omgevingsplan GS",
+      "Herbruikbare set overige gegevens Omgevingsplan"
+    ],
+    [
+      "overige gegevens toetsing omgevingsplan beantwoord CR",
+      "overige gegevens omgevingsplan GS"
+    ],
+    [
+      "overige gegevens toetsing omgevingsplan UR",
+      "overige gegevens toetsing omgevingsplan beantwoord CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

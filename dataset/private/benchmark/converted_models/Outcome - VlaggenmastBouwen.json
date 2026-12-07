@@ -1,0 +1,1568 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - VlaggenmastBouwen",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "vlaggenmast op erf UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "hoogte vlaggenmast UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "andere vlaggenmast aanwezig op het erf UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - VlaggenmastBouwen",
+      "inputs": [
+        "Toepassingsbereik - VlaggenmastBouwen",
+        "Toestemmingen - Vergunningvrij - VlaggenmastBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - VlaggenmastBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_9518594"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningvrij - VlaggenmastBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7708287"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3816935"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_7639121"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_4501032"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_5578436"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - VlaggenmastBouwen",
+      "inputs": [
+        "vlaggenmast BBL Artikel 2.15f l"
+      ],
+      "input_columns": [
+        {
+          "expression": "vlaggenmast BBL Artikel 2.15f l",
+          "typeRef": "feel:boolean",
+          "id": "_7840006"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2588870"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vlaggenmast BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_398658"
+        },
+        {
+          "when": {
+            "vlaggenmast BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_306812"
+        }
+      ]
+    },
+    {
+      "id": "vlaggenmast BBL Artikel 2.15f l",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_7297697"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3146350"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3637721"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9286453"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - VlaggenmastBouwen",
+      "inputs": [
+        "op _ erf BBL Artikel 2.15f l",
+        "hoger dan 6 m BBL Artikel 2.15f l 1_",
+        "ten hoogste één mast per erf BBL Artikel 2.15f l 2_",
+        "toestemmingvrij monument VlaggenmastBouwen",
+        "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen",
+        "voorbehoud VlaggenmastBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "op _ erf BBL Artikel 2.15f l",
+          "typeRef": "feel:boolean",
+          "id": "_3562307"
+        },
+        {
+          "expression": "hoger dan 6 m BBL Artikel 2.15f l 1_",
+          "typeRef": "feel:boolean",
+          "id": "_2271738"
+        },
+        {
+          "expression": "ten hoogste één mast per erf BBL Artikel 2.15f l 2_",
+          "typeRef": "feel:boolean",
+          "id": "_7087114"
+        },
+        {
+          "expression": "toestemmingvrij monument VlaggenmastBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2624256"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7081527"
+        },
+        {
+          "expression": "voorbehoud VlaggenmastBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_1365833"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7801573"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "op _ erf BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "hoger dan 6 m BBL Artikel 2.15f l 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "ten hoogste één mast per erf BBL Artikel 2.15f l 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_607216"
+        },
+        {
+          "when": {
+            "op _ erf BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "hoger dan 6 m BBL Artikel 2.15f l 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ten hoogste één mast per erf BBL Artikel 2.15f l 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3068246"
+        },
+        {
+          "when": {
+            "op _ erf BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 6 m BBL Artikel 2.15f l 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "ten hoogste één mast per erf BBL Artikel 2.15f l 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5196858"
+        },
+        {
+          "when": {
+            "op _ erf BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 6 m BBL Artikel 2.15f l 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ten hoogste één mast per erf BBL Artikel 2.15f l 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5214579"
+        },
+        {
+          "when": {
+            "op _ erf BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 6 m BBL Artikel 2.15f l 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ten hoogste één mast per erf BBL Artikel 2.15f l 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6774172"
+        },
+        {
+          "when": {
+            "op _ erf BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 6 m BBL Artikel 2.15f l 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ten hoogste één mast per erf BBL Artikel 2.15f l 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6342621"
+        },
+        {
+          "when": {
+            "op _ erf BBL Artikel 2.15f l": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 6 m BBL Artikel 2.15f l 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ten hoogste één mast per erf BBL Artikel 2.15f l 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7327037"
+        }
+      ]
+    },
+    {
+      "id": "op _ erf BBL Artikel 2.15f l",
+      "inputs": [
+        "vlaggenmast op erf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "vlaggenmast op erf UR",
+          "typeRef": "feel:boolean",
+          "id": "_6419395"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1173622"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vlaggenmast op erf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8801856"
+        },
+        {
+          "when": {
+            "vlaggenmast op erf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6189319"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 6 m BBL Artikel 2.15f l 1_",
+      "inputs": [
+        "hoogte vlaggenmast meer dan 6 m CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoogte vlaggenmast meer dan 6 m CR",
+          "typeRef": "feel:boolean",
+          "id": "_6040411"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3483469"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoogte vlaggenmast meer dan 6 m CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1232214"
+        },
+        {
+          "when": {
+            "hoogte vlaggenmast meer dan 6 m CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7038179"
+        }
+      ]
+    },
+    {
+      "id": "hoogte vlaggenmast meer dan 6 m CR",
+      "inputs": [
+        "hoogte vlaggenmast UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoogte vlaggenmast UR",
+          "typeRef": "feel:string",
+          "id": "_3100215"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2721636"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoogte vlaggenmast UR": {
+              "kind": "unary_tests",
+              "feel": "\"meer dan 6 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_476617"
+        },
+        {
+          "when": {
+            "hoogte vlaggenmast UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"meer dan 6 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8890813"
+        }
+      ]
+    },
+    {
+      "id": "ten hoogste één mast per erf BBL Artikel 2.15f l 2_",
+      "inputs": [
+        "andere vlaggenmast aanwezig op het erf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "andere vlaggenmast aanwezig op het erf UR",
+          "typeRef": "feel:boolean",
+          "id": "_3041554"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2558386"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "andere vlaggenmast aanwezig op het erf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7738718"
+        },
+        {
+          "when": {
+            "andere vlaggenmast aanwezig op het erf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5428944"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument VlaggenmastBouwen",
+      "inputs": [
+        "aanwezigheid monument VlaggenmastBouwen GS",
+        "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument VlaggenmastBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_1778493"
+        },
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_9069623"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3077695"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9491192"
+        },
+        {
+          "when": {
+            "aanwezigheid monument VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_453301"
+        },
+        {
+          "when": {
+            "aanwezigheid monument VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1631380"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument VlaggenmastBouwen GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_588858"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2982069"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3283774"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4669977"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_7528582"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3279586"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5467343"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8450600"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_911467"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_4144299"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9004637"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5313819"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1717962"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9473409"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_2986660"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3578929"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8299899"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9157554"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen",
+      "inputs": [
+        "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS",
+        "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS",
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7557599"
+        },
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_8209456"
+        },
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7363731"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5549112"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6511606"
+        },
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2091908"
+        },
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4448805"
+        },
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6107303"
+        }
+      ]
+    },
+    {
+      "id": "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS",
+      "inputs": [
+        "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_8546508"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6716931"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2780683"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1300740"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS",
+      "inputs": [
+        "bouwwerk ook op erf aan de zijkant van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_7103558"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_316670"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1747038"
+        },
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8711371"
+        }
+      ]
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS",
+      "inputs": [
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_3601998"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5245943"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8320615"
+        },
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9684802"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud VlaggenmastBouwen GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_9130123"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4709437"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1421485"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7700605"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - VlaggenmastBouwen",
+      "Outcome - VlaggenmastBouwen"
+    ],
+    [
+      "Toestemmingen - Vergunningvrij - VlaggenmastBouwen",
+      "Outcome - VlaggenmastBouwen"
+    ],
+    [
+      "vlaggenmast BBL Artikel 2.15f l",
+      "Toepassingsbereik - VlaggenmastBouwen"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "vlaggenmast BBL Artikel 2.15f l"
+    ],
+    [
+      "op _ erf BBL Artikel 2.15f l",
+      "Toestemmingen - Vergunningvrij - VlaggenmastBouwen"
+    ],
+    [
+      "hoger dan 6 m BBL Artikel 2.15f l 1_",
+      "Toestemmingen - Vergunningvrij - VlaggenmastBouwen"
+    ],
+    [
+      "ten hoogste één mast per erf BBL Artikel 2.15f l 2_",
+      "Toestemmingen - Vergunningvrij - VlaggenmastBouwen"
+    ],
+    [
+      "toestemmingvrij monument VlaggenmastBouwen",
+      "Toestemmingen - Vergunningvrij - VlaggenmastBouwen"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen",
+      "Toestemmingen - Vergunningvrij - VlaggenmastBouwen"
+    ],
+    [
+      "voorbehoud VlaggenmastBouwen GS",
+      "Toestemmingen - Vergunningvrij - VlaggenmastBouwen"
+    ],
+    [
+      "vlaggenmast op erf UR",
+      "op _ erf BBL Artikel 2.15f l"
+    ],
+    [
+      "hoogte vlaggenmast meer dan 6 m CR",
+      "hoger dan 6 m BBL Artikel 2.15f l 1_"
+    ],
+    [
+      "hoogte vlaggenmast UR",
+      "hoogte vlaggenmast meer dan 6 m CR"
+    ],
+    [
+      "andere vlaggenmast aanwezig op het erf UR",
+      "ten hoogste één mast per erf BBL Artikel 2.15f l 2_"
+    ],
+    [
+      "aanwezigheid monument VlaggenmastBouwen GS",
+      "toestemmingvrij monument VlaggenmastBouwen"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS",
+      "toestemmingvrij monument VlaggenmastBouwen"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument VlaggenmastBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen",
+      "toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS"
+    ],
+    [
+      "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen"
+    ],
+    [
+      "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud VlaggenmastBouwen GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

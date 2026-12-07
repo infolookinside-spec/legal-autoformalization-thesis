@@ -1,0 +1,456 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - PolyesterharsVerw",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud vergunningplicht polyesterharsverw UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - PolyesterharsVerw",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - PolyesterharsVerw"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - PolyesterharsVerw",
+          "typeRef": "feel:boolean",
+          "id": "_2035092"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4922762"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - PolyesterharsVerw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_9304488"
+        },
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - PolyesterharsVerw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_6386779"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - PolyesterharsVerw",
+      "inputs": [
+        "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+        "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1",
+        "voorbehoud vergunningplicht polyesterharsverw"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_4196824"
+        },
+        {
+          "expression": "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_9116583"
+        },
+        {
+          "expression": "voorbehoud vergunningplicht polyesterharsverw",
+          "typeRef": "feel:boolean",
+          "id": "_4249502"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2727944"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwerken van polyesterhars Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud vergunningplicht polyesterharsverw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8703343"
+        },
+        {
+          "when": {
+            "verwerken van polyesterhars Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud vergunningplicht polyesterharsverw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4377535"
+        },
+        {
+          "when": {
+            "verwerken van polyesterhars Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud vergunningplicht polyesterharsverw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5636363"
+        },
+        {
+          "when": {
+            "verwerken van polyesterhars Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud vergunningplicht polyesterharsverw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3951753"
+        }
+      ]
+    },
+    {
+      "id": "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_4520356"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9598418"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4758990"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9216040"
+        }
+      ]
+    },
+    {
+      "id": "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1",
+      "inputs": [
+        "meer dan 1 kg organische peroxiden aanwezig CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "meer dan 1 kg organische peroxiden aanwezig CR",
+          "typeRef": "feel:boolean",
+          "id": "_8630337"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_881540"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "meer dan 1 kg organische peroxiden aanwezig CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8525505"
+        },
+        {
+          "when": {
+            "meer dan 1 kg organische peroxiden aanwezig CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7066946"
+        }
+      ]
+    },
+    {
+      "id": "meer dan 1 kg organische peroxiden aanwezig CR",
+      "inputs": [
+        "aanwezigheid organische peroxiden PolyesterharsVerw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+          "typeRef": "feel:string",
+          "id": "_2761044"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4669750"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid organische peroxiden PolyesterharsVerw UR": {
+              "kind": "unary_tests",
+              "feel": "\"1 kg of meer\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5500382"
+        },
+        {
+          "when": {
+            "aanwezigheid organische peroxiden PolyesterharsVerw UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"1 kg of meer\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7848978"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud vergunningplicht polyesterharsverw",
+      "inputs": [
+        "voorbehoud vergunningplicht polyesterharsverw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud vergunningplicht polyesterharsverw UR",
+          "typeRef": "feel:boolean",
+          "id": "_9286399"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8572833"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud vergunningplicht polyesterharsverw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5611262"
+        },
+        {
+          "when": {
+            "voorbehoud vergunningplicht polyesterharsverw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3703730"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - PolyesterharsVerw",
+      "Outcome - PolyesterharsVerw"
+    ],
+    [
+      "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+      "Toestemmingen - Vergunningplicht - PolyesterharsVerw"
+    ],
+    [
+      "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1",
+      "Toestemmingen - Vergunningplicht - PolyesterharsVerw"
+    ],
+    [
+      "voorbehoud vergunningplicht polyesterharsverw",
+      "Toestemmingen - Vergunningplicht - PolyesterharsVerw"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "verwerken van polyesterhars Op Artikel 22.259 Lid 1"
+    ],
+    [
+      "meer dan 1 kg organische peroxiden aanwezig CR",
+      "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1"
+    ],
+    [
+      "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+      "meer dan 1 kg organische peroxiden aanwezig CR"
+    ],
+    [
+      "voorbehoud vergunningplicht polyesterharsverw UR",
+      "voorbehoud vergunningplicht polyesterharsverw"
+    ]
+  ],
+  "conversion_warnings": []
+}

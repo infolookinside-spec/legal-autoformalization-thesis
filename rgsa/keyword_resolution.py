@@ -3,30 +3,48 @@ The original reference scope remains unchanged. Keyword hits are only candidates
 chosen hits enter a private target-linked retrieval journal. Previously verified
 records retain their original status; new RTF extracts remain unverified.
 """
+import source_paths
+
 import collections, functools, hashlib, json, re, sqlite3
 from contextlib import closing
 from pathlib import Path
-import runtime
 import historical_definitions as hd
 import active_definitions as ad
-from rgsa_keyword_catalog.search_laws import search
+from search_laws import search
 
 LAWS=('OP','Awb','Ow','Ob','Bbl','Bkl','Bal','Or')
+
+
 TOP_K=10
+
+
 MAX_QUERIES=12
+
+
 MAX_PER_TARGET=3
+
+
 MAX_SELECTED=3
+
+
 MAX_TEXT=100000
-ROLES=('keyword_query','keyword_screen')
+
+
 POLICY='GLOBAL_DEFINITION_RESOLUTION_V3824'
+
+
 SEARCH_LAWS=(*LAWS,*hd.SEARCH_LAWS,'HISTORICAL_DEFINITIONS')
+
 
 def check(ok,msg):
     if not ok: raise ValueError(msg)
 
+
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+
 def words(s):return ' '.join(re.findall(r'[^\W_]+',s.casefold(),flags=re.UNICODE))
+
 
 def unique_query(q):return (q['law'],words(q['query']))
 
@@ -37,14 +55,14 @@ def historical_date_supported(query):
 
 class Catalog:
     def __init__(self,root,policy):
-        self.db=Path(root)/'rgsa_keyword_catalog/legal_search.sqlite'
+        self.db=source_paths.keyword_index(Path(root))/'legal_search.sqlite'
         self.manifest=self.db.with_suffix('.manifest.json')
         self.fingerprint={'policy':POLICY,'index_sha256':sha(self.db),'manifest_sha256':sha(self.manifest),'raw_archive_sha256':sha(self.db.parent/'BWBR00.zip'),'top_k':TOP_K,'max_queries_per_round':MAX_QUERIES,'max_queries_per_target':MAX_PER_TARGET,'max_selected_per_query':MAX_SELECTED}
         manifest=json.loads(self.manifest.read_text());check(manifest['date']=='2024-01-01','Unexpected keyword reference date')
         historical=manifest.get('historical_sources',{})
         check(manifest.get('historical_definition_date')==hd.DATE and set(historical)==set(hd.LAWS),'Incomplete historical definition catalogue')
         for did,src in historical.items():
-            path=Path(root)/'historical_laws_2023'/src['file']
+            path=source_paths.historical(Path(root))/src['file']
             check(src['valid_from']<=hd.DATE<=src['valid_to'] and src['title']==hd.LAWS[did] and sha(path)==src['sha256'],'Historical edition or raw document changed: '+did)
         self.fingerprint['historical_definition_date']=hd.DATE
         self.records=dict(policy.all)
@@ -244,6 +262,7 @@ def definition_request(q):
             bool(q.get('active_definition_lookup') or q.get('historical_definition_candidates') or
                  ad.MARKER.search(q.get('query',''))))
 
+
 def definition_fallbacks(reg):
     # One keyword planning opportunity for each unresolved definition request /
     # target association, even when the row is SUPPORTED or MISMATCH. The existing
@@ -259,130 +278,3 @@ def definition_fallbacks(reg):
                 out.append({'request_id':key,'target_key':k})
                 attempted.add(pair)
     return out
-
-def gaps(reg):
-    fallback={x['target_key'] for x in definition_fallbacks(reg)}
-    return [k for k in reg['targets'] if k in fallback or reg['records'].get(k,{}).get('assessment')=='SOURCE_GAP']
-
-def validate_queries(reply,keys,previous):
-    check(isinstance(reply,dict) and set(reply)=={'queries'} and isinstance(reply['queries'],list) and len(reply['queries'])<=MAX_QUERIES,'Invalid keyword query envelope or budget')
-    seen=set();counts=collections.Counter();pairs=set()
-    for event in previous:
-        for q in event['queries']:
-            for k in q['target_keys']:counts[k]+=1;pairs.add((k,unique_query(q)))
-    result=[]
-    for q in reply['queries']:
-        check(isinstance(q,dict) and set(q)=={'request_type','law','query','reason','target_keys'} and q['request_type']=='KEYWORD_SEARCH','Invalid keyword request schema')
-        check(q['law'] in (*SEARCH_LAWS,'ALL') and isinstance(q['query'],str) and 1<=len(q['query'])<=240 and 1<=len(words(q['query']).split())<=18 and isinstance(q['reason'],str) and 0<len(q['reason'].strip())<=800,'Invalid keyword query/law/reason')
-        ks=q['target_keys'];check(isinstance(ks,list) and ks and all(isinstance(k,str) for k in ks) and len(ks)==len(set(ks)) and set(ks)<=set(keys),'Keyword query must target current blocking SOURCE_GAP records')
-        token=unique_query(q);check(token not in seen,'Duplicate query; group related targets');seen.add(token)
-        for k in ks:
-            check(counts[k]<MAX_PER_TARGET and (k,token) not in pairs,'Keyword query budget or repeated target/query');counts[k]+=1;pairs.add((k,token))
-        result.append(dict(q))
-    return result
-
-def validate_selection(reply,queries,hits):
-    check(isinstance(reply,dict) and set(reply)=={'selections'} and isinstance(reply['selections'],list),'Invalid candidate selection envelope')
-    seen=set();result=[]
-    for x in reply['selections']:
-        check(isinstance(x,dict) and set(x)=={'query_index','candidate_id','reason','target_keys'},'Invalid candidate selection schema')
-        i=x['query_index'];hid=x['candidate_id'];check(type(i) is int and 0<=i<len(queries) and type(hid) is int and hid in {z['candidate_id'] for z in hits[i]},'Candidate was not returned by the specified query')
-        ks=x['target_keys'];check(isinstance(ks,list) and ks and all(isinstance(k,str) for k in ks) and len(ks)==len(set(ks)) and set(ks)<=set(queries[i]['target_keys']),'Selection target outside query')
-        check(isinstance(x['reason'],str) and 0<len(x['reason'].strip())<=800 and (i,hid) not in seen,'Invalid or duplicate candidate selection');seen.add((i,hid));result.append(dict(x))
-    check(all(sum(x['query_index']==i for x in result)<=MAX_SELECTED for i in range(len(queries))),'Too many selected candidates per query')
-    return result
-
-def materialize(event,catalog):
-    requests={};added={}
-    for selection in event['selections']:
-        i=selection['query_index'];q=event['queries'][i];sid=catalog.by_hit[selection['candidate_id']];ids=catalog.roots[sid]
-        key=runtime.digest([POLICY,event['round'],i,selection['candidate_id'],selection['target_keys']])[:16]
-        rec={'request_id':key,'request_type':'KEYWORD_SEARCH','document':q['law'],'query':q['query'],'reason':q['reason'],'classification':'SEMANTIC_DEPENDENCY','source_ids':[sid],'retrieval_status':'RESOLVED','matched_ids':[sid],'retrieved_ids':list(ids),'verification_status':'VERIFIED' if all(catalog.records[s].get('verification_status')=='VERIFIED' for s in ids) else 'UNVERIFIED','target_questions':[{'target_key':k,'reason':selection['reason'],'classification':'SEMANTIC_DEPENDENCY','request_type':'KEYWORD_SEARCH','document':q['law'],'query':q['query']} for k in selection['target_keys']]}
-        check(key not in requests,'Keyword request collision');requests[key]=rec
-        for s in ids:added[s]=catalog.records[s]
-    return requests,added
-
-def verify_used(r,scope,sources,sttr,reg,catalog,max_rounds,replay=False):
-    base={s:v for s,v in sources.items() if s in scope['source_fingerprints'] or s in sttr}
-    r.scope362.verify_used(scope,base,sttr)
-    expected={};authorized={};previous=[]
-    events=reg.get('keyword_search_rounds',[])
-    check(len(events)<=max_rounds,'Keyword round budget exceeded')
-    fallback_seen=set()
-    for i,e in enumerate(events):
-        for item in e.get('definition_fallbacks',[]):
-            check(set(item)=={'request_id','target_key'},'Invalid definition fallback receipt')
-            key,k=item['request_id'],item['target_key'];q=reg['requests'].get(key,{})
-            check((key,k) not in fallback_seen and k in e['gap_keys'] and q.get('retrieval_status') not in ('PENDING','RESOLVED') and definition_request(q) and any(x['target_key']==k for x in q.get('target_questions',[])),'Invalid definition fallback association')
-            fallback_seen.add((key,k))
-        check(e['round']==i and set(e['gap_keys'])<=set(reg['targets']),'Invalid keyword round')
-        validate_queries({'queries':e['queries']},e['gap_keys'],previous)
-        # On resume/export, re-run exact lexical retrieval; save-time checks use
-        # the already captured results to avoid repeating all FTS searches.
-        if replay:check(e['hits']==[catalog.hits(q) for q in e['queries']],'Keyword search evidence changed')
-        validate_selection({'selections':e['selections']},e['queries'],e['hits'])
-        req,delta=materialize(e,catalog);expected.update(req);authorized.update(delta);previous.append(e)
-    actual={k:v for k,v in reg['requests'].items() if v.get('request_type')=='KEYWORD_SEARCH'}
-    if reg.get('policy') in ('RGSA_V4_UNIFIED_RETRIEVAL_GLOBAL_REVIEW','RGSA_V48_UNIFIED_REPAIR','RGSA_V49_CANONICAL_SPARSE','RGSA_V410_EXTERNAL_BEHAVIOUR','RGSA_V411_SEMANTICS_BEFORE_ADAPTATION'):
-        import unified_retrieval
-        check(not events,'Legacy keyword screening journal in v4')
-        authorized.update(unified_retrieval.verify_keyword_sources(reg,sources,catalog,replay))
-    else:check(actual==expected,'Keyword request journal differs from recorded selection')
-    # Replay the exact dated definition lookups against the active source snapshot.
-    recorded={k for e in reg.get('source_retrieval_rounds',[]) for k in e['request_ids']}
-    for key,q in reg['requests'].items():
-        if not q.get('historical_definition_lookup'):continue
-        ids=q.get('historical_scope_source_ids',[])
-        check(key in recorded and ids==sorted(set(ids)) and set(ids)<=set(sources),'Invalid historical retrieval journal')
-        active={s:sources[s] for s in ids}
-        check(all(not hd.is_historical(v) and v.get('kind') not in ('STTR','official_document') for v in active.values()),'Invalid historical reference anchor scope')
-        result=catalog.historical_resolution(q,active)
-        check(result is not None,'Historical lookup is no longer applicable')
-        matches=result['ids']
-        check(matches is not None and matches==q.get('matched_ids')==q.get('retrieved_ids') and q.get('retrieval_status')==('RESOLVED' if matches else 'HISTORICAL_DEFINITION_NOT_RESOLVED') and q.get('verification_status')==('UNVERIFIED' if matches else 'NOT_ASSESSED'),'Historical definition lookup changed')
-        check(q.get('historical_anchor_source_ids')==result['anchors'] and q.get('historical_definition_candidates')==result['hints'],'Historical applicability anchors or candidates changed')
-        authorized.update({sid:catalog.records[sid] for sid in matches})
-    for key,q in reg['requests'].items():
-        if not q.get('active_definition_lookup'):continue
-        check(key in recorded and not q.get('historical_definition_lookup'),'Invalid active definition retrieval journal')
-        result=catalog.active_resolution(q)
-        check(result is not None,'Active definition lookup is no longer applicable')
-        matches=result['ids']
-        check(q.get('definition_term')==result['term'] and q.get('definition_reference_links')==result['links'] and q.get('historical_definition_candidates')==result['historical_hints'],'Definition term, reference links or historical candidates changed')
-        verification='VERIFIED' if matches and all(catalog.records[s].get('verification_status')=='VERIFIED' for s in matches) else 'UNVERIFIED' if matches else 'NOT_ASSESSED'
-        check(matches is not None and matches==q.get('matched_ids')==q.get('retrieved_ids') and q.get('retrieval_status')==('RESOLVED' if matches else 'ACTIVE_DEFINITION_NOT_RESOLVED') and q.get('verification_status')==verification,'Active definition lookup changed')
-        authorized.update({sid:catalog.records[sid] for sid in matches})
-    check(set(sources)-set(base)<=set(authorized) and set(authorized)<=set(sources),'Unrecorded keyword source or missing retrieved source')
-    check(all(runtime.digest(v)==runtime.digest(sources[s]) for s,v in authorized.items()),'Keyword retrieved source changed')
-
-
-def run_round(r,a,folder,reg,sources,view,aliases,catalog):
-    """Plan, retrieve, screen. Caller must remap before further retrieval; independent review follows the completed discovery batch.
-    No request is made if the model has no recorded material source gap. A correctable REVISE may precede search.
-    """
-    previous=reg.get('keyword_search_rounds',[]);ks=gaps(reg);i=len(previous)
-    if not ks or i>=a.keyword_rounds:return None
-    eligible=[k for k in ks if sum(k in q['target_keys'] for e in previous for q in e['queries'])<MAX_PER_TARGET]
-    if not eligible:return None
-    # Supply only current gaps and the relevant prior evidence, not the whole legal index.
-    def gap_summary(k):
-        row=reg['records'][k];basis=[b['source_id'] for b in row['basis']+row['excluded_dependencies']]
-        return {'target_key':k,'rationale':row['rationale'],'failed_definition_requests':[{'document':reg['requests'][x['request_id']]['document'],'query':reg['requests'][x['request_id']]['query'],'historical_definition_candidates':reg['requests'][x['request_id']].get('historical_definition_candidates',[])} for x in definition_fallbacks(reg) if x['target_key']==k],'existing_legal_evidence':[{'heading':sources[s].get('heading',''),'text':sources[s]['text'][:600]} for s in dict.fromkeys(basis) if sources[s]['kind']!='STTR']}
-    payload={'model_id':reg['model_id'],'activity':view.get('provenance',{}),'gaps':[gap_summary(k) for k in eligible],'previous_queries':[q for e in previous for q in e['queries']],'failed_reference_requests':[{'document':q.get('document'),'query':q.get('query'),'reason':q.get('reason'),'retrieval_status':q.get('retrieval_status'),'historical_definition_candidates':q.get('historical_definition_candidates',[])} for q in reg['requests'].values() if q.get('retrieval_status')!='RESOLVED'],'laws':list(SEARCH_LAWS),'historical_definition_laws':{**{'HIST:'+k:v for k,v in hd.LAWS.items()},'HISTORICAL_DEFINITIONS':'All historical definitions (2023-12-31) only'},'budgets':{'queries_per_round':MAX_QUERIES,'queries_per_target_total':MAX_PER_TARGET}}
-    def call(role,payload,validate):
-        for attempt in range(a.validation_rounds+1):
-            try:
-                r.dump(folder/'status.json',{'status':'RUNNING','model_id':reg['model_id'],'phase':'LEGAL_GROUNDING','stage':role,'round':i+1,'validation_attempt':attempt+1,'target_count':len(eligible)})
-                raw=runtime.call(role,payload,a,folder/f'{role}_{i:02d}_{attempt}',r.ROOT,r.dump,r.read,r.require,log_context={'model_id':reg['model_id'],'stage':role,'round':i+1,'round_type':'keyword_search','validation_attempt':attempt+1,'target_count':len(eligible)})
-                return validate(raw)
-            except (ValueError,TypeError,KeyError,AttributeError) as err:
-                runtime.emit('VALIDATION_ERROR',run_id=getattr(a,'run_id',None),model_id=reg['model_id'],phase='LEGAL_GROUNDING',stage=role,role=role,round=i+1,validation_attempt=attempt+1,error=str(err)[:500])
-                if attempt==a.validation_rounds:raise
-                payload={**payload,'validation_feedback':str(err)}
-    qs=call('keyword_query',payload,lambda obj:validate_queries(obj,eligible,previous))
-    hits=[catalog.hits(q) for q in qs]
-    runtime.emit('PIPELINE_STEP',run_id=getattr(a,'run_id',None),model_id=reg['model_id'],phase='LEGAL_GROUNDING',stage='keyword_retrieval',engine='python',round=i+1,query_count=len(qs),candidate_count=sum(map(len,hits)))
-    selections=call('keyword_screen',{'model_id':reg['model_id'],'gaps':[gap_summary(k) for k in eligible],'queries':qs,'hits':hits,'max_selected_per_query':MAX_SELECTED},lambda obj:validate_selection(obj,qs,hits)) if any(hits) else []
-    event={'round':i,'gap_keys':eligible,'queries':qs,'hits':hits,'selections':selections,'definition_fallbacks':[x for x in definition_fallbacks(reg) if x['target_key'] in eligible]}
-    req,delta=materialize(event,catalog)
-    return event,req,delta

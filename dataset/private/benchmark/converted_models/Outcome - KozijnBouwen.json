@@ -1,0 +1,2598 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - KozijnBouwen",
+  "external_variables": [
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "type gebouw kozijn gevelwijziging UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "zijgevel naar openbaar toegankelijk gebied gekeerd UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "keuze gevel hoofdgebouw kozijn UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "ligging gevel bijgebouw kozijn UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden naast vlakbij monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - KozijnBouwen",
+      "inputs": [
+        "Toestemmingen - Vergunningvrij - KozijnBouwen",
+        "Toepassingsbereik - KozijnBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningvrij - KozijnBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7090016"
+        },
+        {
+          "expression": "Toepassingsbereik - KozijnBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_8376417"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6526549"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Toepassingsbereik - KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_445279"
+        },
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toepassingsbereik - KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_9089278"
+        },
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toepassingsbereik - KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_4354767"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - KozijnBouwen",
+      "inputs": [
+        "voorbehoud KozijnBouwen GS",
+        "vergunningvrij kozijn bouwen",
+        "toestemmingvrij monument KozijnBouwen",
+        "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud KozijnBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_6910972"
+        },
+        {
+          "expression": "vergunningvrij kozijn bouwen",
+          "typeRef": "feel:boolean",
+          "id": "_8157961"
+        },
+        {
+          "expression": "toestemmingvrij monument KozijnBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_3252080"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2665751"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1217320"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij kozijn bouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7700538"
+        },
+        {
+          "when": {
+            "voorbehoud KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij kozijn bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6021565"
+        },
+        {
+          "when": {
+            "voorbehoud KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij kozijn bouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6289670"
+        },
+        {
+          "when": {
+            "voorbehoud KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij kozijn bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1944795"
+        },
+        {
+          "when": {
+            "voorbehoud KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij kozijn bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7011290"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud KozijnBouwen GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_8122249"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2015326"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7945849"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7042017"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij kozijn bouwen",
+      "inputs": [
+        "vergunningvrij kozijn bij hoofdgebouw",
+        "vergunningvrij kozijn bijbehorend bouwwerk"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningvrij kozijn bij hoofdgebouw",
+          "typeRef": "feel:boolean",
+          "id": "_5910713"
+        },
+        {
+          "expression": "vergunningvrij kozijn bijbehorend bouwwerk",
+          "typeRef": "feel:boolean",
+          "id": "_7658563"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3403961"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningvrij kozijn bij hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij kozijn bijbehorend bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4928131"
+        },
+        {
+          "when": {
+            "vergunningvrij kozijn bij hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij kozijn bijbehorend bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1066114"
+        },
+        {
+          "when": {
+            "vergunningvrij kozijn bij hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij kozijn bijbehorend bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7077829"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij kozijn bij hoofdgebouw",
+      "inputs": [
+        "hoofdgebouw BBL Artikel 2.15f e",
+        "kozijn gevelwijziging zijgevel _of achtergevel"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoofdgebouw BBL Artikel 2.15f e",
+          "typeRef": "feel:boolean",
+          "id": "_2208042"
+        },
+        {
+          "expression": "kozijn gevelwijziging zijgevel _of achtergevel",
+          "typeRef": "feel:boolean",
+          "id": "_6800730"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8724031"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoofdgebouw BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "kozijn gevelwijziging zijgevel _of achtergevel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5809010"
+        },
+        {
+          "when": {
+            "hoofdgebouw BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "kozijn gevelwijziging zijgevel _of achtergevel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3845217"
+        },
+        {
+          "when": {
+            "hoofdgebouw BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "kozijn gevelwijziging zijgevel _of achtergevel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7965166"
+        }
+      ]
+    },
+    {
+      "id": "hoofdgebouw BBL Artikel 2.15f e",
+      "inputs": [
+        "hoofdgebouw kozijn gevelwijziging CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoofdgebouw kozijn gevelwijziging CR",
+          "typeRef": "feel:boolean",
+          "id": "_9707391"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2927545"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoofdgebouw kozijn gevelwijziging CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1722479"
+        },
+        {
+          "when": {
+            "hoofdgebouw kozijn gevelwijziging CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4286231"
+        }
+      ]
+    },
+    {
+      "id": "hoofdgebouw kozijn gevelwijziging CR",
+      "inputs": [
+        "type gebouw kozijn gevelwijziging UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "type gebouw kozijn gevelwijziging UR",
+          "typeRef": "feel:string",
+          "id": "_4614838"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7462648"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "type gebouw kozijn gevelwijziging UR": {
+              "kind": "unary_tests",
+              "feel": "\"Hoofdgebouw\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9406024"
+        },
+        {
+          "when": {
+            "type gebouw kozijn gevelwijziging UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Hoofdgebouw\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8015110"
+        }
+      ]
+    },
+    {
+      "id": "kozijn gevelwijziging zijgevel _of achtergevel",
+      "inputs": [
+        "kozijn gevelwijziging zijgevel",
+        "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e"
+      ],
+      "input_columns": [
+        {
+          "expression": "kozijn gevelwijziging zijgevel",
+          "typeRef": "feel:boolean",
+          "id": "_3725464"
+        },
+        {
+          "expression": "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e",
+          "typeRef": "feel:boolean",
+          "id": "_2884440"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_708040"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "kozijn gevelwijziging zijgevel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6037806"
+        },
+        {
+          "when": {
+            "kozijn gevelwijziging zijgevel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7117626"
+        },
+        {
+          "when": {
+            "kozijn gevelwijziging zijgevel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_303848"
+        }
+      ]
+    },
+    {
+      "id": "kozijn gevelwijziging zijgevel",
+      "inputs": [
+        "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e",
+        "zijgevel BBL Artikel 2.15f e"
+      ],
+      "input_columns": [
+        {
+          "expression": "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e",
+          "typeRef": "feel:boolean",
+          "id": "_5343992"
+        },
+        {
+          "expression": "zijgevel BBL Artikel 2.15f e",
+          "typeRef": "feel:boolean",
+          "id": "_4194545"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8923852"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijgevel BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6205512"
+        },
+        {
+          "when": {
+            "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijgevel BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8528369"
+        },
+        {
+          "when": {
+            "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijgevel BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4409193"
+        }
+      ]
+    },
+    {
+      "id": "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e",
+      "inputs": [
+        "zijgevel naar openbaar toegankelijk gebied gekeerd UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijgevel naar openbaar toegankelijk gebied gekeerd UR",
+          "typeRef": "feel:boolean",
+          "id": "_3074415"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5830107"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijgevel naar openbaar toegankelijk gebied gekeerd UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2507032"
+        },
+        {
+          "when": {
+            "zijgevel naar openbaar toegankelijk gebied gekeerd UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5380725"
+        }
+      ]
+    },
+    {
+      "id": "zijgevel BBL Artikel 2.15f e",
+      "inputs": [
+        "zijgevel hoofdgebouw kozijn CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijgevel hoofdgebouw kozijn CR",
+          "typeRef": "feel:boolean",
+          "id": "_8793547"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2035645"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijgevel hoofdgebouw kozijn CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1694539"
+        },
+        {
+          "when": {
+            "zijgevel hoofdgebouw kozijn CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5870666"
+        }
+      ]
+    },
+    {
+      "id": "zijgevel hoofdgebouw kozijn CR",
+      "inputs": [
+        "keuze gevel hoofdgebouw kozijn UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze gevel hoofdgebouw kozijn UR",
+          "typeRef": "feel:string",
+          "id": "_1593433"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6708563"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze gevel hoofdgebouw kozijn UR": {
+              "kind": "unary_tests",
+              "feel": "\"Zijgevel\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8351475"
+        },
+        {
+          "when": {
+            "keuze gevel hoofdgebouw kozijn UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Zijgevel\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3073674"
+        }
+      ]
+    },
+    {
+      "id": "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e",
+      "inputs": [
+        "achtergevel hoofdgebouw kozijn CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "achtergevel hoofdgebouw kozijn CR",
+          "typeRef": "feel:boolean",
+          "id": "_6831499"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6637885"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "achtergevel hoofdgebouw kozijn CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4356070"
+        },
+        {
+          "when": {
+            "achtergevel hoofdgebouw kozijn CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3335423"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel hoofdgebouw kozijn CR",
+      "inputs": [
+        "keuze gevel hoofdgebouw kozijn UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze gevel hoofdgebouw kozijn UR",
+          "typeRef": "feel:string",
+          "id": "_1058631"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2529789"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze gevel hoofdgebouw kozijn UR": {
+              "kind": "unary_tests",
+              "feel": "\"Achtergevel\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8364356"
+        },
+        {
+          "when": {
+            "keuze gevel hoofdgebouw kozijn UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Achtergevel\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3948767"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij kozijn bijbehorend bouwwerk",
+      "inputs": [
+        "bijbehorend bouwwerk BBL Artikel 2.15f e",
+        "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorend bouwwerk BBL Artikel 2.15f e",
+          "typeRef": "feel:boolean",
+          "id": "_473295"
+        },
+        {
+          "expression": "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e",
+          "typeRef": "feel:boolean",
+          "id": "_3360783"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_430304"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorend bouwwerk BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4469866"
+        },
+        {
+          "when": {
+            "bijbehorend bouwwerk BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2957703"
+        },
+        {
+          "when": {
+            "bijbehorend bouwwerk BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7700629"
+        }
+      ]
+    },
+    {
+      "id": "bijbehorend bouwwerk BBL Artikel 2.15f e",
+      "inputs": [
+        "bijgebouw kozijn gevelwijziging CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijgebouw kozijn gevelwijziging CR",
+          "typeRef": "feel:boolean",
+          "id": "_300740"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4020509"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijgebouw kozijn gevelwijziging CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_714777"
+        },
+        {
+          "when": {
+            "bijgebouw kozijn gevelwijziging CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1324654"
+        }
+      ]
+    },
+    {
+      "id": "bijgebouw kozijn gevelwijziging CR",
+      "inputs": [
+        "type gebouw kozijn gevelwijziging UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "type gebouw kozijn gevelwijziging UR",
+          "typeRef": "feel:string",
+          "id": "_5758123"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8173093"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "type gebouw kozijn gevelwijziging UR": {
+              "kind": "unary_tests",
+              "feel": "\"Bij een hoofdgebouw behorend bouwwerk (aan- of uitbouwen of bijgebouw)\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8507895"
+        },
+        {
+          "when": {
+            "type gebouw kozijn gevelwijziging UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Bij een hoofdgebouw behorend bouwwerk (aan- of uitbouwen of bijgebouw)\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7506310"
+        }
+      ]
+    },
+    {
+      "id": "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e",
+      "inputs": [
+        "zowel achtererfgebied voorerfgebied CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zowel achtererfgebied voorerfgebied CR",
+          "typeRef": "feel:boolean",
+          "id": "_7644666"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2132216"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zowel achtererfgebied voorerfgebied CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4621028"
+        },
+        {
+          "when": {
+            "zowel achtererfgebied voorerfgebied CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2943370"
+        }
+      ]
+    },
+    {
+      "id": "zowel achtererfgebied voorerfgebied CR",
+      "inputs": [
+        "ligging gevel bijgebouw kozijn UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "ligging gevel bijgebouw kozijn UR",
+          "typeRef": "feel:string",
+          "id": "_5781002"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6414654"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ligging gevel bijgebouw kozijn UR": {
+              "kind": "unary_tests",
+              "feel": "\"Op het achtererfgebied\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1698367"
+        },
+        {
+          "when": {
+            "ligging gevel bijgebouw kozijn UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Op het achtererfgebied\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7316585"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument KozijnBouwen",
+      "inputs": [
+        "aanwezigheid monument KozijnBouwen GS",
+        "wel monument aanwezig KozijnBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument KozijnBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_8761668"
+        },
+        {
+          "expression": "wel monument aanwezig KozijnBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_6215380"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8363616"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "wel monument aanwezig KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4562730"
+        },
+        {
+          "when": {
+            "aanwezigheid monument KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "wel monument aanwezig KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3005792"
+        },
+        {
+          "when": {
+            "aanwezigheid monument KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel monument aanwezig KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6296773"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument KozijnBouwen GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_5451392"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5258523"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7951317"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5673858"
+        }
+      ]
+    },
+    {
+      "id": "wel monument aanwezig KozijnBouwen",
+      "inputs": [
+        "bouwwerkzaamheden _in aan op monument KozijnBouwen GS",
+        "bouwwerkzaamheden bij monument KozijnBouw GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument KozijnBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7357370"
+        },
+        {
+          "expression": "bouwwerkzaamheden bij monument KozijnBouw GS",
+          "typeRef": "feel:boolean",
+          "id": "_6380777"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6328809"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden bij monument KozijnBouw GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2233755"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden bij monument KozijnBouw GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5971140"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden bij monument KozijnBouw GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5084552"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument KozijnBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_2471042"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1710657"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3947912"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5579315"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden bij monument KozijnBouw GS",
+      "inputs": [
+        "werkzaamheden naast vlakbij monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden naast vlakbij monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_5187576"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8276727"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_825980"
+        },
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6027793"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7517899"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_953442"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8890818"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1306245"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7906916"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6230642"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_7469496"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6308698"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7631607"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2220501"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS",
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS",
+        "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS",
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_2045246"
+        },
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_9086181"
+        },
+        {
+          "expression": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_5037820"
+        },
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS",
+          "typeRef": "feel:boolean",
+          "id": "_1441232"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3957027"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9751406"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8098238"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7410402"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7357354"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_547518"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_2220064"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3444132"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9911996"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9700193"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_6731515"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2567941"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5784015"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8172250"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS",
+      "inputs": [
+        "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_9553112"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6179506"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5522892"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7045634"
+        }
+      ]
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS",
+      "inputs": [
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_8100023"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6694922"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3741035"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7520228"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - KozijnBouwen",
+      "inputs": [
+        "kozijn kozijninvulling gevelpaneel isolatieplaat _of boeideel toepassingsbereik"
+      ],
+      "input_columns": [
+        {
+          "expression": "kozijn kozijninvulling gevelpaneel isolatieplaat _of boeideel toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_6086744"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2682787"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "kozijn kozijninvulling gevelpaneel isolatieplaat _of boeideel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6216383"
+        },
+        {
+          "when": {
+            "kozijn kozijninvulling gevelpaneel isolatieplaat _of boeideel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7067176"
+        }
+      ]
+    },
+    {
+      "id": "kozijn kozijninvulling gevelpaneel isolatieplaat _of boeideel toepassingsbereik",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_5274363"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_343878"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5609031"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7568392"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningvrij - KozijnBouwen",
+      "Outcome - KozijnBouwen"
+    ],
+    [
+      "Toepassingsbereik - KozijnBouwen",
+      "Outcome - KozijnBouwen"
+    ],
+    [
+      "voorbehoud KozijnBouwen GS",
+      "Toestemmingen - Vergunningvrij - KozijnBouwen"
+    ],
+    [
+      "vergunningvrij kozijn bouwen",
+      "Toestemmingen - Vergunningvrij - KozijnBouwen"
+    ],
+    [
+      "toestemmingvrij monument KozijnBouwen",
+      "Toestemmingen - Vergunningvrij - KozijnBouwen"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen",
+      "Toestemmingen - Vergunningvrij - KozijnBouwen"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud KozijnBouwen GS"
+    ],
+    [
+      "vergunningvrij kozijn bij hoofdgebouw",
+      "vergunningvrij kozijn bouwen"
+    ],
+    [
+      "vergunningvrij kozijn bijbehorend bouwwerk",
+      "vergunningvrij kozijn bouwen"
+    ],
+    [
+      "hoofdgebouw BBL Artikel 2.15f e",
+      "vergunningvrij kozijn bij hoofdgebouw"
+    ],
+    [
+      "kozijn gevelwijziging zijgevel _of achtergevel",
+      "vergunningvrij kozijn bij hoofdgebouw"
+    ],
+    [
+      "hoofdgebouw kozijn gevelwijziging CR",
+      "hoofdgebouw BBL Artikel 2.15f e"
+    ],
+    [
+      "type gebouw kozijn gevelwijziging UR",
+      "hoofdgebouw kozijn gevelwijziging CR"
+    ],
+    [
+      "kozijn gevelwijziging zijgevel",
+      "kozijn gevelwijziging zijgevel _of achtergevel"
+    ],
+    [
+      "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e",
+      "kozijn gevelwijziging zijgevel _of achtergevel"
+    ],
+    [
+      "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e",
+      "kozijn gevelwijziging zijgevel"
+    ],
+    [
+      "zijgevel BBL Artikel 2.15f e",
+      "kozijn gevelwijziging zijgevel"
+    ],
+    [
+      "zijgevel naar openbaar toegankelijk gebied gekeerd UR",
+      "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f e"
+    ],
+    [
+      "zijgevel hoofdgebouw kozijn CR",
+      "zijgevel BBL Artikel 2.15f e"
+    ],
+    [
+      "keuze gevel hoofdgebouw kozijn UR",
+      "zijgevel hoofdgebouw kozijn CR"
+    ],
+    [
+      "achtergevel hoofdgebouw kozijn CR",
+      "plaatsing _in _of aan de achtergevel BBL Artikel 2.15f e"
+    ],
+    [
+      "keuze gevel hoofdgebouw kozijn UR",
+      "achtergevel hoofdgebouw kozijn CR"
+    ],
+    [
+      "bijbehorend bouwwerk BBL Artikel 2.15f e",
+      "vergunningvrij kozijn bijbehorend bouwwerk"
+    ],
+    [
+      "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e",
+      "vergunningvrij kozijn bijbehorend bouwwerk"
+    ],
+    [
+      "bijgebouw kozijn gevelwijziging CR",
+      "bijbehorend bouwwerk BBL Artikel 2.15f e"
+    ],
+    [
+      "type gebouw kozijn gevelwijziging UR",
+      "bijgebouw kozijn gevelwijziging CR"
+    ],
+    [
+      "zowel achtererfgebied voorerfgebied CR",
+      "gevel is gelegen _in achtererfgebied BBL Artikel 2.15f e"
+    ],
+    [
+      "ligging gevel bijgebouw kozijn UR",
+      "zowel achtererfgebied voorerfgebied CR"
+    ],
+    [
+      "aanwezigheid monument KozijnBouwen GS",
+      "toestemmingvrij monument KozijnBouwen"
+    ],
+    [
+      "wel monument aanwezig KozijnBouwen",
+      "toestemmingvrij monument KozijnBouwen"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument KozijnBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument KozijnBouwen GS",
+      "wel monument aanwezig KozijnBouwen"
+    ],
+    [
+      "bouwwerkzaamheden bij monument KozijnBouw GS",
+      "wel monument aanwezig KozijnBouwen"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument KozijnBouwen GS"
+    ],
+    [
+      "werkzaamheden naast vlakbij monument UR",
+      "bouwwerkzaamheden bij monument KozijnBouw GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen",
+      "toestemmingvrij beschermd stads _of dorpsgezicht KozijnBouwen"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht KozijnBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen"
+    ],
+    [
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht KozijnBouwen"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak KozijnBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak KozijnBouwen GS"
+    ],
+    [
+      "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied KozijnBouwen GS"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak GS"
+    ],
+    [
+      "kozijn kozijninvulling gevelpaneel isolatieplaat _of boeideel toepassingsbereik",
+      "Toepassingsbereik - KozijnBouwen"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "kozijn kozijninvulling gevelpaneel isolatieplaat _of boeideel toepassingsbereik"
+    ]
+  ],
+  "conversion_warnings": []
+}

@@ -1,0 +1,1147 @@
+{
+  "type": "SR_Notification",
+  "top_node": "Indieningsvereisten - Informatieplicht - LozenHemelwater",
+  "external_variables": [
+    {
+      "id": "informatieplicht starten veranderen weg _of brug UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "bijlage afvloeiend hemelwater UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "verwachte datum starten activiteit informatieplicht aanleg weg brug UR",
+      "type": "feel:date",
+      "domain": []
+    },
+    {
+      "id": "verwachte datum reconstructie weg brug UR",
+      "type": "feel:date",
+      "domain": []
+    },
+    {
+      "id": "gewijzigde gegevens afvloeiend hemelwater UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Indieningsvereisten - Informatieplicht - LozenHemelwater",
+      "inputs": [
+        "Informatieplicht starten uitvoeren LozenHemelwater",
+        "Informatieplicht veranderen LozenHemelwater"
+      ],
+      "input_columns": [
+        {
+          "expression": "Informatieplicht starten uitvoeren LozenHemelwater",
+          "typeRef": "feel:boolean",
+          "id": "_9848177"
+        },
+        {
+          "expression": "Informatieplicht veranderen LozenHemelwater",
+          "typeRef": "feel:boolean",
+          "id": "_548425"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1735662"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Informatieplicht starten uitvoeren LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Informatieplicht veranderen LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1951345"
+        },
+        {
+          "when": {
+            "Informatieplicht starten uitvoeren LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Informatieplicht veranderen LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2104649"
+        },
+        {
+          "when": {
+            "Informatieplicht starten uitvoeren LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht veranderen LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3110732"
+        }
+      ]
+    },
+    {
+      "id": "Informatieplicht starten uitvoeren LozenHemelwater",
+      "inputs": [
+        "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+        "Aanvullende gegevens LozenHemelwater"
+      ],
+      "input_columns": [
+        {
+          "expression": "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_3035237"
+        },
+        {
+          "expression": "Aanvullende gegevens LozenHemelwater",
+          "typeRef": "feel:boolean",
+          "id": "_3621853"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1924651"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Aanvullende gegevens LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1453191"
+        },
+        {
+          "when": {
+            "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Aanvullende gegevens LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8542429"
+        },
+        {
+          "when": {
+            "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Aanvullende gegevens LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2056720"
+        }
+      ]
+    },
+    {
+      "id": "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "voorgenomen aanleg CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorgenomen aanleg CR",
+          "typeRef": "feel:boolean",
+          "id": "_4245639"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8861282"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorgenomen aanleg CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6535909"
+        },
+        {
+          "when": {
+            "voorgenomen aanleg CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7627722"
+        }
+      ]
+    },
+    {
+      "id": "voorgenomen aanleg CR",
+      "inputs": [
+        "informatieplicht starten veranderen weg _of brug UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten veranderen weg _of brug UR",
+          "typeRef": "feel:string",
+          "id": "_3814999"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8597816"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten veranderen weg _of brug UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Voorgenomen aanleg van een rijksweg of provinciale weg en bruggen, viaducten en andere kunstwerken die daarbij horen\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1575571"
+        },
+        {
+          "when": {
+            "informatieplicht starten veranderen weg _of brug UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Voorgenomen aanleg van een rijksweg of provinciale weg en bruggen, viaducten en andere kunstwerken die daarbij horen\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3348976"
+        }
+      ]
+    },
+    {
+      "id": "Aanvullende gegevens LozenHemelwater",
+      "inputs": [
+        "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht",
+        "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_7669553"
+        },
+        {
+          "expression": "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_7119626"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4152903"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_859491"
+        },
+        {
+          "when": {
+            "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2132185"
+        },
+        {
+          "when": {
+            "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2209113"
+        }
+      ]
+    },
+    {
+      "id": "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "bijlage afvloeiend hemelwater beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijlage afvloeiend hemelwater beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_2993935"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7922479"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijlage afvloeiend hemelwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_455043"
+        },
+        {
+          "when": {
+            "bijlage afvloeiend hemelwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6574823"
+        }
+      ]
+    },
+    {
+      "id": "bijlage afvloeiend hemelwater beantwoord CR",
+      "inputs": [
+        "bijlage afvloeiend hemelwater UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijlage afvloeiend hemelwater UR",
+          "typeRef": "feel:boolean",
+          "id": "_7714263"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_969180"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijlage afvloeiend hemelwater UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6498607"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "verwachte datum starten activiteit informatieplicht aanleg weg brug beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum starten activiteit informatieplicht aanleg weg brug beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_2712706"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9939429"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum starten activiteit informatieplicht aanleg weg brug beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1848272"
+        },
+        {
+          "when": {
+            "verwachte datum starten activiteit informatieplicht aanleg weg brug beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6353948"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum starten activiteit informatieplicht aanleg weg brug beantwoord CR",
+      "inputs": [
+        "verwachte datum starten activiteit informatieplicht aanleg weg brug UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum starten activiteit informatieplicht aanleg weg brug UR",
+          "typeRef": "feel:date",
+          "id": "_3321846"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3622679"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum starten activiteit informatieplicht aanleg weg brug UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8125814"
+        }
+      ]
+    },
+    {
+      "id": "Informatieplicht veranderen LozenHemelwater",
+      "inputs": [
+        "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+        "indieningsvereisten veranderen lozen hemelwater"
+      ],
+      "input_columns": [
+        {
+          "expression": "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_4703723"
+        },
+        {
+          "expression": "indieningsvereisten veranderen lozen hemelwater",
+          "typeRef": "feel:boolean",
+          "id": "_8196297"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5867195"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "indieningsvereisten veranderen lozen hemelwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5921726"
+        },
+        {
+          "when": {
+            "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "indieningsvereisten veranderen lozen hemelwater": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1184931"
+        },
+        {
+          "when": {
+            "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "indieningsvereisten veranderen lozen hemelwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5248078"
+        }
+      ]
+    },
+    {
+      "id": "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "reconstructie ingrijpende wijziging CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "reconstructie ingrijpende wijziging CR",
+          "typeRef": "feel:boolean",
+          "id": "_9057829"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6438640"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "reconstructie ingrijpende wijziging CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9890311"
+        },
+        {
+          "when": {
+            "reconstructie ingrijpende wijziging CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_780634"
+        }
+      ]
+    },
+    {
+      "id": "reconstructie ingrijpende wijziging CR",
+      "inputs": [
+        "informatieplicht starten veranderen weg _of brug UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten veranderen weg _of brug UR",
+          "typeRef": "feel:string",
+          "id": "_7321971"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6512542"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten veranderen weg _of brug UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Reconstructie of ingrijpende wijziging van een rijksweg of provinciale weg en bruggen, viaducten en andere kunstwerken die daarbij horen\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8620465"
+        },
+        {
+          "when": {
+            "informatieplicht starten veranderen weg _of brug UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Reconstructie of ingrijpende wijziging van een rijksweg of provinciale weg en bruggen, viaducten en andere kunstwerken die daarbij horen\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3075789"
+        }
+      ]
+    },
+    {
+      "id": "indieningsvereisten veranderen lozen hemelwater",
+      "inputs": [
+        "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+        "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_2329228"
+        },
+        {
+          "expression": "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_3424334"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3281865"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2171099"
+        },
+        {
+          "when": {
+            "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_812236"
+        },
+        {
+          "when": {
+            "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4131070"
+        }
+      ]
+    },
+    {
+      "id": "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "verwachte datum reconstructie weg brug beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum reconstructie weg brug beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_6157887"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8165729"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum reconstructie weg brug beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2847909"
+        },
+        {
+          "when": {
+            "verwachte datum reconstructie weg brug beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3732368"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum reconstructie weg brug beantwoord CR",
+      "inputs": [
+        "verwachte datum reconstructie weg brug UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum reconstructie weg brug UR",
+          "typeRef": "feel:date",
+          "id": "_5344639"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5284244"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum reconstructie weg brug UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9068913"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "gewijzigde gegevens afvloeiend hemelwater beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde gegevens afvloeiend hemelwater beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1836477"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1808486"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde gegevens afvloeiend hemelwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1453094"
+        },
+        {
+          "when": {
+            "gewijzigde gegevens afvloeiend hemelwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6110832"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde gegevens afvloeiend hemelwater beantwoord CR",
+      "inputs": [
+        "gewijzigde gegevens afvloeiend hemelwater UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde gegevens afvloeiend hemelwater UR",
+          "typeRef": "feel:boolean",
+          "id": "_4448894"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6317119"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde gegevens afvloeiend hemelwater UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1659890"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Informatieplicht starten uitvoeren LozenHemelwater",
+      "Indieningsvereisten - Informatieplicht - LozenHemelwater"
+    ],
+    [
+      "Informatieplicht veranderen LozenHemelwater",
+      "Indieningsvereisten - Informatieplicht - LozenHemelwater"
+    ],
+    [
+      "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+      "Informatieplicht starten uitvoeren LozenHemelwater"
+    ],
+    [
+      "Aanvullende gegevens LozenHemelwater",
+      "Informatieplicht starten uitvoeren LozenHemelwater"
+    ],
+    [
+      "voorgenomen aanleg CR",
+      "Ten minste zes maanden voor de voorgenomen aanleg Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "informatieplicht starten veranderen weg _of brug UR",
+      "voorgenomen aanleg CR"
+    ],
+    [
+      "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht",
+      "Aanvullende gegevens LozenHemelwater"
+    ],
+    [
+      "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht",
+      "Aanvullende gegevens LozenHemelwater"
+    ],
+    [
+      "bijlage afvloeiend hemelwater beantwoord CR",
+      "aard en omvang van _ lozing van afvloeiend hemelwater Op 5 Artikel 22.143 Lid 1 a Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "bijlage afvloeiend hemelwater UR",
+      "bijlage afvloeiend hemelwater beantwoord CR"
+    ],
+    [
+      "verwachte datum starten activiteit informatieplicht aanleg weg brug beantwoord CR",
+      "verwachte datum van _ begin van _ activiteit Op 5 Artikel 22.143 Lid 1 b Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "verwachte datum starten activiteit informatieplicht aanleg weg brug UR",
+      "verwachte datum starten activiteit informatieplicht aanleg weg brug beantwoord CR"
+    ],
+    [
+      "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+      "Informatieplicht veranderen LozenHemelwater"
+    ],
+    [
+      "indieningsvereisten veranderen lozen hemelwater",
+      "Informatieplicht veranderen LozenHemelwater"
+    ],
+    [
+      "reconstructie ingrijpende wijziging CR",
+      "Ten minste zes maanden voor het veranderen van het lozen door een reconstructie _of ingrijpende wijziging Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "informatieplicht starten veranderen weg _of brug UR",
+      "reconstructie ingrijpende wijziging CR"
+    ],
+    [
+      "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+      "indieningsvereisten veranderen lozen hemelwater"
+    ],
+    [
+      "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht",
+      "indieningsvereisten veranderen lozen hemelwater"
+    ],
+    [
+      "verwachte datum reconstructie weg brug beantwoord CR",
+      "veranderen van het lozen Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "verwachte datum reconstructie weg brug UR",
+      "verwachte datum reconstructie weg brug beantwoord CR"
+    ],
+    [
+      "gewijzigde gegevens afvloeiend hemelwater beantwoord CR",
+      "gewijzigde gegevens Op 5 Artikel 22.143 Lid 2 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "gewijzigde gegevens afvloeiend hemelwater UR",
+      "gewijzigde gegevens afvloeiend hemelwater beantwoord CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

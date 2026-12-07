@@ -1,0 +1,274 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - Parkeergarage",
+  "external_variables": [
+    {
+      "id": "parkeergarage mechanische ventilatie UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "parkeergarage meer dan 20 parkeerplaatsen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aantal parkeerplaatsen parkeergarage voor informatieplicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - Parkeergarage",
+      "inputs": [
+        "Toepassingsbereik - Parkeergarage",
+        "Verplichtingen - Informatieplicht - Parkeergarage"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - Parkeergarage",
+          "typeRef": "feel:boolean",
+          "id": "_4050949"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - Parkeergarage",
+          "typeRef": "feel:boolean",
+          "id": "_771011"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_726551"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - Parkeergarage": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - Parkeergarage": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_8099450"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Parkeergarage": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - Parkeergarage": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_9029818"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Parkeergarage": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - Parkeergarage": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_9337572"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - Parkeergarage",
+      "inputs": [
+        "parkeergarage mechanische ventilatie UR",
+        "parkeergarage meer dan 20 parkeerplaatsen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "parkeergarage mechanische ventilatie UR",
+          "typeRef": "feel:boolean",
+          "id": "_7417645"
+        },
+        {
+          "expression": "parkeergarage meer dan 20 parkeerplaatsen UR",
+          "typeRef": "feel:boolean",
+          "id": "_6015722"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7943178"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "parkeergarage mechanische ventilatie UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "parkeergarage meer dan 20 parkeerplaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9352910"
+        },
+        {
+          "when": {
+            "parkeergarage mechanische ventilatie UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "parkeergarage meer dan 20 parkeerplaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3704847"
+        },
+        {
+          "when": {
+            "parkeergarage mechanische ventilatie UR": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "parkeergarage meer dan 20 parkeerplaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4023342"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - Parkeergarage",
+      "inputs": [
+        "aantal parkeerplaatsen parkeergarage voor informatieplicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aantal parkeerplaatsen parkeergarage voor informatieplicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_4488936"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8055825"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aantal parkeerplaatsen parkeergarage voor informatieplicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7066163"
+        },
+        {
+          "when": {
+            "aantal parkeerplaatsen parkeergarage voor informatieplicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2869987"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - Parkeergarage",
+      "Outcome - Parkeergarage"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - Parkeergarage",
+      "Outcome - Parkeergarage"
+    ],
+    [
+      "parkeergarage mechanische ventilatie UR",
+      "Toepassingsbereik - Parkeergarage"
+    ],
+    [
+      "parkeergarage meer dan 20 parkeerplaatsen UR",
+      "Toepassingsbereik - Parkeergarage"
+    ],
+    [
+      "aantal parkeerplaatsen parkeergarage voor informatieplicht UR",
+      "Verplichtingen - Informatieplicht - Parkeergarage"
+    ]
+  ],
+  "conversion_warnings": []
+}

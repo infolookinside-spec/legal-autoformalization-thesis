@@ -1,0 +1,4126 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - Dakkapel",
+  "external_variables": [
+    {
+      "id": "dakkapel _of iets anders UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "kant dakkapel UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden naast vlakbij monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl werkzaamheden op aan _in monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "_in het achterdakvlak van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "achterdakvlak van het gebouw gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "redelijke eisen welstand dakkapel UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud voldoen aan omgevingsplan UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl dakkapel plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl dakkapel hoogte UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "Bbl afstand onderkant dakvoet dakkapel UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "Bbl afstand bovenkant daknok dakkapel UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "Bbl afstand zijkant dakkapel UR",
+      "type": "feel:string",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - Dakkapel",
+      "inputs": [
+        "Toepassingsbereik - Dakkapel",
+        "Toestemmingen Vergunningvrij - Dakkapel"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - Dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_6656946"
+        },
+        {
+          "expression": "Toestemmingen Vergunningvrij - Dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_3623594"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7945126"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - Dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningvrij - Dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_7489300"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - Dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_6849178"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - Dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_3603913"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - Dakkapel",
+      "inputs": [
+        "dakkapel toepassingsbereik GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel toepassingsbereik GS",
+          "typeRef": "feel:boolean",
+          "id": "_1132758"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7041988"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel toepassingsbereik GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3973600"
+        },
+        {
+          "when": {
+            "dakkapel toepassingsbereik GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1428629"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel toepassingsbereik GS",
+      "inputs": [
+        "keuze dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_3047404"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4520816"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8508688"
+        },
+        {
+          "when": {
+            "keuze dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6373648"
+        }
+      ]
+    },
+    {
+      "id": "keuze dakkapel CR",
+      "inputs": [
+        "dakkapel _of iets anders UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel _of iets anders UR",
+          "typeRef": "feel:string",
+          "id": "_8991867"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8928857"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel _of iets anders UR": {
+              "kind": "unary_tests",
+              "feel": "\"Dakkapel\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5725660"
+        },
+        {
+          "when": {
+            "dakkapel _of iets anders UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Dakkapel\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_755311"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - Dakkapel",
+      "inputs": [
+        "Dakkapel monument",
+        "dakkapel beschermd stads _of dorpsgezicht",
+        "wel _of niet openbaar toegankelijk gebied dakkapel",
+        "voorzien van _ plat dak BBL Artikel 2.15f b 1_",
+        "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_",
+        "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_",
+        "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_",
+        "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_"
+      ],
+      "input_columns": [
+        {
+          "expression": "Dakkapel monument",
+          "typeRef": "feel:boolean",
+          "id": "_2233458"
+        },
+        {
+          "expression": "dakkapel beschermd stads _of dorpsgezicht",
+          "typeRef": "feel:boolean",
+          "id": "_9240614"
+        },
+        {
+          "expression": "wel _of niet openbaar toegankelijk gebied dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_8511279"
+        },
+        {
+          "expression": "voorzien van _ plat dak BBL Artikel 2.15f b 1_",
+          "typeRef": "feel:boolean",
+          "id": "_1623571"
+        },
+        {
+          "expression": "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_",
+          "typeRef": "feel:boolean",
+          "id": "_4421164"
+        },
+        {
+          "expression": "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_",
+          "typeRef": "feel:boolean",
+          "id": "_8647367"
+        },
+        {
+          "expression": "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_",
+          "typeRef": "feel:boolean",
+          "id": "_9264965"
+        },
+        {
+          "expression": "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_",
+          "typeRef": "feel:boolean",
+          "id": "_6155639"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1399807"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5775516"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3268483"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4908420"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4400036"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2915090"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2091291"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7425478"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8713661"
+        },
+        {
+          "when": {
+            "Dakkapel monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorzien van _ plat dak BBL Artikel 2.15f b 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1576730"
+        }
+      ]
+    },
+    {
+      "id": "Dakkapel monument",
+      "inputs": [
+        "voorwaarden vergunningvrij monument dakkapel",
+        "dakkapel op perceel monument aanwezig"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden vergunningvrij monument dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_3018366"
+        },
+        {
+          "expression": "dakkapel op perceel monument aanwezig",
+          "typeRef": "feel:boolean",
+          "id": "_3294685"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4456489"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden vergunningvrij monument dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel op perceel monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7530317"
+        },
+        {
+          "when": {
+            "voorwaarden vergunningvrij monument dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel op perceel monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6967365"
+        },
+        {
+          "when": {
+            "voorwaarden vergunningvrij monument dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel op perceel monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8168384"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden vergunningvrij monument dakkapel",
+      "inputs": [
+        "dakkapel werkzaamheden uitvoeren monument",
+        "dakkapel monument zijdakvlak"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel werkzaamheden uitvoeren monument",
+          "typeRef": "feel:boolean",
+          "id": "_8129564"
+        },
+        {
+          "expression": "dakkapel monument zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_6505095"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4049998"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel werkzaamheden uitvoeren monument": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel monument zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8996936"
+        },
+        {
+          "when": {
+            "dakkapel werkzaamheden uitvoeren monument": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel monument zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4859585"
+        },
+        {
+          "when": {
+            "dakkapel werkzaamheden uitvoeren monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel monument zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5611618"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel werkzaamheden uitvoeren monument",
+      "inputs": [
+        "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_7646689"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6373854"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2580520"
+        },
+        {
+          "when": {
+            "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5718976"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel monument zijdakvlak",
+      "inputs": [
+        "voorwaarden vragen bij monument bij dakkapel",
+        "dakkapel werkzaamheden bij monument"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden vragen bij monument bij dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_4730245"
+        },
+        {
+          "expression": "dakkapel werkzaamheden bij monument",
+          "typeRef": "feel:boolean",
+          "id": "_4849935"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2542092"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden vragen bij monument bij dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel werkzaamheden bij monument": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_909265"
+        },
+        {
+          "when": {
+            "voorwaarden vragen bij monument bij dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel werkzaamheden bij monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3408346"
+        },
+        {
+          "when": {
+            "voorwaarden vragen bij monument bij dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel werkzaamheden bij monument": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2061032"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden vragen bij monument bij dakkapel",
+      "inputs": [
+        "voorwaarden vragen dakkapel monument zijdakvlak",
+        "dakkapel monument voorkant keuze"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden vragen dakkapel monument zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_6869857"
+        },
+        {
+          "expression": "dakkapel monument voorkant keuze",
+          "typeRef": "feel:boolean",
+          "id": "_2031977"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1499306"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden vragen dakkapel monument zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel monument voorkant keuze": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8435099"
+        },
+        {
+          "when": {
+            "voorwaarden vragen dakkapel monument zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel monument voorkant keuze": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7110251"
+        },
+        {
+          "when": {
+            "voorwaarden vragen dakkapel monument zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel monument voorkant keuze": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4940473"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden vragen dakkapel monument zijdakvlak",
+      "inputs": [
+        "dakkapel monument openbaar toegankelijk zijdakvlak",
+        "dakkapel monument keuze zijdakvlak"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel monument openbaar toegankelijk zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_8517624"
+        },
+        {
+          "expression": "dakkapel monument keuze zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_7449086"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8624326"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel monument openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel monument keuze zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7904027"
+        },
+        {
+          "when": {
+            "dakkapel monument openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel monument keuze zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7506968"
+        },
+        {
+          "when": {
+            "dakkapel monument openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel monument keuze zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8264106"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel monument openbaar toegankelijk zijdakvlak",
+      "inputs": [
+        "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_4187023"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3775668"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1330746"
+        },
+        {
+          "when": {
+            "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2586109"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel monument keuze zijdakvlak",
+      "inputs": [
+        "zijkant dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijkant dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_2099966"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2743203"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7611062"
+        },
+        {
+          "when": {
+            "zijkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9589955"
+        }
+      ]
+    },
+    {
+      "id": "zijkant dakkapel CR",
+      "inputs": [
+        "kant dakkapel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "kant dakkapel UR",
+          "typeRef": "feel:string",
+          "id": "_7948660"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7520482"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "kant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "\"Zijkant\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_819204"
+        },
+        {
+          "when": {
+            "kant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Zijkant\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3436705"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel monument voorkant keuze",
+      "inputs": [
+        "voorkant dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorkant dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_3240368"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1844257"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4525009"
+        },
+        {
+          "when": {
+            "voorkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5771676"
+        }
+      ]
+    },
+    {
+      "id": "voorkant dakkapel CR",
+      "inputs": [
+        "kant dakkapel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "kant dakkapel UR",
+          "typeRef": "feel:string",
+          "id": "_9462730"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4207492"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "kant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "\"Voorkant\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7132286"
+        },
+        {
+          "when": {
+            "kant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Voorkant\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7882477"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel werkzaamheden bij monument",
+      "inputs": [
+        "werkzaamheden naast vlakbij monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden naast vlakbij monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_1617052"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_465209"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6824360"
+        },
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6707316"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel op perceel monument aanwezig",
+      "inputs": [
+        "Bbl werkzaamheden op aan _in monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl werkzaamheden op aan _in monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_6524932"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7726558"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4284934"
+        },
+        {
+          "when": {
+            "Bbl werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8201048"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel beschermd stads _of dorpsgezicht",
+      "inputs": [
+        "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht",
+        "dakkapel beschermd stads _of dorpsgezicht opties"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht",
+          "typeRef": "feel:boolean",
+          "id": "_6121234"
+        },
+        {
+          "expression": "dakkapel beschermd stads _of dorpsgezicht opties",
+          "typeRef": "feel:boolean",
+          "id": "_4034555"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6046115"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht opties": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4166405"
+        },
+        {
+          "when": {
+            "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht opties": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6328290"
+        },
+        {
+          "when": {
+            "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel beschermd stads _of dorpsgezicht opties": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4822721"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht",
+      "inputs": [
+        "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_366183"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7343280"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1456461"
+        },
+        {
+          "when": {
+            "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6612345"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel beschermd stads _of dorpsgezicht opties",
+      "inputs": [
+        "dakkapel keuze achterkant",
+        "dakkapel alleen veranderen aan achterkant",
+        "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel keuze achterkant",
+          "typeRef": "feel:boolean",
+          "id": "_6533051"
+        },
+        {
+          "expression": "dakkapel alleen veranderen aan achterkant",
+          "typeRef": "feel:boolean",
+          "id": "_5248871"
+        },
+        {
+          "expression": "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied",
+          "typeRef": "feel:boolean",
+          "id": "_6607997"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3815265"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel keuze achterkant": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel alleen veranderen aan achterkant": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7035705"
+        },
+        {
+          "when": {
+            "dakkapel keuze achterkant": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel alleen veranderen aan achterkant": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_719359"
+        },
+        {
+          "when": {
+            "dakkapel keuze achterkant": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel alleen veranderen aan achterkant": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6310795"
+        },
+        {
+          "when": {
+            "dakkapel keuze achterkant": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel alleen veranderen aan achterkant": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_911379"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel keuze achterkant",
+      "inputs": [
+        "achterkant dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "achterkant dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_3840864"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5390008"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "achterkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4218751"
+        },
+        {
+          "when": {
+            "achterkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_371627"
+        }
+      ]
+    },
+    {
+      "id": "achterkant dakkapel CR",
+      "inputs": [
+        "kant dakkapel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "kant dakkapel UR",
+          "typeRef": "feel:string",
+          "id": "_3927624"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8447056"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "kant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "\"Achterkant\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9513063"
+        },
+        {
+          "when": {
+            "kant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Achterkant\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3645108"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel alleen veranderen aan achterkant",
+      "inputs": [
+        "_in het achterdakvlak van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "_in het achterdakvlak van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_7699311"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4220772"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "_in het achterdakvlak van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7015270"
+        },
+        {
+          "when": {
+            "_in het achterdakvlak van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6855194"
+        }
+      ]
+    },
+    {
+      "id": "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied",
+      "inputs": [
+        "achterdakvlak van het gebouw gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "achterdakvlak van het gebouw gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_1332485"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9854818"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "achterdakvlak van het gebouw gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3972743"
+        },
+        {
+          "when": {
+            "achterdakvlak van het gebouw gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1882230"
+        }
+      ]
+    },
+    {
+      "id": "wel _of niet openbaar toegankelijk gebied dakkapel",
+      "inputs": [
+        "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen",
+        "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen"
+      ],
+      "input_columns": [
+        {
+          "expression": "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen",
+          "typeRef": "feel:boolean",
+          "id": "_3476207"
+        },
+        {
+          "expression": "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen",
+          "typeRef": "feel:boolean",
+          "id": "_1448654"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9974401"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1945697"
+        },
+        {
+          "when": {
+            "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1490055"
+        },
+        {
+          "when": {
+            "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1728115"
+        }
+      ]
+    },
+    {
+      "id": "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen",
+      "inputs": [
+        "redelijke eisen welstand voor dakkapel",
+        "zijkant _of voorkant dakkapel",
+        "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud"
+      ],
+      "input_columns": [
+        {
+          "expression": "redelijke eisen welstand voor dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_1111569"
+        },
+        {
+          "expression": "zijkant _of voorkant dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_2157690"
+        },
+        {
+          "expression": "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud",
+          "typeRef": "feel:boolean",
+          "id": "_5954521"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3212067"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "redelijke eisen welstand voor dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijkant _of voorkant dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_473613"
+        },
+        {
+          "when": {
+            "redelijke eisen welstand voor dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijkant _of voorkant dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2928630"
+        },
+        {
+          "when": {
+            "redelijke eisen welstand voor dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkant _of voorkant dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9529643"
+        },
+        {
+          "when": {
+            "redelijke eisen welstand voor dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkant _of voorkant dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5741327"
+        }
+      ]
+    },
+    {
+      "id": "redelijke eisen welstand voor dakkapel",
+      "inputs": [
+        "redelijke eisen welstand dakkapel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "redelijke eisen welstand dakkapel UR",
+          "typeRef": "feel:boolean",
+          "id": "_4249522"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5973998"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "redelijke eisen welstand dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5825214"
+        },
+        {
+          "when": {
+            "redelijke eisen welstand dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4653946"
+        }
+      ]
+    },
+    {
+      "id": "zijkant _of voorkant dakkapel",
+      "inputs": [
+        "dakkapel BBL Artikel 2.15f b",
+        "zijkant opties"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel BBL Artikel 2.15f b",
+          "typeRef": "feel:boolean",
+          "id": "_3939224"
+        },
+        {
+          "expression": "zijkant opties",
+          "typeRef": "feel:boolean",
+          "id": "_306278"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3161174"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijkant opties": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6449755"
+        },
+        {
+          "when": {
+            "dakkapel BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijkant opties": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6687594"
+        },
+        {
+          "when": {
+            "dakkapel BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkant opties": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9017067"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel BBL Artikel 2.15f b",
+      "inputs": [
+        "voorkant dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorkant dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_5091171"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3352626"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3922299"
+        },
+        {
+          "when": {
+            "voorkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1212922"
+        }
+      ]
+    },
+    {
+      "id": "zijkant opties",
+      "inputs": [
+        "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b",
+        "zijdakvlak BBL Artikel 2.15f b"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b",
+          "typeRef": "feel:boolean",
+          "id": "_7440861"
+        },
+        {
+          "expression": "zijdakvlak BBL Artikel 2.15f b",
+          "typeRef": "feel:boolean",
+          "id": "_8017481"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8680963"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8962545"
+        },
+        {
+          "when": {
+            "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4951939"
+        },
+        {
+          "when": {
+            "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8728633"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b",
+      "inputs": [
+        "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_8159943"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3675231"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6234440"
+        },
+        {
+          "when": {
+            "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8239435"
+        }
+      ]
+    },
+    {
+      "id": "zijdakvlak BBL Artikel 2.15f b",
+      "inputs": [
+        "zijkant dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijkant dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_5694497"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3167591"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3319168"
+        },
+        {
+          "when": {
+            "zijkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_809403"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud",
+      "inputs": [
+        "voorbehoud voldoen aan omgevingsplan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud voldoen aan omgevingsplan UR",
+          "typeRef": "feel:boolean",
+          "id": "_4993599"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2287291"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_762185"
+        },
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1780789"
+        }
+      ]
+    },
+    {
+      "id": "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen",
+      "inputs": [
+        "Zijkant _of achterkant dakkapel",
+        "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud"
+      ],
+      "input_columns": [
+        {
+          "expression": "Zijkant _of achterkant dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_1097714"
+        },
+        {
+          "expression": "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+          "typeRef": "feel:boolean",
+          "id": "_9658694"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7413073"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Zijkant _of achterkant dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_957008"
+        },
+        {
+          "when": {
+            "Zijkant _of achterkant dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7369166"
+        },
+        {
+          "when": {
+            "Zijkant _of achterkant dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6780621"
+        }
+      ]
+    },
+    {
+      "id": "Zijkant _of achterkant dakkapel",
+      "inputs": [
+        "redelijke eisen welstand dakkapel",
+        "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b"
+      ],
+      "input_columns": [
+        {
+          "expression": "redelijke eisen welstand dakkapel",
+          "typeRef": "feel:boolean",
+          "id": "_1604657"
+        },
+        {
+          "expression": "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b",
+          "typeRef": "feel:boolean",
+          "id": "_7058886"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3194339"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "redelijke eisen welstand dakkapel": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3286465"
+        },
+        {
+          "when": {
+            "redelijke eisen welstand dakkapel": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7679745"
+        },
+        {
+          "when": {
+            "redelijke eisen welstand dakkapel": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5388808"
+        }
+      ]
+    },
+    {
+      "id": "redelijke eisen welstand dakkapel",
+      "inputs": [
+        "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak",
+        "zijdakvlak dakkapel met welstandeisen"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_4947613"
+        },
+        {
+          "expression": "zijdakvlak dakkapel met welstandeisen",
+          "typeRef": "feel:boolean",
+          "id": "_6679153"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3967614"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijdakvlak dakkapel met welstandeisen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9414553"
+        },
+        {
+          "when": {
+            "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijdakvlak dakkapel met welstandeisen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9724966"
+        },
+        {
+          "when": {
+            "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijdakvlak dakkapel met welstandeisen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5950001"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak",
+      "inputs": [
+        "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_7717470"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8619355"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8803458"
+        },
+        {
+          "when": {
+            "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8661425"
+        }
+      ]
+    },
+    {
+      "id": "zijdakvlak dakkapel met welstandeisen",
+      "inputs": [
+        "zijkant dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijkant dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_3912663"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5639441"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5941877"
+        },
+        {
+          "when": {
+            "zijkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2823378"
+        }
+      ]
+    },
+    {
+      "id": "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b",
+      "inputs": [
+        "achterkant dakkapel CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "achterkant dakkapel CR",
+          "typeRef": "feel:boolean",
+          "id": "_5911955"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2545687"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "achterkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4036064"
+        },
+        {
+          "when": {
+            "achterkant dakkapel CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3113007"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+      "inputs": [
+        "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f"
+      ],
+      "input_columns": [
+        {
+          "expression": "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+          "typeRef": "feel:boolean",
+          "id": "_1741782"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_778295"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7333920"
+        },
+        {
+          "when": {
+            "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5580660"
+        }
+      ]
+    },
+    {
+      "id": "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_9184019"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9395487"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_716159"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6471561"
+        }
+      ]
+    },
+    {
+      "id": "voorzien van _ plat dak BBL Artikel 2.15f b 1_",
+      "inputs": [
+        "Bbl dakkapel plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl dakkapel plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_9409679"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8184829"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl dakkapel plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_354950"
+        },
+        {
+          "when": {
+            "Bbl dakkapel plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8296778"
+        }
+      ]
+    },
+    {
+      "id": "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_",
+      "inputs": [
+        "Bbl dakkapel niet hoger dan 1.75 CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl dakkapel niet hoger dan 1.75 CR",
+          "typeRef": "feel:boolean",
+          "id": "_5316022"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7790000"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl dakkapel niet hoger dan 1.75 CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4902338"
+        },
+        {
+          "when": {
+            "Bbl dakkapel niet hoger dan 1.75 CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3470600"
+        }
+      ]
+    },
+    {
+      "id": "Bbl dakkapel niet hoger dan 1.75 CR",
+      "inputs": [
+        "Bbl dakkapel hoogte UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl dakkapel hoogte UR",
+          "typeRef": "feel:string",
+          "id": "_9794176"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6838384"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl dakkapel hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "\"1,75 meter of lager\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8827997"
+        },
+        {
+          "when": {
+            "Bbl dakkapel hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"1,75 meter of lager\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_345036"
+        }
+      ]
+    },
+    {
+      "id": "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_",
+      "inputs": [
+        "Bbl afstand onderkant dakvoet 0.5 - 1m CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl afstand onderkant dakvoet 0.5 - 1m CR",
+          "typeRef": "feel:boolean",
+          "id": "_408996"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9966622"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl afstand onderkant dakvoet 0.5 - 1m CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3094929"
+        },
+        {
+          "when": {
+            "Bbl afstand onderkant dakvoet 0.5 - 1m CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6268497"
+        }
+      ]
+    },
+    {
+      "id": "Bbl afstand onderkant dakvoet 0.5 - 1m CR",
+      "inputs": [
+        "Bbl afstand onderkant dakvoet dakkapel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl afstand onderkant dakvoet dakkapel UR",
+          "typeRef": "feel:string",
+          "id": "_6579736"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4880092"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl afstand onderkant dakvoet dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "\"Tussen 0,5 en 1 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5915445"
+        },
+        {
+          "when": {
+            "Bbl afstand onderkant dakvoet dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Tussen 0,5 en 1 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5050066"
+        }
+      ]
+    },
+    {
+      "id": "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_",
+      "inputs": [
+        "Bbl afstand bovenkant dakkapel daknok minder dan 0.5m CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl afstand bovenkant dakkapel daknok minder dan 0.5m CR",
+          "typeRef": "feel:boolean",
+          "id": "_2922471"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_432332"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl afstand bovenkant dakkapel daknok minder dan 0.5m CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_476874"
+        },
+        {
+          "when": {
+            "Bbl afstand bovenkant dakkapel daknok minder dan 0.5m CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2126131"
+        }
+      ]
+    },
+    {
+      "id": "Bbl afstand bovenkant dakkapel daknok minder dan 0.5m CR",
+      "inputs": [
+        "Bbl afstand bovenkant daknok dakkapel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl afstand bovenkant daknok dakkapel UR",
+          "typeRef": "feel:string",
+          "id": "_3731642"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5811696"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl afstand bovenkant daknok dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "\"0,5 meter of minder\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6622746"
+        },
+        {
+          "when": {
+            "Bbl afstand bovenkant daknok dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"0,5 meter of minder\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7286719"
+        }
+      ]
+    },
+    {
+      "id": "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_",
+      "inputs": [
+        "Bbl afstand zijkant dakkapel meer dan 0.5m CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl afstand zijkant dakkapel meer dan 0.5m CR",
+          "typeRef": "feel:boolean",
+          "id": "_8779126"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2022947"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl afstand zijkant dakkapel meer dan 0.5m CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3966115"
+        },
+        {
+          "when": {
+            "Bbl afstand zijkant dakkapel meer dan 0.5m CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4280774"
+        }
+      ]
+    },
+    {
+      "id": "Bbl afstand zijkant dakkapel meer dan 0.5m CR",
+      "inputs": [
+        "Bbl afstand zijkant dakkapel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl afstand zijkant dakkapel UR",
+          "typeRef": "feel:string",
+          "id": "_7967506"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5461944"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl afstand zijkant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "\"meer dan 0,5 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7124577"
+        },
+        {
+          "when": {
+            "Bbl afstand zijkant dakkapel UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"meer dan 0,5 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5065472"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - Dakkapel",
+      "Outcome - Dakkapel"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - Dakkapel",
+      "Outcome - Dakkapel"
+    ],
+    [
+      "dakkapel toepassingsbereik GS",
+      "Toepassingsbereik - Dakkapel"
+    ],
+    [
+      "keuze dakkapel CR",
+      "dakkapel toepassingsbereik GS"
+    ],
+    [
+      "dakkapel _of iets anders UR",
+      "keuze dakkapel CR"
+    ],
+    [
+      "Dakkapel monument",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "dakkapel beschermd stads _of dorpsgezicht",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "wel _of niet openbaar toegankelijk gebied dakkapel",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "voorzien van _ plat dak BBL Artikel 2.15f b 1_",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_",
+      "Toestemmingen Vergunningvrij - Dakkapel"
+    ],
+    [
+      "voorwaarden vergunningvrij monument dakkapel",
+      "Dakkapel monument"
+    ],
+    [
+      "dakkapel op perceel monument aanwezig",
+      "Dakkapel monument"
+    ],
+    [
+      "dakkapel werkzaamheden uitvoeren monument",
+      "voorwaarden vergunningvrij monument dakkapel"
+    ],
+    [
+      "dakkapel monument zijdakvlak",
+      "voorwaarden vergunningvrij monument dakkapel"
+    ],
+    [
+      "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "dakkapel werkzaamheden uitvoeren monument"
+    ],
+    [
+      "voorwaarden vragen bij monument bij dakkapel",
+      "dakkapel monument zijdakvlak"
+    ],
+    [
+      "dakkapel werkzaamheden bij monument",
+      "dakkapel monument zijdakvlak"
+    ],
+    [
+      "voorwaarden vragen dakkapel monument zijdakvlak",
+      "voorwaarden vragen bij monument bij dakkapel"
+    ],
+    [
+      "dakkapel monument voorkant keuze",
+      "voorwaarden vragen bij monument bij dakkapel"
+    ],
+    [
+      "dakkapel monument openbaar toegankelijk zijdakvlak",
+      "voorwaarden vragen dakkapel monument zijdakvlak"
+    ],
+    [
+      "dakkapel monument keuze zijdakvlak",
+      "voorwaarden vragen dakkapel monument zijdakvlak"
+    ],
+    [
+      "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR",
+      "dakkapel monument openbaar toegankelijk zijdakvlak"
+    ],
+    [
+      "zijkant dakkapel CR",
+      "dakkapel monument keuze zijdakvlak"
+    ],
+    [
+      "kant dakkapel UR",
+      "zijkant dakkapel CR"
+    ],
+    [
+      "voorkant dakkapel CR",
+      "dakkapel monument voorkant keuze"
+    ],
+    [
+      "kant dakkapel UR",
+      "voorkant dakkapel CR"
+    ],
+    [
+      "werkzaamheden naast vlakbij monument UR",
+      "dakkapel werkzaamheden bij monument"
+    ],
+    [
+      "Bbl werkzaamheden op aan _in monument UR",
+      "dakkapel op perceel monument aanwezig"
+    ],
+    [
+      "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht",
+      "dakkapel beschermd stads _of dorpsgezicht"
+    ],
+    [
+      "dakkapel beschermd stads _of dorpsgezicht opties",
+      "dakkapel beschermd stads _of dorpsgezicht"
+    ],
+    [
+      "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "werkzaamheden _in een rijksbeschermd stads _of dorpsgezicht"
+    ],
+    [
+      "dakkapel keuze achterkant",
+      "dakkapel beschermd stads _of dorpsgezicht opties"
+    ],
+    [
+      "dakkapel alleen veranderen aan achterkant",
+      "dakkapel beschermd stads _of dorpsgezicht opties"
+    ],
+    [
+      "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied",
+      "dakkapel beschermd stads _of dorpsgezicht opties"
+    ],
+    [
+      "achterkant dakkapel CR",
+      "dakkapel keuze achterkant"
+    ],
+    [
+      "kant dakkapel UR",
+      "achterkant dakkapel CR"
+    ],
+    [
+      "_in het achterdakvlak van het gebouw UR",
+      "dakkapel alleen veranderen aan achterkant"
+    ],
+    [
+      "achterdakvlak van het gebouw gekeerd naar openbaar toegankelijk gebied UR",
+      "dak aan de achterkant van het gebouw gekeerd naar openbaar toegankelijk gebied"
+    ],
+    [
+      "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen",
+      "wel _of niet openbaar toegankelijk gebied dakkapel"
+    ],
+    [
+      "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen",
+      "wel _of niet openbaar toegankelijk gebied dakkapel"
+    ],
+    [
+      "redelijke eisen welstand voor dakkapel",
+      "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen"
+    ],
+    [
+      "zijkant _of voorkant dakkapel",
+      "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud",
+      "wel _of niet openbaar toegankelijk gebied dakkapel zonder welstandseisen"
+    ],
+    [
+      "redelijke eisen welstand dakkapel UR",
+      "redelijke eisen welstand voor dakkapel"
+    ],
+    [
+      "dakkapel BBL Artikel 2.15f b",
+      "zijkant _of voorkant dakkapel"
+    ],
+    [
+      "zijkant opties",
+      "zijkant _of voorkant dakkapel"
+    ],
+    [
+      "voorkant dakkapel CR",
+      "dakkapel BBL Artikel 2.15f b"
+    ],
+    [
+      "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b",
+      "zijkant opties"
+    ],
+    [
+      "zijdakvlak BBL Artikel 2.15f b",
+      "zijkant opties"
+    ],
+    [
+      "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR",
+      "dakkapel _in _ niet naar openbaar toegankelijk gebied gekeerd zijdakvlak BBL Artikel 2.15f b"
+    ],
+    [
+      "zijkant dakkapel CR",
+      "zijdakvlak BBL Artikel 2.15f b"
+    ],
+    [
+      "voorbehoud voldoen aan omgevingsplan UR",
+      "Toestemmingen Vergunningvrij - Dakkapel zonder welstandseisen Voorbehoud"
+    ],
+    [
+      "Zijkant _of achterkant dakkapel",
+      "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+      "wel _of niet openbaar toegankelijk gebied dakkapel met welstandseisen"
+    ],
+    [
+      "redelijke eisen welstand dakkapel",
+      "Zijkant _of achterkant dakkapel"
+    ],
+    [
+      "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b",
+      "Zijkant _of achterkant dakkapel"
+    ],
+    [
+      "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak",
+      "redelijke eisen welstand dakkapel"
+    ],
+    [
+      "zijdakvlak dakkapel met welstandeisen",
+      "redelijke eisen welstand dakkapel"
+    ],
+    [
+      "dakkapel zijdakvlak openbaar toegankelijk gebied Bbl UR",
+      "dakkapel _in _ naar openbaar toegankelijk gebied gekeerd zijdakvlak"
+    ],
+    [
+      "zijkant dakkapel CR",
+      "zijdakvlak dakkapel met welstandeisen"
+    ],
+    [
+      "achterkant dakkapel CR",
+      "dakkapel _in _ achterdakvlak BBL Artikel 2.15f b"
+    ],
+    [
+      "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+      "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f"
+    ],
+    [
+      "Bbl dakkapel plat dak UR",
+      "voorzien van _ plat dak BBL Artikel 2.15f b 1_"
+    ],
+    [
+      "Bbl dakkapel niet hoger dan 1.75 CR",
+      "gemeten vanaf _ voet van _ dakkapel niet hoger dan 1_75 m BBL Artikel 2.15f b 2_"
+    ],
+    [
+      "Bbl dakkapel hoogte UR",
+      "Bbl dakkapel niet hoger dan 1.75 CR"
+    ],
+    [
+      "Bbl afstand onderkant dakvoet 0.5 - 1m CR",
+      "onderzijde meer dan 0_5 m en minder dan 1 m boven _ dakvoet BBL Artikel 2.15f b 3_"
+    ],
+    [
+      "Bbl afstand onderkant dakvoet dakkapel UR",
+      "Bbl afstand onderkant dakvoet 0.5 - 1m CR"
+    ],
+    [
+      "Bbl afstand bovenkant dakkapel daknok minder dan 0.5m CR",
+      "bovenzijde meer dan 0_5 m onder _ daknok BBL Artikel 2.15f b 4_"
+    ],
+    [
+      "Bbl afstand bovenkant daknok dakkapel UR",
+      "Bbl afstand bovenkant dakkapel daknok minder dan 0.5m CR"
+    ],
+    [
+      "Bbl afstand zijkant dakkapel meer dan 0.5m CR",
+      "zijkanten meer dan 0_5 m van _ zijkanten van _ dakvlak BBL Artikel 2.15f b 5_"
+    ],
+    [
+      "Bbl afstand zijkant dakkapel UR",
+      "Bbl afstand zijkant dakkapel meer dan 0.5m CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

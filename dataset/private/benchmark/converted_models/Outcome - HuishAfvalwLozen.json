@@ -1,0 +1,443 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - HuishAfvalwLozen",
+  "external_variables": [
+    {
+      "id": "HuishAfvalwLozen AFWATERGEM UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - HuishAfvalwLozen",
+      "inputs": [
+        "Toepassingsbereik - HuishAfvalwLozen",
+        "Verplichtingen - Informatieplicht - HuishAfvalwLozen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - HuishAfvalwLozen",
+          "typeRef": "feel:boolean",
+          "id": "_6277849"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - HuishAfvalwLozen",
+          "typeRef": "feel:boolean",
+          "id": "_4414041"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1163593"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - HuishAfvalwLozen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - HuishAfvalwLozen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_8251562"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - HuishAfvalwLozen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - HuishAfvalwLozen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_4042712"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - HuishAfvalwLozen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - HuishAfvalwLozen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_9647908"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - HuishAfvalwLozen",
+      "inputs": [
+        "lozen van huishoudelijk afvalwater Op 5 Artikel 22.145"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen van huishoudelijk afvalwater Op 5 Artikel 22.145",
+          "typeRef": "feel:boolean",
+          "id": "_633460"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7473736"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen van huishoudelijk afvalwater Op 5 Artikel 22.145": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6384666"
+        },
+        {
+          "when": {
+            "lozen van huishoudelijk afvalwater Op 5 Artikel 22.145": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6857938"
+        }
+      ]
+    },
+    {
+      "id": "lozen van huishoudelijk afvalwater Op 5 Artikel 22.145",
+      "inputs": [
+        "HuishAfvalwLozen AFWATERGEM UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "HuishAfvalwLozen AFWATERGEM UR",
+          "typeRef": "feel:boolean",
+          "id": "_9648534"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2129563"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "HuishAfvalwLozen AFWATERGEM UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_768364"
+        },
+        {
+          "when": {
+            "HuishAfvalwLozen AFWATERGEM UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8535914"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - HuishAfvalwLozen",
+      "inputs": [
+        "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a",
+        "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b"
+      ],
+      "input_columns": [
+        {
+          "expression": "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a",
+          "typeRef": "feel:boolean",
+          "id": "_9426173"
+        },
+        {
+          "expression": "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b",
+          "typeRef": "feel:boolean",
+          "id": "_5943097"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4560356"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7230769"
+        },
+        {
+          "when": {
+            "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9994460"
+        },
+        {
+          "when": {
+            "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4281557"
+        }
+      ]
+    },
+    {
+      "id": "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a",
+      "inputs": [
+        "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR",
+          "typeRef": "feel:boolean",
+          "id": "_5801789"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7408020"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4957926"
+        },
+        {
+          "when": {
+            "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2676290"
+        }
+      ]
+    },
+    {
+      "id": "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b",
+      "inputs": [
+        "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR",
+          "typeRef": "feel:boolean",
+          "id": "_4153546"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6204357"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8649140"
+        },
+        {
+          "when": {
+            "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4192573"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - HuishAfvalwLozen",
+      "Outcome - HuishAfvalwLozen"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - HuishAfvalwLozen",
+      "Outcome - HuishAfvalwLozen"
+    ],
+    [
+      "lozen van huishoudelijk afvalwater Op 5 Artikel 22.145",
+      "Toepassingsbereik - HuishAfvalwLozen"
+    ],
+    [
+      "HuishAfvalwLozen AFWATERGEM UR",
+      "lozen van huishoudelijk afvalwater Op 5 Artikel 22.145"
+    ],
+    [
+      "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a",
+      "Verplichtingen - Informatieplicht - HuishAfvalwLozen"
+    ],
+    [
+      "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b",
+      "Verplichtingen - Informatieplicht - HuishAfvalwLozen"
+    ],
+    [
+      "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR",
+      "spoorvoertuig Op 5 Artikel 22.146 Lid 3 a"
+    ],
+    [
+      "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR",
+      "militaire oefenterreinen _ kader van militaire oefeningen Op 5 Artikel 22.146 Lid 3 b"
+    ]
+  ],
+  "conversion_warnings": []
+}

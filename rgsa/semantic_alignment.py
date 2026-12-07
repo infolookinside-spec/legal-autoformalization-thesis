@@ -2,28 +2,30 @@
 Bounded input-local and output-local DMN table evidence is visible from the first request with STTR. Only independently reviewed external meaning leaves the semantic stage. No benchmark data, mapping registry or source index is visible to these roles.
 Corpus changes require a new mapping approval.
 """
+
 import wire_protocol
 import bounded_grounding as bg
 import copy
 import re
-import json
-from pathlib import Path
 import input_domain_constraints as dc
-import runtime, contract_v351 as prior, reference_input_behavior as input_behavior
+import runtime, contracts.evidence as prior, reference_input_behavior as input_behavior
 import reference_input_encoding as input_encoding
 import reference_input_domain as input_domain
 import reference_input_semantics as reconstruction
 import reference_output_semantics as output_reconstruction
 
 POLICY = {'version':'4.11','principle':'Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.', 'domain':'Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.', 'non_leakage':'Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Semantic agents may privately inspect bounded input-local nonterminal or output-local terminal and immediate-producer tables from the initial request; only reviewed interface meaning is public. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.'}
-ROLES=('semantic_alignment','semantic_alignment_review')
+
 
 def check(ok,msg):
     if not ok: raise ValueError(msg)
 
+
 def nonempty(x):return isinstance(x,str) and bool(x.strip())
 
+
 def safe_text(x):return isinstance(x,str) and not re.search(r'__GRAUS_OTHER__|<decisionTable|<inputEntry|\bcontains\s*\(|\bnot\s*\(',x,re.I)
+
 
 def prepare(pkg,corpus):
     base=prior.prepare(pkg,corpus);texts={};by_text={};inputs=[]
@@ -66,13 +68,18 @@ def prepare(pkg,corpus):
         output[output_reconstruction.ID_FIELD]=output_reconstruction.evidence_id(output['name'])
     return {'model_id':base['model_id'],'legal_corpus':base['legal_corpus'],'inputs':inputs,'output':output,'sttr_texts':texts,**({wire_protocol.FIELD:pkg[wire_protocol.FIELD]} if wire_protocol.FIELD in pkg else {}),**({'input_domain_constraints':copy.deepcopy(pkg['input_domain_constraints'])} if pkg.get('input_domain_constraints') else {}),**({'io_alignment_questions':copy.deepcopy(pkg['io_alignment_questions'])} if pkg.get('io_alignment_questions') else {})}
 
+
 def targets(evidence):return {i['target_key']:i for i in [*evidence['inputs'],evidence['output']] if i is not None}
+
 
 def legal_ids(evidence):return {r['source_id'] for k in ('provisions','contextual_provisions','official_documents') for r in evidence['legal_corpus'].get(k,[])}
 
+
 def links(target):return {r['text_id'] for r in target.get('sttr_links',[])}
 
+
 def refs(row):return set(row['evidence_refs'])|{v for g in row['value_definitions'] for v in g['evidence_refs']}
+
 
 def validate_record(row,base,evidence):
     fields={'target_key','definition','semantic_constraints','value_definitions','evidence_refs','unresolved_issues'}
@@ -120,14 +127,6 @@ def validate_record(row,base,evidence):
     check(len({runtime.canonical(q) for q in unresolved})==len(unresolved),'Duplicate unresolved issue')
     return copy.deepcopy(row)
 
-def validate_patch(raw,evidence,keys,reference_keys=()):
-    check(isinstance(raw,dict) and set(raw)=={'records'} and isinstance(raw['records'],list),'Wrong semantic alignment envelope')
-    ts=targets(evidence);out={}
-    for row in raw['records']:
-        k=row.get('target_key');check(k in keys and k not in out,'Unrequested/duplicate semantic edit')
-        out[k]=validate_record(row,visible_target(ts[k],reference_keys),evidence)
-    check(set(out)==set(keys),'Incomplete semantic patch')
-    return out
 
 def project(evidence,records,pkg=None,*,record_validator=validate_record):
     ts=targets(evidence);check(set(records)==set(ts),'Incomplete interface alignment')
@@ -164,197 +163,5 @@ def project(evidence,records,pkg=None,*,record_validator=validate_record):
         short=set(pkg.get(wire_protocol.FIELD,{}).values())
         check(not any(short.intersection(re.findall(r'\b[RNIrni]\d{3,}\b',t)) for t in texts),'Short internal reference identifier in semantic text')
     return io
-
 def blockers(records):
     return [{'kind':'SEMANTIC_ALIGNMENT_UNRESOLVED','target_key':k,'description':q['description'],**({'category':q['category']} if 'category' in q else {})} for k,r in records.items() for q in r['unresolved_issues']]
-
-def visible_target(target,reference_keys):
-    if target['target_key'] in reference_keys:return target
-    return {k:v for k,v in target.items() if k not in (reconstruction.FIELD,reconstruction.ID_FIELD,output_reconstruction.FIELD,output_reconstruction.ID_FIELD)}
-
-def sub_evidence(evidence,keys,reference_keys=()):
-    # Keep whole approved corpus: absence or ambiguity must be judged against it.
-    ts=targets(evidence);ids=set().union(*(links(ts[k]) for k in keys)) if keys else set()
-    return {'model_id':evidence['model_id'],'legal_corpus':evidence['legal_corpus'],'inputs':[visible_target(i,reference_keys) for i in evidence['inputs'] if i['target_key'] in keys],'output':visible_target(evidence['output'],reference_keys) if 'OUTPUT' in keys else None,'sttr_texts':{k:v for k,v in evidence['sttr_texts'].items() if k in ids},**({'input_domain_constraints':copy.deepcopy(evidence['input_domain_constraints'])} if evidence.get('input_domain_constraints') else {}),**({'io_alignment_questions':[q for q in evidence['io_alignment_questions'] if q['target_key'] in keys]} if evidence.get('io_alignment_questions') else {})}
-
-def impact(evidence,old,new,requested,issues=()):
-    ts=targets(evidence);changed=set(requested)|{k for k in new if old.get(k)!=new[k]}
-    # Output semantics may affect consistency of the entire interface.
-    if 'OUTPUT' in changed:return list(ts),'FULL'
-    # Include any interface records sharing actual evidence, documented source text,
-    # or explicit reviewer dependencies. Global cross-variable ambiguity can escalate.
-    allrefs=set().union(*(refs(new[k])|refs(old[k])|links(ts[k]) for k in changed)) if changed else set()
-    allrefs|={s for i in issues for s in i['source_ids']}
-    impacted=set(changed)
-    for k in ts:
-        if (refs(new[k])|refs(old[k])|links(ts[k]))&allrefs:impacted.add(k)
-    if 'OUTPUT' in impacted:return list(ts),'FULL'
-    return [k for k in ts if k in impacted], 'FULL' if impacted==set(ts) else 'INCREMENTAL'
-
-def request_payload(evidence,role,keys,records,previous=None,issues=(),mode='FULL',changed=(),reference_keys=()):
-    ts=targets(evidence);context_keys=[]
-    if mode=='INCREMENTAL':
-        shared=set().union(*(links(ts[k])|refs(records[k]) if k in records else links(ts[k]) for k in keys))
-        context_keys=[k for k in ts if k not in keys and k in records and (links(ts[k])|refs(records[k]))&shared]
-    visible=list(dict.fromkeys([*keys,*context_keys]))
-    pl={'evidence':sub_evidence(evidence,visible,reference_keys),'target_keys':list(keys),'mode':mode,'read_only_context':[records[k] for k in context_keys],
-        'interface_vocabulary':[{'target_key':k,'name':v['name'],'type_ref':v['type_ref'],'categories':[g['category'] for g in v['groups']]} for k,v in ts.items()]}
-    if wire_protocol.FIELD in evidence:pl[wire_protocol.FIELD]=evidence[wire_protocol.FIELD]
-    if role==ROLES[0]:
-        pl.update(previous_records=[records[k] for k in keys if k in records],feedback=list(issues))
-    else:
-        pl.update(records=[records[k] for k in keys],previous_records=[previous[k] for k in keys if previous and k in previous],feedback=list(issues),changed_target_keys=list(changed))
-    return pl
-
-def validate_review(raw,evidence,keys,mode):
-    check(bool(keys) and len(keys)==len(set(keys)) and set(keys)<=set(targets(evidence)),'Invalid semantic review scope')
-    if mode=='FULL':check(set(keys)==set(targets(evidence)),'Incomplete full semantic review plan')
-    check(isinstance(raw,dict) and set(raw)=={'verdict','issues','summary','notes'},'Malformed alignment review envelope')
-    allowed={'PASS','REVISE'}
-    check(raw['verdict'] in allowed and nonempty(raw['summary']) and isinstance(raw['notes'],list) and all(isinstance(n,str) for n in raw['notes']),'Invalid semantic review')
-    issues=raw['issues'];check(isinstance(issues,list) and ((raw['verdict']=='PASS')==(not issues)),'PASS must have no issues; other verdicts must have issues')
-    for i in issues:
-        required={'target_keys','source_ids','description','kind','missing_provision'}
-        check(isinstance(i,dict) and required<=set(i)<=required|{'repair_hint'},'Malformed semantic issue')
-        ks=i['target_keys'];check(isinstance(ks,list) and ks and len(ks)==len(set(ks)) and set(ks)<=set(keys),'Issue outside assigned targets; escalate')
-        sids=i['source_ids'];check(isinstance(sids,list) and set(sids)<=legal_ids(evidence),'Only supplied legal source IDs are accepted')
-        check(nonempty(i['description']) and ('repair_hint' not in i or nonempty(i['repair_hint'])),'Missing precise issue description or invalid optional repair hint')
-        check(i['kind'] in {'DEFECT','MISSING_LEGAL_SOURCE'},'Unknown issue kind')
-        missing=i['missing_provision']
-        if i['kind']=='MISSING_LEGAL_SOURCE':
-            check(isinstance(missing,dict) and set(missing)=={'document','query','reason'} and all(nonempty(v) for v in missing.values()),'A legal gap needs a separate precise mapping referral')
-        else:check(missing is None,'Only legal gaps may name an unavailable source')
-    return copy.deepcopy(raw)
-
-def effective_review(result,evidence,records):
-    """Never accept PASS with outstanding semantic or immutable contract blockers.
-    Raw review is preserved in the receipt. Derived issues trigger bounded repair
-    of unresolved semantic records; immutable domain blockers stop explicitly.
-    """
-    result=copy.deepcopy(result)
-    check(result['verdict'] in ('PASS','REVISE'),'Only Python may determine terminal semantic verdicts')
-    ts=targets(evidence)
-    def issue(k,description,action,kind='DEFECT'):
-        return {'target_keys':[k],'source_ids':[],'description':description,'repair_hint':action,'kind':kind,'missing_provision':None}
-    hard=[]
-    for k,b in ts.items():
-        if k=='OUTPUT':
-            if b['external_contract']['status']=='NEEDS_EXTERNAL_CONTRACT':hard.append(issue(k,'Immutable external output contract is unresolved.','Provide and verify the external output contract before a fresh audit.','DEFECT'))
-        elif b['domain']['extraction_status']=='REVIEW_REQUIRED':hard.append(issue(k,'Immutable input domain extraction requires review.','Verify the input vocabulary before a fresh audit; do not invent a domain.','DEFECT'))
-    if hard:
-        result.update(verdict='BLOCK',issues=result['issues']+hard,summary='Deterministic interface-contract gate failed; immutable vocabulary must be verified.')
-        return result
-    flagged={k for i in result['issues'] for k in i['target_keys']}
-    for b in blockers(records):
-        k=b['target_key']
-        if k not in flagged:
-            result['issues'].append(issue(k,'The semantic record has an unresolved interface issue: '+b['description'],'Resolve the material supplied value meaning with available evidence. Distinguish meaning from acquisition and normative sufficiency; do not guess.'))
-    if result['issues'] and result['verdict']=='PASS':
-        result.update(verdict='REVISE',summary='Raw reviewer PASS overridden by deterministic unresolved-record gate.')
-    return result
-
-
-def next_step(evidence,events,rounds):
-    """Deterministic replay of state machine; every accepted reply has a receipt."""
-    ts=targets(evidence);allkeys=list(ts);records={};state={};prev=None;issues=[];changed=[];repairs=0
-    role=ROLES[0];keys=allkeys;mode='FULL';done=None
-    candidates={k for k,t in ts.items() if reconstruction.FIELD in t or output_reconstruction.FIELD in t}
-    reference_keys=set(candidates)
-    for ev in events:
-        check(done is None and ev['role']==role and ev['keys']==keys and ev['mode']==mode,'Semantic journal sequence changed')
-        pl=request_payload(evidence,role,keys,records,prev,issues,mode,changed,reference_keys)
-        check(runtime.digest(pl)==ev['base_payload_sha256'],'Semantic base payload changed')
-        raw=ev['reply']
-        if role==ROLES[0]:
-            old=copy.deepcopy(records);records.update(validate_patch(raw,evidence,keys,reference_keys))
-            if old:changed=[k for k in allkeys if old[k]!=records[k]]
-            else:changed=allkeys
-            # Target-local repair, followed by one complete independent review.
-            affected=allkeys;mode='FULL'
-            for k in affected:state[k]={'status':'PENDING','record_sha256':runtime.digest(records[k])}
-            prev=old;keys=affected;role=ROLES[1]
-        else:
-            result=effective_review(validate_review(raw,evidence,keys,mode),evidence,records);v=result['verdict']
-            flagged={k for i in result['issues'] for k in i['target_keys']}
-            for k in set(keys)|flagged:state[k]={'status':'PASS' if k not in flagged and v in ('PASS','REVISE') else v,'record_sha256':runtime.digest(records[k]),'review_event':events.index(ev)}
-            if v=='PASS':
-                check(all(state.get(k,{}).get('status')=='PASS' and state[k]['record_sha256']==runtime.digest(records[k]) for k in allkeys),'Stale or incomplete semantic review')
-                done={'verdict':'PASS','issues':[],'summary':result['summary'],'notes':result['notes']}
-            elif v=='REVISE' and repairs<rounds:
-                repairs+=1;issues=result['issues'];keys=[k for k in allkeys if k in flagged];mode='INCREMENTAL' if set(keys)!=set(allkeys) else 'FULL';role=ROLES[0]
-            else:
-                done={k:result[k] for k in ('verdict','issues','summary','notes')}
-                if v=='REVISE':
-                    done['verdict']='MAPPING_GAP' if any(i['kind']=='MISSING_LEGAL_SOURCE' for i in result['issues']) else 'BLOCK'
-                    done['summary']=f'Semantic repair budget exhausted ({repairs}/{rounds}); '+result['summary']
-    pl=None if done else request_payload(evidence,role,keys,records,prev,issues,mode,changed,reference_keys)
-    return {'records':records,'state':state,'done':done,'role':role,'keys':keys,'mode':mode,'payload':pl,'reference_keys':sorted(reference_keys)}
-
-def output_local_disclosed(pkg,corpus,folder):
-    evidence=prepare(pkg,corpus);path=journal_path(folder,evidence)/'journal.json'
-    if not path.is_file():return False
-    events=json.loads(path.read_text())['events']
-    # Reconstruct the payload of each accepted event. Merely mentioning the
-    # field name in the developer prompt is not a disclosure.
-    for n,event in enumerate(events):
-        step=next_step(evidence,events[:n],len(events))
-        output=step['payload']['evidence'].get('output') or {}
-        if output_reconstruction.FIELD in output:return True
-    return False
-
-def journal_path(folder,evidence):return folder/'semantic_rounds'/runtime.digest(evidence)
-
-def replay(pkg,corpus,a,folder,root,r,strict=False):
-    evidence=prepare(pkg,corpus);dest=journal_path(folder,evidence);path=dest/'journal.json'
-    journal=r.read(path) if path.exists() else {'evidence_sha256':runtime.digest(evidence),'events':[]}
-    check(journal['evidence_sha256']==runtime.digest(evidence),'Semantic evidence changed')
-    events=[]
-    for n,ev in enumerate(journal['events']):
-        step=next_step(evidence,events,getattr(a,'semantic_rounds',a.rounds));check(step['done'] is None,'Extra semantic events after completion')
-        loc=dest/f'{n:04d}';pl=step['payload'];pl={**pl,**({'validation_feedback':ev['validation_feedback']} if ev['validation_feedback'] else {})};body=runtime.body_for(ev['role'],pl,a,root)
-        req=loc/'request.json';resp=loc/'response.json'
-        check(ev['request_sha256']==r.sha(req.read_bytes()) and ev['response_sha256']==r.sha(resp.read_bytes()) and runtime.rs.verify_request(ev['role'],loc/'call',body,r.read(req),a,r.read,runtime.digest,runtime.canonical),'Semantic historical request/response changed')
-        check(ev['reply']==wire_protocol.decode(runtime.parse_result(r.read(resp),r.require),pl.get(wire_protocol.FIELD,{})),'Semantic historical response differs')
-        events.append(ev)
-    step=next_step(evidence,events,getattr(a,'semantic_rounds',a.rounds))
-    if strict:check(step['done'] and step['done']['verdict']=='PASS' and not blockers(step['records']),'Semantic alignment not independently approved')
-    return evidence,dest,journal,step
-
-def run(pkg,corpus,a,folder,root,r):
-    evidence,dest,journal,step=replay(pkg,corpus,a,folder,root,r)
-    dest.mkdir(parents=True,exist_ok=True);r.dump(dest/'evidence.private.json',evidence);r.dump(dest/'corpus.private.json',corpus)
-    while not step['done']:
-        n=len(journal['events']);loc=dest/f'{n:04d}';loc.mkdir(exist_ok=True);role=step['role'];pl=step['payload'];feedback=None
-        earlier=sum(e['role']==role for e in journal['events'])
-        stage='semantic_review' if role==ROLES[1] else 'semantic_refinement' if earlier else 'semantic_alignment'
-        round_number=earlier if stage=='semantic_refinement' else earlier+1
-        for attempt in range(a.validation_rounds+1):
-            actual={**pl,**({'validation_feedback':feedback} if feedback else {})};body=runtime.body_for(role,actual,a,root)
-            try:
-                context={'model_id':evidence['model_id'],'stage':stage,'round':round_number,'round_type':'review' if role==ROLES[1] else 'refinement' if earlier else 'initial','sequence':n+1,'validation_attempt':attempt+1,'target_count':len(step['keys']),'review_mode':step['mode']}
-                r.dump(folder/'status.json',{'status':'RUNNING','phase':'SEMANTIC_ALIGNMENT',**context})
-                reply=runtime.call(role,actual,a,loc/'call',root,r.dump,r.read,r.require,log_context=context)
-                if role==ROLES[0]:validate_patch(reply,evidence,step['keys'],step['reference_keys'])
-                else:validate_review(reply,evidence,step['keys'],step['mode'])
-                break
-            except (ValueError,TypeError,KeyError,AttributeError,IndexError) as e:
-                feedback={'attempt':attempt+1,'error':str(e)};r.dump(loc/f'validation_error_{attempt}.json',feedback)
-                runtime.emit('VALIDATION_ERROR',run_id=getattr(a,'run_id',None),model_id=evidence['model_id'],phase='SEMANTIC_ALIGNMENT',stage=stage,role=role,round=round_number,sequence=n+1,validation_attempt=attempt+1,error=str(e)[:500])
-                if attempt==a.validation_rounds:raise ValueError('Semantic validation budget exhausted: '+str(e)) from e
-        req=loc/'request.json';resp=loc/'response.json'
-        import shutil
-        shutil.copyfile(loc/'call.request.json',req);shutil.copyfile(loc/'call.response.json',resp)
-        check(runtime.rs.verify_request(role,loc/'call',body,r.read(req),a,r.read,runtime.digest,runtime.canonical) and wire_protocol.decode(runtime.parse_result(r.read(resp),r.require),actual.get(wire_protocol.FIELD,{}))==reply,'Runtime semantic evidence changed')
-        event={'role':role,'keys':step['keys'],'mode':step['mode'],'base_payload_sha256':runtime.digest(pl),'validation_feedback':feedback,'request_sha256':r.sha(req.read_bytes()),'response_sha256':r.sha(resp.read_bytes()),'reply':reply}
-        journal['events'].append(event);step=next_step(evidence,journal['events'],getattr(a,'semantic_rounds',a.rounds));r.dump(dest/'journal.json',journal)
-        runtime.emit('PIPELINE_STEP',run_id=getattr(a,'run_id',None),model_id=evidence['model_id'],phase='SEMANTIC_ALIGNMENT',stage=stage,round=round_number,sequence=n+1,target_count=len(event['keys']),role=role,reasoning_effort=body.get('reasoning_effort',(body.get('reasoning') or {}).get('effort')),**({'verdict':effective_review(validate_review(reply,evidence,event['keys'],event['mode']),evidence,step['records'])['verdict'],'raw_verdict':reply['verdict'],'review_mode':event['mode']} if role==ROLES[1] else {'status':'PATCH_ACCEPTED'}))
-    trace={'evidence_sha256':runtime.digest(evidence),'journal_sha256':runtime.digest(journal),'records':step['records'],'review_registry':step['state']}
-    io=project(evidence,step['records'],pkg);r.dump(folder/'semantic_trace.private.json',trace);r.dump(folder/'semantic_review_registry.private.json',step['state'])
-    r.dump(folder/'semantic_review.json',step['done']);return io,trace,step['done']
-
-def verify(pkg,corpus,io,trace,a,folder,root,r):
-    evidence,dest,journal,step=replay(pkg,corpus,a,folder,root,r,strict=True)
-    check(trace=={'evidence_sha256':runtime.digest(evidence),'journal_sha256':runtime.digest(journal),'records':step['records'],'review_registry':step['state']},'Semantic trace changed')
-    check(r.read(folder/'semantic_review_registry.private.json')==step['state'] and r.read(folder/'semantic_review.json')==step['done'],'Semantic review registry changed')
-    check(io==project(evidence,step['records'],pkg),'Semantic interface projection changed')
-    return step['done']

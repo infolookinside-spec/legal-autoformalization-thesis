@@ -1,0 +1,1848 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GrondwLozenSanering",
+  "external_variables": [
+    {
+      "id": "impliciet antwoord - BodemsaneringUitvoeren UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "impliciet antwoord - WaterUitDeGrondHalen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "herkomst te lozen water gemeente UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "grondwater lozen riool bodem UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "tijdsduur lozing UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "ontwatering woonhuis GrondwLozenSanering UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GrondwLozenSanering",
+      "inputs": [
+        "Toepassingsbereik - GrondwLozenSanering",
+        "Verplichtingen - Informatieplicht - GrondwLozenSanering"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_910442"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_8296815"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7970980"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_5180796"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_672317"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_9635746"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - GrondwLozenSanering",
+      "inputs": [
+        "Grondwater lozen _in het riool _of op _of _in de bodem",
+        "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137"
+      ],
+      "input_columns": [
+        {
+          "expression": "Grondwater lozen _in het riool _of op _of _in de bodem",
+          "typeRef": "feel:boolean",
+          "id": "_8615754"
+        },
+        {
+          "expression": "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137",
+          "typeRef": "feel:boolean",
+          "id": "_4079748"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_643009"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Grondwater lozen _in het riool _of op _of _in de bodem": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2452214"
+        },
+        {
+          "when": {
+            "Grondwater lozen _in het riool _of op _of _in de bodem": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1615118"
+        },
+        {
+          "when": {
+            "Grondwater lozen _in het riool _of op _of _in de bodem": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1528200"
+        }
+      ]
+    },
+    {
+      "id": "Grondwater lozen _in het riool _of op _of _in de bodem",
+      "inputs": [
+        "impliciet antwoord - BodemsaneringUitvoeren",
+        "Herkomst te lozen grondwater"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - BodemsaneringUitvoeren",
+          "typeRef": "feel:boolean",
+          "id": "_8354915"
+        },
+        {
+          "expression": "Herkomst te lozen grondwater",
+          "typeRef": "feel:boolean",
+          "id": "_2577549"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4563589"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Herkomst te lozen grondwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9620113"
+        },
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Herkomst te lozen grondwater": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_425712"
+        },
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Herkomst te lozen grondwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7939974"
+        }
+      ]
+    },
+    {
+      "id": "impliciet antwoord - BodemsaneringUitvoeren",
+      "inputs": [
+        "impliciet antwoord - BodemsaneringUitvoeren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - BodemsaneringUitvoeren UR",
+          "typeRef": "feel:boolean",
+          "id": "_6900378"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5602366"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_752033"
+        },
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6952466"
+        }
+      ]
+    },
+    {
+      "id": "Herkomst te lozen grondwater",
+      "inputs": [
+        "impliciet antwoord - WaterUitDeGrondHalen",
+        "Keuzes herkomst te lozen grondwater"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - WaterUitDeGrondHalen",
+          "typeRef": "feel:boolean",
+          "id": "_1801339"
+        },
+        {
+          "expression": "Keuzes herkomst te lozen grondwater",
+          "typeRef": "feel:boolean",
+          "id": "_6094983"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3176254"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Keuzes herkomst te lozen grondwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6981697"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Keuzes herkomst te lozen grondwater": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4122097"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Keuzes herkomst te lozen grondwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5771659"
+        }
+      ]
+    },
+    {
+      "id": "impliciet antwoord - WaterUitDeGrondHalen",
+      "inputs": [
+        "impliciet antwoord - WaterUitDeGrondHalen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - WaterUitDeGrondHalen UR",
+          "typeRef": "feel:boolean",
+          "id": "_436948"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1667289"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5756435"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_369983"
+        }
+      ]
+    },
+    {
+      "id": "Keuzes herkomst te lozen grondwater",
+      "inputs": [
+        "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137",
+        "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137",
+        "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137",
+          "typeRef": "feel:boolean",
+          "id": "_1691882"
+        },
+        {
+          "expression": "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137",
+          "typeRef": "feel:boolean",
+          "id": "_8719211"
+        },
+        {
+          "expression": "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137",
+          "typeRef": "feel:boolean",
+          "id": "_594927"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1087537"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3305765"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3175985"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4809475"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9711470"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137",
+      "inputs": [
+        "lozen van grondwater afkomstig van ontwatering CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen van grondwater afkomstig van ontwatering CR",
+          "typeRef": "feel:boolean",
+          "id": "_1828221"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6627712"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen van grondwater afkomstig van ontwatering CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_615085"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van ontwatering CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3298430"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van ontwatering CR",
+      "inputs": [
+        "herkomst te lozen water gemeente UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "herkomst te lozen water gemeente UR",
+          "typeRef": "feel:string",
+          "id": "_4682981"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1758176"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Ergens anders vandaan\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1784371"
+        },
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Ergens anders vandaan\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6705343"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137",
+      "inputs": [
+        "lozen van grondwater afkomstig van onderzoek voorafgaand aan grondwatersanering CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen van grondwater afkomstig van onderzoek voorafgaand aan grondwatersanering CR",
+          "typeRef": "feel:boolean",
+          "id": "_2340083"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2320141"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen van grondwater afkomstig van onderzoek voorafgaand aan grondwatersanering CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2323320"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van onderzoek voorafgaand aan grondwatersanering CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2609907"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van onderzoek voorafgaand aan grondwatersanering CR",
+      "inputs": [
+        "herkomst te lozen water gemeente UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "herkomst te lozen water gemeente UR",
+          "typeRef": "feel:string",
+          "id": "_6857814"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9265234"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Onderzoek voorafgaand aan een grondwatersanering\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1321203"
+        },
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Onderzoek voorafgaand aan een grondwatersanering\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7406887"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137",
+      "inputs": [
+        "lozen van grondwater afkomstig van grondwatersanering CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen van grondwater afkomstig van grondwatersanering CR",
+          "typeRef": "feel:boolean",
+          "id": "_1894964"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5650881"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen van grondwater afkomstig van grondwatersanering CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9259315"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van grondwatersanering CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9185457"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van grondwatersanering CR",
+      "inputs": [
+        "herkomst te lozen water gemeente UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "herkomst te lozen water gemeente UR",
+          "typeRef": "feel:string",
+          "id": "_8428671"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6975180"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Grondwatersanering\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8379268"
+        },
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Grondwatersanering\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6546989"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137",
+      "inputs": [
+        "grondwater lozen riool bodem UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "grondwater lozen riool bodem UR",
+          "typeRef": "feel:boolean",
+          "id": "_8185517"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5214202"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "grondwater lozen riool bodem UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7671386"
+        },
+        {
+          "when": {
+            "grondwater lozen riool bodem UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4528573"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - GrondwLozenSanering",
+      "inputs": [
+        "impliciet antwoord - BodemsaneringUitvoeren",
+        "lozen grondwater afkomstig van ontwatering"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - BodemsaneringUitvoeren",
+          "typeRef": "feel:boolean",
+          "id": "_1478187"
+        },
+        {
+          "expression": "lozen grondwater afkomstig van ontwatering",
+          "typeRef": "feel:boolean",
+          "id": "_4349318"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9140836"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "lozen grondwater afkomstig van ontwatering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7479716"
+        },
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "lozen grondwater afkomstig van ontwatering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7276094"
+        },
+        {
+          "when": {
+            "impliciet antwoord - BodemsaneringUitvoeren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen grondwater afkomstig van ontwatering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1022308"
+        }
+      ]
+    },
+    {
+      "id": "lozen grondwater afkomstig van ontwatering",
+      "inputs": [
+        "impliciet antwoord - WaterUitDeGrondHalen",
+        "Opties lozen grondwater afkomstig van ontwatering"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - WaterUitDeGrondHalen",
+          "typeRef": "feel:boolean",
+          "id": "_3154625"
+        },
+        {
+          "expression": "Opties lozen grondwater afkomstig van ontwatering",
+          "typeRef": "feel:boolean",
+          "id": "_5839698"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_609569"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Opties lozen grondwater afkomstig van ontwatering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4467002"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Opties lozen grondwater afkomstig van ontwatering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3878959"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WaterUitDeGrondHalen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Opties lozen grondwater afkomstig van ontwatering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5450527"
+        }
+      ]
+    },
+    {
+      "id": "Opties lozen grondwater afkomstig van ontwatering",
+      "inputs": [
+        "Ergens anders vandaan",
+        "informatieplichtige herkomst te lozen water GrondwLozenSanering"
+      ],
+      "input_columns": [
+        {
+          "expression": "Ergens anders vandaan",
+          "typeRef": "feel:boolean",
+          "id": "_5101598"
+        },
+        {
+          "expression": "informatieplichtige herkomst te lozen water GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_7366391"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2629353"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Ergens anders vandaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "informatieplichtige herkomst te lozen water GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_341001"
+        },
+        {
+          "when": {
+            "Ergens anders vandaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "informatieplichtige herkomst te lozen water GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9000725"
+        },
+        {
+          "when": {
+            "Ergens anders vandaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "informatieplichtige herkomst te lozen water GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1403173"
+        }
+      ]
+    },
+    {
+      "id": "Ergens anders vandaan",
+      "inputs": [
+        "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3",
+        "Duur lozen _of bij woonhuis"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3",
+          "typeRef": "feel:boolean",
+          "id": "_9395702"
+        },
+        {
+          "expression": "Duur lozen _of bij woonhuis",
+          "typeRef": "feel:boolean",
+          "id": "_8781460"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5653514"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Duur lozen _of bij woonhuis": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2629352"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Duur lozen _of bij woonhuis": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_361570"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Duur lozen _of bij woonhuis": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_770358"
+        }
+      ]
+    },
+    {
+      "id": "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3",
+      "inputs": [
+        "lozen van grondwater afkomstig van ontwatering CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen van grondwater afkomstig van ontwatering CR",
+          "typeRef": "feel:boolean",
+          "id": "_5960741"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9060693"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen van grondwater afkomstig van ontwatering CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7540593"
+        },
+        {
+          "when": {
+            "lozen van grondwater afkomstig van ontwatering CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9301130"
+        }
+      ]
+    },
+    {
+      "id": "Duur lozen _of bij woonhuis",
+      "inputs": [
+        "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a",
+        "ontwatering bij een woonhuis GrondwLozenSanering"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a",
+          "typeRef": "feel:boolean",
+          "id": "_7332137"
+        },
+        {
+          "expression": "ontwatering bij een woonhuis GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_6473087"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3110004"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "ontwatering bij een woonhuis GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6838973"
+        },
+        {
+          "when": {
+            "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "ontwatering bij een woonhuis GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3127465"
+        },
+        {
+          "when": {
+            "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ontwatering bij een woonhuis GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9751522"
+        }
+      ]
+    },
+    {
+      "id": "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a",
+      "inputs": [
+        "tijdsduur lozing UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "tijdsduur lozing UR",
+          "typeRef": "feel:boolean",
+          "id": "_5218739"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6133471"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "tijdsduur lozing UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8127685"
+        },
+        {
+          "when": {
+            "tijdsduur lozing UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5053326"
+        }
+      ]
+    },
+    {
+      "id": "ontwatering bij een woonhuis GrondwLozenSanering",
+      "inputs": [
+        "ontwatering woonhuis GrondwLozenSanering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "ontwatering woonhuis GrondwLozenSanering UR",
+          "typeRef": "feel:boolean",
+          "id": "_1514609"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_968232"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ontwatering woonhuis GrondwLozenSanering UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2853013"
+        },
+        {
+          "when": {
+            "ontwatering woonhuis GrondwLozenSanering UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3862580"
+        }
+      ]
+    },
+    {
+      "id": "informatieplichtige herkomst te lozen water GrondwLozenSanering",
+      "inputs": [
+        "informatieplichtige herkomst te lozen water GrondwLozenSanering CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplichtige herkomst te lozen water GrondwLozenSanering CR",
+          "typeRef": "feel:boolean",
+          "id": "_878337"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1302746"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplichtige herkomst te lozen water GrondwLozenSanering CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1676434"
+        },
+        {
+          "when": {
+            "informatieplichtige herkomst te lozen water GrondwLozenSanering CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2006756"
+        }
+      ]
+    },
+    {
+      "id": "informatieplichtige herkomst te lozen water GrondwLozenSanering CR",
+      "inputs": [
+        "herkomst te lozen water gemeente UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "herkomst te lozen water gemeente UR",
+          "typeRef": "feel:string",
+          "id": "_3211969"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4745694"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else (contains(?,\"Grondwatersanering\") or contains(?,\"Onderzoek voorafgaand aan een grondwatersanering\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2460210"
+        },
+        {
+          "when": {
+            "herkomst te lozen water gemeente UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not (contains(?,\"Grondwatersanering\") or contains(?,\"Onderzoek voorafgaand aan een grondwatersanering\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8398654"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - GrondwLozenSanering",
+      "Outcome - GrondwLozenSanering"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - GrondwLozenSanering",
+      "Outcome - GrondwLozenSanering"
+    ],
+    [
+      "Grondwater lozen _in het riool _of op _of _in de bodem",
+      "Toepassingsbereik - GrondwLozenSanering"
+    ],
+    [
+      "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137",
+      "Toepassingsbereik - GrondwLozenSanering"
+    ],
+    [
+      "impliciet antwoord - BodemsaneringUitvoeren",
+      "Grondwater lozen _in het riool _of op _of _in de bodem"
+    ],
+    [
+      "Herkomst te lozen grondwater",
+      "Grondwater lozen _in het riool _of op _of _in de bodem"
+    ],
+    [
+      "impliciet antwoord - BodemsaneringUitvoeren UR",
+      "impliciet antwoord - BodemsaneringUitvoeren"
+    ],
+    [
+      "impliciet antwoord - WaterUitDeGrondHalen",
+      "Herkomst te lozen grondwater"
+    ],
+    [
+      "Keuzes herkomst te lozen grondwater",
+      "Herkomst te lozen grondwater"
+    ],
+    [
+      "impliciet antwoord - WaterUitDeGrondHalen UR",
+      "impliciet antwoord - WaterUitDeGrondHalen"
+    ],
+    [
+      "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137",
+      "Keuzes herkomst te lozen grondwater"
+    ],
+    [
+      "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137",
+      "Keuzes herkomst te lozen grondwater"
+    ],
+    [
+      "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137",
+      "Keuzes herkomst te lozen grondwater"
+    ],
+    [
+      "lozen van grondwater afkomstig van ontwatering CR",
+      "lozen van grondwater afkomstig van _ ontwatering Op 5 Artikel 22.137"
+    ],
+    [
+      "herkomst te lozen water gemeente UR",
+      "lozen van grondwater afkomstig van ontwatering CR"
+    ],
+    [
+      "lozen van grondwater afkomstig van onderzoek voorafgaand aan grondwatersanering CR",
+      "lozen van grondwater afkomstig van _ onderzoek voorafgaand aan _ grondwatersanering Op 5 Artikel 22.137"
+    ],
+    [
+      "herkomst te lozen water gemeente UR",
+      "lozen van grondwater afkomstig van onderzoek voorafgaand aan grondwatersanering CR"
+    ],
+    [
+      "lozen van grondwater afkomstig van grondwatersanering CR",
+      "lozen van grondwater afkomstig van _ grondwatersanering Op 5 Artikel 22.137"
+    ],
+    [
+      "herkomst te lozen water gemeente UR",
+      "lozen van grondwater afkomstig van grondwatersanering CR"
+    ],
+    [
+      "grondwater lozen riool bodem UR",
+      "lozen van grondwater afkomstig van _ bodemsanering Op 5 Artikel 22.137"
+    ],
+    [
+      "impliciet antwoord - BodemsaneringUitvoeren",
+      "Verplichtingen - Informatieplicht - GrondwLozenSanering"
+    ],
+    [
+      "lozen grondwater afkomstig van ontwatering",
+      "Verplichtingen - Informatieplicht - GrondwLozenSanering"
+    ],
+    [
+      "impliciet antwoord - WaterUitDeGrondHalen",
+      "lozen grondwater afkomstig van ontwatering"
+    ],
+    [
+      "Opties lozen grondwater afkomstig van ontwatering",
+      "lozen grondwater afkomstig van ontwatering"
+    ],
+    [
+      "Ergens anders vandaan",
+      "Opties lozen grondwater afkomstig van ontwatering"
+    ],
+    [
+      "informatieplichtige herkomst te lozen water GrondwLozenSanering",
+      "Opties lozen grondwater afkomstig van ontwatering"
+    ],
+    [
+      "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3",
+      "Ergens anders vandaan"
+    ],
+    [
+      "Duur lozen _of bij woonhuis",
+      "Ergens anders vandaan"
+    ],
+    [
+      "lozen van grondwater afkomstig van ontwatering CR",
+      "lozen van grondwater afkomstig van ontwatering Op 5 Artikel 22.138 Lid 3"
+    ],
+    [
+      "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a",
+      "Duur lozen _of bij woonhuis"
+    ],
+    [
+      "ontwatering bij een woonhuis GrondwLozenSanering",
+      "Duur lozen _of bij woonhuis"
+    ],
+    [
+      "tijdsduur lozing UR",
+      "lozen _ langer dan 48 uur duurt Op 5 Artikel 22.138 Lid 3 a"
+    ],
+    [
+      "ontwatering woonhuis GrondwLozenSanering UR",
+      "ontwatering bij een woonhuis GrondwLozenSanering"
+    ],
+    [
+      "informatieplichtige herkomst te lozen water GrondwLozenSanering CR",
+      "informatieplichtige herkomst te lozen water GrondwLozenSanering"
+    ],
+    [
+      "herkomst te lozen water gemeente UR",
+      "informatieplichtige herkomst te lozen water GrondwLozenSanering CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

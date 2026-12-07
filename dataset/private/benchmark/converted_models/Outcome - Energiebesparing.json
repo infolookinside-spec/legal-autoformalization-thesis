@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - Energiebesparing",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - Energiebesparing",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - Energiebesparing"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - Energiebesparing",
+          "typeRef": "feel:boolean",
+          "id": "_3311037"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3979674"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - Energiebesparing": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_5446375"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - Energiebesparing",
+      "inputs": [
+        "vaste waarde vergunningplicht energiebesparing"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde vergunningplicht energiebesparing",
+          "typeRef": "feel:boolean",
+          "id": "_3586485"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4190545"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde vergunningplicht energiebesparing": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3474026"
+        },
+        {
+          "when": {
+            "vaste waarde vergunningplicht energiebesparing": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6069684"
+        }
+      ]
+    },
+    {
+      "id": "vaste waarde vergunningplicht energiebesparing",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_9320673"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9592789"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5260965"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7104130"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - Energiebesparing",
+      "Outcome - Energiebesparing"
+    ],
+    [
+      "vaste waarde vergunningplicht energiebesparing",
+      "Toestemmingen - Vergunningplicht - Energiebesparing"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vaste waarde vergunningplicht energiebesparing"
+    ]
+  ],
+  "conversion_warnings": []
+}

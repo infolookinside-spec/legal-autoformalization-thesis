@@ -1,0 +1,514 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GeluidProdWindturbine",
+  "external_variables": [
+    {
+      "id": "Aantal windturbines 3 _of meer UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "rotordiameter UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "windturbine Noordzee UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "opwekken elektriciteit windturbine UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GeluidProdWindturbine",
+      "inputs": [
+        "Verplichtingen - Informatieplicht - GeluidProdWindturbine"
+      ],
+      "input_columns": [
+        {
+          "expression": "Verplichtingen - Informatieplicht - GeluidProdWindturbine",
+          "typeRef": "feel:boolean",
+          "id": "_3177813"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_355162"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Verplichtingen - Informatieplicht - GeluidProdWindturbine": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_3459535"
+        },
+        {
+          "when": {
+            "Verplichtingen - Informatieplicht - GeluidProdWindturbine": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_6871522"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - GeluidProdWindturbine",
+      "inputs": [
+        "windpark met 3 _of meer windturbines GS",
+        "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+        "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+        "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "windpark met 3 _of meer windturbines GS",
+          "typeRef": "feel:boolean",
+          "id": "_674664"
+        },
+        {
+          "expression": "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_3384776"
+        },
+        {
+          "expression": "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_3104829"
+        },
+        {
+          "expression": "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_2321308"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9633557"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "windpark met 3 _of meer windturbines GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3787810"
+        },
+        {
+          "when": {
+            "windpark met 3 _of meer windturbines GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4713905"
+        },
+        {
+          "when": {
+            "windpark met 3 _of meer windturbines GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8858469"
+        },
+        {
+          "when": {
+            "windpark met 3 _of meer windturbines GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8911785"
+        },
+        {
+          "when": {
+            "windpark met 3 _of meer windturbines GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1796643"
+        }
+      ]
+    },
+    {
+      "id": "windpark met 3 _of meer windturbines GS",
+      "inputs": [
+        "Aantal windturbines 3 _of meer UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Aantal windturbines 3 _of meer UR",
+          "typeRef": "feel:boolean",
+          "id": "_5961459"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3230849"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Aantal windturbines 3 _of meer UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_355073"
+        },
+        {
+          "when": {
+            "Aantal windturbines 3 _of meer UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2571321"
+        }
+      ]
+    },
+    {
+      "id": "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+      "inputs": [
+        "rotordiameter UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rotordiameter UR",
+          "typeRef": "feel:boolean",
+          "id": "_3643157"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9234848"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rotordiameter UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3879775"
+        },
+        {
+          "when": {
+            "rotordiameter UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5192854"
+        }
+      ]
+    },
+    {
+      "id": "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+      "inputs": [
+        "windturbine Noordzee UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "windturbine Noordzee UR",
+          "typeRef": "feel:boolean",
+          "id": "_7763969"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3335770"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "windturbine Noordzee UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2332374"
+        },
+        {
+          "when": {
+            "windturbine Noordzee UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8788873"
+        }
+      ]
+    },
+    {
+      "id": "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+      "inputs": [
+        "opwekken elektriciteit windturbine UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "opwekken elektriciteit windturbine UR",
+          "typeRef": "feel:boolean",
+          "id": "_6540306"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2527086"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "opwekken elektriciteit windturbine UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5629756"
+        },
+        {
+          "when": {
+            "opwekken elektriciteit windturbine UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8902386"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Verplichtingen - Informatieplicht - GeluidProdWindturbine",
+      "Outcome - GeluidProdWindturbine"
+    ],
+    [
+      "windpark met 3 _of meer windturbines GS",
+      "Verplichtingen - Informatieplicht - GeluidProdWindturbine"
+    ],
+    [
+      "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+      "Verplichtingen - Informatieplicht - GeluidProdWindturbine"
+    ],
+    [
+      "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+      "Verplichtingen - Informatieplicht - GeluidProdWindturbine"
+    ],
+    [
+      "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht",
+      "Verplichtingen - Informatieplicht - GeluidProdWindturbine"
+    ],
+    [
+      "Aantal windturbines 3 _of meer UR",
+      "windpark met 3 _of meer windturbines GS"
+    ],
+    [
+      "rotordiameter UR",
+      "windturbine met _ rotordiameter van meer dan 2 m Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht"
+    ],
+    [
+      "windturbine Noordzee UR",
+      "windturbine _ bedoeld _in artikel 3.11 van het Besluit activiteiten leefomgeving Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht"
+    ],
+    [
+      "opwekken elektriciteit windturbine UR",
+      "opwekken van elektriciteit met _ windturbine Op 5 Artikel 22.60 Lid 1 b Verplichtingen Informatieplicht"
+    ]
+  ],
+  "conversion_warnings": []
+}

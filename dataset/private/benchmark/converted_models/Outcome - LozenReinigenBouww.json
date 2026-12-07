@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - LozenReinigenBouww",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - LozenReinigenBouww",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - LozenReinigenBouww"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - LozenReinigenBouww",
+          "typeRef": "feel:boolean",
+          "id": "_1135064"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3641173"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - LozenReinigenBouww": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_9825682"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - LozenReinigenBouww",
+      "inputs": [
+        "vaste waarde vergunningplichtig LozenReinigenBouww"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde vergunningplichtig LozenReinigenBouww",
+          "typeRef": "feel:boolean",
+          "id": "_9429742"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4720563"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde vergunningplichtig LozenReinigenBouww": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6091409"
+        },
+        {
+          "when": {
+            "vaste waarde vergunningplichtig LozenReinigenBouww": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5077100"
+        }
+      ]
+    },
+    {
+      "id": "vaste waarde vergunningplichtig LozenReinigenBouww",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_5667625"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7227994"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7948344"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6178106"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - LozenReinigenBouww",
+      "Outcome - LozenReinigenBouww"
+    ],
+    [
+      "vaste waarde vergunningplichtig LozenReinigenBouww",
+      "Toestemmingen - Vergunningplicht - LozenReinigenBouww"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vaste waarde vergunningplichtig LozenReinigenBouww"
+    ]
+  ],
+  "conversion_warnings": []
+}

@@ -1,0 +1,2961 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - NietIndVoedselbereid",
+  "external_variables": [
+    {
+      "id": "voedingsmiddelen _in _of bij eigen woning bereiden UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "wijze voedingsmiddelen bereiden UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "wijze bakkerijoven laden UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "nominale vermogen van de oven groter dan 100kW UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voedingsmiddelen bereiden _in de bedrijfskantine UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "alleen voedingsmiddelen bereiden voor eigen personeel _of bewoners UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - NietIndVoedselbereid",
+      "inputs": [
+        "Toepassingsbereik - NietIndVoedselbereid",
+        "Verplichtingen - Informatieplicht - NietIndVoedselbereid"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - NietIndVoedselbereid",
+          "typeRef": "feel:boolean",
+          "id": "_1224747"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - NietIndVoedselbereid",
+          "typeRef": "feel:boolean",
+          "id": "_3243879"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7499163"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_7017220"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_8807332"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_3298439"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - NietIndVoedselbereid",
+      "inputs": [
+        "voedingsmiddelen bereiden _in _of bij eigen woning",
+        "anders voedingsmiddelen bereiden",
+        "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1",
+        "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "voedingsmiddelen bereiden _in _of bij eigen woning",
+          "typeRef": "feel:boolean",
+          "id": "_1777246"
+        },
+        {
+          "expression": "anders voedingsmiddelen bereiden",
+          "typeRef": "feel:boolean",
+          "id": "_8056754"
+        },
+        {
+          "expression": "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_633586"
+        },
+        {
+          "expression": "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2",
+          "typeRef": "feel:boolean",
+          "id": "_6799587"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8892558"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voedingsmiddelen bereiden _in _of bij eigen woning": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "anders voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8319907"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden _in _of bij eigen woning": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "anders voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1635377"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden _in _of bij eigen woning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "anders voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4820870"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden _in _of bij eigen woning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "anders voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1813686"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden _in _of bij eigen woning": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "anders voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8476037"
+        }
+      ]
+    },
+    {
+      "id": "voedingsmiddelen bereiden _in _of bij eigen woning",
+      "inputs": [
+        "voedingsmiddelen _in _of bij eigen woning bereiden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voedingsmiddelen _in _of bij eigen woning bereiden UR",
+          "typeRef": "feel:boolean",
+          "id": "_4560030"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6772856"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voedingsmiddelen _in _of bij eigen woning bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_477703"
+        },
+        {
+          "when": {
+            "voedingsmiddelen _in _of bij eigen woning bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2633960"
+        }
+      ]
+    },
+    {
+      "id": "anders voedingsmiddelen bereiden",
+      "inputs": [
+        "Voedingsmiddelen en niet _in bedrijfskantine",
+        "In bedrijfskantine voedingsmiddelen bereiden"
+      ],
+      "input_columns": [
+        {
+          "expression": "Voedingsmiddelen en niet _in bedrijfskantine",
+          "typeRef": "feel:boolean",
+          "id": "_7830074"
+        },
+        {
+          "expression": "In bedrijfskantine voedingsmiddelen bereiden",
+          "typeRef": "feel:boolean",
+          "id": "_3909087"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4819210"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Voedingsmiddelen en niet _in bedrijfskantine": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "In bedrijfskantine voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2704057"
+        },
+        {
+          "when": {
+            "Voedingsmiddelen en niet _in bedrijfskantine": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "In bedrijfskantine voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4906291"
+        },
+        {
+          "when": {
+            "Voedingsmiddelen en niet _in bedrijfskantine": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "In bedrijfskantine voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5495418"
+        }
+      ]
+    },
+    {
+      "id": "Voedingsmiddelen en niet _in bedrijfskantine",
+      "inputs": [
+        "Voedingsmiddelen bereiden",
+        "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie"
+      ],
+      "input_columns": [
+        {
+          "expression": "Voedingsmiddelen bereiden",
+          "typeRef": "feel:boolean",
+          "id": "_6321798"
+        },
+        {
+          "expression": "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie",
+          "typeRef": "feel:boolean",
+          "id": "_6310602"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1098247"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9708076"
+        },
+        {
+          "when": {
+            "Voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9477018"
+        },
+        {
+          "when": {
+            "Voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4094719"
+        }
+      ]
+    },
+    {
+      "id": "Voedingsmiddelen bereiden",
+      "inputs": [
+        "voedingsmiddelen bereiden met grootkeukenapparatuur",
+        "voedingsmiddelen bereiden met keukenapparatuur",
+        "Met een _of meer bakkerijovens voedingsmiddelen bereiden"
+      ],
+      "input_columns": [
+        {
+          "expression": "voedingsmiddelen bereiden met grootkeukenapparatuur",
+          "typeRef": "feel:boolean",
+          "id": "_6276387"
+        },
+        {
+          "expression": "voedingsmiddelen bereiden met keukenapparatuur",
+          "typeRef": "feel:boolean",
+          "id": "_2828681"
+        },
+        {
+          "expression": "Met een _of meer bakkerijovens voedingsmiddelen bereiden",
+          "typeRef": "feel:boolean",
+          "id": "_5672061"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5152498"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voedingsmiddelen bereiden met grootkeukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voedingsmiddelen bereiden met keukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Met een _of meer bakkerijovens voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3934050"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden met grootkeukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voedingsmiddelen bereiden met keukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Met een _of meer bakkerijovens voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6048223"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden met grootkeukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voedingsmiddelen bereiden met keukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Met een _of meer bakkerijovens voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9212714"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden met grootkeukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voedingsmiddelen bereiden met keukenapparatuur": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Met een _of meer bakkerijovens voedingsmiddelen bereiden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4155905"
+        }
+      ]
+    },
+    {
+      "id": "voedingsmiddelen bereiden met grootkeukenapparatuur",
+      "inputs": [
+        "met _ grootkeukenapparatuur CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ grootkeukenapparatuur CR",
+          "typeRef": "feel:boolean",
+          "id": "_7427862"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5830429"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ grootkeukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4432068"
+        },
+        {
+          "when": {
+            "met _ grootkeukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5209842"
+        }
+      ]
+    },
+    {
+      "id": "met _ grootkeukenapparatuur CR",
+      "inputs": [
+        "wijze voedingsmiddelen bereiden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "wijze voedingsmiddelen bereiden UR",
+          "typeRef": "feel:string",
+          "id": "_1614182"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7367819"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wijze voedingsmiddelen bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Met groot-keukenapparatuur\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4181236"
+        },
+        {
+          "when": {
+            "wijze voedingsmiddelen bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Met groot-keukenapparatuur\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8396756"
+        }
+      ]
+    },
+    {
+      "id": "voedingsmiddelen bereiden met keukenapparatuur",
+      "inputs": [
+        "met _ keukenapparatuur CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ keukenapparatuur CR",
+          "typeRef": "feel:boolean",
+          "id": "_663220"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6132703"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ keukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3864431"
+        },
+        {
+          "when": {
+            "met _ keukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2377885"
+        }
+      ]
+    },
+    {
+      "id": "met _ keukenapparatuur CR",
+      "inputs": [
+        "wijze voedingsmiddelen bereiden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "wijze voedingsmiddelen bereiden UR",
+          "typeRef": "feel:string",
+          "id": "_3912851"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6690843"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wijze voedingsmiddelen bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Met keukenapparatuur\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5485769"
+        },
+        {
+          "when": {
+            "wijze voedingsmiddelen bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Met keukenapparatuur\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9436203"
+        }
+      ]
+    },
+    {
+      "id": "Met een _of meer bakkerijovens voedingsmiddelen bereiden",
+      "inputs": [
+        "voedingsmiddelen bereiden met een _of meer bakkerijovens",
+        "Continu _of chargegewijs beladen bakkerijovens"
+      ],
+      "input_columns": [
+        {
+          "expression": "voedingsmiddelen bereiden met een _of meer bakkerijovens",
+          "typeRef": "feel:boolean",
+          "id": "_9902798"
+        },
+        {
+          "expression": "Continu _of chargegewijs beladen bakkerijovens",
+          "typeRef": "feel:boolean",
+          "id": "_5925176"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7724635"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voedingsmiddelen bereiden met een _of meer bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Continu _of chargegewijs beladen bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8103620"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden met een _of meer bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Continu _of chargegewijs beladen bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2323973"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden met een _of meer bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Continu _of chargegewijs beladen bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1642113"
+        }
+      ]
+    },
+    {
+      "id": "voedingsmiddelen bereiden met een _of meer bakkerijovens",
+      "inputs": [
+        "Met een _of meer bakkerijovens CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Met een _of meer bakkerijovens CR",
+          "typeRef": "feel:boolean",
+          "id": "_1795475"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5308819"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Met een _of meer bakkerijovens CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7037654"
+        },
+        {
+          "when": {
+            "Met een _of meer bakkerijovens CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2836362"
+        }
+      ]
+    },
+    {
+      "id": "Met een _of meer bakkerijovens CR",
+      "inputs": [
+        "wijze voedingsmiddelen bereiden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "wijze voedingsmiddelen bereiden UR",
+          "typeRef": "feel:string",
+          "id": "_5349977"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2540717"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wijze voedingsmiddelen bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Met een of meer bakkerijovens\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3189877"
+        },
+        {
+          "when": {
+            "wijze voedingsmiddelen bereiden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Met een of meer bakkerijovens\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9724072"
+        }
+      ]
+    },
+    {
+      "id": "Continu _of chargegewijs beladen bakkerijovens",
+      "inputs": [
+        "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1",
+        "Continu beladen bakkerijovens voorwaarden"
+      ],
+      "input_columns": [
+        {
+          "expression": "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_2177979"
+        },
+        {
+          "expression": "Continu beladen bakkerijovens voorwaarden",
+          "typeRef": "feel:boolean",
+          "id": "_3658588"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4305643"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Continu beladen bakkerijovens voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6865616"
+        },
+        {
+          "when": {
+            "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Continu beladen bakkerijovens voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7442771"
+        },
+        {
+          "when": {
+            "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Continu beladen bakkerijovens voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6951396"
+        }
+      ]
+    },
+    {
+      "id": "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1",
+      "inputs": [
+        "bakkerijovens die chargegewijs worden beladen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bakkerijovens die chargegewijs worden beladen CR",
+          "typeRef": "feel:boolean",
+          "id": "_7188600"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1468551"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bakkerijovens die chargegewijs worden beladen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1936160"
+        },
+        {
+          "when": {
+            "bakkerijovens die chargegewijs worden beladen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4461048"
+        }
+      ]
+    },
+    {
+      "id": "bakkerijovens die chargegewijs worden beladen CR",
+      "inputs": [
+        "wijze bakkerijoven laden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "wijze bakkerijoven laden UR",
+          "typeRef": "feel:string",
+          "id": "_7339230"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1236767"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wijze bakkerijoven laden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Chargegewijs\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6320678"
+        },
+        {
+          "when": {
+            "wijze bakkerijoven laden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Chargegewijs\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_882652"
+        }
+      ]
+    },
+    {
+      "id": "Continu beladen bakkerijovens voorwaarden",
+      "inputs": [
+        "continu beladen bakkerijovens",
+        "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW"
+      ],
+      "input_columns": [
+        {
+          "expression": "continu beladen bakkerijovens",
+          "typeRef": "feel:boolean",
+          "id": "_2599900"
+        },
+        {
+          "expression": "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW",
+          "typeRef": "feel:boolean",
+          "id": "_4096008"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8983550"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "continu beladen bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_677584"
+        },
+        {
+          "when": {
+            "continu beladen bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1156503"
+        },
+        {
+          "when": {
+            "continu beladen bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7394398"
+        }
+      ]
+    },
+    {
+      "id": "continu beladen bakkerijovens",
+      "inputs": [
+        "bakkerijovens continu geladen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bakkerijovens continu geladen CR",
+          "typeRef": "feel:boolean",
+          "id": "_5962102"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5527655"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bakkerijovens continu geladen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_593119"
+        },
+        {
+          "when": {
+            "bakkerijovens continu geladen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3108170"
+        }
+      ]
+    },
+    {
+      "id": "bakkerijovens continu geladen CR",
+      "inputs": [
+        "wijze bakkerijoven laden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "wijze bakkerijoven laden UR",
+          "typeRef": "feel:string",
+          "id": "_3355393"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6234460"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wijze bakkerijoven laden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Continu\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1217171"
+        },
+        {
+          "when": {
+            "wijze bakkerijoven laden UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Continu\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7877502"
+        }
+      ]
+    },
+    {
+      "id": "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW",
+      "inputs": [
+        "nominale vermogen van de oven groter dan 100kW UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "nominale vermogen van de oven groter dan 100kW UR",
+          "typeRef": "feel:boolean",
+          "id": "_6860118"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_514145"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "nominale vermogen van de oven groter dan 100kW UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2791584"
+        },
+        {
+          "when": {
+            "nominale vermogen van de oven groter dan 100kW UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4958845"
+        }
+      ]
+    },
+    {
+      "id": "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie",
+      "inputs": [
+        "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie UR",
+          "typeRef": "feel:boolean",
+          "id": "_7140653"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5589866"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1079656"
+        },
+        {
+          "when": {
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4866165"
+        }
+      ]
+    },
+    {
+      "id": "In bedrijfskantine voedingsmiddelen bereiden",
+      "inputs": [
+        "voedingsmiddelenindustrie varianten",
+        "Voedselbereiding NietIndVoedselbereid"
+      ],
+      "input_columns": [
+        {
+          "expression": "voedingsmiddelenindustrie varianten",
+          "typeRef": "feel:boolean",
+          "id": "_6343326"
+        },
+        {
+          "expression": "Voedselbereiding NietIndVoedselbereid",
+          "typeRef": "feel:boolean",
+          "id": "_8922132"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_658575"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voedingsmiddelenindustrie varianten": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Voedselbereiding NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7147001"
+        },
+        {
+          "when": {
+            "voedingsmiddelenindustrie varianten": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Voedselbereiding NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1790223"
+        },
+        {
+          "when": {
+            "voedingsmiddelenindustrie varianten": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voedselbereiding NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4443123"
+        }
+      ]
+    },
+    {
+      "id": "voedingsmiddelenindustrie varianten",
+      "inputs": [
+        "_in bedrijfskantine voedselbereiding",
+        "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie"
+      ],
+      "input_columns": [
+        {
+          "expression": "_in bedrijfskantine voedselbereiding",
+          "typeRef": "feel:boolean",
+          "id": "_3279000"
+        },
+        {
+          "expression": "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie",
+          "typeRef": "feel:boolean",
+          "id": "_2825890"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1761804"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "_in bedrijfskantine voedselbereiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3034764"
+        },
+        {
+          "when": {
+            "_in bedrijfskantine voedselbereiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9159245"
+        },
+        {
+          "when": {
+            "_in bedrijfskantine voedselbereiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8860624"
+        }
+      ]
+    },
+    {
+      "id": "_in bedrijfskantine voedselbereiding",
+      "inputs": [
+        "voedingsmiddelen bereiden _in de bedrijfskantine UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voedingsmiddelen bereiden _in de bedrijfskantine UR",
+          "typeRef": "feel:boolean",
+          "id": "_2029310"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8489228"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voedingsmiddelen bereiden _in de bedrijfskantine UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7685339"
+        },
+        {
+          "when": {
+            "voedingsmiddelen bereiden _in de bedrijfskantine UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7006716"
+        }
+      ]
+    },
+    {
+      "id": "Voedselbereiding NietIndVoedselbereid",
+      "inputs": [
+        "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1",
+        "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1",
+        "Met een _of meer bakkerijovens"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_3722272"
+        },
+        {
+          "expression": "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_2278744"
+        },
+        {
+          "expression": "Met een _of meer bakkerijovens",
+          "typeRef": "feel:boolean",
+          "id": "_1242246"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1301361"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Met een _of meer bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2974436"
+        },
+        {
+          "when": {
+            "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Met een _of meer bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4059118"
+        },
+        {
+          "when": {
+            "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Met een _of meer bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2131400"
+        },
+        {
+          "when": {
+            "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Met een _of meer bakkerijovens": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9355317"
+        }
+      ]
+    },
+    {
+      "id": "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1",
+      "inputs": [
+        "met _ keukenapparatuur CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ keukenapparatuur CR",
+          "typeRef": "feel:boolean",
+          "id": "_9461709"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3699283"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ keukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9972748"
+        },
+        {
+          "when": {
+            "met _ keukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4412760"
+        }
+      ]
+    },
+    {
+      "id": "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1",
+      "inputs": [
+        "met _ grootkeukenapparatuur CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ grootkeukenapparatuur CR",
+          "typeRef": "feel:boolean",
+          "id": "_5760073"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1675428"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ grootkeukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8039531"
+        },
+        {
+          "when": {
+            "met _ grootkeukenapparatuur CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_984890"
+        }
+      ]
+    },
+    {
+      "id": "Met een _of meer bakkerijovens",
+      "inputs": [
+        "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c",
+        "Continu _of chargegewijs voorwaarden"
+      ],
+      "input_columns": [
+        {
+          "expression": "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c",
+          "typeRef": "feel:boolean",
+          "id": "_2272568"
+        },
+        {
+          "expression": "Continu _of chargegewijs voorwaarden",
+          "typeRef": "feel:boolean",
+          "id": "_1081305"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9131327"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Continu _of chargegewijs voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5101505"
+        },
+        {
+          "when": {
+            "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Continu _of chargegewijs voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3126476"
+        },
+        {
+          "when": {
+            "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Continu _of chargegewijs voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6335105"
+        }
+      ]
+    },
+    {
+      "id": "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c",
+      "inputs": [
+        "Met een _of meer bakkerijovens CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Met een _of meer bakkerijovens CR",
+          "typeRef": "feel:boolean",
+          "id": "_4481535"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6257993"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Met een _of meer bakkerijovens CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3292722"
+        },
+        {
+          "when": {
+            "Met een _of meer bakkerijovens CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1480581"
+        }
+      ]
+    },
+    {
+      "id": "Continu _of chargegewijs voorwaarden",
+      "inputs": [
+        "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1",
+        "bakkerijovens continu voorwaarden"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_3084958"
+        },
+        {
+          "expression": "bakkerijovens continu voorwaarden",
+          "typeRef": "feel:boolean",
+          "id": "_1600670"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2696913"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bakkerijovens continu voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2340582"
+        },
+        {
+          "when": {
+            "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bakkerijovens continu voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5430862"
+        },
+        {
+          "when": {
+            "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bakkerijovens continu voorwaarden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7382749"
+        }
+      ]
+    },
+    {
+      "id": "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1",
+      "inputs": [
+        "bakkerijovens die chargegewijs worden beladen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bakkerijovens die chargegewijs worden beladen CR",
+          "typeRef": "feel:boolean",
+          "id": "_2267181"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5233852"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bakkerijovens die chargegewijs worden beladen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1173495"
+        },
+        {
+          "when": {
+            "bakkerijovens die chargegewijs worden beladen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_741312"
+        }
+      ]
+    },
+    {
+      "id": "bakkerijovens continu voorwaarden",
+      "inputs": [
+        "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d",
+        "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1"
+      ],
+      "input_columns": [
+        {
+          "expression": "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d",
+          "typeRef": "feel:boolean",
+          "id": "_5999289"
+        },
+        {
+          "expression": "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_7596464"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1589049"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3857995"
+        },
+        {
+          "when": {
+            "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9805757"
+        },
+        {
+          "when": {
+            "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6346368"
+        }
+      ]
+    },
+    {
+      "id": "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d",
+      "inputs": [
+        "nominale vermogen van de oven groter dan 100kW UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "nominale vermogen van de oven groter dan 100kW UR",
+          "typeRef": "feel:boolean",
+          "id": "_3860166"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2263173"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "nominale vermogen van de oven groter dan 100kW UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5582448"
+        },
+        {
+          "when": {
+            "nominale vermogen van de oven groter dan 100kW UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1128035"
+        }
+      ]
+    },
+    {
+      "id": "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1",
+      "inputs": [
+        "bakkerijovens continu geladen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bakkerijovens continu geladen CR",
+          "typeRef": "feel:boolean",
+          "id": "_9803600"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4372126"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bakkerijovens continu geladen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5338747"
+        },
+        {
+          "when": {
+            "bakkerijovens continu geladen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8401657"
+        }
+      ]
+    },
+    {
+      "id": "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_8102516"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5048462"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5177328"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7676572"
+        }
+      ]
+    },
+    {
+      "id": "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_2485579"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6747197"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5701312"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8045302"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - NietIndVoedselbereid",
+      "inputs": [
+        "bereiden van voedingsmiddelen voor personen die werken op de locatie _ de activiteit wordt verricht Op 4 Artikel 22.196 Lid 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "bereiden van voedingsmiddelen voor personen die werken op de locatie _ de activiteit wordt verricht Op 4 Artikel 22.196 Lid 2",
+          "typeRef": "feel:boolean",
+          "id": "_8681752"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3046577"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bereiden van voedingsmiddelen voor personen die werken op de locatie _ de activiteit wordt verricht Op 4 Artikel 22.196 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7313328"
+        },
+        {
+          "when": {
+            "bereiden van voedingsmiddelen voor personen die werken op de locatie _ de activiteit wordt verricht Op 4 Artikel 22.196 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9555704"
+        }
+      ]
+    },
+    {
+      "id": "bereiden van voedingsmiddelen voor personen die werken op de locatie _ de activiteit wordt verricht Op 4 Artikel 22.196 Lid 2",
+      "inputs": [
+        "alleen voedingsmiddelen bereiden voor eigen personeel _of bewoners UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "alleen voedingsmiddelen bereiden voor eigen personeel _of bewoners UR",
+          "typeRef": "feel:boolean",
+          "id": "_812431"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6815604"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "alleen voedingsmiddelen bereiden voor eigen personeel _of bewoners UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1785449"
+        },
+        {
+          "when": {
+            "alleen voedingsmiddelen bereiden voor eigen personeel _of bewoners UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2219742"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - NietIndVoedselbereid",
+      "Outcome - NietIndVoedselbereid"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - NietIndVoedselbereid",
+      "Outcome - NietIndVoedselbereid"
+    ],
+    [
+      "voedingsmiddelen bereiden _in _of bij eigen woning",
+      "Toepassingsbereik - NietIndVoedselbereid"
+    ],
+    [
+      "anders voedingsmiddelen bereiden",
+      "Toepassingsbereik - NietIndVoedselbereid"
+    ],
+    [
+      "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1",
+      "Toepassingsbereik - NietIndVoedselbereid"
+    ],
+    [
+      "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2",
+      "Toepassingsbereik - NietIndVoedselbereid"
+    ],
+    [
+      "voedingsmiddelen _in _of bij eigen woning bereiden UR",
+      "voedingsmiddelen bereiden _in _of bij eigen woning"
+    ],
+    [
+      "Voedingsmiddelen en niet _in bedrijfskantine",
+      "anders voedingsmiddelen bereiden"
+    ],
+    [
+      "In bedrijfskantine voedingsmiddelen bereiden",
+      "anders voedingsmiddelen bereiden"
+    ],
+    [
+      "Voedingsmiddelen bereiden",
+      "Voedingsmiddelen en niet _in bedrijfskantine"
+    ],
+    [
+      "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie",
+      "Voedingsmiddelen en niet _in bedrijfskantine"
+    ],
+    [
+      "voedingsmiddelen bereiden met grootkeukenapparatuur",
+      "Voedingsmiddelen bereiden"
+    ],
+    [
+      "voedingsmiddelen bereiden met keukenapparatuur",
+      "Voedingsmiddelen bereiden"
+    ],
+    [
+      "Met een _of meer bakkerijovens voedingsmiddelen bereiden",
+      "Voedingsmiddelen bereiden"
+    ],
+    [
+      "met _ grootkeukenapparatuur CR",
+      "voedingsmiddelen bereiden met grootkeukenapparatuur"
+    ],
+    [
+      "wijze voedingsmiddelen bereiden UR",
+      "met _ grootkeukenapparatuur CR"
+    ],
+    [
+      "met _ keukenapparatuur CR",
+      "voedingsmiddelen bereiden met keukenapparatuur"
+    ],
+    [
+      "wijze voedingsmiddelen bereiden UR",
+      "met _ keukenapparatuur CR"
+    ],
+    [
+      "voedingsmiddelen bereiden met een _of meer bakkerijovens",
+      "Met een _of meer bakkerijovens voedingsmiddelen bereiden"
+    ],
+    [
+      "Continu _of chargegewijs beladen bakkerijovens",
+      "Met een _of meer bakkerijovens voedingsmiddelen bereiden"
+    ],
+    [
+      "Met een _of meer bakkerijovens CR",
+      "voedingsmiddelen bereiden met een _of meer bakkerijovens"
+    ],
+    [
+      "wijze voedingsmiddelen bereiden UR",
+      "Met een _of meer bakkerijovens CR"
+    ],
+    [
+      "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1",
+      "Continu _of chargegewijs beladen bakkerijovens"
+    ],
+    [
+      "Continu beladen bakkerijovens voorwaarden",
+      "Continu _of chargegewijs beladen bakkerijovens"
+    ],
+    [
+      "bakkerijovens die chargegewijs worden beladen CR",
+      "chargegewijs _ _of _ continu Op 4 Artikel 22.196 Lid 1"
+    ],
+    [
+      "wijze bakkerijoven laden UR",
+      "bakkerijovens die chargegewijs worden beladen CR"
+    ],
+    [
+      "continu beladen bakkerijovens",
+      "Continu beladen bakkerijovens voorwaarden"
+    ],
+    [
+      "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW",
+      "Continu beladen bakkerijovens voorwaarden"
+    ],
+    [
+      "bakkerijovens continu geladen CR",
+      "continu beladen bakkerijovens"
+    ],
+    [
+      "wijze bakkerijoven laden UR",
+      "bakkerijovens continu geladen CR"
+    ],
+    [
+      "nominale vermogen van de oven groter dan 100kW UR",
+      "nominale vermogen _of de aansluitwaarde van continu beladen bakkerijovens groter dan 100 kW"
+    ],
+    [
+      "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie UR",
+      "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie"
+    ],
+    [
+      "voedingsmiddelenindustrie varianten",
+      "In bedrijfskantine voedingsmiddelen bereiden"
+    ],
+    [
+      "Voedselbereiding NietIndVoedselbereid",
+      "In bedrijfskantine voedingsmiddelen bereiden"
+    ],
+    [
+      "_in bedrijfskantine voedselbereiding",
+      "voedingsmiddelenindustrie varianten"
+    ],
+    [
+      "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie",
+      "voedingsmiddelenindustrie varianten"
+    ],
+    [
+      "voedingsmiddelen bereiden _in de bedrijfskantine UR",
+      "_in bedrijfskantine voedselbereiding"
+    ],
+    [
+      "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1",
+      "Voedselbereiding NietIndVoedselbereid"
+    ],
+    [
+      "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1",
+      "Voedselbereiding NietIndVoedselbereid"
+    ],
+    [
+      "Met een _of meer bakkerijovens",
+      "Voedselbereiding NietIndVoedselbereid"
+    ],
+    [
+      "met _ keukenapparatuur CR",
+      "met _ keukenapparatuur Op 4 Artikel 22.196 Lid 1"
+    ],
+    [
+      "met _ grootkeukenapparatuur CR",
+      "met _ grootkeukenapparatuur Op 4 Artikel 22.196 Lid 1"
+    ],
+    [
+      "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c",
+      "Met een _of meer bakkerijovens"
+    ],
+    [
+      "Continu _of chargegewijs voorwaarden",
+      "Met een _of meer bakkerijovens"
+    ],
+    [
+      "Met een _of meer bakkerijovens CR",
+      "een _of meer bakkerijovens Op 4 Artikel 22.196 Lid 1 c"
+    ],
+    [
+      "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1",
+      "Continu _of chargegewijs voorwaarden"
+    ],
+    [
+      "bakkerijovens continu voorwaarden",
+      "Continu _of chargegewijs voorwaarden"
+    ],
+    [
+      "bakkerijovens die chargegewijs worden beladen CR",
+      "met _ een _of meer bakkerijovens die chargegewijs worden beladen Op 4 Artikel 22.196 Lid 1"
+    ],
+    [
+      "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d",
+      "bakkerijovens continu voorwaarden"
+    ],
+    [
+      "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1",
+      "bakkerijovens continu voorwaarden"
+    ],
+    [
+      "nominale vermogen van de oven groter dan 100kW UR",
+      "bakkerijovens die continu worden beladen met _ nominaal vermogen _ aansluitwaarde van ten hoogste 100 kW Op 4 Artikel 22.196 Lid 1 d"
+    ],
+    [
+      "bakkerijovens continu geladen CR",
+      "met _ een _of meer bakkerijovens die continu worden beladen Op 4 Artikel 22.196 Lid 1"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "bereiden van voedingsmiddelen Op 4 Artikel 22.196 Lid 1"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "voedingsmiddelenindustrie Op Artikel 22.191 Lid 2"
+    ],
+    [
+      "bereiden van voedingsmiddelen voor personen die werken op de locatie _ de activiteit wordt verricht Op 4 Artikel 22.196 Lid 2",
+      "Verplichtingen - Informatieplicht - NietIndVoedselbereid"
+    ],
+    [
+      "alleen voedingsmiddelen bereiden voor eigen personeel _of bewoners UR",
+      "bereiden van voedingsmiddelen voor personen die werken op de locatie _ de activiteit wordt verricht Op 4 Artikel 22.196 Lid 2"
+    ]
+  ],
+  "conversion_warnings": []
+}

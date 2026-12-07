@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - LozenSchoonmDrinkwleid",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - LozenSchoonmDrinkwleid",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - LozenSchoonmDrinkwleid"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - LozenSchoonmDrinkwleid",
+          "typeRef": "feel:boolean",
+          "id": "_5345518"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9387975"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - LozenSchoonmDrinkwleid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_1969832"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - LozenSchoonmDrinkwleid",
+      "inputs": [
+        "vergunningplicht vaste waarde LozenSchoonmDrinkwleid"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningplicht vaste waarde LozenSchoonmDrinkwleid",
+          "typeRef": "feel:boolean",
+          "id": "_9021580"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4808948"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningplicht vaste waarde LozenSchoonmDrinkwleid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2953320"
+        },
+        {
+          "when": {
+            "vergunningplicht vaste waarde LozenSchoonmDrinkwleid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3891176"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht vaste waarde LozenSchoonmDrinkwleid",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_4902184"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5789007"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2099691"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1461834"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - LozenSchoonmDrinkwleid",
+      "Outcome - LozenSchoonmDrinkwleid"
+    ],
+    [
+      "vergunningplicht vaste waarde LozenSchoonmDrinkwleid",
+      "Toestemmingen - Vergunningplicht - LozenSchoonmDrinkwleid"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vergunningplicht vaste waarde LozenSchoonmDrinkwleid"
+    ]
+  ],
+  "conversion_warnings": []
+}

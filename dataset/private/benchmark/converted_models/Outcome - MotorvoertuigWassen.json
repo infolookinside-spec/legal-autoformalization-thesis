@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - MotorvoertuigWassen",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - MotorvoertuigWassen",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - MotorvoertuigWassen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - MotorvoertuigWassen",
+          "typeRef": "feel:boolean",
+          "id": "_5729308"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8235603"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - MotorvoertuigWassen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_6638518"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - MotorvoertuigWassen",
+      "inputs": [
+        "vergunningplicht motorvoertuigwassen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningplicht motorvoertuigwassen GS",
+          "typeRef": "feel:boolean",
+          "id": "_4371806"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4867302"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningplicht motorvoertuigwassen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8888801"
+        },
+        {
+          "when": {
+            "vergunningplicht motorvoertuigwassen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9088755"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht motorvoertuigwassen GS",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_2662396"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1063057"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3266641"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4351680"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - MotorvoertuigWassen",
+      "Outcome - MotorvoertuigWassen"
+    ],
+    [
+      "vergunningplicht motorvoertuigwassen GS",
+      "Toestemmingen - Vergunningplicht - MotorvoertuigWassen"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vergunningplicht motorvoertuigwassen GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

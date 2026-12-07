@@ -1,0 +1,1378 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - ZwembadBouwen",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwen op een erf bij een woning _of woongebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerk een overkapping UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden op aan _in monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwen op het erf aan de achterkant van een woning _of woongebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "ook bouwen op het erf aan de zijkant van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud voldoen aan omgevingsplan UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - ZwembadBouwen",
+      "inputs": [
+        "Toepassingsbereik - ZwembadBouwen",
+        "Toestemmingen - Vergunningvrij - ZwembadBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - ZwembadBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_8273699"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningvrij - ZwembadBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_6902173"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1771534"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_4676163"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_2363511"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_5722392"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - ZwembadBouwen",
+      "inputs": [
+        "nieuw zwembad Binnenplanse vergunning omgevingsplanactiviteit bouwwerken"
+      ],
+      "input_columns": [
+        {
+          "expression": "nieuw zwembad Binnenplanse vergunning omgevingsplanactiviteit bouwwerken",
+          "typeRef": "feel:boolean",
+          "id": "_3051022"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8477962"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "nieuw zwembad Binnenplanse vergunning omgevingsplanactiviteit bouwwerken": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4381850"
+        },
+        {
+          "when": {
+            "nieuw zwembad Binnenplanse vergunning omgevingsplanactiviteit bouwwerken": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4100598"
+        }
+      ]
+    },
+    {
+      "id": "nieuw zwembad Binnenplanse vergunning omgevingsplanactiviteit bouwwerken",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_4955387"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_458123"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_925121"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6812969"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - ZwembadBouwen",
+      "inputs": [
+        "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e",
+        "van _ overkapping _ voorzien Op Artikel 22.28 e",
+        "Mogelijk vergunningvrij monument ZwembadBouwen",
+        "Beschermd stads _of dorpsgezicht ZwembadBouwen",
+        "voorbehoud ZwembadBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e",
+          "typeRef": "feel:boolean",
+          "id": "_3581819"
+        },
+        {
+          "expression": "van _ overkapping _ voorzien Op Artikel 22.28 e",
+          "typeRef": "feel:boolean",
+          "id": "_2242589"
+        },
+        {
+          "expression": "Mogelijk vergunningvrij monument ZwembadBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2951956"
+        },
+        {
+          "expression": "Beschermd stads _of dorpsgezicht ZwembadBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_8587664"
+        },
+        {
+          "expression": "voorbehoud ZwembadBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_5160369"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6094673"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "van _ overkapping _ voorzien Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Mogelijk vergunningvrij monument ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_526931"
+        },
+        {
+          "when": {
+            "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "van _ overkapping _ voorzien Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij monument ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7135957"
+        },
+        {
+          "when": {
+            "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "van _ overkapping _ voorzien Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Mogelijk vergunningvrij monument ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4079792"
+        },
+        {
+          "when": {
+            "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "van _ overkapping _ voorzien Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij monument ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4518040"
+        },
+        {
+          "when": {
+            "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "van _ overkapping _ voorzien Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij monument ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7813736"
+        },
+        {
+          "when": {
+            "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "van _ overkapping _ voorzien Op Artikel 22.28 e": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij monument ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5113832"
+        }
+      ]
+    },
+    {
+      "id": "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e",
+      "inputs": [
+        "bouwen op een erf bij een woning _of woongebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwen op een erf bij een woning _of woongebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_7701524"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_333503"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwen op een erf bij een woning _of woongebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1754217"
+        },
+        {
+          "when": {
+            "bouwen op een erf bij een woning _of woongebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9725758"
+        }
+      ]
+    },
+    {
+      "id": "van _ overkapping _ voorzien Op Artikel 22.28 e",
+      "inputs": [
+        "bouwwerk een overkapping UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk een overkapping UR",
+          "typeRef": "feel:boolean",
+          "id": "_3802094"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1516086"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk een overkapping UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2862974"
+        },
+        {
+          "when": {
+            "bouwwerk een overkapping UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6008890"
+        }
+      ]
+    },
+    {
+      "id": "Mogelijk vergunningvrij monument ZwembadBouwen",
+      "inputs": [
+        "ZwembadBouwen op perceel monument aanwezig",
+        "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren"
+      ],
+      "input_columns": [
+        {
+          "expression": "ZwembadBouwen op perceel monument aanwezig",
+          "typeRef": "feel:boolean",
+          "id": "_675775"
+        },
+        {
+          "expression": "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren",
+          "typeRef": "feel:boolean",
+          "id": "_3560051"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2985395"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ZwembadBouwen op perceel monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7134988"
+        },
+        {
+          "when": {
+            "ZwembadBouwen op perceel monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7220817"
+        },
+        {
+          "when": {
+            "ZwembadBouwen op perceel monument aanwezig": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8965960"
+        }
+      ]
+    },
+    {
+      "id": "ZwembadBouwen op perceel monument aanwezig",
+      "inputs": [
+        "werkzaamheden op aan _in monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden op aan _in monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_3331839"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7868508"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8996716"
+        },
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_843401"
+        }
+      ]
+    },
+    {
+      "id": "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren",
+      "inputs": [
+        "werkzaamheden uitvoeren op aan _of _in het monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden uitvoeren op aan _of _in het monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_7145006"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3207268"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4214908"
+        },
+        {
+          "when": {
+            "werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_939979"
+        }
+      ]
+    },
+    {
+      "id": "Beschermd stads _of dorpsgezicht ZwembadBouwen",
+      "inputs": [
+        "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen",
+        "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2542140"
+        },
+        {
+          "expression": "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2364655"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4029202"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4889848"
+        },
+        {
+          "when": {
+            "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8497209"
+        },
+        {
+          "when": {
+            "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8073043"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen",
+      "inputs": [
+        "rijksbeschermd stadsgezicht dorpsgezicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_2374617"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_627223"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5070221"
+        },
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_581809"
+        }
+      ]
+    },
+    {
+      "id": "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen",
+      "inputs": [
+        "bouwen op het erf aan de achterkant van een woning _of woongebouw",
+        "ook bouwen op het erf aan de zijkant van het gebouw",
+        "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwen op het erf aan de achterkant van een woning _of woongebouw",
+          "typeRef": "feel:boolean",
+          "id": "_3886177"
+        },
+        {
+          "expression": "ook bouwen op het erf aan de zijkant van het gebouw",
+          "typeRef": "feel:boolean",
+          "id": "_8003723"
+        },
+        {
+          "expression": "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied",
+          "typeRef": "feel:boolean",
+          "id": "_3467975"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5840389"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwen op het erf aan de achterkant van een woning _of woongebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "ook bouwen op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4227720"
+        },
+        {
+          "when": {
+            "bouwen op het erf aan de achterkant van een woning _of woongebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "ook bouwen op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1266847"
+        },
+        {
+          "when": {
+            "bouwen op het erf aan de achterkant van een woning _of woongebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ook bouwen op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8585022"
+        },
+        {
+          "when": {
+            "bouwen op het erf aan de achterkant van een woning _of woongebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ook bouwen op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8091785"
+        }
+      ]
+    },
+    {
+      "id": "bouwen op het erf aan de achterkant van een woning _of woongebouw",
+      "inputs": [
+        "bouwen op het erf aan de achterkant van een woning _of woongebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwen op het erf aan de achterkant van een woning _of woongebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_5715787"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7993371"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwen op het erf aan de achterkant van een woning _of woongebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2140290"
+        },
+        {
+          "when": {
+            "bouwen op het erf aan de achterkant van een woning _of woongebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1408844"
+        }
+      ]
+    },
+    {
+      "id": "ook bouwen op het erf aan de zijkant van het gebouw",
+      "inputs": [
+        "ook bouwen op het erf aan de zijkant van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "ook bouwen op het erf aan de zijkant van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_3349765"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5800816"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ook bouwen op het erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_443025"
+        },
+        {
+          "when": {
+            "ook bouwen op het erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4467065"
+        }
+      ]
+    },
+    {
+      "id": "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied",
+      "inputs": [
+        "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_9725643"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3772717"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7952561"
+        },
+        {
+          "when": {
+            "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5674818"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud ZwembadBouwen",
+      "inputs": [
+        "voorbehoud voldoen aan omgevingsplan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud voldoen aan omgevingsplan UR",
+          "typeRef": "feel:boolean",
+          "id": "_2042200"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_654309"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6506750"
+        },
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1400589"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - ZwembadBouwen",
+      "Outcome - ZwembadBouwen"
+    ],
+    [
+      "Toestemmingen - Vergunningvrij - ZwembadBouwen",
+      "Outcome - ZwembadBouwen"
+    ],
+    [
+      "nieuw zwembad Binnenplanse vergunning omgevingsplanactiviteit bouwwerken",
+      "Toepassingsbereik - ZwembadBouwen"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "nieuw zwembad Binnenplanse vergunning omgevingsplanactiviteit bouwwerken"
+    ],
+    [
+      "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e",
+      "Toestemmingen - Vergunningvrij - ZwembadBouwen"
+    ],
+    [
+      "van _ overkapping _ voorzien Op Artikel 22.28 e",
+      "Toestemmingen - Vergunningvrij - ZwembadBouwen"
+    ],
+    [
+      "Mogelijk vergunningvrij monument ZwembadBouwen",
+      "Toestemmingen - Vergunningvrij - ZwembadBouwen"
+    ],
+    [
+      "Beschermd stads _of dorpsgezicht ZwembadBouwen",
+      "Toestemmingen - Vergunningvrij - ZwembadBouwen"
+    ],
+    [
+      "voorbehoud ZwembadBouwen",
+      "Toestemmingen - Vergunningvrij - ZwembadBouwen"
+    ],
+    [
+      "bouwen op een erf bij een woning _of woongebouw UR",
+      "op het erf bij _ woning _of woongebouw Op Artikel 22.28 e"
+    ],
+    [
+      "bouwwerk een overkapping UR",
+      "van _ overkapping _ voorzien Op Artikel 22.28 e"
+    ],
+    [
+      "ZwembadBouwen op perceel monument aanwezig",
+      "Mogelijk vergunningvrij monument ZwembadBouwen"
+    ],
+    [
+      "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren",
+      "Mogelijk vergunningvrij monument ZwembadBouwen"
+    ],
+    [
+      "werkzaamheden op aan _in monument UR",
+      "ZwembadBouwen op perceel monument aanwezig"
+    ],
+    [
+      "werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "ZwembadBouwen aan _of _in het monument werkzaamheden uitvoeren"
+    ],
+    [
+      "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen",
+      "Beschermd stads _of dorpsgezicht ZwembadBouwen"
+    ],
+    [
+      "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen",
+      "Beschermd stads _of dorpsgezicht ZwembadBouwen"
+    ],
+    [
+      "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht ZwembadBouwen"
+    ],
+    [
+      "bouwen op het erf aan de achterkant van een woning _of woongebouw",
+      "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen"
+    ],
+    [
+      "ook bouwen op het erf aan de zijkant van het gebouw",
+      "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen"
+    ],
+    [
+      "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied",
+      "Voorwaarden beschermd stads _of dorpsgezicht ZwembadBouwen"
+    ],
+    [
+      "bouwen op het erf aan de achterkant van een woning _of woongebouw UR",
+      "bouwen op het erf aan de achterkant van een woning _of woongebouw"
+    ],
+    [
+      "ook bouwen op het erf aan de zijkant van het gebouw UR",
+      "ook bouwen op het erf aan de zijkant van het gebouw"
+    ],
+    [
+      "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied UR",
+      "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied"
+    ],
+    [
+      "voorbehoud voldoen aan omgevingsplan UR",
+      "voorbehoud ZwembadBouwen"
+    ]
+  ],
+  "conversion_warnings": []
+}

@@ -131,7 +131,7 @@ def combine(graph, profiles):
 def audit(root):
     """No API, no original XML, no grid re-execution. Bind preflight receipts."""
     import reference_input_behavior as behavior
-    import v50_preflight as preflight
+    import preflight as preflight
     root=Path(root);reg=behavior.load(root); pp=root/'verification_v50_preflight'; summary=preflight.read(pp/'summary.json')
     paths={p.stem:p for p in (root/'compression_v5/graphs').glob('*.json')}
     require(set(paths)==set(reg['models'])==set(summary['model_receipts']),'Model inventory differs')

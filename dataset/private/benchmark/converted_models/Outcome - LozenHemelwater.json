@@ -1,0 +1,875 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - LozenHemelwater",
+  "external_variables": [
+    {
+      "id": "hemelwater bodembeschermende voorziening UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "regenwater lozen _in riool _of bodem UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "lozenhemelwater afkomstig van een weg UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "buiten _ bebouwde kom gelegen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanleggen _of veranderen van een Rijksweg _of een provinciale weg UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - LozenHemelwater",
+      "inputs": [
+        "Toepassingsbereik - LozenHemelwater",
+        "Verplichtingen - Informatieplicht - LozenHemelwater"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - LozenHemelwater",
+          "typeRef": "feel:boolean",
+          "id": "_2588967"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - LozenHemelwater",
+          "typeRef": "feel:boolean",
+          "id": "_930376"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3112000"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_2835983"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_7019736"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - LozenHemelwater": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_7010721"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - LozenHemelwater",
+      "inputs": [
+        "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a",
+        "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1",
+        "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c",
+        "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b"
+      ],
+      "input_columns": [
+        {
+          "expression": "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a",
+          "typeRef": "feel:boolean",
+          "id": "_5927400"
+        },
+        {
+          "expression": "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_7082036"
+        },
+        {
+          "expression": "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c",
+          "typeRef": "feel:boolean",
+          "id": "_6810130"
+        },
+        {
+          "expression": "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b",
+          "typeRef": "feel:boolean",
+          "id": "_4812444"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3848104"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6164089"
+        },
+        {
+          "when": {
+            "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5580316"
+        },
+        {
+          "when": {
+            "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7817434"
+        },
+        {
+          "when": {
+            "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9231307"
+        },
+        {
+          "when": {
+            "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4029780"
+        }
+      ]
+    },
+    {
+      "id": "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a",
+      "inputs": [
+        "hemelwater bodembeschermende voorziening UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hemelwater bodembeschermende voorziening UR",
+          "typeRef": "feel:boolean",
+          "id": "_9001933"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6640191"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hemelwater bodembeschermende voorziening UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4669177"
+        },
+        {
+          "when": {
+            "hemelwater bodembeschermende voorziening UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8855538"
+        }
+      ]
+    },
+    {
+      "id": "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1",
+      "inputs": [
+        "regenwater lozen _in riool _of bodem UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "regenwater lozen _in riool _of bodem UR",
+          "typeRef": "feel:boolean",
+          "id": "_5940164"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2905239"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "regenwater lozen _in riool _of bodem UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6956631"
+        },
+        {
+          "when": {
+            "regenwater lozen _in riool _of bodem UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6897816"
+        }
+      ]
+    },
+    {
+      "id": "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_9193287"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9940852"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5250001"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4684204"
+        }
+      ]
+    },
+    {
+      "id": "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_3877521"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1815149"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2404310"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4812341"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - LozenHemelwater",
+      "inputs": [
+        "lozenhemelwater afkomstig van een weg",
+        "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+        "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozenhemelwater afkomstig van een weg",
+          "typeRef": "feel:boolean",
+          "id": "_5337719"
+        },
+        {
+          "expression": "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_8684824"
+        },
+        {
+          "expression": "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_4934696"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1068368"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozenhemelwater afkomstig van een weg": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6490801"
+        },
+        {
+          "when": {
+            "lozenhemelwater afkomstig van een weg": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_938926"
+        },
+        {
+          "when": {
+            "lozenhemelwater afkomstig van een weg": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6535647"
+        },
+        {
+          "when": {
+            "lozenhemelwater afkomstig van een weg": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_653482"
+        }
+      ]
+    },
+    {
+      "id": "lozenhemelwater afkomstig van een weg",
+      "inputs": [
+        "lozenhemelwater afkomstig van een weg UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozenhemelwater afkomstig van een weg UR",
+          "typeRef": "feel:boolean",
+          "id": "_9061368"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3569350"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozenhemelwater afkomstig van een weg UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3303343"
+        },
+        {
+          "when": {
+            "lozenhemelwater afkomstig van een weg UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6456988"
+        }
+      ]
+    },
+    {
+      "id": "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "buiten _ bebouwde kom gelegen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "buiten _ bebouwde kom gelegen UR",
+          "typeRef": "feel:boolean",
+          "id": "_7308091"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2687631"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "buiten _ bebouwde kom gelegen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9868926"
+        },
+        {
+          "when": {
+            "buiten _ bebouwde kom gelegen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2931901"
+        }
+      ]
+    },
+    {
+      "id": "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "aanleggen _of veranderen van een Rijksweg _of een provinciale weg UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanleggen _of veranderen van een Rijksweg _of een provinciale weg UR",
+          "typeRef": "feel:boolean",
+          "id": "_8135066"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5344460"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanleggen _of veranderen van een Rijksweg _of een provinciale weg UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3656404"
+        },
+        {
+          "when": {
+            "aanleggen _of veranderen van een Rijksweg _of een provinciale weg UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1252755"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - LozenHemelwater",
+      "Outcome - LozenHemelwater"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - LozenHemelwater",
+      "Outcome - LozenHemelwater"
+    ],
+    [
+      "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a",
+      "Toepassingsbereik - LozenHemelwater"
+    ],
+    [
+      "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1",
+      "Toepassingsbereik - LozenHemelwater"
+    ],
+    [
+      "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c",
+      "Toepassingsbereik - LozenHemelwater"
+    ],
+    [
+      "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b",
+      "Toepassingsbereik - LozenHemelwater"
+    ],
+    [
+      "hemelwater bodembeschermende voorziening UR",
+      "afkomstig _ van _ bodembeschermende voorziening Op Artikel 22.140 Lid 1 a"
+    ],
+    [
+      "regenwater lozen _in riool _of bodem UR",
+      "lozen van afvloeiend hemelwater Op Artikel 22.140 Lid 1"
+    ],
+    [
+      "vaste waarde FALSE",
+      "afvalwater van _ kas als bedoeld _in paragraaf 4.78 van dat besluit Op Artikel 22.140 Lid 1 c"
+    ],
+    [
+      "vaste waarde FALSE",
+      "drainagewater als bedoeld _in paragraaf 4.77 van het Besluit activiteiten leefomgeving Op Artikel 22.140 Lid 1 b"
+    ],
+    [
+      "lozenhemelwater afkomstig van een weg",
+      "Verplichtingen - Informatieplicht - LozenHemelwater"
+    ],
+    [
+      "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+      "Verplichtingen - Informatieplicht - LozenHemelwater"
+    ],
+    [
+      "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht",
+      "Verplichtingen - Informatieplicht - LozenHemelwater"
+    ],
+    [
+      "lozenhemelwater afkomstig van een weg UR",
+      "lozenhemelwater afkomstig van een weg"
+    ],
+    [
+      "buiten _ bebouwde kom gelegen UR",
+      "buiten _ bebouwde kom gelegen Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "aanleggen _of veranderen van een Rijksweg _of een provinciale weg UR",
+      "aanleg _ rijkswegen en provinciale wegen en daarbij behorende bruggen_ viaducten en andere kunstwerken Op 5 Artikel 22.143 Lid 1 Indieningsvereisten Informatieplicht"
+    ]
+  ],
+  "conversion_warnings": []
+}

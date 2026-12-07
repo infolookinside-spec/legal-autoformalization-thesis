@@ -1,0 +1,1100 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - DierenSlachten",
+  "external_variables": [
+    {
+      "id": "werkzaamheden slachten van dieren UR inpu",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "levend gewicht aan dieren slachten UR inpu",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - DierenSlachten",
+      "inputs": [
+        "Toepassingsbereik - DierenSlachten"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - DierenSlachten",
+          "typeRef": "feel:boolean",
+          "id": "_1690913"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7208625"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - DierenSlachten": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_4001757"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - DierenSlachten": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_7601276"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - DierenSlachten",
+      "inputs": [
+        "voorwaarden levend gewicht aan dieren slachten",
+        "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b",
+        "uitsnijden van vis Op Artikel 22.197 Lid 1 c",
+        "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden levend gewicht aan dieren slachten",
+          "typeRef": "feel:boolean",
+          "id": "_9921951"
+        },
+        {
+          "expression": "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b",
+          "typeRef": "feel:boolean",
+          "id": "_8518416"
+        },
+        {
+          "expression": "uitsnijden van vis Op Artikel 22.197 Lid 1 c",
+          "typeRef": "feel:boolean",
+          "id": "_1908431"
+        },
+        {
+          "expression": "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d",
+          "typeRef": "feel:boolean",
+          "id": "_6851750"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5795006"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "uitsnijden van vis Op Artikel 22.197 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4482212"
+        },
+        {
+          "when": {
+            "voorwaarden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden van vis Op Artikel 22.197 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9829231"
+        },
+        {
+          "when": {
+            "voorwaarden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "uitsnijden van vis Op Artikel 22.197 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3810813"
+        },
+        {
+          "when": {
+            "voorwaarden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden van vis Op Artikel 22.197 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3048506"
+        },
+        {
+          "when": {
+            "voorwaarden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden van vis Op Artikel 22.197 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1009343"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden levend gewicht aan dieren slachten",
+      "inputs": [
+        "werkzaamheden levend gewicht aan dieren slachten",
+        "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden levend gewicht aan dieren slachten",
+          "typeRef": "feel:boolean",
+          "id": "_9060717"
+        },
+        {
+          "expression": "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a",
+          "typeRef": "feel:boolean",
+          "id": "_3017739"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3020700"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2494156"
+        },
+        {
+          "when": {
+            "werkzaamheden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5790063"
+        },
+        {
+          "when": {
+            "werkzaamheden levend gewicht aan dieren slachten": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9079865"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden levend gewicht aan dieren slachten",
+      "inputs": [
+        "slachten van _ dieren Op Artikel 22.197 Lid 1 a",
+        "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a"
+      ],
+      "input_columns": [
+        {
+          "expression": "slachten van _ dieren Op Artikel 22.197 Lid 1 a",
+          "typeRef": "feel:boolean",
+          "id": "_7352242"
+        },
+        {
+          "expression": "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a",
+          "typeRef": "feel:boolean",
+          "id": "_5396356"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5698822"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "slachten van _ dieren Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7757771"
+        },
+        {
+          "when": {
+            "slachten van _ dieren Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8859924"
+        },
+        {
+          "when": {
+            "slachten van _ dieren Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_502384"
+        }
+      ]
+    },
+    {
+      "id": "slachten van _ dieren Op Artikel 22.197 Lid 1 a",
+      "inputs": [
+        "conv slachten van _ dieren CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "conv slachten van _ dieren CR",
+          "typeRef": "feel:boolean",
+          "id": "_413764"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_859491"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "conv slachten van _ dieren CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3639828"
+        },
+        {
+          "when": {
+            "conv slachten van _ dieren CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7606718"
+        }
+      ]
+    },
+    {
+      "id": "conv slachten van _ dieren CR",
+      "inputs": [
+        "werkzaamheden slachten van dieren UR inpu"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden slachten van dieren UR inpu",
+          "typeRef": "feel:string",
+          "id": "_7533708"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6196544"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Slachten van dieren\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6575771"
+        },
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Slachten van dieren\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8736956"
+        }
+      ]
+    },
+    {
+      "id": "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a",
+      "inputs": [
+        "conv broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "conv broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten CR",
+          "typeRef": "feel:boolean",
+          "id": "_8287003"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1446623"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "conv broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2365858"
+        },
+        {
+          "when": {
+            "conv broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5100594"
+        }
+      ]
+    },
+    {
+      "id": "conv broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten CR",
+      "inputs": [
+        "werkzaamheden slachten van dieren UR inpu"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden slachten van dieren UR inpu",
+          "typeRef": "feel:string",
+          "id": "_1082171"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5790442"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Broeien, koken of pekelen van de bij het slachten vrijkomende dierlijke bijproducten\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4157815"
+        },
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Broeien, koken of pekelen van de bij het slachten vrijkomende dierlijke bijproducten\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1593699"
+        }
+      ]
+    },
+    {
+      "id": "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a",
+      "inputs": [
+        "levend gewicht aan dieren slachten UR inpu"
+      ],
+      "input_columns": [
+        {
+          "expression": "levend gewicht aan dieren slachten UR inpu",
+          "typeRef": "feel:boolean",
+          "id": "_334332"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6373763"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "levend gewicht aan dieren slachten UR inpu": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4197785"
+        },
+        {
+          "when": {
+            "levend gewicht aan dieren slachten UR inpu": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7128359"
+        }
+      ]
+    },
+    {
+      "id": "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b",
+      "inputs": [
+        "conv uitsnijden van vlees van karkassen _of karkasdelen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "conv uitsnijden van vlees van karkassen _of karkasdelen CR",
+          "typeRef": "feel:boolean",
+          "id": "_4158773"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4079699"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "conv uitsnijden van vlees van karkassen _of karkasdelen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8165113"
+        },
+        {
+          "when": {
+            "conv uitsnijden van vlees van karkassen _of karkasdelen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9461665"
+        }
+      ]
+    },
+    {
+      "id": "conv uitsnijden van vlees van karkassen _of karkasdelen CR",
+      "inputs": [
+        "werkzaamheden slachten van dieren UR inpu"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden slachten van dieren UR inpu",
+          "typeRef": "feel:string",
+          "id": "_5138889"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1148198"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Uitsnijden van vlees van karkassen of karkasdelen\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5088043"
+        },
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Uitsnijden van vlees van karkassen of karkasdelen\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2398630"
+        }
+      ]
+    },
+    {
+      "id": "uitsnijden van vis Op Artikel 22.197 Lid 1 c",
+      "inputs": [
+        "conv uitsnijden van vis CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "conv uitsnijden van vis CR",
+          "typeRef": "feel:boolean",
+          "id": "_9047523"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2226758"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "conv uitsnijden van vis CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5209631"
+        },
+        {
+          "when": {
+            "conv uitsnijden van vis CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9546282"
+        }
+      ]
+    },
+    {
+      "id": "conv uitsnijden van vis CR",
+      "inputs": [
+        "werkzaamheden slachten van dieren UR inpu"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden slachten van dieren UR inpu",
+          "typeRef": "feel:string",
+          "id": "_4844181"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7525999"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Uitsnijden van vis\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2600779"
+        },
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Uitsnijden van vis\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1250505"
+        }
+      ]
+    },
+    {
+      "id": "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d",
+      "inputs": [
+        "conv uitsnijden en pekelen van organen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "conv uitsnijden en pekelen van organen CR",
+          "typeRef": "feel:boolean",
+          "id": "_9324083"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6295276"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "conv uitsnijden en pekelen van organen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9498326"
+        },
+        {
+          "when": {
+            "conv uitsnijden en pekelen van organen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9950740"
+        }
+      ]
+    },
+    {
+      "id": "conv uitsnijden en pekelen van organen CR",
+      "inputs": [
+        "werkzaamheden slachten van dieren UR inpu"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden slachten van dieren UR inpu",
+          "typeRef": "feel:string",
+          "id": "_6862153"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4034847"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Uitsnijden en pekelen van organen\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8808296"
+        },
+        {
+          "when": {
+            "werkzaamheden slachten van dieren UR inpu": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Uitsnijden en pekelen van organen\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2596601"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - DierenSlachten",
+      "Outcome - DierenSlachten"
+    ],
+    [
+      "voorwaarden levend gewicht aan dieren slachten",
+      "Toepassingsbereik - DierenSlachten"
+    ],
+    [
+      "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b",
+      "Toepassingsbereik - DierenSlachten"
+    ],
+    [
+      "uitsnijden van vis Op Artikel 22.197 Lid 1 c",
+      "Toepassingsbereik - DierenSlachten"
+    ],
+    [
+      "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d",
+      "Toepassingsbereik - DierenSlachten"
+    ],
+    [
+      "werkzaamheden levend gewicht aan dieren slachten",
+      "voorwaarden levend gewicht aan dieren slachten"
+    ],
+    [
+      "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a",
+      "voorwaarden levend gewicht aan dieren slachten"
+    ],
+    [
+      "slachten van _ dieren Op Artikel 22.197 Lid 1 a",
+      "werkzaamheden levend gewicht aan dieren slachten"
+    ],
+    [
+      "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a",
+      "werkzaamheden levend gewicht aan dieren slachten"
+    ],
+    [
+      "conv slachten van _ dieren CR",
+      "slachten van _ dieren Op Artikel 22.197 Lid 1 a"
+    ],
+    [
+      "werkzaamheden slachten van dieren UR inpu",
+      "conv slachten van _ dieren CR"
+    ],
+    [
+      "conv broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten CR",
+      "broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten Op Artikel 22.197 Lid 1 a"
+    ],
+    [
+      "werkzaamheden slachten van dieren UR inpu",
+      "conv broeien_ koken _of pekelen van daarbij vrijkomende dierlijke bijproducten CR"
+    ],
+    [
+      "levend gewicht aan dieren slachten UR inpu",
+      "slachten van ten hoogste 10.000 kilogram levend gewicht aan dieren per week Op Artikel 22.197 Lid 1 a"
+    ],
+    [
+      "conv uitsnijden van vlees van karkassen _of karkasdelen CR",
+      "uitsnijden van vlees van karkassen _of karkasdelen Op Artikel 22.197 Lid 1 b"
+    ],
+    [
+      "werkzaamheden slachten van dieren UR inpu",
+      "conv uitsnijden van vlees van karkassen _of karkasdelen CR"
+    ],
+    [
+      "conv uitsnijden van vis CR",
+      "uitsnijden van vis Op Artikel 22.197 Lid 1 c"
+    ],
+    [
+      "werkzaamheden slachten van dieren UR inpu",
+      "conv uitsnijden van vis CR"
+    ],
+    [
+      "conv uitsnijden en pekelen van organen CR",
+      "uitsnijden en pekelen van organen Op Artikel 22.197 Lid 1 d"
+    ],
+    [
+      "werkzaamheden slachten van dieren UR inpu",
+      "conv uitsnijden en pekelen van organen CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

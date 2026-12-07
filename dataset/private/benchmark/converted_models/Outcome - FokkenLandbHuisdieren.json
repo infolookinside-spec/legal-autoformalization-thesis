@@ -1,0 +1,2065 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - FokkenLandbHuisdieren",
+  "external_variables": [
+    {
+      "id": "vogels zoogdieren fokken houden trainen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "fokken houden trainen dieren UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "redenen houden landbouwhuisdieren UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "fokken houden trainen verricht bij veehouderij UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - FokkenLandbHuisdieren",
+      "inputs": [
+        "Toepassingsbereik - FokkenLandbHuisdieren"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - FokkenLandbHuisdieren",
+          "typeRef": "feel:boolean",
+          "id": "_5227541"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3981442"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - FokkenLandbHuisdieren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_9100794"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - FokkenLandbHuisdieren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_8663022"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - FokkenLandbHuisdieren",
+      "inputs": [
+        "meer dan 25 vogels Op Artikel 22.247 Lid 1",
+        "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1",
+        "fokken landbouwhuisdieren"
+      ],
+      "input_columns": [
+        {
+          "expression": "meer dan 25 vogels Op Artikel 22.247 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_5488777"
+        },
+        {
+          "expression": "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_1437263"
+        },
+        {
+          "expression": "fokken landbouwhuisdieren",
+          "typeRef": "feel:boolean",
+          "id": "_3386805"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4606533"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "meer dan 25 vogels Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "fokken landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2721484"
+        },
+        {
+          "when": {
+            "meer dan 25 vogels Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "fokken landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1879197"
+        },
+        {
+          "when": {
+            "meer dan 25 vogels Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "fokken landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_657177"
+        },
+        {
+          "when": {
+            "meer dan 25 vogels Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "fokken landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9628049"
+        }
+      ]
+    },
+    {
+      "id": "meer dan 25 vogels Op Artikel 22.247 Lid 1",
+      "inputs": [
+        "vogels zoogdieren fokken houden trainen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "vogels zoogdieren fokken houden trainen UR",
+          "typeRef": "feel:boolean",
+          "id": "_6607892"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7744306"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vogels zoogdieren fokken houden trainen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4901330"
+        },
+        {
+          "when": {
+            "vogels zoogdieren fokken houden trainen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3473462"
+        }
+      ]
+    },
+    {
+      "id": "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1",
+      "inputs": [
+        "vogels zoogdieren fokken houden trainen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "vogels zoogdieren fokken houden trainen UR",
+          "typeRef": "feel:boolean",
+          "id": "_9372012"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9458508"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vogels zoogdieren fokken houden trainen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3367023"
+        },
+        {
+          "when": {
+            "vogels zoogdieren fokken houden trainen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4811920"
+        }
+      ]
+    },
+    {
+      "id": "fokken landbouwhuisdieren",
+      "inputs": [
+        "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1",
+        "landbouwhuisdieren opties alternatieve doeleinden"
+      ],
+      "input_columns": [
+        {
+          "expression": "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_674360"
+        },
+        {
+          "expression": "landbouwhuisdieren opties alternatieve doeleinden",
+          "typeRef": "feel:boolean",
+          "id": "_3485386"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8802263"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "landbouwhuisdieren opties alternatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4884774"
+        },
+        {
+          "when": {
+            "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "landbouwhuisdieren opties alternatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4803125"
+        },
+        {
+          "when": {
+            "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren opties alternatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9825185"
+        }
+      ]
+    },
+    {
+      "id": "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1",
+      "inputs": [
+        "fokken houden trainen dieren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "fokken houden trainen dieren UR",
+          "typeRef": "feel:boolean",
+          "id": "_865960"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7608763"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "fokken houden trainen dieren UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4891030"
+        },
+        {
+          "when": {
+            "fokken houden trainen dieren UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9085835"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren opties alternatieve doeleinden",
+      "inputs": [
+        "landhouwhuisdieren alternatieve doeleinden",
+        "landhouwhuisdieren alternatieve doeleinden versie 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "landhouwhuisdieren alternatieve doeleinden",
+          "typeRef": "feel:boolean",
+          "id": "_3216100"
+        },
+        {
+          "expression": "landhouwhuisdieren alternatieve doeleinden versie 2",
+          "typeRef": "feel:boolean",
+          "id": "_1753438"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2451904"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landhouwhuisdieren alternatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "landhouwhuisdieren alternatieve doeleinden versie 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3341499"
+        },
+        {
+          "when": {
+            "landhouwhuisdieren alternatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "landhouwhuisdieren alternatieve doeleinden versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8874667"
+        },
+        {
+          "when": {
+            "landhouwhuisdieren alternatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landhouwhuisdieren alternatieve doeleinden versie 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9253688"
+        }
+      ]
+    },
+    {
+      "id": "landhouwhuisdieren alternatieve doeleinden",
+      "inputs": [
+        "doeleinden houden landbouwhuisdieren",
+        "landbouwhuisdieren andere reden"
+      ],
+      "input_columns": [
+        {
+          "expression": "doeleinden houden landbouwhuisdieren",
+          "typeRef": "feel:boolean",
+          "id": "_1485953"
+        },
+        {
+          "expression": "landbouwhuisdieren andere reden",
+          "typeRef": "feel:boolean",
+          "id": "_3742274"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6080533"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "doeleinden houden landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "landbouwhuisdieren andere reden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_398205"
+        },
+        {
+          "when": {
+            "doeleinden houden landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "landbouwhuisdieren andere reden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_600573"
+        },
+        {
+          "when": {
+            "doeleinden houden landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren andere reden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2801063"
+        }
+      ]
+    },
+    {
+      "id": "doeleinden houden landbouwhuisdieren",
+      "inputs": [
+        "landbouwhuisdieren natuurbeheer",
+        "landbouwhuisdieren educatieve doeleinden",
+        "landbouwhuisdieren onderzoeksinstelling"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren natuurbeheer",
+          "typeRef": "feel:boolean",
+          "id": "_592474"
+        },
+        {
+          "expression": "landbouwhuisdieren educatieve doeleinden",
+          "typeRef": "feel:boolean",
+          "id": "_1206756"
+        },
+        {
+          "expression": "landbouwhuisdieren onderzoeksinstelling",
+          "typeRef": "feel:boolean",
+          "id": "_8783352"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9456606"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "landbouwhuisdieren educatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "landbouwhuisdieren onderzoeksinstelling": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5886162"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "landbouwhuisdieren educatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren onderzoeksinstelling": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7445733"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren educatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "landbouwhuisdieren onderzoeksinstelling": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8410906"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren educatieve doeleinden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren onderzoeksinstelling": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3705077"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren natuurbeheer",
+      "inputs": [
+        "landbouwhuisdieren natuurbeheer CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren natuurbeheer CR",
+          "typeRef": "feel:boolean",
+          "id": "_9701918"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8076616"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1452864"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6425797"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren natuurbeheer CR",
+      "inputs": [
+        "redenen houden landbouwhuisdieren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "redenen houden landbouwhuisdieren UR",
+          "typeRef": "feel:string",
+          "id": "_7926526"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3814481"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Voor natuurbeheer of beheer van de openbare ruimte\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2934883"
+        },
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Voor natuurbeheer of beheer van de openbare ruimte\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2432635"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren educatieve doeleinden",
+      "inputs": [
+        "landbouwhuisdieren educatieve doeleinden CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren educatieve doeleinden CR",
+          "typeRef": "feel:boolean",
+          "id": "_6328037"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3918155"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3984361"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8514573"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren educatieve doeleinden CR",
+      "inputs": [
+        "redenen houden landbouwhuisdieren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "redenen houden landbouwhuisdieren UR",
+          "typeRef": "feel:string",
+          "id": "_2529353"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8374959"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Voor een school of andere educatieve instelling\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8714342"
+        },
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Voor een school of andere educatieve instelling\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7543063"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren onderzoeksinstelling",
+      "inputs": [
+        "landbouwhuisdieren onderzoeksinstelling CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren onderzoeksinstelling CR",
+          "typeRef": "feel:boolean",
+          "id": "_2219126"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1316144"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren onderzoeksinstelling CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9754688"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren onderzoeksinstelling CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3646271"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren onderzoeksinstelling CR",
+      "inputs": [
+        "redenen houden landbouwhuisdieren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "redenen houden landbouwhuisdieren UR",
+          "typeRef": "feel:string",
+          "id": "_2889404"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1765136"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Voor een onderzoeksinstelling\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7885761"
+        },
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Voor een onderzoeksinstelling\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9187901"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren andere reden",
+      "inputs": [
+        "keuze iets anders landbouwhuisdieren",
+        "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze iets anders landbouwhuisdieren",
+          "typeRef": "feel:boolean",
+          "id": "_4511015"
+        },
+        {
+          "expression": "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2",
+          "typeRef": "feel:boolean",
+          "id": "_3152648"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7377040"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_938211"
+        },
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1487345"
+        },
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5719898"
+        }
+      ]
+    },
+    {
+      "id": "keuze iets anders landbouwhuisdieren",
+      "inputs": [
+        "keuze iets anders landbouwhuisdieren CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze iets anders landbouwhuisdieren CR",
+          "typeRef": "feel:boolean",
+          "id": "_683463"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1557570"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1539052"
+        },
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2677947"
+        }
+      ]
+    },
+    {
+      "id": "keuze iets anders landbouwhuisdieren CR",
+      "inputs": [
+        "redenen houden landbouwhuisdieren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "redenen houden landbouwhuisdieren UR",
+          "typeRef": "feel:string",
+          "id": "_2981766"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7888894"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Voor iets anders\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8013988"
+        },
+        {
+          "when": {
+            "redenen houden landbouwhuisdieren UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Voor iets anders\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_928811"
+        }
+      ]
+    },
+    {
+      "id": "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2",
+      "inputs": [
+        "fokken houden trainen verricht bij veehouderij UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "fokken houden trainen verricht bij veehouderij UR",
+          "typeRef": "feel:boolean",
+          "id": "_3341451"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7973613"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "fokken houden trainen verricht bij veehouderij UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6419516"
+        },
+        {
+          "when": {
+            "fokken houden trainen verricht bij veehouderij UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_466022"
+        }
+      ]
+    },
+    {
+      "id": "landhouwhuisdieren alternatieve doeleinden versie 2",
+      "inputs": [
+        "doeleinden houden landbouwhuisdieren versie 2",
+        "keuze iets anders houden landbouwhuisdieren"
+      ],
+      "input_columns": [
+        {
+          "expression": "doeleinden houden landbouwhuisdieren versie 2",
+          "typeRef": "feel:boolean",
+          "id": "_5883968"
+        },
+        {
+          "expression": "keuze iets anders houden landbouwhuisdieren",
+          "typeRef": "feel:boolean",
+          "id": "_5584321"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8567342"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "doeleinden houden landbouwhuisdieren versie 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "keuze iets anders houden landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6866196"
+        },
+        {
+          "when": {
+            "doeleinden houden landbouwhuisdieren versie 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "keuze iets anders houden landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8258918"
+        },
+        {
+          "when": {
+            "doeleinden houden landbouwhuisdieren versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze iets anders houden landbouwhuisdieren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3234165"
+        }
+      ]
+    },
+    {
+      "id": "doeleinden houden landbouwhuisdieren versie 2",
+      "inputs": [
+        "landbouwhuisdieren educatieve doeleinden versie 2",
+        "landbouwhuisdieren natuurbeheer versie 2",
+        "landbouwhuisdieren onderzoeksinstelling versie 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren educatieve doeleinden versie 2",
+          "typeRef": "feel:boolean",
+          "id": "_9916878"
+        },
+        {
+          "expression": "landbouwhuisdieren natuurbeheer versie 2",
+          "typeRef": "feel:boolean",
+          "id": "_2086170"
+        },
+        {
+          "expression": "landbouwhuisdieren onderzoeksinstelling versie 2",
+          "typeRef": "feel:boolean",
+          "id": "_9318729"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4695274"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden versie 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "landbouwhuisdieren natuurbeheer versie 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "landbouwhuisdieren onderzoeksinstelling versie 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3049317"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden versie 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "landbouwhuisdieren natuurbeheer versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren onderzoeksinstelling versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8301817"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren natuurbeheer versie 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "landbouwhuisdieren onderzoeksinstelling versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3256032"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren natuurbeheer versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "landbouwhuisdieren onderzoeksinstelling versie 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1719910"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren educatieve doeleinden versie 2",
+      "inputs": [
+        "landbouwhuisdieren educatieve doeleinden CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren educatieve doeleinden CR",
+          "typeRef": "feel:boolean",
+          "id": "_8617786"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7579531"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9755069"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren educatieve doeleinden CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3426513"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren natuurbeheer versie 2",
+      "inputs": [
+        "landbouwhuisdieren natuurbeheer CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren natuurbeheer CR",
+          "typeRef": "feel:boolean",
+          "id": "_1457429"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7026457"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6502637"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren natuurbeheer CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5770748"
+        }
+      ]
+    },
+    {
+      "id": "landbouwhuisdieren onderzoeksinstelling versie 2",
+      "inputs": [
+        "landbouwhuisdieren onderzoeksinstelling CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "landbouwhuisdieren onderzoeksinstelling CR",
+          "typeRef": "feel:boolean",
+          "id": "_9611876"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_722745"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "landbouwhuisdieren onderzoeksinstelling CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8008809"
+        },
+        {
+          "when": {
+            "landbouwhuisdieren onderzoeksinstelling CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8123139"
+        }
+      ]
+    },
+    {
+      "id": "keuze iets anders houden landbouwhuisdieren",
+      "inputs": [
+        "keuze iets anders landbouwhuisdieren versie 2",
+        "fokken houden trainen verricht bij veehouderij"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze iets anders landbouwhuisdieren versie 2",
+          "typeRef": "feel:boolean",
+          "id": "_3132699"
+        },
+        {
+          "expression": "fokken houden trainen verricht bij veehouderij",
+          "typeRef": "feel:boolean",
+          "id": "_5908509"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7284857"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren versie 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "fokken houden trainen verricht bij veehouderij": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3595295"
+        },
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren versie 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "fokken houden trainen verricht bij veehouderij": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6106273"
+        },
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren versie 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "fokken houden trainen verricht bij veehouderij": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5469786"
+        }
+      ]
+    },
+    {
+      "id": "keuze iets anders landbouwhuisdieren versie 2",
+      "inputs": [
+        "keuze iets anders landbouwhuisdieren CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze iets anders landbouwhuisdieren CR",
+          "typeRef": "feel:boolean",
+          "id": "_7432019"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8594450"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1894399"
+        },
+        {
+          "when": {
+            "keuze iets anders landbouwhuisdieren CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5089301"
+        }
+      ]
+    },
+    {
+      "id": "fokken houden trainen verricht bij veehouderij",
+      "inputs": [
+        "fokken houden trainen verricht bij veehouderij UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "fokken houden trainen verricht bij veehouderij UR",
+          "typeRef": "feel:boolean",
+          "id": "_4746691"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1069487"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "fokken houden trainen verricht bij veehouderij UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5770249"
+        },
+        {
+          "when": {
+            "fokken houden trainen verricht bij veehouderij UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6101795"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - FokkenLandbHuisdieren",
+      "Outcome - FokkenLandbHuisdieren"
+    ],
+    [
+      "meer dan 25 vogels Op Artikel 22.247 Lid 1",
+      "Toepassingsbereik - FokkenLandbHuisdieren"
+    ],
+    [
+      "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1",
+      "Toepassingsbereik - FokkenLandbHuisdieren"
+    ],
+    [
+      "fokken landbouwhuisdieren",
+      "Toepassingsbereik - FokkenLandbHuisdieren"
+    ],
+    [
+      "vogels zoogdieren fokken houden trainen UR",
+      "meer dan 25 vogels Op Artikel 22.247 Lid 1"
+    ],
+    [
+      "vogels zoogdieren fokken houden trainen UR",
+      "meer dan 5 zoogdieren Op Artikel 22.247 Lid 1"
+    ],
+    [
+      "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1",
+      "fokken landbouwhuisdieren"
+    ],
+    [
+      "landbouwhuisdieren opties alternatieve doeleinden",
+      "fokken landbouwhuisdieren"
+    ],
+    [
+      "fokken houden trainen dieren UR",
+      "fokken_ houden _of trainen _ vogels _of _ zoogdieren Op Artikel 22.247 Lid 1"
+    ],
+    [
+      "landhouwhuisdieren alternatieve doeleinden",
+      "landbouwhuisdieren opties alternatieve doeleinden"
+    ],
+    [
+      "landhouwhuisdieren alternatieve doeleinden versie 2",
+      "landbouwhuisdieren opties alternatieve doeleinden"
+    ],
+    [
+      "doeleinden houden landbouwhuisdieren",
+      "landhouwhuisdieren alternatieve doeleinden"
+    ],
+    [
+      "landbouwhuisdieren andere reden",
+      "landhouwhuisdieren alternatieve doeleinden"
+    ],
+    [
+      "landbouwhuisdieren natuurbeheer",
+      "doeleinden houden landbouwhuisdieren"
+    ],
+    [
+      "landbouwhuisdieren educatieve doeleinden",
+      "doeleinden houden landbouwhuisdieren"
+    ],
+    [
+      "landbouwhuisdieren onderzoeksinstelling",
+      "doeleinden houden landbouwhuisdieren"
+    ],
+    [
+      "landbouwhuisdieren natuurbeheer CR",
+      "landbouwhuisdieren natuurbeheer"
+    ],
+    [
+      "redenen houden landbouwhuisdieren UR",
+      "landbouwhuisdieren natuurbeheer CR"
+    ],
+    [
+      "landbouwhuisdieren educatieve doeleinden CR",
+      "landbouwhuisdieren educatieve doeleinden"
+    ],
+    [
+      "redenen houden landbouwhuisdieren UR",
+      "landbouwhuisdieren educatieve doeleinden CR"
+    ],
+    [
+      "landbouwhuisdieren onderzoeksinstelling CR",
+      "landbouwhuisdieren onderzoeksinstelling"
+    ],
+    [
+      "redenen houden landbouwhuisdieren UR",
+      "landbouwhuisdieren onderzoeksinstelling CR"
+    ],
+    [
+      "keuze iets anders landbouwhuisdieren",
+      "landbouwhuisdieren andere reden"
+    ],
+    [
+      "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2",
+      "landbouwhuisdieren andere reden"
+    ],
+    [
+      "keuze iets anders landbouwhuisdieren CR",
+      "keuze iets anders landbouwhuisdieren"
+    ],
+    [
+      "redenen houden landbouwhuisdieren UR",
+      "keuze iets anders landbouwhuisdieren CR"
+    ],
+    [
+      "fokken houden trainen verricht bij veehouderij UR",
+      "activiteit wordt verricht bij _ milieubelastende activiteit die is aangewezen _in artikel 3.200 van het Besluit activiteiten leefomgeving Op Artikel 22.247 Lid 2"
+    ],
+    [
+      "doeleinden houden landbouwhuisdieren versie 2",
+      "landhouwhuisdieren alternatieve doeleinden versie 2"
+    ],
+    [
+      "keuze iets anders houden landbouwhuisdieren",
+      "landhouwhuisdieren alternatieve doeleinden versie 2"
+    ],
+    [
+      "landbouwhuisdieren educatieve doeleinden versie 2",
+      "doeleinden houden landbouwhuisdieren versie 2"
+    ],
+    [
+      "landbouwhuisdieren natuurbeheer versie 2",
+      "doeleinden houden landbouwhuisdieren versie 2"
+    ],
+    [
+      "landbouwhuisdieren onderzoeksinstelling versie 2",
+      "doeleinden houden landbouwhuisdieren versie 2"
+    ],
+    [
+      "landbouwhuisdieren educatieve doeleinden CR",
+      "landbouwhuisdieren educatieve doeleinden versie 2"
+    ],
+    [
+      "landbouwhuisdieren natuurbeheer CR",
+      "landbouwhuisdieren natuurbeheer versie 2"
+    ],
+    [
+      "landbouwhuisdieren onderzoeksinstelling CR",
+      "landbouwhuisdieren onderzoeksinstelling versie 2"
+    ],
+    [
+      "keuze iets anders landbouwhuisdieren versie 2",
+      "keuze iets anders houden landbouwhuisdieren"
+    ],
+    [
+      "fokken houden trainen verricht bij veehouderij",
+      "keuze iets anders houden landbouwhuisdieren"
+    ],
+    [
+      "keuze iets anders landbouwhuisdieren CR",
+      "keuze iets anders landbouwhuisdieren versie 2"
+    ],
+    [
+      "fokken houden trainen verricht bij veehouderij UR",
+      "fokken houden trainen verricht bij veehouderij"
+    ]
+  ],
+  "conversion_warnings": []
+}

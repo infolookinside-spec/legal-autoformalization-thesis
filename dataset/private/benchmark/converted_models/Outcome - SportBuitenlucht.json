@@ -1,0 +1,290 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - SportBuitenlucht",
+  "external_variables": [
+    {
+      "id": "sport _of speelveld _in de buitenlucht UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "waarbij terreinverlichting wordt toegepast UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - SportBuitenlucht",
+      "inputs": [
+        "Toepassingsbereik - SportBuitenlucht"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - SportBuitenlucht",
+          "typeRef": "feel:boolean",
+          "id": "_6064474"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5261865"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - SportBuitenlucht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_7977625"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - SportBuitenlucht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_2395137"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - SportBuitenlucht",
+      "inputs": [
+        "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+        "waarbij terreinverlichting wordt toegepast Op Artikel 22.232"
+      ],
+      "input_columns": [
+        {
+          "expression": "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+          "typeRef": "feel:boolean",
+          "id": "_7495348"
+        },
+        {
+          "expression": "waarbij terreinverlichting wordt toegepast Op Artikel 22.232",
+          "typeRef": "feel:boolean",
+          "id": "_3635021"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8760714"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "waarbij terreinverlichting wordt toegepast Op Artikel 22.232": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5051296"
+        },
+        {
+          "when": {
+            "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "waarbij terreinverlichting wordt toegepast Op Artikel 22.232": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6724799"
+        },
+        {
+          "when": {
+            "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "waarbij terreinverlichting wordt toegepast Op Artikel 22.232": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7150487"
+        }
+      ]
+    },
+    {
+      "id": "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+      "inputs": [
+        "sport _of speelveld _in de buitenlucht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "sport _of speelveld _in de buitenlucht UR",
+          "typeRef": "feel:boolean",
+          "id": "_796900"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8513163"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "sport _of speelveld _in de buitenlucht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6659448"
+        },
+        {
+          "when": {
+            "sport _of speelveld _in de buitenlucht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1775525"
+        }
+      ]
+    },
+    {
+      "id": "waarbij terreinverlichting wordt toegepast Op Artikel 22.232",
+      "inputs": [
+        "waarbij terreinverlichting wordt toegepast UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "waarbij terreinverlichting wordt toegepast UR",
+          "typeRef": "feel:boolean",
+          "id": "_4947600"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9316242"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "waarbij terreinverlichting wordt toegepast UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5706386"
+        },
+        {
+          "when": {
+            "waarbij terreinverlichting wordt toegepast UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1809087"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - SportBuitenlucht",
+      "Outcome - SportBuitenlucht"
+    ],
+    [
+      "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+      "Toepassingsbereik - SportBuitenlucht"
+    ],
+    [
+      "waarbij terreinverlichting wordt toegepast Op Artikel 22.232",
+      "Toepassingsbereik - SportBuitenlucht"
+    ],
+    [
+      "sport _of speelveld _in de buitenlucht UR",
+      "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232"
+    ],
+    [
+      "waarbij terreinverlichting wordt toegepast UR",
+      "waarbij terreinverlichting wordt toegepast Op Artikel 22.232"
+    ]
+  ],
+  "conversion_warnings": []
+}
