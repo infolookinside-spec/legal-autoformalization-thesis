@@ -1,0 +1,2185 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<dmn:definitions xmlns:dmn="http://www.omg.org/spec/DMN/20180521/MODEL/"
+				 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+				 xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel"
+				 xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel"
+				 xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel"
+				 xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content"
+				 xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}"
+				 namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}"
+				 exporter="Cognitatie" exporterVersion="0.1" id="_42cef43e-9aff-11ed-833a-6eb1461e2a61"
+				 name="Kleinschalig graven (25 m3 of minder) in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Outcome">
+	<dmn:extensionElements>
+		<versiebeheerGegevens>
+			<paar>
+				<sleutel>ID</sleutel>
+				<waarde>5c29684c-9aff-11ed-833a-6eb1461e2a61</waarde>
+			</paar>
+			<paar>
+				<sleutel>aanmaakDatumTijd</sleutel>
+				<waarde>2023-01-23 10:21:04</waarde>
+			</paar>
+			<paar>
+				<sleutel>bronsysteem</sleutel>
+				<waarde>iKnow</waarde>
+			</paar>
+		</versiebeheerGegevens>
+		<inter:regelgroepen>
+		<inter:regelgroep id="_60efed40-acaa-486c-a19b-21b0178b4fae">
+			<inter:naam>Tijdelijk uitnemen van grond</inter:naam>
+			<inter:prioriteit>70</inter:prioriteit>
+		</inter:regelgroep>
+		<inter:regelgroep id="_18b9d9f8-8829-4f37-a03c-c54a4fbf1489">
+			<inter:naam>Soort en omvang werkzaamheid</inter:naam>
+			<inter:prioriteit>55</inter:prioriteit>
+		</inter:regelgroep>
+		</inter:regelgroepen>
+		<uitv:uitvoeringsregels>
+			<uitv:uitvoeringsregel id="_55811f14-7e0a-416c-830a-321c5210b8d8"> 
+				<uitv:regelgroepRef href="#_60efed40-acaa-486c-a19b-21b0178b4fae"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>10</inter:prioriteit>
+				<uitv:vraag>
+					<uitv:gegevensType>boolean</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Plaatst u alle grond terug na het uitnemen?]]></uitv:vraagTekst>
+				</uitv:vraag>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_0e741a00-526b-470a-a764-fd9a551b93e0"> 
+				<uitv:regelgroepRef href="#_60efed40-acaa-486c-a19b-21b0178b4fae"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<uitv:vraag>
+					<uitv:gegevensType>boolean</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Voldoet het terugplaatsen van alle grond aan de voorwaarden voor tijdelijk uitnemen?]]></uitv:vraagTekst>
+				</uitv:vraag>			
+				<content:uitvoeringsregelToelichting>
+					<content:toelichting><![CDATA[Kijk op de website van het Informatiepunt Leefomgeving voor de [voorwaarden voor tijdelijk uitnemen](https://iplo.nl/dso-bodem-tijdelijke-uitname/)\. U moet bijvoorbeeld de grond op dezelfde plaats terugbrengen\.]]></content:toelichting>
+					<content:belangrijk>true</content:belangrijk>
+        		</content:uitvoeringsregelToelichting>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_4bffcb9c-cd23-4c95-b718-82c5adae90f4"> 
+				<uitv:regelgroepRef href="#_18b9d9f8-8829-4f37-a03c-c54a4fbf1489"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>10</inter:prioriteit>
+				<uitv:vraag>
+					<uitv:gegevensType>boolean</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Gaat u in de landbodem graven?]]></uitv:vraagTekst>
+				</uitv:vraag>			
+				<content:uitvoeringsregelToelichting>
+					<content:toelichting><![CDATA[U gaat in de landbodem graven als de plek waar u gaat graven niet alleen waterbodem is\. Graven in alleen waterbodem is bijvoorbeeld baggeren\. Ook kan het voorkomen als u in de buurt van een oppervlaktewater gaat graven\.   
+    
+ ##### Wat is waterbodem?
+ De waterbodem is in elk geval de bodem onder een oppervlaktewater\. Het land dat grenst aan het oppervlaktewater kan ook nog waterbodem zijn\.   
+ Gaat u in de buurt van een oppervlaktewater graven? En weet u niet zeker of dat waterbodem is? Kijk dan op de [website van het Informatiepunt Leefomgeving](https://iplo.nl/dso-bodem-waterbodem/)\. Of neem contact op met het waterschap\.   
+    
+ ##### Wat is een oppervlaktewater?
+ Oppervlaktewater is water dat je kunt zien liggen\. Zoals een sloot, vijver, beek, rivier, vaart, kanaal, meer of zee\.   
+    
+ ##### Wat is landbodem?
+ Landbodem is droge bodem die niet in de buurt van een oppervlaktewater ligt\. Gaat u graven in oevers, gorzen, slikken of kwelders? Dan is dat meestal geen landbodem\.   
+    
+ ##### Wat zijn gorzen, slikken en kwelders?
+ Gorzen, slikken en kwelders komen alleen voor in getijdengebieden\. Een gors of een kwelder is begroeid buitendijks land dat alleen onderloopt bij een hoge vloed\. Een slik is een plaat die droog valt bij laag water en onder water komt te staan bij hoogwater\.]]></content:toelichting>
+					<content:belangrijk>true</content:belangrijk>
+        		</content:uitvoeringsregelToelichting>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_0bffde1e-2f95-4d39-a8c2-2d14c5f5ab3a"> 
+				<uitv:regelgroepRef href="#_18b9d9f8-8829-4f37-a03c-c54a4fbf1489"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>40</inter:prioriteit>
+				<uitv:vraag>
+					<uitv:gegevensType>boolean</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Geldt er een beschikking over de ernst en de spoed van de vervuiling op de plek waar u gaat graven?]]></uitv:vraagTekst>
+				</uitv:vraag>			
+				<content:uitvoeringsregelToelichting>
+					<content:toelichting><![CDATA[Een beschikking over de ernst en de spoed van de vervuiling is een besluit van de provincie of de gemeente\. Het is een besluit vanuit de Wet Bodembescherming\. In de beschikking staat het volgende:   
+ 
+
+*   of de bodem ernstig is vervuild
+*   of de sanering spoed heeft
+
+   
+ Weet u niet zeker of er een beschikking over de ernst en de spoed van de vervuiling geldt op de plek waar u gaat graven? Kijk dan voor meer uitleg op de [website van het Informatiepunt Leefomgeving](https://iplo.nl/dso-bodem-overgangsrecht-graven-saneren)\. Of neem contact op met de omgevingsdienst\.]]></content:toelichting>
+					<content:belangrijk>true</content:belangrijk>
+        		</content:uitvoeringsregelToelichting>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_202483e5-59dd-4a02-916d-93075bcf21e1"> 
+				<uitv:regelgroepRef href="#_18b9d9f8-8829-4f37-a03c-c54a4fbf1489"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>30</inter:prioriteit>
+				<uitv:vraag>
+					<uitv:gegevensType>list</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Vallen de graafwerkzaamheden onder de regels van de Wet bodembescherming?]]></uitv:vraagTekst>
+					<uitv:opties>
+						<uitv:optieType>enkelAntwoord</uitv:optieType>
+						<uitv:optie>
+							<uitv:sequenceId>1</uitv:sequenceId>
+							<uitv:optieText><![CDATA[Ja]]></uitv:optieText>			
+								<content:uitvoeringsregelToelichting>
+									<content:toelichting><![CDATA[Voor het graafwerk geldt overgangsrecht waardoor de regels van de Wet bodembescherming van toepassing blijven\. U moet een melding Wet bodembescherming indienen via het loket van de omgevingsdienst, gemeente of provincie\.   
+    
+ Weet u niet waar u de melding Wet bodembescherming moet indienen? Neem dan contact op met de omgevingsdienst\.]]></content:toelichting>
+									<content:belangrijk>false</content:belangrijk>
+								</content:uitvoeringsregelToelichting>						
+					   </uitv:optie>
+						<uitv:optie>
+							<uitv:sequenceId>2</uitv:sequenceId>
+							<uitv:optieText><![CDATA[Nee]]></uitv:optieText>						
+					   </uitv:optie>
+						<uitv:optie>
+							<uitv:sequenceId>3</uitv:sequenceId>
+							<uitv:optieText><![CDATA[Ik weet het niet]]></uitv:optieText>						
+					   </uitv:optie>
+					</uitv:opties>
+				</uitv:vraag>			
+				<content:uitvoeringsregelToelichting>
+					<content:toelichting><![CDATA[Er kan [overgangsrecht](https://iplo.nl/dso-bodem-overgangsrecht-graven-saneren) gelden\. Hierdoor blijven de regels van de Wet bodembescherming van toepassing\. Dit kan betekenen dat u een melding Wet bodembescherming moet doen via het loket van de omgevingsdienst, gemeente of provincie\.   
+ Let op: onder de Wet bodembescherming kan het langer duren voordat u kunt beginnen met graven\.]]></content:toelichting>
+					<content:belangrijk>true</content:belangrijk>
+        		</content:uitvoeringsregelToelichting>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_a1cd9ffa-43f7-4eee-ad11-62a9745bb5b9"> 
+				<uitv:regelgroepRef href="#_18b9d9f8-8829-4f37-a03c-c54a4fbf1489"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>20</inter:prioriteit>
+				<uitv:vraag>
+					<uitv:gegevensType>list</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Hoe groot wordt het gat dat u gaat graven?]]></uitv:vraagTekst>
+					<uitv:opties>
+						<uitv:optieType>enkelAntwoord</uitv:optieType>
+						<uitv:optie>
+							<uitv:sequenceId>1</uitv:sequenceId>
+							<uitv:optieText><![CDATA[25 m3 of minder]]></uitv:optieText>						
+					   </uitv:optie>
+						<uitv:optie>
+							<uitv:sequenceId>2</uitv:sequenceId>
+							<uitv:optieText><![CDATA[Meer dan 25 m3]]></uitv:optieText>						
+					   </uitv:optie>
+					</uitv:opties>
+				</uitv:vraag>			
+				<content:uitvoeringsregelToelichting>
+					<content:toelichting><![CDATA[##### Hoe berekent u de grootte van het gat in kubieke meters \(m3\)?
+ Het aantal kubieke meters \(m3\) berekent u bijvoorbeeld met de volgende formule:   
+ Aantal kubieke meters = lengte 3,5 meter x breedte 3,5 meter x diepte 2 meter = 24,5 m3]]></content:toelichting>
+					<content:belangrijk>false</content:belangrijk>
+        		</content:uitvoeringsregelToelichting>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_32af9720-5732-4f80-bc6f-43cc56a9acdf"> 
+				<uitv:regelgroepRef href="#_18b9d9f8-8829-4f37-a03c-c54a4fbf1489"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>5</inter:prioriteit>
+				<uitv:geoVerwijzing>
+					<uitv:locatie identificatie="nl.imow-mnre1034.gebied.Waterkwaliteit"/>
+					<uitv:vraagTekst><![CDATA[Gaat u graven in een waterbodem die in beheer is bij Rijkswaterstaat ?]]></uitv:vraagTekst>
+				</uitv:geoVerwijzing>			
+				<content:uitvoeringsregelToelichting>
+					<content:toelichting><![CDATA[Het loket gebruikt voor het beantwoorden van deze vraag de locatie die u in stap 1 heeft gekozen\. Deze locatie kan verschillen van de plek waar u gaat graven\.   
+ Is het vooraf ingevulde antwoord niet goed? Dan kunt u het antwoord op de vraag aanpassen\.   
+ Weet u het antwoord niet en twijfelt u of het vooraf ingevulde antwoord goed is? Ga dan terug naar stap 1 en geef de precieze graaflocatie aan\. Gebruik daarbij de tekenfunctie van het loket\. Twijfelt u nog steeds of het antwoord goed is? Neem dan [contact op met Rijkswaterstaat](https://www.rijkswaterstaat.nl/over-ons/contact)\.   
+    
+ ##### Wat is waterbodem?
+ De waterbodem is in elk geval de bodem onder een oppervlaktewater\. Het land dat grenst aan het oppervlaktewater kan ook nog waterbodem zijn\. Een voorbeeld daarvan is een uiterwaard\.   
+    
+ ##### Wat is een oppervlaktewater?
+ Oppervlaktewater is water dat je kunt zien liggen\. Zoals een sloot, vijver, beek, rivier, vaart, kanaal, meer of zee\.]]></content:toelichting>
+					<content:belangrijk>true</content:belangrijk>
+        		</content:uitvoeringsregelToelichting>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_021ef301-a4f2-40ec-ab41-c1a6b4efed94">
+				<uitv:herbruikbaarId>021ef301-a4f2-40ec-ab41-c1a6b4efed94_7_f51a7ca2-e855-4cc1-9523-cead97c76399_3</uitv:herbruikbaarId> 
+				<uitv:regelgroepRef href="#_18b9d9f8-8829-4f37-a03c-c54a4fbf1489"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>50</inter:prioriteit>
+				<uitv:vraag>
+					<uitv:gegevensType>list</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Wat is de uitkomst van de beschikking over de ernst en de spoed van de vervuiling?]]></uitv:vraagTekst>
+					<uitv:opties>
+						<uitv:optieType>enkelAntwoord</uitv:optieType>
+						<uitv:optie>
+							<uitv:sequenceId>1</uitv:sequenceId>
+							<uitv:optieText><![CDATA[De bodem is ernstig vervuild en de sanering heeft spoed]]></uitv:optieText>			
+								<content:uitvoeringsregelToelichting>
+									<content:toelichting><![CDATA[In deze situatie geldt er [overgangsrecht](https://iplo.nl/dso-bodem-overgangsrecht-graven-saneren/)\. Hierdoor blijven de regels van de Wet bodembescherming van toepassing\. U moet een melding Wet bodembescherming doen via het loket van de omgevingsdienst, gemeente of provincie\.   
+    
+ Weet u niet waar u de melding Wet bodembescherming moet indienen? Neem dan contact op met de omgevingsdienst\.]]></content:toelichting>
+									<content:belangrijk>true</content:belangrijk>
+								</content:uitvoeringsregelToelichting>						
+					   </uitv:optie>
+						<uitv:optie>
+							<uitv:sequenceId>2</uitv:sequenceId>
+							<uitv:optieText><![CDATA[De bodem is ernstig vervuild en de sanering heeft geen spoed]]></uitv:optieText>			
+								<content:uitvoeringsregelToelichting>
+									<content:toelichting><![CDATA[In deze situatie geldt er geen overgangsrecht\. Ga verder met de vergunningcheck om te weten wat u moet doen voordat u begint met graven\.]]></content:toelichting>
+									<content:belangrijk>true</content:belangrijk>
+								</content:uitvoeringsregelToelichting>						
+					   </uitv:optie>
+						<uitv:optie>
+							<uitv:sequenceId>3</uitv:sequenceId>
+							<uitv:optieText><![CDATA[De bodem is niet ernstig vervuild]]></uitv:optieText>			
+								<content:uitvoeringsregelToelichting>
+									<content:toelichting><![CDATA[In deze situatie geldt er geen overgangsrecht\. Ga verder met de vergunningcheck om te weten wat u moet doen voordat u begint met graven\.]]></content:toelichting>
+									<content:belangrijk>true</content:belangrijk>
+								</content:uitvoeringsregelToelichting>						
+					   </uitv:optie>
+					</uitv:opties>
+				</uitv:vraag>
+			</uitv:uitvoeringsregel>
+			<uitv:uitvoeringsregel id="_d76fb269-eb2f-4282-9f1f-221966063f6d"> 
+				<uitv:regelgroepRef href="#_18b9d9f8-8829-4f37-a03c-c54a4fbf1489"/>
+				<inter:classificatie>activiteit</inter:classificatie>
+				<uitv:publiceerbaar>false</uitv:publiceerbaar> 
+				<uitv:potentieelVertrouwelijk>false</uitv:potentieelVertrouwelijk>
+				<inter:prioriteit>60</inter:prioriteit>
+				<uitv:vraag>
+					<uitv:gegevensType>list</uitv:gegevensType>
+					<uitv:vraagTekst><![CDATA[Gaat u graven in een gebied waar de bodem volgens de bodemkwaliteitskaart vervuild is boven de interventiewaarde bodemkwaliteit?]]></uitv:vraagTekst>
+					<uitv:opties>
+						<uitv:optieType>enkelAntwoord</uitv:optieType>
+						<uitv:optie>
+							<uitv:sequenceId>1</uitv:sequenceId>
+							<uitv:optieText><![CDATA[Ja]]></uitv:optieText>						
+					   </uitv:optie>
+						<uitv:optie>
+							<uitv:sequenceId>2</uitv:sequenceId>
+							<uitv:optieText><![CDATA[Nee]]></uitv:optieText>						
+					   </uitv:optie>
+						<uitv:optie>
+							<uitv:sequenceId>3</uitv:sequenceId>
+							<uitv:optieText><![CDATA[Ik weet het niet]]></uitv:optieText>						
+					   </uitv:optie>
+					</uitv:opties>
+				</uitv:vraag>			
+				<content:uitvoeringsregelToelichting>
+					<content:toelichting><![CDATA[Het gaat hier om gebieden waarvoor de bodemkwaliteitskaart aangeeft dat de bodem sterk vervuild is\. Dit zijn maar weinig gebieden in Nederland\. Kijk voor voorbeelden onder 'Lees meer'\.   
+    
+ ##### Wat is de bodemkwaliteitskaart?
+ De bodemkwaliteitskaart is een kaart van de gemeente\. De bodemkwaliteitskaart toont de gemiddelde bodemkwaliteit voor een zone in de gemeente\. De manier waarop de zones en de bodemkwaliteit staan aangegeven op de bodemkwaliteitskaart verschilt per gemeente\.   
+    
+ ##### Wat is de interventiewaarde bodemkwaliteit?
+ De interventiewaarde bodemkwaliteit geeft aan vanaf welk niveau de bodem sterk vervuild is\. Boven de interventiewaarde bestaan er risico’s voor mens, plant of dier\. De interventiewaarden bodemkwaliteit staan in [bijlage IIA van het Besluit activiteiten leefomgeving](https://wetten.overheid.nl/jci1.3:c:BWBR0041330&bijlage=IIA)\.   
+    
+ ##### Weet u niet zeker wat de bodemkwaliteit is op de plek waar u wilt gaan graven?
+ \- Bent u niet bekend met bodemkwaliteitskaarten? Neem dan contact op met de omgevingsdienst\.   
+ \- Bent u bekend met bodemkwaliteitskaarten? Kijk dan op de [website van het Informatiepunt Leefomgeving](https://iplo.nl/dso-bodem-kleinschalig-graven) hoe u de bodemkwaliteit met de bodemkwaliteitskaart kunt nagaan\.]]></content:toelichting>
+					<content:langeToelichting><![CDATA[Voorbeelden van gebieden waarvoor de bodemkwaliteitskaart aangeeft dat de bodem sterk vervuild is zijn de volgende:   
+ 
+
+*   zones in grote steden waar de bodem sterk vervuild is met lood, koper, zink of andere metalen, zoals zones in de binnenstad van Amsterdam
+*   zones in oude industriegebieden, zoals in de Zaanstreek
+*   zones die sterk vervuild zijn met bestrijdingsmiddelen, zoals oude landbouwgronden waar slecht afbreekbare bestrijdingsmiddelen zijn gebruikt]]></content:langeToelichting>
+					<content:belangrijk>true</content:belangrijk>
+        		</content:uitvoeringsregelToelichting>
+			</uitv:uitvoeringsregel>
+		</uitv:uitvoeringsregels>
+	</dmn:extensionElements>
+	<dmn:decision id="_601f7a4d-0aff-438a-a49e-e09c95c53091" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Outcome - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Outcome">
+		<dmn:extensionElements>
+			<bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/Outcome${code}KleinschaligGravenBovenInt" />
+		</dmn:extensionElements>
+		<dmn:variable id="_e967ffb7-577c-4992-9c34-f970b20bf105" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Outcome - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Outcome" typeRef="string"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_5b1a36c8-bc58-4ab1-a94c-47f7751079a7"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_ed37ca78-3848-48ad-8299-187bafadff6e"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_ca9507d5-93f4-4eff-ac99-3d197736c741"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_b325e34d-8702-4bf5-bb55-e29fc45d14d7"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="COLLECT" id="_601f7a4d-0aff-438a-a49e-e09c95c53091_table" outputLabel="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Outcome - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Outcome" typeRef="string">
+			<dmn:input id="_438779c8-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_43f759dc-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4465b4e0-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_44d73200-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_44d73764-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_9fe96d22-5a6d-490a-a9d0-7abe22959bcd">
+				<dmn:inputEntry id="_44d9f47c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44d9ff26-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da08fe-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da10c4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_44da1434-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>"NietVanToepassing"</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_9c36e78a-6760-4de4-97ec-bb1e917db041">
+				<dmn:inputEntry id="_44da35ae-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da3cd4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da43d2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da4a80-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_44da4b98-9aff-11ed-833a-6eb1461e2a61">
+                       <dmn:extensionElements>   
+					      <content:conclusieToelichting>
+					         <content:toelichting><![CDATA[U moet de overheid minimaal 1 week voordat u begint informatie geven over de activiteit\. Gaat u graven voor een [spoedreparatie van vitale ondergrondse infrastructuur](https://iplo.nl/dso-bodem-spoedreparatie/)? Dan hoeft u vooraf geen informatie te geven\.   
+    
+ U moet zich wel altijd houden aan de [algemene regels voor deze activiteit](https://iplo.nl/dso-bodem-kleinschalig-graven)\.   
+ Let op: naast de algemene regels voor deze activiteit kunnen er ook nog regels gelden door een eerdere bodemsanering\. Denk bijvoorbeeld aan het instandhouden van een laag schone grond op vervuilde bodem\.   
+    
+ Geldt er [overgangsrecht](https://iplo.nl/dso-bodem-overgangsrecht-graven-saneren) waardoor de regels van de Wet bodembescherming van toepassing blijven? Dan moet u ook een melding Wet bodembescherming doen via het loket van de omgevingsdienst, gemeente of provincie\. De omgevingsdienst, gemeente of provincie beoordeelt of er sprake is van een combinatie van de regels van de Wet bodembescherming en de regels van de Omgevingswet\.   
+ Let op: onder de regels van de Wet bodembescherming kan het langer duren voordat u kunt beginnen met graven\.]]></content:toelichting> 
+					      </content:conclusieToelichting>
+                       </dmn:extensionElements>
+					<dmn:text>"Informatieplicht"</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_315a5bc2-d229-4880-97e6-9dbd7d14c042">
+				<dmn:inputEntry id="_44da67c2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da6f06-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da758c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da7c1c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_44da7e10-9aff-11ed-833a-6eb1461e2a61">
+                       <dmn:extensionElements>   
+					      <content:conclusieToelichting>
+					         <content:toelichting><![CDATA[Weet u niet zeker of de graafwerkzaamheden onder de regels van de Wet bodembescherming vallen? Kijk dan op de [website van het Informatiepunt Leefomgeving](https://iplo.nl/dso-bodem-overgangsrecht-graven-saneren)\. Of neem contact op met de omgevingsdienst\.   
+    
+ Weet u niet zeker of u gaat graven op een plek waar de bodem vervuild is tot boven de interventiewaarde bodemkwaliteit? Neem dan contact op met de omgevingsdienst\.]]></content:toelichting> 
+					      </content:conclusieToelichting>
+                       </dmn:extensionElements>
+					<dmn:text>"NeemContactOpMet"</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_108a119e-ac4a-4ef2-bede-c9e1f01a0113">
+				<dmn:inputEntry id="_44da9828-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44da9f12-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44daa6d8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44daad72-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_44daae76-9aff-11ed-833a-6eb1461e2a61">
+                       <dmn:extensionElements>   
+					      <content:conclusieToelichting>
+					         <content:toelichting><![CDATA[U moet zich wel altijd houden aan de [algemene regels voor deze activiteit](https://iplo.nl/dso-bodem-kleinschalig-graven)\.   
+ Let op: naast de algemene regels voor deze activiteit kunnen er ook nog regels gelden door een eerdere bodemsanering\. Denk bijvoorbeeld aan het in stand houden van een laag schone grond op vervuilde bodem\.   
+    
+ Geldt er [overgangsrecht](https://iplo.nl/dso-bodem-overgangsrecht-graven-saneren) waardoor de regels van de Wet bodembescherming van toepassing blijven? Dan moet u wel een melding Wet bodembescherming doen via het loket van de omgevingsdienst, gemeente of provincie\. De omgevingsdienst, gemeente of provincie beoordeelt of er sprake is van een combinatie van de regels van de Wet bodembescherming en de regels van de Omgevingswet\.   
+ Let op: onder de regels van de Wet bodembescherming kan het langer duren voordat u kunt beginnen met graven\.]]></content:toelichting> 
+					      </content:conclusieToelichting>
+                       </dmn:extensionElements>
+					<dmn:text>"Toestemmingsvrij"</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_74aa3a04-9121-401a-9bf7-c8956a88876c">
+				<dmn:inputEntry id="_44dac910-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44dad1a8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44dad874-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_44dade78-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_44dadf7c-9aff-11ed-833a-6eb1461e2a61">
+                       <dmn:extensionElements>   
+					      <content:conclusieToelichting>
+					         <content:toelichting><![CDATA[Op basis van uw antwoorden valt uw situatie niet onder deze activiteit\. U hoeft hiervoor dus geen vergunning aan te vragen of melding te doen in het Omgevingsloket\.   
+    
+ Geldt er [overgangsrecht](https://iplo.nl/dso-bodem-overgangsrecht-graven-saneren) waardoor de regels van de Wet bodembescherming van toepassing blijven? Dan moet u wel een melding Wet bodembescherming doen via het loket van de omgevingsdienst, gemeente of provincie\.   
+ Let op: onder de regels van de Wet bodembescherming kan het langer duren voordat u kunt beginnen met graven\.]]></content:toelichting> 
+					      </content:conclusieToelichting>
+                       </dmn:extensionElements>
+					<dmn:text>"Toestemmingsvrij"</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_5b1a36c8-bc58-4ab1-a94c-47f7751079a7" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_65cbdd15-be61-4033-8a0c-ebeafd954ee7" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_8f3f0673-fc74-4a94-a06c-f6e626926ab1"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_3897ec43-8da3-48de-b136-f03626b10893"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_3c3fb65c-7538-4dca-9f36-66dfafaf684c"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_d7466b84-1b77-465c-a81c-918a9a1ecb6a"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_5b1a36c8-bc58-4ab1-a94c-47f7751079a7_table" outputLabel="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"> 
+			<dmn:input id="_454f1dc4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel landbodem _of deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_45752e92-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag overgangsrecht 1 TB - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_45beb9f4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>bodemvolume waarin wordt gegraven kleiner dan _of gelijk is aan 25 m 3 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_46324f04-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel wel _of geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_46325396-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4633bbfa-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_46341da2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46342464-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46342a0e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46342f04-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_46343170-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_463433e6-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_463435bc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_463437d8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46343882-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_463438d2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_463439f4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_46343c38-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_46343d3c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46343dfa-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46343e54-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46343e90-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_46343ed6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_46343f62-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_46343fa8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46343fee-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46344034-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46344192-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_463441e2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4634425a-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_463442a0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_463442e6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_46344386-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_463443e0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4634443a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_ed37ca78-3848-48ad-8299-187bafadff6e" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht">
+		<dmn:variable id="_23d8fd51-2137-449c-896f-074cc4c0cd11" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_46cb6694-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_4755d374-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_ed37ca78-3848-48ad-8299-187bafadff6e_table" outputLabel="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht" typeRef="boolean"> 
+			<dmn:input id="_46cb7d46-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>eerste lid is niet van toepassing _ als _ gaat om _ tijdelijk uitnemen _ grond - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4755debe-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>als _ alleen gaat om _ tijdelijk uitnemen _ grond - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_4755e10c-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_475a5c3c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_475a5f34-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_475a61a0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_475a63da-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_475a6e5c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_475a6fb0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_475a705a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_475a726c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_475a73f2-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_475a755a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_475a769a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_475a77c6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_ca9507d5-93f4-4eff-ac99-3d197736c741" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_f4857e35-5875-43e0-a6cf-17fe877727a8" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_c979671d-96a3-4478-ad6f-40c79d61af90"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_84f9e393-6a51-4340-81dd-6df206fea4c9"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_5e0c8840-a3a2-4f20-9a58-57d0831c578c"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_ca9507d5-93f4-4eff-ac99-3d197736c741_table" outputLabel="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"> 
+			<dmn:input id="_47844290-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag hoeveelheid bodemvolume - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_47f2f97e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel landbodem _of deels ncom - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_485f130c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel ik weet het niet - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_485f15dc-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_485f2748-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_485f4610-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f4ce6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f52f4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_485f5484-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_485f5574-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_485f5600-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f56aa-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f570e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_485f5786-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_485f5876-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_485f5902-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f5966-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f59ca-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_485f5a24-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_485f5aba-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_485f5b0a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f5b5a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_485f5baa-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_485f5c18-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_b325e34d-8702-4bf5-bb55-e29fc45d14d7" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij">
+		<dmn:variable id="_ff412874-cf08-4c37-b19c-b559e556b9a1" name="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_6920bd37-357b-4713-aa67-ff46988dd700"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_722daec7-c561-4083-98d5-ac3c58d0a080"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_b325e34d-8702-4bf5-bb55-e29fc45d14d7_table" outputLabel="Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"> 
+			<dmn:input id="_48d62b90-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>Oordeel locatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_49167de4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>hoeveelheidbodemvolume minder dan 25 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_49168398-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4916943c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4916a95e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4916aecc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4916b020-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4916b106-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4916b19c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4916b250-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4916b2dc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4916b3cc-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4916b458-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4916b4c6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4916b534-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_8f3f0673-fc74-4a94-a06c-f6e626926ab1" name="oordeel landbodem _of deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_65e4dca3-f213-4d2c-b75f-5a4cb6f4f611" name="oordeel landbodem _of deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_3222b77f-1e75-4dd0-abba-ec874d94cfef"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_b4aa2858-9225-4171-a486-ca749f731ef5"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_8f3f0673-fc74-4a94-a06c-f6e626926ab1_table" outputLabel="oordeel landbodem _of deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"> 
+			<dmn:input id="_498ce588-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel landbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_49b683a2-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag locatie deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_49b686b8-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_49b6ab2a-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_49b6ac1a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_49b6ad96-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_49b6ae86-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_49b6b980-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_49b6ba3e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_49b6bade-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_49b6bb74-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_49b6bc1e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_49b6bcf0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_49b6bd9a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_49b6be30-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_d7466b84-1b77-465c-a81c-918a9a1ecb6a" name="oordeel wel _of geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_79f71537-051e-455b-addd-96cf1ac6767d" name="oordeel wel _of geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_21cee849-68a2-4c8a-86ce-9988a5ae0567"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_fce4c4be-e605-43dd-8b2a-ea24fd729677"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_d7dca205-a8af-4ddf-bb7e-eb58b8824620"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_d7466b84-1b77-465c-a81c-918a9a1ecb6a_table" outputLabel="oordeel wel _of geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"> 
+			<dmn:input id="_4a2f1d94-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel ernstig vervuild geen spoed - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4a9fe25e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel boven interventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4b0d8d18-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel combinatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_4b0d92f4-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4b0db48c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4b0db680-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0db798-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0db806-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4b0db8a6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4b0dc1fc-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4b0dc2a6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0dc332-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0dc44a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4b0dc4c2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4b0dcd8c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4b0dce0e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0dce7c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0dcee0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4b0dcf6c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4b0dd020-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4b0dd0ac-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0dd14c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4b0dd1ce-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4b0dd26e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_84f9e393-6a51-4340-81dd-6df206fea4c9" name="oordeel landbodem _of deels ncom - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_94bdaa5b-c6e4-4d28-b302-dc3ca9644277" name="oordeel landbodem _of deels ncom - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_58bb5ffd-d39c-417f-a19b-e29b8b9231c9"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_fe9398c8-692b-46d1-98f9-e76e5b565224"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_84f9e393-6a51-4340-81dd-6df206fea4c9_table" outputLabel="oordeel landbodem _of deels ncom - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"> 
+			<dmn:input id="_4b7fbab4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel landbodem NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4be33648-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag locatie deels NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_4be33a26-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4be362e4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4be363de-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4be364e2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4be3658c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4be36dc0-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4be36e6a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4be36ee2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4be36f78-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4be37036-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4be370b8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4be37158-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4be371f8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_5e0c8840-a3a2-4f20-9a58-57d0831c578c" name="oordeel ik weet het niet - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_62a4fbbb-2f2d-4953-9c9f-d3cd5e685b42" name="oordeel ik weet het niet - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_6a6fd3d7-73d8-4311-a713-646e4e9868e8"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_342ef1aa-3684-4ef4-a6a7-ff2203c2b552"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_ecaf05c6-0d76-43da-af31-0e055e5c29f9"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_5e0c8840-a3a2-4f20-9a58-57d0831c578c_table" outputLabel="oordeel ik weet het niet - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"> 
+			<dmn:input id="_4c0e1b7e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag overgangsrecht 1 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4c7bf2b6-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4ce9aff4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>oordeel wel beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_4ce9b382-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4ce9d48e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4ce9d5f6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9d70e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9d786-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4ce9d826-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4ce9e118-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4ce9e1b8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9e23a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9e2da-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4ce9e352-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4ce9eabe-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4ce9eb5e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9ebd6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9ec4e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4ce9ed3e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4ce9ee1a-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4ce9eec4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9f0ae-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4ce9f162-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4ce9f220-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_6920bd37-357b-4713-aa67-ff46988dd700" name="Oordeel locatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij">
+		<dmn:variable id="_dab36edc-fce0-4fb0-bedb-fc302815b22a" name="Oordeel locatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_144fcddf-2287-4e0e-94f6-d821c15865ea"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_00994733-99b3-4ce6-a1bf-c10d5b20d347"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_6920bd37-357b-4713-aa67-ff46988dd700_table" outputLabel="Oordeel locatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"> 
+			<dmn:input id="_4d5b533e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>Oordeel bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4db723f8-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>locatie RijkswaterWaterkwaliteitGraven deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_4db727ae-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4db74a40-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4db74b44-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4db74c66-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4db74d1a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4db75738-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4db7580a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4db75896-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4db75968-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4db75a9e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4db75b48-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4db75c2e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4db75cec-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_3222b77f-1e75-4dd0-abba-ec874d94cfef" name="oordeel landbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_87ae473c-63f5-407f-bb5e-00588312e2ab" name="oordeel landbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_c7039ec8-9c6e-4a2e-930f-407edfd707bf"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_4e6befe0-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_3222b77f-1e75-4dd0-abba-ec874d94cfef_table" outputLabel="oordeel landbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"> 
+			<dmn:input id="_4ddd75d0-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>niet van toepassing op _ graven _in _ waterbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4e6bfc42-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_4e6c003e-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4e6c1092-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4e6c23fc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4e6c2b5e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4e6c2d20-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4e6c2e60-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4e6c2f0a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4e6c300e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4e6c30ae-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4e6c3216-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4e6c32ca-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4e6c334c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4e6c33f6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_21cee849-68a2-4c8a-86ce-9988a5ae0567" name="oordeel ernstig vervuild geen spoed - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_8d0918f9-ed72-460b-b5e5-ba88e225c975" name="oordeel ernstig vervuild geen spoed - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_4efdf232-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_cf581626-ff38-45b0-b141-45759a573857"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_21cee849-68a2-4c8a-86ce-9988a5ae0567_table" outputLabel="oordeel ernstig vervuild geen spoed - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"> 
+			<dmn:input id="_4efdfdcc-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_4f5f653a-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>waarin is vastgesteld geen sprake dat spoedige sanering noodzakelijk is - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_4f5f6954-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_4f5f7bec-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4f5f8f92-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4f5f9640-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4f5f980c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4f5f994c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4f5f99ec-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4f5f9adc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4f5f9b86-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4f5f9cb2-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_4f5f9d66-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_4f5f9df2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_4f5f9e92-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_fce4c4be-e605-43dd-8b2a-ea24fd729677" name="oordeel boven interventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_fb3758f1-5ba1-421e-af80-3868eefa3f85" name="oordeel boven interventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_4efdf232-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_e7d598eb-cc9e-41b6-ac28-01d3e1d1a3e9"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_fce4c4be-e605-43dd-8b2a-ea24fd729677_table" outputLabel="oordeel boven interventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"> 
+			<dmn:input id="_4ff2afe8-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_504fd8e4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>graven _in _ bodem waarbij _ sprake is van _locaties _of gebieden waar _ bodem diffuus is verontreinigd tot boven _ interventiewaarde bodemkwaliteit _ blijkt uit _ bodemkwaliteitskaart _ omgevingsplan _ bodemkwaliteitskaart _ artikel 25c _ derde lid _ Besluit bodemkwaliteit - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_504fde84-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_5050df8c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5050f68e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5050fee0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_505100de-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_50510228-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_505102c8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_505103cc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5051046c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_505105a2-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_50510660-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_505106ec-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_505107a0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_d7dca205-a8af-4ddf-bb7e-eb58b8824620" name="oordeel combinatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_c93e56be-8506-4e0b-8464-628f6fe28a69" name="oordeel combinatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_4efdf232-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_623637b7-1b30-4d78-b3d3-87f6713e5978"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_e7d598eb-cc9e-41b6-ac28-01d3e1d1a3e9"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_d7dca205-a8af-4ddf-bb7e-eb58b8824620_table" outputLabel="oordeel combinatie - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"> 
+			<dmn:input id="_50e5a1da-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_511610e0-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag soortbeschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_516f2482-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>graven _in _ bodem waarbij _ sprake is van _locaties _of gebieden waar _ bodem diffuus is verontreinigd tot boven _ interventiewaarde bodemkwaliteit _ blijkt uit _ bodemkwaliteitskaart _ omgevingsplan _ bodemkwaliteitskaart _ artikel 25c _ derde lid _ Besluit bodemkwaliteit - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_516f2c52-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_5170aeba-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5170c670-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170ceea-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170d548-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5170d854-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5170d98a-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5170da3e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170db2e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170dbba-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5170dc5a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5170dda4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5170de62-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170deee-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170df98-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5170e01a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5170e114-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5170e1c8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170e268-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5170e2f4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5170e3a8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_58bb5ffd-d39c-417f-a19b-e29b8b9231c9" name="oordeel landbodem NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_26abc7ad-dad0-49c5-b8fa-5de10f2ef639" name="oordeel landbodem NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_a01d6616-1af7-4dd4-aafe-eb22b285e75f"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_52619c12-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_58bb5ffd-d39c-417f-a19b-e29b8b9231c9_table" outputLabel="oordeel landbodem NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"> 
+			<dmn:input id="_51d0eaa0-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag locatie nee NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_5261aad6-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5261b422-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_5261cb74-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5261def2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5261e64a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5261e802-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5261e924-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5261e9d8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5261ead2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5261eb90-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5261ed02-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_5261ef1e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5261efc8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5261f090-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_342ef1aa-3684-4ef4-a6a7-ff2203c2b552" name="oordeel geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_914d96f9-39dc-4d9a-8690-521517a15b91" name="oordeel geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_52f6fa46-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_ac1e20d6-6bc8-47b2-89b5-a301d86a342f"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_342ef1aa-3684-4ef4-a6a7-ff2203c2b552_table" outputLabel="oordeel geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"> 
+			<dmn:input id="_52f707ac-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_534e5f02-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag boveninterventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_534e68bc-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_534fe692-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_534ffdbc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_53500672-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_53500866-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_53500988-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_53500a46-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_53500b40-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_53500bf4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_53500d3e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_53500e06-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_53500e9c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_53500f5a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_ecaf05c6-0d76-43da-af31-0e055e5c29f9" name="oordeel wel beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_81b7d67c-3364-40f0-8286-12175942bf88" name="oordeel wel beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_52f6fa46-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_763e1e64-7892-47a5-a849-a9ec9234aba8"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_ac1e20d6-6bc8-47b2-89b5-a301d86a342f"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_ecaf05c6-0d76-43da-af31-0e055e5c29f9_table" outputLabel="oordeel wel beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"> 
+			<dmn:input id="_53e43086-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_5408ae8e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag soort beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_545b6a02-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>grondslag boveninterventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_545b7a2e-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_545d0916-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_545d22b6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d2b30-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d317a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_545d358a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_545d38aa-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_545d3968-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d3a8a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d3b20-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_545d3bca-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_545d3d28-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_545d3eb8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d3f6c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d403e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_545d40d4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_545d435e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_545d4494-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d4534-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_545d45c0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_545d4692-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_144fcddf-2287-4e0e-94f6-d821c15865ea" name="Oordeel bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij">
+		<dmn:variable id="_f2d19691-26e9-46c2-afac-23e6a295f289" name="Oordeel bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredDecision href="#_a47d5dca-7942-46fd-93b4-9c6add07e762"/>
+		</dmn:informationRequirement>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_5558bbe4-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_144fcddf-2287-4e0e-94f6-d821c15865ea_table" outputLabel="Oordeel bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"> 
+			<dmn:input id="_54c2d840-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>locatie RijkswaterWaterkwaliteitGraven nee - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:input id="_5558cf12-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="boolean">
+					<dmn:text>bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5558db7e-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_5558ef6a-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_555905e0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_55590fe0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_55591206-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5559154e-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_555916de-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_5559181e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5559192c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_55591c74-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputEntry id="_55591e04-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>-</dmn:text>
+				</dmn:inputEntry>
+				<dmn:inputEntry id="_55591eb8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_55591f94-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_3897ec43-8da3-48de-b136-f03626b10893" name="grondslag overgangsrecht 1 TB - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_82779b95-4380-4574-94d5-d3355139cd77" name="grondslag overgangsrecht 1 TB - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_55c9e134-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_3897ec43-8da3-48de-b136-f03626b10893_table" outputLabel="grondslag overgangsrecht 1 TB - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean">
+			<dmn:input id="_55c9e922-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_Overgangsrecht1 Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_55c9f322-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_e6d36c21-dca8-43ab-8ef2-329dbdc220a6">
+				<dmn:inputEntry id="_55ca4caa-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"Ja")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_55ca4ff2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4081ebfb-844b-4d12-8345-6583a69a1388">
+				<dmn:inputEntry id="_55caec6e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"Nee")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_55caee26-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_a87a112f-956f-42e8-8b44-20ead42e7b13">
+				<dmn:inputEntry id="_55cb604a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"Ja")) and not (contains(?,"Nee"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_55cb6838-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_3c3fb65c-7538-4dca-9f36-66dfafaf684c" name="bodemvolume waarin wordt gegraven kleiner dan _of gelijk is aan 25 m 3 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_a4a5ab0f-b751-4579-8c19-100db4edd65e" name="bodemvolume waarin wordt gegraven kleiner dan _of gelijk is aan 25 m 3 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_56371cea-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_3c3fb65c-7538-4dca-9f36-66dfafaf684c_table" outputLabel="bodemvolume waarin wordt gegraven kleiner dan _of gelijk is aan 25 m 3 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean">
+			<dmn:input id="_56372118-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_HoeveelheidBodemvolume Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_56372780-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_b87c9e00-7ae1-462a-bdcc-97853370e92c">
+				<dmn:inputEntry id="_563a2728-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"25 m3 of minder")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_563a2c64-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_4fd92487-dc38-43c7-9501-7f324168552c">
+				<dmn:inputEntry id="_563b9856-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"25 m3 of minder"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_563b9a68-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_c979671d-96a3-4478-ad6f-40c79d61af90" name="grondslag hoeveelheid bodemvolume - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_ab75d881-f78b-4739-bb72-b38800e5a073" name="grondslag hoeveelheid bodemvolume - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_56371cea-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_c979671d-96a3-4478-ad6f-40c79d61af90_table" outputLabel="grondslag hoeveelheid bodemvolume - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean">
+			<dmn:input id="_56a635e4-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_HoeveelheidBodemvolume Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_56a63ca6-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_17a7e738-e154-4e69-93c9-390f57cac5ce">
+				<dmn:inputEntry id="_56a6584e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"25 m3 of minder")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_56a65d08-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_02dd79d0-8c96-410e-85a2-22cb709fac54">
+				<dmn:inputEntry id="_56aab88a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"25 m3 of minder"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_56aabcb8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_722daec7-c561-4083-98d5-ac3c58d0a080" name="hoeveelheidbodemvolume minder dan 25 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij">
+		<dmn:variable id="_6f7a6ff4-23fe-4aa0-977c-e0894cbde4e1" name="hoeveelheidbodemvolume minder dan 25 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_56371cea-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_722daec7-c561-4083-98d5-ac3c58d0a080_table" outputLabel="hoeveelheidbodemvolume minder dan 25 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean">
+			<dmn:input id="_5712d4f6-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_HoeveelheidBodemvolume Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5712dbfe-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_ad733487-4730-456a-8160-619466c54f57">
+				<dmn:inputEntry id="_5714f60a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"25 m3 of minder")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5714fbbe-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_c665fd8c-1f50-4764-8a41-15aada5eda98">
+				<dmn:inputEntry id="_571514be-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"25 m3 of minder"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_571517ca-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_b4aa2858-9225-4171-a486-ca749f731ef5" name="grondslag locatie deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_97da8617-8994-46c6-b264-d84325535bff" name="grondslag locatie deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_577b19ee-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_b4aa2858-9225-4171-a486-ca749f731ef5_table" outputLabel="grondslag locatie deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean">
+			<dmn:input id="_577b1e44-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_577b24de-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_6a154980-9b9a-4a73-aae6-64da4402fb9a">
+				<dmn:inputEntry id="_577b69f8-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"deels")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_577b711e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_370aabaa-34a8-4640-b727-f2f2ff34a090">
+				<dmn:inputEntry id="_577b8f78-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"deels"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_577b93e2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_fe9398c8-692b-46d1-98f9-e76e5b565224" name="grondslag locatie deels NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_edd1cc32-27ef-4612-95be-d97f1f5d255b" name="grondslag locatie deels NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_577b19ee-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_fe9398c8-692b-46d1-98f9-e76e5b565224_table" outputLabel="grondslag locatie deels NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean">
+			<dmn:input id="_57e7aa00-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_57e7b54a-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_acf4caad-65d6-4d6c-a9bd-24c9a6e05427">
+				<dmn:inputEntry id="_57e7dca0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"deels")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_57e7e1fa-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_90ec7351-bb7f-456c-ab10-caa3fb7bf9e6">
+				<dmn:inputEntry id="_57e8027a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"deels"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_57e8075c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_6a6fd3d7-73d8-4311-a713-646e4e9868e8" name="grondslag overgangsrecht 1 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_5aae6565-c418-4737-b6f0-db0c4e68c43a" name="grondslag overgangsrecht 1 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_55c9e134-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_6a6fd3d7-73d8-4311-a713-646e4e9868e8_table" outputLabel="grondslag overgangsrecht 1 - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean">
+			<dmn:input id="_5853df54-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_Overgangsrecht1 Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5853ea8a-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_55b888c2-2a08-4c5d-ba34-5d502435b89d">
+				<dmn:inputEntry id="_585494ee-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"Ik weet het niet")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_58549b1a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_7681347e-7ca3-4786-9abd-db96870e6bc3">
+				<dmn:inputEntry id="_5854b7da-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"Ik weet het niet"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5854bc58-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_00994733-99b3-4ce6-a1bf-c10d5b20d347" name="locatie RijkswaterWaterkwaliteitGraven deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij">
+		<dmn:variable id="_d91dce8e-e429-4fa5-80f4-ace45c456a9f" name="locatie RijkswaterWaterkwaliteitGraven deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_577b19ee-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_00994733-99b3-4ce6-a1bf-c10d5b20d347_table" outputLabel="locatie RijkswaterWaterkwaliteitGraven deels - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean">
+			<dmn:input id="_58bbc5d8-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_58bbd12c-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_6d15717a-c7fa-4806-92a7-717a795046df">
+				<dmn:inputEntry id="_58c09d88-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"deels")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_58c0a562-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_cace02e5-02ed-4584-81df-5624c12e816e">
+				<dmn:inputEntry id="_58c0c466-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"deels"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_58c0c902-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_c7039ec8-9c6e-4a2e-930f-407edfd707bf" name="niet van toepassing op _ graven _in _ waterbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_373883e1-1410-4afd-a371-112720141c8e" name="niet van toepassing op _ graven _in _ waterbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_577b19ee-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_c7039ec8-9c6e-4a2e-930f-407edfd707bf_table" outputLabel="niet van toepassing op _ graven _in _ waterbodem - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean">
+			<dmn:input id="_59283768-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_592843fc-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_97275d6a-45d7-479e-a268-e3a5f73a85d8">
+				<dmn:inputEntry id="_59288ace-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"nee")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_59289104-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_7b186370-d8af-4849-977e-a45c72b068f1">
+				<dmn:inputEntry id="_5928af9a-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"nee"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5928b558-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_cf581626-ff38-45b0-b141-45759a573857" name="waarin is vastgesteld geen sprake dat spoedige sanering noodzakelijk is - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_737eeeed-b9d7-4e1e-8154-7e587ea4c819" name="waarin is vastgesteld geen sprake dat spoedige sanering noodzakelijk is - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_59901de2-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_cf581626-ff38-45b0-b141-45759a573857_table" outputLabel="waarin is vastgesteld geen sprake dat spoedige sanering noodzakelijk is - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean">
+			<dmn:input id="_599023a0-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_SoortBeschikking UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_59903138-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_ed7271f1-93ac-4d84-99cb-d09a92837b36">
+				<dmn:inputEntry id="_59959754-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"De bodem is ernstig vervuild en de sanering heeft geen spoed")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_59959ea2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_0078a7a0-ab97-4cd7-9b74-97597a87df2f">
+				<dmn:inputEntry id="_5995c292-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"De bodem is ernstig vervuild en de sanering heeft geen spoed"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5995c774-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_e7d598eb-cc9e-41b6-ac28-01d3e1d1a3e9" name="graven _in _ bodem waarbij _ sprake is van _locaties _of gebieden waar _ bodem diffuus is verontreinigd tot boven _ interventiewaarde bodemkwaliteit _ blijkt uit _ bodemkwaliteitskaart _ omgevingsplan _ bodemkwaliteitskaart _ artikel 25c _ derde lid _ Besluit bodemkwaliteit - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_32bfbd5b-74e6-4e0e-95cd-d14ebd21778e" name="graven _in _ bodem waarbij _ sprake is van _locaties _of gebieden waar _ bodem diffuus is verontreinigd tot boven _ interventiewaarde bodemkwaliteit _ blijkt uit _ bodemkwaliteitskaart _ omgevingsplan _ bodemkwaliteitskaart _ artikel 25c _ derde lid _ Besluit bodemkwaliteit - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_59fd97b4-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_e7d598eb-cc9e-41b6-ac28-01d3e1d1a3e9_table" outputLabel="graven _in _ bodem waarbij _ sprake is van _locaties _of gebieden waar _ bodem diffuus is verontreinigd tot boven _ interventiewaarde bodemkwaliteit _ blijkt uit _ bodemkwaliteitskaart _ omgevingsplan _ bodemkwaliteitskaart _ artikel 25c _ derde lid _ Besluit bodemkwaliteit - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean">
+			<dmn:input id="_59fd9d7c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_BovenInterventiewaarde UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_59fdaa9c-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_15c1e352-dd7e-4709-9ac2-fc4a88571adf">
+				<dmn:inputEntry id="_5a026b40-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"Ja")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5a0273ba-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_1a8ac5aa-8539-4531-b7be-e82b2075908a">
+				<dmn:inputEntry id="_5a0292f0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"Ja"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5a0297d2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_623637b7-1b30-4d78-b3d3-87f6713e5978" name="grondslag soortbeschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik">
+		<dmn:variable id="_acfd8246-c8b7-4887-95ca-ed64005e2ad6" name="grondslag soortbeschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_59901de2-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_623637b7-1b30-4d78-b3d3-87f6713e5978_table" outputLabel="grondslag soortbeschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik" typeRef="boolean">
+			<dmn:input id="_5a6c13f6-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_SoortBeschikking UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5a6c2148-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_3273bcda-02e0-450f-99f6-66412eae46ce">
+				<dmn:inputEntry id="_5a6da748-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"De bodem is niet ernstig vervuild")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5a6dacde-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_3f9587aa-d517-40e1-a641-c09ac24c21d9">
+				<dmn:inputEntry id="_5a6dcbce-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"De bodem is ernstig vervuild en de sanering heeft spoed")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5a6dd0ba-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5a0dece8-7f03-4f34-b037-81830be2d99f">
+				<dmn:inputEntry id="_5a6e2704-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"De bodem is niet ernstig vervuild")) and not (contains(?,"De bodem is ernstig vervuild en de sanering heeft spoed"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5a6e32ee-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_a01d6616-1af7-4dd4-aafe-eb22b285e75f" name="grondslag locatie nee NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_23675f18-9a09-4381-9140-8beae843abe1" name="grondslag locatie nee NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_577b19ee-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_a01d6616-1af7-4dd4-aafe-eb22b285e75f_table" outputLabel="grondslag locatie nee NCOM - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean">
+			<dmn:input id="_5ad5500a-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5ad5745e-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_e8c26213-e580-44a9-a356-a09087589499">
+				<dmn:inputEntry id="_5ada6950-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"nee")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5ada7cf6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_a961f15c-b86b-4f18-aa6d-0e43090f616d">
+				<dmn:inputEntry id="_5adaadc0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"nee"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5adabca2-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_ac1e20d6-6bc8-47b2-89b5-a301d86a342f" name="grondslag boveninterventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_b4a18add-ad04-46e2-b0a9-3618ef7fb6e0" name="grondslag boveninterventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_59fd97b4-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_ac1e20d6-6bc8-47b2-89b5-a301d86a342f_table" outputLabel="grondslag boveninterventiewaarde - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean">
+			<dmn:input id="_5b4701e6-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_BovenInterventiewaarde UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5b4721e4-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_19c09119-8e40-4d8d-b211-a7845e97b59f">
+				<dmn:inputEntry id="_5b4bf4c6-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"Ik weet het niet")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5b4c09c0-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_5445bbd7-5897-4601-9f9f-cb673c4f03a5">
+				<dmn:inputEntry id="_5b4c3b0c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"Ik weet het niet"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5b4c4a8e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_763e1e64-7892-47a5-a849-a9ec9234aba8" name="grondslag soort beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met">
+		<dmn:variable id="_88e3de94-2732-47a5-a94c-5cb689080fef" name="grondslag soort beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_59901de2-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_763e1e64-7892-47a5-a849-a9ec9234aba8_table" outputLabel="grondslag soort beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met" typeRef="boolean">
+			<dmn:input id="_5bb993aa-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>TB_SoortBeschikking UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5bb9b2fe-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_fddc9339-a3cc-4ee4-a4d4-9591c6156b78">
+				<dmn:inputEntry id="_5bbb4d4e-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"De bodem is niet ernstig vervuild")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5bbb60cc-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_027dfb2a-ff84-44da-881d-0ba29ee03db5">
+				<dmn:inputEntry id="_5bbb922c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"De bodem is ernstig vervuild en de sanering heeft spoed")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5bbba398-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_acb23568-74f7-47d9-b60a-84d44ef64e54">
+				<dmn:inputEntry id="_5bbc0fa4-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"De bodem is niet ernstig vervuild")) and not (contains(?,"De bodem is ernstig vervuild en de sanering heeft spoed"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5bbc250c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:decision id="_a47d5dca-7942-46fd-93b4-9c6add07e762" name="locatie RijkswaterWaterkwaliteitGraven nee - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij">
+		<dmn:variable id="_b94fb862-e87f-4851-87fe-47f8791febc0" name="locatie RijkswaterWaterkwaliteitGraven nee - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean"/>
+		<dmn:informationRequirement>
+			<dmn:requiredInput href="#_577b19ee-9aff-11ed-833a-6eb1461e2a61"/>
+		</dmn:informationRequirement>
+		<dmn:decisionTable hitPolicy="ANY" id="_a47d5dca-7942-46fd-93b4-9c6add07e762_table" outputLabel="locatie RijkswaterWaterkwaliteitGraven nee - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij" typeRef="boolean">
+			<dmn:input id="_5c23f72c-9aff-11ed-833a-6eb1461e2a61">
+				<dmn:inputExpression typeRef="string">
+					<dmn:text>Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR</dmn:text>
+				</dmn:inputExpression>
+			</dmn:input>
+			<dmn:output id="_5c241d6a-9aff-11ed-833a-6eb1461e2a61"/>
+			<dmn:rule id="_5cd9da0b-2763-47d9-a2bd-7719143125f0">
+				<dmn:inputEntry id="_5c28ed18-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else contains(?,"nee")</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5c29026c-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>true</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+			<dmn:rule id="_8d2e5c50-8846-4edd-b1db-c5f13188f6b5">
+				<dmn:inputEntry id="_5c293548-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>if ?=null then false else not (contains(?,"nee"))</dmn:text>
+				</dmn:inputEntry>
+				<dmn:outputEntry id="_5c2946aa-9aff-11ed-833a-6eb1461e2a61">
+					<dmn:text>false</dmn:text>
+				</dmn:outputEntry>
+			</dmn:rule>
+		</dmn:decisionTable>
+	</dmn:decision>
+	<dmn:inputData id="_46cb6694-9aff-11ed-833a-6eb1461e2a61" name="eerste lid is niet van toepassing _ als _ gaat om _ tijdelijk uitnemen _ grond - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_55811f14-7e0a-416c-830a-321c5210b8d8" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2a7ebc-9aff-11ed-833a-6eb1461e2a61" name="eerste lid is niet van toepassing _ als _ gaat om _ tijdelijk uitnemen _ grond - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht UR" typeRef="boolean"/>
+	</dmn:inputData>
+	<dmn:inputData id="_4755d374-9aff-11ed-833a-6eb1461e2a61" name="als _ alleen gaat om _ tijdelijk uitnemen _ grond - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_0e741a00-526b-470a-a764-fd9a551b93e0" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2afbf8-9aff-11ed-833a-6eb1461e2a61" name="als _ alleen gaat om _ tijdelijk uitnemen _ grond - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Verplichting - Informatieplicht UR" typeRef="boolean"/>
+	</dmn:inputData>
+	<dmn:inputData id="_4e6befe0-9aff-11ed-833a-6eb1461e2a61" name="grondslag bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_4bffcb9c-cd23-4c95-b718-82c5adae90f4" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2b60b6-9aff-11ed-833a-6eb1461e2a61" name="grondslag bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR" typeRef="boolean"/>
+	</dmn:inputData>
+	<dmn:inputData id="_4efdf232-9aff-11ed-833a-6eb1461e2a61" name="grondslag beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_0bffde1e-2f95-4d39-a8c2-2d14c5f5ab3a" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2be4b4-9aff-11ed-833a-6eb1461e2a61" name="grondslag beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toepassingsbereik UR" typeRef="boolean"/>
+	</dmn:inputData>
+	<dmn:inputData id="_52619c12-9aff-11ed-833a-6eb1461e2a61" name="grondslag bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_4bffcb9c-cd23-4c95-b718-82c5adae90f4" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2c1272-9aff-11ed-833a-6eb1461e2a61" name="grondslag bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met UR" typeRef="boolean"/>
+	</dmn:inputData>
+	<dmn:inputData id="_52f6fa46-9aff-11ed-833a-6eb1461e2a61" name="grondslag geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_0bffde1e-2f95-4d39-a8c2-2d14c5f5ab3a" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2c45d0-9aff-11ed-833a-6eb1461e2a61" name="grondslag geen beschikking - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Neem contact op met UR" typeRef="boolean"/>
+	</dmn:inputData>
+	<dmn:inputData id="_5558bbe4-9aff-11ed-833a-6eb1461e2a61" name="bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_4bffcb9c-cd23-4c95-b718-82c5adae90f4" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2c8310-9aff-11ed-833a-6eb1461e2a61" name="bodemkeuze - Kleinschalig graven _25 m3 _of minder_ _in bodem met een kwaliteit boven de interventiewaarde bodemkwaliteit - Toestemmingsvrij UR" typeRef="boolean"/>
+	</dmn:inputData>
+	<dmn:inputData id="_55c9e134-9aff-11ed-833a-6eb1461e2a61" name="TB_Overgangsrecht1 Bruidsschat UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_202483e5-59dd-4a02-916d-93075bcf21e1" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2d2c98-9aff-11ed-833a-6eb1461e2a61" name="TB_Overgangsrecht1 Bruidsschat UR" typeRef="string"/>
+	</dmn:inputData>
+	<dmn:inputData id="_56371cea-9aff-11ed-833a-6eb1461e2a61" name="TB_HoeveelheidBodemvolume Bruidsschat UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_a1cd9ffa-43f7-4eee-ad11-62a9745bb5b9" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2d9f7a-9aff-11ed-833a-6eb1461e2a61" name="TB_HoeveelheidBodemvolume Bruidsschat UR" typeRef="string"/>
+	</dmn:inputData>
+	<dmn:inputData id="_577b19ee-9aff-11ed-833a-6eb1461e2a61" name="Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_32af9720-5732-4f80-bc6f-43cc56a9acdf" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2e1162-9aff-11ed-833a-6eb1461e2a61" name="Locatie _ RijkswaterWaterkwaliteitGraven Bruidsschat UR" typeRef="string"/>
+	</dmn:inputData>
+	<dmn:inputData id="_59901de2-9aff-11ed-833a-6eb1461e2a61" name="TB_SoortBeschikking UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_021ef301-a4f2-40ec-ab41-c1a6b4efed94" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2e9484-9aff-11ed-833a-6eb1461e2a61" name="TB_SoortBeschikking UR" typeRef="string"/>
+	</dmn:inputData>
+	<dmn:inputData id="_59fd97b4-9aff-11ed-833a-6eb1461e2a61" name="TB_BovenInterventiewaarde UR">
+		<dmn:extensionElements>
+			<uitv:uitvoeringsregelRef href="#_d76fb269-eb2f-4282-9f1f-221966063f6d" />
+		</dmn:extensionElements>
+		<dmn:variable id="_5c2ef83e-9aff-11ed-833a-6eb1461e2a61" name="TB_BovenInterventiewaarde UR" typeRef="string"/>
+	</dmn:inputData>
+</dmn:definitions>

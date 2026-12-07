@@ -1,0 +1,1 @@
+RGSA v5.0.12.2. All 81 model inputs; v5.0.12.1 human approval retained, with one explicitly authorized source removal on 2026-12-07 (SR Permit - PropaanOpslaan, Bkl Appendix VII). Only the three JSON files per model are formalization inputs. No post-amendment LLM review or independent formalization has been conducted.

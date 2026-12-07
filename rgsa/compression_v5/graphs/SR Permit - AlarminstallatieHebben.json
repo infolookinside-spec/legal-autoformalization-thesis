@@ -1,0 +1,98 @@
+{
+  "model_id": "SR Permit - AlarminstallatieHebben",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "beschrijving soort alarm en werking UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "opgave contactgegevens contactpersonen _of instanties UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I003",
+      "name": "locatie alarminstallatie UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4977224",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

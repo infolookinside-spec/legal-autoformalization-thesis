@@ -1,0 +1,673 @@
+{
+  "rule_lineage": {
+    "_8079887": {
+      "original_node_id": "_46d4718a-971e-4ddc-8998-1f1698e02589_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea",
+      "technical_ancestor_node_ids": [
+        "_13812_BizRule",
+        "_46306_BizRule",
+        "_46307_BizRule",
+        "_46487_BizRule",
+        "_46636_BizRule",
+        "_dd017d73-be65-40fc-bd7c-199e325996fe"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_8423857",
+        "_1128922",
+        "_4828884",
+        "_7929910",
+        "_5914454",
+        "_8298973",
+        "_8981082",
+        "_2707713",
+        "_3516161",
+        "_1720250"
+      ]
+    },
+    "_3587549": {
+      "original_node_id": "_46d4718a-971e-4ddc-8998-1f1698e02589_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea",
+      "technical_ancestor_node_ids": [
+        "_13812_BizRule",
+        "_46306_BizRule",
+        "_46307_BizRule",
+        "_46487_BizRule",
+        "_46636_BizRule",
+        "_dd017d73-be65-40fc-bd7c-199e325996fe"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_8423857",
+        "_1128922",
+        "_4828884",
+        "_7929910",
+        "_5914454",
+        "_8298973",
+        "_8981082",
+        "_2707713",
+        "_3516161",
+        "_1720250"
+      ]
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_20212_Concept",
+        "name": "vervangend bouwwerk bouwwerk slopen UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_20214_Concept",
+        "name": "tekening bouwwerk slopen UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_36919_Concept",
+        "name": "overige gegevens toetsing omgevingsplan UR",
+        "type": "feel:boolean"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_46d4718a-971e-4ddc-8998-1f1698e02589_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea",
+        "name": "Indieningsvereisten Vergunning - BouwwerkSlopen",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_dd017d73-be65-40fc-bd7c-199e325996fe"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_13812_BizRule"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_46306_BizRule"
+          }
+        ],
+        "table_id": "_46d4718a-971e-4ddc-8998-1f1698e02589_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2389392",
+            "expression": "aannemelijk gemaakt dat op _ locatie van _ te slopen bouwwerk _ ander bouwwerk kan _ zal _ gebouwd Op 5 Artikel 22.285 Indieningsvereisten Vergunning",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_3341938",
+            "expression": "tekening bouwwerk slopen",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_5436495",
+            "expression": "Herbruikbare set overige gegevens Omgevingsplan",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_674752"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8079887",
+            "when": [
+              "true",
+              "true",
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_6841923",
+            "when": [
+              "false",
+              "-",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_3587549",
+            "when": [
+              "-",
+              "false",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_721781",
+            "when": [
+              "-",
+              "-",
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_dd017d73-be65-40fc-bd7c-199e325996fe",
+        "name": "aannemelijk gemaakt dat op _ locatie van _ te slopen bouwwerk _ ander bouwwerk kan _ zal _ gebouwd Op 5 Artikel 22.285 Indieningsvereisten Vergunning",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46636_BizRule"
+          }
+        ],
+        "table_id": "_dd017d73-be65-40fc-bd7c-199e325996fe_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2375778",
+            "expression": "vervangend bouwwerk bouwwerk slopen beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_2932279"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_3516161",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1720250",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46636_BizRule",
+        "name": "vervangend bouwwerk bouwwerk slopen beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_20212_Concept"
+          }
+        ],
+        "table_id": "_46636_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_8504480",
+            "expression": "vervangend bouwwerk bouwwerk slopen UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_5835799"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_2707713",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_13812_BizRule",
+        "name": "tekening bouwwerk slopen",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_20214_Concept"
+          }
+        ],
+        "table_id": "_13812_BizRule_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_5756528",
+            "expression": "tekening bouwwerk slopen UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_1685656"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8423857",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1128922",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46306_BizRule",
+        "name": "Herbruikbare set overige gegevens Omgevingsplan",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46307_BizRule"
+          }
+        ],
+        "table_id": "_46306_BizRule_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4303407",
+            "expression": "overige gegevens omgevingsplan GS",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_639129"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_4828884",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7929910",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46307_BizRule",
+        "name": "overige gegevens omgevingsplan GS",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46487_BizRule"
+          }
+        ],
+        "table_id": "_46307_BizRule_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4752910",
+            "expression": "overige gegevens toetsing omgevingsplan beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_508119"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5914454",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_8298973",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46487_BizRule",
+        "name": "overige gegevens toetsing omgevingsplan beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_36919_Concept"
+          }
+        ],
+        "table_id": "_46487_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2795758",
+            "expression": "overige gegevens toetsing omgevingsplan UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_1594131"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8981082",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_46d4718a-971e-4ddc-8998-1f1698e02589_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.5__subsec_22.5.1__art_22.279",
+        "article_number": "22.279",
+        "article_heading": "Omgevingsplanactiviteit: beoordelingsregel omgevingsvergunning slopen van een bouwwerk",
+        "text": "### Artikel 22.279 – Omgevingsplanactiviteit: beoordelingsregel omgevingsvergunning slopen van een bouwwerk\n\nVoor zover in het tijdelijke deel van dit omgevingsplan, bedoeld in artikel 22.1, onder a, van de Omgevingswet, is bepaald dat het is verboden zonder omgevingsvergunning een sloopactiviteit te verrichten, kan de omgevingsvergunning in ieder geval worden verleend als het naar het oordeel van het bevoegd gezag aannemelijk is dat op de locatie van het te slopen bouwwerk een ander bouwwerk kan of zal worden gebouwd."
+      },
+      "association": {
+        "model_id": "SR Permit - BouwwerkSlopen",
+        "activity_id": "BouwwerkSlopen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.5__subsec_22.5.1__art_22.279",
+        "article_number": "22.279",
+        "article_heading": "Omgevingsplanactiviteit: beoordelingsregel omgevingsvergunning slopen van een bouwwerk",
+        "text_characters": "524",
+        "explicit_article_ref_candidates": "22.1; 22.279",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.5__subsec_22.5.2__subsec_22.5.2.2__art_22.285",
+        "article_number": "22.285",
+        "article_heading": "Omgevingsplanactiviteit: slopen van een bouwwerk",
+        "text": "### Artikel 22.285 – Omgevingsplanactiviteit: slopen van een bouwwerk\n\nBij een aanvraag om een omgevingsvergunning voor een sloopactiviteit wordt aannemelijk gemaakt dat op de locatie van het te slopen bouwwerk een ander bouwwerk kan of zal worden gebouwd."
+      },
+      "association": {
+        "model_id": "SR Permit - BouwwerkSlopen",
+        "activity_id": "BouwwerkSlopen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.5__subsec_22.5.2__subsec_22.5.2.2__art_22.285",
+        "article_number": "22.285",
+        "article_heading": "Omgevingsplanactiviteit: slopen van een bouwwerk",
+        "text_characters": "256",
+        "explicit_article_ref_candidates": "22.285",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "vervangend bouwwerk bouwwerk slopen UR",
+      "conditions": [
+        {
+          "decision": "vervangend bouwwerk bouwwerk slopen beantwoord CR",
+          "rule_id": "_2707713",
+          "rule_index": 1,
+          "input_expression": "vervangend bouwwerk bouwwerk slopen UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "tekening bouwwerk slopen UR",
+      "conditions": [
+        {
+          "decision": "tekening bouwwerk slopen",
+          "rule_id": "_8423857",
+          "rule_index": 1,
+          "input_expression": "tekening bouwwerk slopen UR",
+          "test": "true"
+        },
+        {
+          "decision": "tekening bouwwerk slopen",
+          "rule_id": "_1128922",
+          "rule_index": 2,
+          "input_expression": "tekening bouwwerk slopen UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "conditions": [
+        {
+          "decision": "overige gegevens toetsing omgevingsplan beantwoord CR",
+          "rule_id": "_8981082",
+          "rule_index": 1,
+          "input_expression": "overige gegevens toetsing omgevingsplan UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_20212_Concept": "I001",
+    "_20214_Concept": "I002",
+    "_36919_Concept": "I003",
+    "_46d4718a-971e-4ddc-8998-1f1698e02589_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea": "N001",
+    "_dd017d73-be65-40fc-bd7c-199e325996fe": "N002",
+    "_46636_BizRule": "N003",
+    "_13812_BizRule": "N004",
+    "_46306_BizRule": "N005",
+    "_46307_BizRule": "N006",
+    "_46487_BizRule": "N007"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_46636_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_2707713"
+      ]
+    },
+    {
+      "node_id": "_13812_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_8423857",
+        "_1128922"
+      ]
+    },
+    {
+      "node_id": "_46487_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_8981082"
+      ]
+    },
+    {
+      "node_id": "_dd017d73-be65-40fc-bd7c-199e325996fe",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_3516161",
+        "_1720250"
+      ]
+    },
+    {
+      "node_id": "_46307_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_5914454",
+        "_8298973"
+      ]
+    },
+    {
+      "node_id": "_46306_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_4828884",
+        "_7929910"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "SR Permit - BouwwerkSlopen",
+    "reference_sha256": "289e752e070142c56c8015c8e47933cf5962caa3026acc5a5e7f7e06da94bc30",
+    "fixed_inputs": [],
+    "derived_decisions": {},
+    "excluded_rules": [],
+    "removed_constant_nodes": [],
+    "retained_constant_nodes": {},
+    "fixed_columns": [],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 3,
+      "free_inputs": 3,
+      "original_rules": 14,
+      "retained_rules": 14,
+      "original_nodes": 7,
+      "nodes": 7,
+      "removed_constant_nodes": 0,
+      "removed_constant_rules": 0
+    }
+  },
+  "source_sha256": "289e752e070142c56c8015c8e47933cf5962caa3026acc5a5e7f7e06da94bc30",
+  "verification": {
+    "cases": 18,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_8079887": 4,
+      "_3587549": 9
+    },
+    "overlap_cases": {
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

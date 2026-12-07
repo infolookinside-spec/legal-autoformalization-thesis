@@ -1,0 +1,891 @@
+{
+  "inputs": [
+    {
+      "definition": "De opgegeven plaats van de zonwering, het (rol)luik of rolhek.",
+      "domain": {
+        "explicit_values": [
+          "Aan of in een ander gebouw",
+          "Aan of in een ander hoofdgebouw",
+          "Aan of in een woning of woongebouw",
+          "Niet aan of in een gebouw"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "OPEN_CATEGORICAL",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OPEN_EXACT_LITERAL_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            "Aan of in een ander gebouw",
+            "Aan of in een ander hoofdgebouw",
+            "Aan of in een woning of woongebouw",
+            "Niet aan of in een gebouw",
+            "OTHER"
+          ]
+        },
+        "residual_category": "OTHER"
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Aan of in een ander gebouw",
+          "Aan of in een ander hoofdgebouw",
+          "Aan of in een woning of woongebouw",
+          "Niet aan of in een gebouw"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "EXACT_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "enkelAntwoord"
+        ]
+      },
+      "name": "plaats zonwering UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De waarde is een string. De genoemde plaatscategorieën zijn exacte waarden; de overige strings zijn niet nader ingedeeld."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": "OTHER",
+          "definition": "Een niet-null string anders dan de vier genoemde plaatswaarden."
+        }
+      ]
+    },
+    {
+      "definition": "Wat men wil plaatsen: zonwering of een rolhek of (rol)luik.",
+      "domain": {
+        "explicit_values": [
+          "Rolhek of (rol)luik"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "OPEN_CATEGORICAL",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OPEN_EXACT_LITERAL_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            "Rolhek of (rol)luik",
+            "OTHER"
+          ]
+        },
+        "residual_category": "OTHER"
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Rolhek of (rol)luik"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "EXACT_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "enkelAntwoord"
+        ]
+      },
+      "name": "variant zonwering UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De waarde is een string; 'Rolhek of (rol)luik' is een exacte waarde."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": "OTHER",
+          "definition": "Een niet-null string anders dan 'Rolhek of (rol)luik'. De gedocumenteerde keuze 'Zonwering' valt hieronder; niet is vastgesteld dat alle overige strings die betekenis hebben."
+        }
+      ]
+    },
+    {
+      "definition": "Of het (rol)luik of rolhek aan de binnenzijde van de uitwendige scheidingsconstructie van het gebouw wordt geplaatst. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "luik rolluik _of rolhek geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of het (rol)luik of rolhek voor ten minste 75% uit glasheldere doorkijkopeningen bestaat. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of de betreffende zijgevel naar openbaar toegankelijk gebied is gekeerd. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "De gevel waar het (rol)luik of rolhek wordt geplaatst.",
+      "domain": {
+        "explicit_values": [
+          "Achtergevel",
+          "Voorgevel",
+          "Zijgevel"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "OPEN_CATEGORICAL",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OPEN_EXACT_LITERAL_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            "Achtergevel",
+            "Voorgevel",
+            "Zijgevel",
+            "OTHER"
+          ]
+        },
+        "residual_category": "OTHER"
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Achtergevel",
+          "Voorgevel",
+          "Zijgevel"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "EXACT_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "enkelAntwoord"
+        ]
+      },
+      "name": "variant gevel luik rolluik _of rolhek UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De waarde is een string. 'Voorgevel', 'Achtergevel' en 'Zijgevel' zijn exacte waarden."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": "OTHER",
+          "definition": "Een niet-null string anders dan de drie genoemde gevelwaarden. Een specifieke gevelbetekenis is niet vastgesteld."
+        }
+      ]
+    },
+    {
+      "definition": "Of op het perceel een beschermd of voorbeschermd monument of archeologisch monument aanwezig is. true betekent ja en false betekent nee. De vraag omvat gemeentelijke, provinciale en rijksaanwijzing en een lopende aanwijzingsprocedure.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of het gaat om bouwwerkzaamheden in, aan of op het beschermde of voorbeschermde monument of archeologisch monument. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of het gaat om bouwwerkzaamheden bij, naast of vlakbij een beschermd of voorbeschermd monument of archeologisch monument. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bouwwerkzaamheden bij UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of de voorgenomen bouwwerkzaamheden plaatsvinden in een door het Rijk aangewezen beschermd stads- of dorpsgezicht. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of men iets gaat veranderen aan de voorgevel of de zijgevel van het gebouw. true betekent ja en false betekent nee. Bij werkzaamheden uitsluitend aan de achtergevel luidt het antwoord volgens de toelichting nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of men iets gaat veranderen aan de achtergevel of het achterdakvlak van het gebouw. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Of de achtergevel of het achterdakvlak naar openbaar toegankelijk gebied is gekeerd. true betekent ja en false betekent nee.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    }
+  ],
+  "model_id": "Outcome - ZonweringBouwen",
+  "output": {
+    "definition": "Een verzameling uitkomstlabels voor de gemodelleerde vergunningcheck over het bouwen van zonwering, een rolhek of een (rol)luik. De uitkomst betreft de vergunningvraag voor de omgevingsplanactiviteit en bevestigt niet dat andere toestemmingen overbodig zijn of dat aan alle regels is voldaan.",
+    "external_contract": {
+      "allowed_labels": [
+        "NietVanToepassing",
+        "Toestemmingsvrij",
+        "Vergunningplicht"
+      ],
+      "provenance": "REFERENCE_TERMINAL_LITERAL_VOCABULARY_NOT_INDEPENDENT_LEGAL_EVIDENCE",
+      "status": "VOCABULARY_ONLY",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Outcome - ZonweringBouwen",
+    "output_shape": "collection",
+    "semantic_constraints": [
+      "De verzameling kan leeg zijn; dat is geen uitgegeven negatieve beslissing.",
+      "'NietVanToepassing' is een gedeclareerd label, maar wordt door deze uitkomst niet geproduceerd."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:string",
+    "value_definitions": [
+      {
+        "category": "NietVanToepassing",
+        "definition": "Gedeclareerd label dat in deze uitkomst niet wordt uitgegeven."
+      },
+      {
+        "category": "Toestemmingsvrij",
+        "definition": "De gemodelleerde vergunningcheck geeft een vrijstellingsuitkomst voor de omgevingsplanactiviteit."
+      },
+      {
+        "category": "Vergunningplicht",
+        "definition": "De gemodelleerde vergunningcheck geeft een vergunningplicht voor de bouwactiviteit aan."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

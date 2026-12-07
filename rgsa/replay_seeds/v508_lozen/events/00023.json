@@ -1,0 +1,57 @@
+{
+  "index": 23,
+  "kind": "ADAPTATION_REVIEW",
+  "previous_sha256": "3b60ed40bbaad6718fe7d779af0ab5c96f18dfe3d6214ea3150fd5b853d4af4f",
+  "data": {
+    "freeze_sha256": "efaf38419f3810d570e731ff70b5a62e0634686a5de3ae1e783ad0cf30d70fc7",
+    "overlay_sha256": "90807739f8526505dca0547c83326f45d80a3ab3185798b4fdd19f243597ef85",
+    "review": {
+      "verdict": "REVISE",
+      "issues": [
+        {
+          "target_keys": [
+            "R001",
+            "R003",
+            "R006",
+            "R008",
+            "R010",
+            "R013"
+          ],
+          "source_ids": [
+            "L0005",
+            "L0006",
+            "L0007",
+            "L0008",
+            "L0009"
+          ],
+          "kind": "UNNECESSARY_PROVISION",
+          "description": "The null-purpose provisions repeat existing behaviour: the corresponding exceptions already do not apply when the purpose is null. This concerns the second provision at R013, not its extension to reporting an existing activity.",
+          "repair_hint": "Remove the redundant null-purpose provisions."
+        },
+        {
+          "target_keys": [
+            "R001",
+            "R003",
+            "R006",
+            "R008",
+            "R010",
+            "R013"
+          ],
+          "source_ids": [
+            "L0005",
+            "L0006",
+            "L0007",
+            "L0008",
+            "L0009"
+          ],
+          "kind": "MISSING_PROVISION",
+          "description": "A non-null purpose containing no observed answer text receives all the non-applicability exceptions. Its lack of a recognized selection does not establish that the conditional requirements are inapplicable, yet it can allow the overall assessment to be marked fulfilled without the corresponding answers.",
+          "repair_hint": "Locally prevent an unrecognized purpose from establishing those exceptions, leaving the assessment unresolved where the relevant answers are absent. Preserve independent treatment of recognized, potentially overlapping selections."
+        }
+      ],
+      "summary": "The overlay repeats existing null handling but leaves a material unresolved-purpose effect for non-null unrecognized input.",
+      "notes": []
+    }
+  },
+  "event_sha256": "0d3eb7264690698943c770d5e42176fec8be9add752edcbb7c653fd6badb96b7"
+}

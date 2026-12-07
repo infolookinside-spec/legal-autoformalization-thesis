@@ -1,0 +1,80 @@
+{
+  "model_id": "SR Notification - KleinschaligGravenBovenInt",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "begrenzing locatie activiteit variant 2 UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+      "type": "feel:date"
+    },
+    {
+      "id": "I003",
+      "name": "verwachte duur ervan KleinschaligGravenBovenInt UR",
+      "type": "feel:string"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_788344",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "date",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

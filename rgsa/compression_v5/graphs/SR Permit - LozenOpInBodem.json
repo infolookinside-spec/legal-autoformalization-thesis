@@ -1,0 +1,158 @@
+{
+  "model_id": "SR Permit - LozenOpInBodem",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "starten veranderen vergunning UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I003",
+      "name": "gegevens afvalwater op _of _in bodem lozen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2794751",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit"
+                  ],
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5200591",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I002",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I002",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

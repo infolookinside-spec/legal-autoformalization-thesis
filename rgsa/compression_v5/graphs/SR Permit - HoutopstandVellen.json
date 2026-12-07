@@ -1,0 +1,188 @@
+{
+  "model_id": "SR Permit - HoutopstandVellen",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "situatietekening kappen houtopstanden UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "gegevens houtopstanden UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "omschrijving andere activiteit houtopstand vellen UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I005",
+      "name": "omschrijving activiteit houtopstand vellen UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "aantal houtopstanden UR",
+      "type": "feel:number"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N009",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4094786",
+          "condition": [
+            "test",
+            "I004",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_8094897",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Anders"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I005",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Anders"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6304058",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N009",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "number",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

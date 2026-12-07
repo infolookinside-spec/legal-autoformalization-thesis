@@ -1,0 +1,3 @@
+# Behavioural benchmark
+
+The stored reference XMLs, compressed graphs, finite-domain metadata and verification receipts are preserved in `../rgsa/prepared`, `../rgsa/compression_v5`, `../rgsa/verification_v50_preflight`, and `../rgsa/verification_v512`. Compression scripts include `compress_dmn_v5.py`, `fixed_inputs.py`, `reachability_projection.py`, and `structural_pruning.py`. The complete standalone original 98-model input archive, original XML-to-JSON converter and Drools validation project have not been identified among the supplied files; this stage is not yet a complete clean-room reproduction. Add those original scripts, engine, test generation and execution receipts before claiming end-to-end reproducibility.

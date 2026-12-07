@@ -1,0 +1,669 @@
+{
+  "model_id": "SR Notification - KuilvoerOpslaan",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "beschrijving activiteit indienen informatieplicht UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I003",
+      "name": "indeling locatie opslaan kuilvoer _of vaste bijvoedermiddelen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I005",
+      "name": "lozingsroute afvalwater UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I007",
+      "name": "datum activiteiten veranderen uitbreiden UR",
+      "type": "feel:date"
+    },
+    {
+      "id": "I008",
+      "name": "gewijzigde informatie verandering _of uitbreiding activiteit UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I009",
+      "name": "verwachte datum starten activiteit informatieplicht Bruidsschat UR",
+      "type": "feel:date"
+    },
+    {
+      "id": "I010",
+      "name": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "type": "feel:date"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N005",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4346073",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I002",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N015",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_5318126",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5712408",
+          "condition": [
+            "test",
+            "I006",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N020",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_8112728",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_6978716",
+          "condition": [
+            "test",
+            "I007",
+            "date",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N024",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2215365",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_9946808",
+          "condition": [
+            "test",
+            "I008",
+            "boolean",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N028",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2379370",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5279605",
+          "condition": [
+            "test",
+            "I009",
+            "date",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N033",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_5902937",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_4062167",
+          "condition": [
+            "test",
+            "I010",
+            "date",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N002",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_9858297",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+                    ],
+                    [
+                      "contains",
+                      "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+                    ],
+                    [
+                      "contains",
+                      "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_7137057",
+          "condition": [
+            "test",
+            "N005",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N014",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_9263834",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N015",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N020",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N024",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_1611262",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N014",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N028",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N033",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

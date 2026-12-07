@@ -1,0 +1,119 @@
+{
+  "inputs": [
+    {
+      "definition": "De opgegeven hoeveelheid organische peroxiden die in het bedrijf aanwezig zijn, van ADR-klasse 5.2 zijn en worden gebruikt voor het verwerken van polyesterhars.",
+      "domain": {
+        "explicit_values": [
+          "1 kg of meer"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "OPEN_CATEGORICAL",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OPEN_EXACT_LITERAL_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            "1 kg of meer",
+            "OTHER"
+          ]
+        },
+        "residual_category": "OTHER"
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "1 kg of meer"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "EXACT_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "enkelAntwoord"
+        ]
+      },
+      "name": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een string. De waarde \"1 kg of meer\" is een exact onderscheiden modelwaarde."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": "1 kg of meer",
+          "definition": "De opgegeven hoeveelheid van de bedoelde peroxiden die in het bedrijf aanwezig zijn, is 1 kg of meer."
+        },
+        {
+          "category": "OTHER",
+          "definition": "Niet-null strings anders dan \"1 kg of meer\". De gedocumenteerde optie \"Minder dan 1 kg\" betekent dat de opgegeven hoeveelheid van de bedoelde peroxiden die in het bedrijf aanwezig zijn, minder dan 1 kg is."
+        }
+      ]
+    }
+  ],
+  "model_id": "Outcome - PolyesterharsVerw",
+  "output": {
+    "definition": "Een verzameling uitkomstlabels over de vergunningplicht voor het beginnen of veranderen van polyesterharsverwerking onder artikel 22.259 lid 1.",
+    "external_contract": {
+      "allowed_labels": [
+        "NietVanToepassing",
+        "Vergunningplicht"
+      ],
+      "provenance": "REFERENCE_TERMINAL_LITERAL_VOCABULARY_NOT_INDEPENDENT_LEGAL_EVIDENCE",
+      "status": "VOCABULARY_ONLY",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Outcome - PolyesterharsVerw",
+    "output_shape": "collection",
+    "semantic_constraints": [
+      "De uitkomst is een verzameling strings en kan leeg zijn. Een lege verzameling is geen negatieve beslissing.",
+      "De uitkomst zegt niet dat een vergunning is aangevraagd of verleend, of dat aan alle toepasselijke verplichtingen is voldaan."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:string",
+    "value_definitions": [
+      {
+        "category": "NietVanToepassing",
+        "definition": "De beoordeelde vergunningplicht onder artikel 22.259 lid 1 is niet van toepassing; dit is geen uitspraak over andere verplichtingen."
+      },
+      {
+        "category": "Vergunningplicht",
+        "definition": "Voor het beginnen of veranderen van de beoordeelde polyesterharsverwerking geldt een omgevingsvergunningplicht."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

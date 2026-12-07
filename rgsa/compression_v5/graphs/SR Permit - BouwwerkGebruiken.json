@@ -1,0 +1,714 @@
+{
+  "model_id": "SR Permit - BouwwerkGebruiken",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "Verplichtingen mer UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "bijlage project milieueffectrapport UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "mer-beoordelingsbeslissing UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "uitkomst mer-beoordelingsbeslissing UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I005",
+      "name": "mededeling mer-beoordelingsplichtig project UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I006",
+      "name": "beschrijving gebruik locatie _of bouwwerk UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I007",
+      "name": "beschrijving activiteit _in strijd met omgevingsplan UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I008",
+      "name": "reden afwijken omgevingsplan UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I009",
+      "name": "beschrijving gevolgen leefomgeving UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I010",
+      "name": "situatietekening bestaande toestand locatie _of bouwwerk UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I011",
+      "name": "situatietekening nieuwe toestand locatie _of bouwwerk UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I012",
+      "name": "rapport archeologische waarden terrein UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I013",
+      "name": "tijdelijk afwijken regels omgevingsplan UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I014",
+      "name": "periode afwijken omgevingsplan UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I015",
+      "name": "overzichtstekening nieuwe toestand UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I016",
+      "name": "overige gegevens noodzakelijk voor toetsing aan het omgevingsplan UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N004",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_1240031",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "Voor 1 of meer activiteiten geldt een ‘project-mer-plicht’"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "Voor 1 of meer activiteiten geldt een ‘project-mer-plicht’"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5381982",
+          "condition": [
+            "test",
+            "I002",
+            "boolean",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N015",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_3502196",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "U moet een project-milieueffectrapport (MER) maken"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I004",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "U moet een project-milieueffectrapport (MER) maken"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5822062",
+          "condition": [
+            "test",
+            "I002",
+            "boolean",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N019",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6996708",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_967205",
+          "condition": [
+            "test",
+            "I003",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N037",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6801087",
+          "condition": [
+            "test",
+            "I013",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_664992",
+          "condition": [
+            "test",
+            "I014",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N013",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_5674027",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N015",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5349013",
+          "condition": [
+            "test",
+            "I003",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N012",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4941180",
+          "condition": [
+            "test",
+            "N013",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_8705535",
+          "condition": [
+            "test",
+            "N019",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N009",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_3006689",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "Voor 1 of meer activiteiten geldt een ‘project-mer-beoordelingsplicht’"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "Voor 1 of meer activiteiten geldt een ‘project-mer-beoordelingsplicht’"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_2749821",
+          "condition": [
+            "test",
+            "N012",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N003",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_5272793",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N004",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N009",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6232983",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I007",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I008",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I009",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I010",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I011",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I012",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N037",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I015",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I016",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

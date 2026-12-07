@@ -1,0 +1,116 @@
+{
+  "model_id": "SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "beschrijving activiteit en onderwerp ongewoon voorval UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "oorzaken en omstandigheden ongewoon voorval UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "informatie vrijgekomen stoffen en hun eigenschappen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "gegevens inschatten aard en ernst gevolgen voorval UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I005",
+      "name": "maatregelen om nadelige gevolgen van het voorval te voorkomen UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_9892465",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

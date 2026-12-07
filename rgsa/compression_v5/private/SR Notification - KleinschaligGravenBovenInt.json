@@ -1,0 +1,676 @@
+{
+  "rule_lineage": {
+    "_788344": {
+      "original_node_id": "_b43ac9e6-5192-49c1-8370-a9bf7debab2b_1c411473-a34d-410e-81cc-9be43e1fd472",
+      "technical_ancestor_node_ids": [
+        "_04f182eb-c574-458e-b2ef-22e771649db8",
+        "_33278_BizRule",
+        "_33279_BizRule",
+        "_33280_BizRule",
+        "_c22fc623-737f-42c3-a807-c9801fd27852",
+        "_edd8e359-cb43-4ca8-8a64-0ad5861ec299"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_9636242",
+        "_6333868",
+        "_7791420",
+        "_871371",
+        "_9432713",
+        "_8244486",
+        "_2525603",
+        "_311700",
+        "_9508473"
+      ]
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_25525_Concept",
+        "name": "begrenzing locatie activiteit variant 2 UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_26509_Concept",
+        "name": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+        "type": "feel:date"
+      },
+      {
+        "id": "_31795_Concept",
+        "name": "verwachte duur ervan KleinschaligGravenBovenInt UR",
+        "type": "feel:string"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_b43ac9e6-5192-49c1-8370-a9bf7debab2b_1c411473-a34d-410e-81cc-9be43e1fd472",
+        "name": "Indieningsvereisten - Informatieplicht - KleinschaligGravenBovenInt",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_edd8e359-cb43-4ca8-8a64-0ad5861ec299"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_c22fc623-737f-42c3-a807-c9801fd27852"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_04f182eb-c574-458e-b2ef-22e771649db8"
+          }
+        ],
+        "table_id": "_b43ac9e6-5192-49c1-8370-a9bf7debab2b_1c411473-a34d-410e-81cc-9be43e1fd472_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_407188",
+            "expression": "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_1085581",
+            "expression": "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_6991060",
+            "expression": "verwachte duur ervan Op Artikel 22.128 Lid 1 c",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_613837"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_788344",
+            "when": [
+              "true",
+              "true",
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2974975",
+            "when": [
+              "false",
+              "-",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2333524",
+            "when": [
+              "-",
+              "false",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7938082",
+            "when": [
+              "-",
+              "-",
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_edd8e359-cb43-4ca8-8a64-0ad5861ec299",
+        "name": "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_33278_BizRule"
+          }
+        ],
+        "table_id": "_edd8e359-cb43-4ca8-8a64-0ad5861ec299_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_6422333",
+            "expression": "begrenzing locatie activiteit variant 2 beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_7828076"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_311700",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_9508473",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_33278_BizRule",
+        "name": "begrenzing locatie activiteit variant 2 beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_25525_Concept"
+          }
+        ],
+        "table_id": "_33278_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_9352785",
+            "expression": "begrenzing locatie activiteit variant 2 UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_2205168"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_7791420",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_c22fc623-737f-42c3-a807-c9801fd27852",
+        "name": "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_33279_BizRule"
+          }
+        ],
+        "table_id": "_c22fc623-737f-42c3-a807-c9801fd27852_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_8524540",
+            "expression": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_7081650"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8244486",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2525603",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_33279_BizRule",
+        "name": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_26509_Concept"
+          }
+        ],
+        "table_id": "_33279_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_6075695",
+            "expression": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+            "type": "feel:date",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_5579521"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_871371",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_04f182eb-c574-458e-b2ef-22e771649db8",
+        "name": "verwachte duur ervan Op Artikel 22.128 Lid 1 c",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_33280_BizRule"
+          }
+        ],
+        "table_id": "_04f182eb-c574-458e-b2ef-22e771649db8_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2873188",
+            "expression": "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_8244293"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_9636242",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_6333868",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_33280_BizRule",
+        "name": "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_31795_Concept"
+          }
+        ],
+        "table_id": "_33280_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4191504",
+            "expression": "verwachte duur ervan KleinschaligGravenBovenInt UR",
+            "type": "feel:string",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_2960268"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_9432713",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_b43ac9e6-5192-49c1-8370-a9bf7debab2b_1c411473-a34d-410e-81cc-9be43e1fd472"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.127",
+        "article_number": "22.127",
+        "article_heading": "Toepassingsbereik",
+        "text": "### Artikel 22.127 – Toepassingsbereik\n\n**1.**\n\nDeze paragraaf is van toepassing op het graven in de bodem waarbij het bodemvolume waarin wordt gegraven kleiner dan of gelijk is aan 25 m3 en sprake is van:\n\n- a. locaties waarvoor voorafgaand aan de inwerkingtreding van de Omgevingswet een beschikking is verleend als bedoeld in artikel 29 in samenhang met artikel 37, eerste lid, van de Wet bodembescherming, zoals die wet luidde voor de inwerkingtreding van de Omgevingswet, waarin is vastgesteld dat bij het huidige dan wel voorgenomen gebruik van de bodem of de mogelijke verspreiding van de verontreiniging geen sprake is van zodanige risico's voor mens, plant of dier dat spoedige sanering noodzakelijk is; of\n- b. locaties of gebieden waar de bodem diffuus is verontreinigd tot boven de interventiewaarde bodemkwaliteit zoals dat blijkt uit:\n  - 1. een bodemkwaliteitskaart als bedoeld in het tijdelijke deel van het omgevingsplan, bedoeld in artikel 22.1, onder b, van de Omgevingswet; of\n  - 2. een bodemkwaliteitskaart vastgesteld op grond van artikel 25c, derde lid van het Besluit bodemkwaliteit.\n\n**2.**\n\nGraven in de bodem als bedoeld in het eerste lid omvat ook:\n\n- a. het zeven van de uitkomende grond op dezelfde locatie;\n- b. het tijdelijk opslaan van grond; en\n- c. het terugplaatsen van grond na afloop van tijdelijk uitnemen.\n\n**3.**\n\nHet eerste lid is niet van toepassing op het graven in de waterbodem."
+      },
+      "association": {
+        "model_id": "SR Notification - KleinschaligGravenBovenInt",
+        "activity_id": "KleinschaligGravenBovenInt",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.127",
+        "article_number": "22.127",
+        "article_heading": "Toepassingsbereik",
+        "text_characters": "1425",
+        "explicit_article_ref_candidates": "29; 37; 25c; 22.1; 22.127",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.128",
+        "article_number": "22.128",
+        "article_heading": "Gegevens en bescheiden: voor het begin van de activiteit",
+        "text": "### Artikel 22.128 – Gegevens en bescheiden: voor het begin van de activiteit\n\n**1.**\n\nTen minste een week voor het begin van de activiteit, bedoeld in artikel 22.127, worden aan het college van burgemeester en wethouders gegevens en bescheiden verstrekt over:\n\n- a. de begrenzing van de locatie waarop de activiteit wordt verricht;\n- b. de verwachte datum van het begin van de activiteit; en\n- c. de verwachte duur ervan.\n\n**2.**\n\nOnverwijld na het wijzigen van de begrenzing of de verwachte datum van het begin van de activiteit worden de gewijzigde gegevens verstrekt aan het college van burgemeester en wethouders.\n\n**3.**\n\nHet eerste lid is niet van toepassing:\n\n- a. als het alleen gaat om het tijdelijk uitnemen van grond; of\n- b. op het graven in de bodem in verband met een spoedreparatie van vitale ondergrondse infrastructuur."
+      },
+      "association": {
+        "model_id": "SR Notification - KleinschaligGravenBovenInt",
+        "activity_id": "KleinschaligGravenBovenInt",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.128",
+        "article_number": "22.128",
+        "article_heading": "Gegevens en bescheiden: voor het begin van de activiteit",
+        "text_characters": "837",
+        "explicit_article_ref_candidates": "22.127; 22.128",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.129",
+        "article_number": "22.129",
+        "article_heading": "Bodem en afval: tijdelijke opslag van vrijkomende grond",
+        "text": "### Artikel 22.129 – Bodem en afval: tijdelijke opslag van vrijkomende grond\n\nMet het oog op het beschermen van de gezondheid, het beschermen van de kwaliteit van de bodem en het doelmatig beheer van afvalstoffen wordt grond die bij het graven is vrijgekomen niet langer dan acht weken na beëindiging van het graven in de directe nabijheid van de ontgravingslocatie opgeslagen."
+      },
+      "association": {
+        "model_id": "SR Notification - KleinschaligGravenBovenInt",
+        "activity_id": "KleinschaligGravenBovenInt",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.129",
+        "article_number": "22.129",
+        "article_heading": "Bodem en afval: tijdelijke opslag van vrijkomende grond",
+        "text_characters": "377",
+        "explicit_article_ref_candidates": "22.129",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.130",
+        "article_number": "22.130",
+        "article_heading": "Bodem en afval: milieukundige begeleiding bij kleinschalig graven",
+        "text": "### Artikel 22.130 – Bodem en afval: milieukundige begeleiding bij kleinschalig graven\n\nMet het oog op het beschermen van de gezondheid, het beschermen van de kwaliteit van de bodem en het doelmatig beheer van afvalstoffen, wordt de activiteit milieukundig begeleid volgens BRL SIKB 6000 als het graven plaatsvindt op een locatie waar een afdeklaag is aangebracht als saneringsaanpak en de ontgraving dieper reikt dan deze afdeklaag."
+      },
+      "association": {
+        "model_id": "SR Notification - KleinschaligGravenBovenInt",
+        "activity_id": "KleinschaligGravenBovenInt",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.7__subsec_22.3.7.2__art_22.130",
+        "article_number": "22.130",
+        "article_heading": "Bodem en afval: milieukundige begeleiding bij kleinschalig graven",
+        "text_characters": "433",
+        "explicit_article_ref_candidates": "22.130",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "begrenzing locatie activiteit variant 2 UR",
+      "conditions": [
+        {
+          "decision": "begrenzing locatie activiteit variant 2 beantwoord CR",
+          "rule_id": "_7791420",
+          "rule_index": 1,
+          "input_expression": "begrenzing locatie activiteit variant 2 UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+      "conditions": [
+        {
+          "decision": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR",
+          "rule_id": "_871371",
+          "rule_index": 1,
+          "input_expression": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "verwachte duur ervan KleinschaligGravenBovenInt UR",
+      "conditions": [
+        {
+          "decision": "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR",
+          "rule_id": "_9432713",
+          "rule_index": 1,
+          "input_expression": "verwachte duur ervan KleinschaligGravenBovenInt UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_25525_Concept": "I001",
+    "_26509_Concept": "I002",
+    "_31795_Concept": "I003",
+    "_b43ac9e6-5192-49c1-8370-a9bf7debab2b_1c411473-a34d-410e-81cc-9be43e1fd472": "N001",
+    "_edd8e359-cb43-4ca8-8a64-0ad5861ec299": "N002",
+    "_33278_BizRule": "N003",
+    "_c22fc623-737f-42c3-a807-c9801fd27852": "N004",
+    "_33279_BizRule": "N005",
+    "_04f182eb-c574-458e-b2ef-22e771649db8": "N006",
+    "_33280_BizRule": "N007"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_33278_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_7791420"
+      ]
+    },
+    {
+      "node_id": "_33279_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_871371"
+      ]
+    },
+    {
+      "node_id": "_33280_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_9432713"
+      ]
+    },
+    {
+      "node_id": "_edd8e359-cb43-4ca8-8a64-0ad5861ec299",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_311700",
+        "_9508473"
+      ]
+    },
+    {
+      "node_id": "_c22fc623-737f-42c3-a807-c9801fd27852",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_8244486",
+        "_2525603"
+      ]
+    },
+    {
+      "node_id": "_04f182eb-c574-458e-b2ef-22e771649db8",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_9636242",
+        "_6333868"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "SR Notification - KleinschaligGravenBovenInt",
+    "reference_sha256": "d53e0df5a993f82615a0cfe1bc155df47d4803d95532b6bc291d482020b47a81",
+    "fixed_inputs": [],
+    "derived_decisions": {},
+    "excluded_rules": [],
+    "removed_constant_nodes": [],
+    "retained_constant_nodes": {},
+    "fixed_columns": [],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 3,
+      "free_inputs": 3,
+      "original_rules": 13,
+      "retained_rules": 13,
+      "original_nodes": 7,
+      "nodes": 7,
+      "removed_constant_nodes": 0,
+      "removed_constant_rules": 0
+    }
+  },
+  "source_sha256": "d53e0df5a993f82615a0cfe1bc155df47d4803d95532b6bc291d482020b47a81",
+  "verification": {
+    "cases": 18,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_788344": 4
+    },
+    "overlap_cases": {
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

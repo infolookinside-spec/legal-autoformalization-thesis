@@ -1,0 +1,491 @@
+{
+  "rule_lineage": {
+    "_5051296": {
+      "original_node_id": "_5edd8be8-75d6-4ac0-8fd2-854e7d5bd434_e78a22be-b5bb-4deb-852f-9e352527e06d",
+      "technical_ancestor_node_ids": [
+        "_cf1d1907-da8b-4dae-95b2-f3001694165f",
+        "_f71a04e1-b721-497b-af32-0771d8b77272"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_6659448",
+        "_1775525",
+        "_5706386",
+        "_1809087"
+      ]
+    },
+    "_6724799": {
+      "original_node_id": "_5edd8be8-75d6-4ac0-8fd2-854e7d5bd434_e78a22be-b5bb-4deb-852f-9e352527e06d",
+      "technical_ancestor_node_ids": [
+        "_cf1d1907-da8b-4dae-95b2-f3001694165f",
+        "_f71a04e1-b721-497b-af32-0771d8b77272"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_6659448",
+        "_1775525",
+        "_5706386",
+        "_1809087"
+      ]
+    },
+    "_7150487": {
+      "original_node_id": "_5edd8be8-75d6-4ac0-8fd2-854e7d5bd434_e78a22be-b5bb-4deb-852f-9e352527e06d",
+      "technical_ancestor_node_ids": [
+        "_cf1d1907-da8b-4dae-95b2-f3001694165f",
+        "_f71a04e1-b721-497b-af32-0771d8b77272"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_6659448",
+        "_1775525",
+        "_5706386",
+        "_1809087"
+      ]
+    },
+    "_7977625": {
+      "original_node_id": "_a37d7baf-243c-4c64-b9b8-c4cdcc36f0b9",
+      "technical_ancestor_node_ids": [],
+      "technical_ancestor_rule_ids": []
+    },
+    "_2395137": {
+      "original_node_id": "_a37d7baf-243c-4c64-b9b8-c4cdcc36f0b9",
+      "technical_ancestor_node_ids": [],
+      "technical_ancestor_rule_ids": []
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_29043_Concept",
+        "name": "sport _of speelveld _in de buitenlucht UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_29044_Concept",
+        "name": "waarbij terreinverlichting wordt toegepast UR",
+        "type": "feel:boolean"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_a37d7baf-243c-4c64-b9b8-c4cdcc36f0b9",
+        "name": "Outcome - SportBuitenlucht",
+        "type": "feel:string",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_5edd8be8-75d6-4ac0-8fd2-854e7d5bd434_e78a22be-b5bb-4deb-852f-9e352527e06d"
+          }
+        ],
+        "table_id": "_a37d7baf-243c-4c64-b9b8-c4cdcc36f0b9_td",
+        "hit_policy": "COLLECT",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_6064474",
+            "expression": "Toepassingsbereik - SportBuitenlucht",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_5261865"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_7977625",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "\"NietVanToepassing\""
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2395137",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "\"Informatieplicht\""
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_5edd8be8-75d6-4ac0-8fd2-854e7d5bd434_e78a22be-b5bb-4deb-852f-9e352527e06d",
+        "name": "Toepassingsbereik - SportBuitenlucht",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_cf1d1907-da8b-4dae-95b2-f3001694165f"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_f71a04e1-b721-497b-af32-0771d8b77272"
+          }
+        ],
+        "table_id": "_5edd8be8-75d6-4ac0-8fd2-854e7d5bd434_e78a22be-b5bb-4deb-852f-9e352527e06d_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_7495348",
+            "expression": "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_3635021",
+            "expression": "waarbij terreinverlichting wordt toegepast Op Artikel 22.232",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_8760714"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5051296",
+            "when": [
+              "true",
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_6724799",
+            "when": [
+              "false",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7150487",
+            "when": [
+              "-",
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_cf1d1907-da8b-4dae-95b2-f3001694165f",
+        "name": "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_29043_Concept"
+          }
+        ],
+        "table_id": "_cf1d1907-da8b-4dae-95b2-f3001694165f_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_796900",
+            "expression": "sport _of speelveld _in de buitenlucht UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_8513163"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_6659448",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1775525",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_f71a04e1-b721-497b-af32-0771d8b77272",
+        "name": "waarbij terreinverlichting wordt toegepast Op Artikel 22.232",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_29044_Concept"
+          }
+        ],
+        "table_id": "_f71a04e1-b721-497b-af32-0771d8b77272_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4947600",
+            "expression": "waarbij terreinverlichting wordt toegepast UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_9316242"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5706386",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1809087",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_a37d7baf-243c-4c64-b9b8-c4cdcc36f0b9"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.22__art_22.237",
+        "article_number": "22.237",
+        "article_heading": "Toepassingsbereik",
+        "text": "### Artikel 22.237 – Toepassingsbereik\n\nDeze paragraaf is van toepassing op het bieden van gelegenheid voor het beoefenen van sport in de buitenlucht waarbij terreinverlichting wordt toegepast."
+      },
+      "association": {
+        "model_id": "Outcome - SportBuitenlucht",
+        "activity_id": "SportBuitenlucht",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.22__art_22.237",
+        "article_number": "22.237",
+        "article_heading": "Toepassingsbereik",
+        "text_characters": "193",
+        "explicit_article_ref_candidates": "22.237",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.22__art_22.238",
+        "article_number": "22.238",
+        "article_heading": "Gegevens en bescheiden",
+        "text": "### Artikel 22.238 – Gegevens en bescheiden\n\n**1.**\n\nTen minste vier weken voor het begin van een activiteit als bedoeld in artikel 22.237 worden aan het college van burgemeester en wethouders de volgende gegevens en bescheiden verstrekt:\n\n- a. informatie over de aard en omvang van de activiteit en de aard en omvang van de daarbij behorende processen;\n- b. gegevens over de indeling van de locatie waarop de activiteit wordt verricht, waarbij het volgende wordt aangegeven:\n  - 1. de grenzen van het terrein;\n  - 2. de ligging en de indeling van de gebouwen;\n- c. een situatietekening met een schaal van ten minste 1:10.000 waarop de activiteit is aangegeven en die is voorzien van een noordpijl; en\n- d. gegevens over de verwachte datum van het begin van de activiteit.\n\n**2.**\n\nTen minste vier weken voordat de activiteit wijzigt, worden de gewijzigde gegevens verstrekt aan het college van burgemeester en wethouders."
+      },
+      "association": {
+        "model_id": "Outcome - SportBuitenlucht",
+        "activity_id": "SportBuitenlucht",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.22__art_22.238",
+        "article_number": "22.238",
+        "article_heading": "Gegevens en bescheiden",
+        "text_characters": "922",
+        "explicit_article_ref_candidates": "22.237; 22.238",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.22__art_22.239",
+        "article_number": "22.239",
+        "article_heading": "Licht",
+        "text": "### Artikel 22.239 – Licht\n\n**1.**\n\nMet het oog op het beperken van lichthinder is de verlichting die hoort bij een gelegenheid voor het beoefenen van sport in de buitenlucht uitgeschakeld:\n\n- a. tussen 23.00 uur en 07.00 uur; en\n- b. als er geen sport wordt beoefend en geen onderhoud plaatsvindt.\n\n**2.**\n\nHet eerste lid is niet van toepassing op dagen of dagdelen in verband met:\n\n- a. de viering van festiviteiten die bij of krachtens een gemeentelijke verordening zijn aangewezen in de gebieden in de gemeente waarvoor de verordening geldt;\n- b. de viering van andere festiviteiten die plaatsvinden op de locatie waarop de activiteit wordt verricht, waarbij het aantal bij of krachtens een gemeentelijke verordening aan te wijzen dagen of dagdelen niet meer mag bedragen dan twaalf per kalenderjaar; of\n- c. door het college van burgemeester en wethouders aangewezen activiteiten, anders dan festiviteiten als bedoeld onder b, waarbij het aantal aan te wijzen dagen of dagdelen gebaseerd op dit artikel samen niet meer bedraagt dan twaalf dagen per kalenderjaar.\n\n**3.**\n\nEen festiviteit of activiteit als bedoeld in het tweede lid die ten hoogste een etmaal duurt, maar die zowel voor als na 00.00 uur plaatsvindt, wordt hierbij beschouwd als plaatshebbende op één dag."
+      },
+      "association": {
+        "model_id": "Outcome - SportBuitenlucht",
+        "activity_id": "SportBuitenlucht",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.22__art_22.239",
+        "article_number": "22.239",
+        "article_heading": "Licht",
+        "text_characters": "1275",
+        "explicit_article_ref_candidates": "22.239",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "sport _of speelveld _in de buitenlucht UR",
+      "conditions": [
+        {
+          "decision": "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+          "rule_id": "_6659448",
+          "rule_index": 1,
+          "input_expression": "sport _of speelveld _in de buitenlucht UR",
+          "test": "true"
+        },
+        {
+          "decision": "bieden van gelegenheid voor _ beoefenen van sport _in _ buitenlucht Op Artikel 22.232",
+          "rule_id": "_1775525",
+          "rule_index": 2,
+          "input_expression": "sport _of speelveld _in de buitenlucht UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "waarbij terreinverlichting wordt toegepast UR",
+      "conditions": [
+        {
+          "decision": "waarbij terreinverlichting wordt toegepast Op Artikel 22.232",
+          "rule_id": "_5706386",
+          "rule_index": 1,
+          "input_expression": "waarbij terreinverlichting wordt toegepast UR",
+          "test": "true"
+        },
+        {
+          "decision": "waarbij terreinverlichting wordt toegepast Op Artikel 22.232",
+          "rule_id": "_1809087",
+          "rule_index": 2,
+          "input_expression": "waarbij terreinverlichting wordt toegepast UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_29043_Concept": "I001",
+    "_29044_Concept": "I002",
+    "_a37d7baf-243c-4c64-b9b8-c4cdcc36f0b9": "N001",
+    "_5edd8be8-75d6-4ac0-8fd2-854e7d5bd434_e78a22be-b5bb-4deb-852f-9e352527e06d": "N002",
+    "_cf1d1907-da8b-4dae-95b2-f3001694165f": "N003",
+    "_f71a04e1-b721-497b-af32-0771d8b77272": "N004"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_cf1d1907-da8b-4dae-95b2-f3001694165f",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_6659448",
+        "_1775525"
+      ]
+    },
+    {
+      "node_id": "_f71a04e1-b721-497b-af32-0771d8b77272",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_5706386",
+        "_1809087"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "Outcome - SportBuitenlucht",
+    "reference_sha256": "18f00683bde151040f679b067ca383872dcdbed667e2a6a0a9a8e1fef7c37de4",
+    "fixed_inputs": [],
+    "derived_decisions": {},
+    "excluded_rules": [],
+    "removed_constant_nodes": [],
+    "retained_constant_nodes": {},
+    "fixed_columns": [],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 2,
+      "free_inputs": 2,
+      "original_rules": 9,
+      "retained_rules": 9,
+      "original_nodes": 4,
+      "nodes": 4,
+      "removed_constant_nodes": 0,
+      "removed_constant_rules": 0
+    }
+  },
+  "source_sha256": "18f00683bde151040f679b067ca383872dcdbed667e2a6a0a9a8e1fef7c37de4",
+  "verification": {
+    "cases": 4,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_5051296": 1,
+      "_6724799": 2,
+      "_7150487": 2,
+      "_7977625": 3,
+      "_2395137": 1
+    },
+    "overlap_cases": {
+      "N002": 1,
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

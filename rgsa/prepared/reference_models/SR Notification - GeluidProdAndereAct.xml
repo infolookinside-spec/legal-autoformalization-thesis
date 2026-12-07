@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_1708554" name="Indieningsvereisten - Informatieplicht - Geluid produceren door andere activiteiten" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <inter:regelgroepen xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel">
+      <inter:regelgroep id="_2740_RuleGroup">
+        <inter:naam>Nieuwe of bestaande activiteit</inter:naam>
+        <inter:prioriteit>5</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_4889_RuleGroup">
+        <inter:naam>Activiteit op een gezoneerd industrieterrein</inter:naam>
+        <inter:prioriteit>60</inter:prioriteit>
+      </inter:regelgroep>
+    </inter:regelgroepen>
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_11088_BizRule">
+        <uitv:regelgroepRef href="#_2740_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>list</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Waarover wilt u informatie geven?]]></uitv:vraagTekst>
+          <uitv:opties>
+            <uitv:optieType>meerdereAntwoorden</uitv:optieType>
+            <uitv:optie>
+              <uitv:sequenceId>1</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres]]></uitv:optieText>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>2</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven]]></uitv:optieText>
+              <content:uitvoeringsregelToelichting>
+                <content:toelichting><![CDATA[Bij toezicht kan blijken dat u een activiteit uitvoert waarover u informatie had moeten geven bij het starten van deze activiteit\. De toezichthouder kan u dan vragen om deze informatie toch nog te geven\.]]></content:toelichting>
+              </content:uitvoeringsregelToelichting>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>3</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven]]></uitv:optieText>
+              <content:uitvoeringsregelToelichting>
+                <content:toelichting><![CDATA[Bij het veranderen van een activiteit gaat het bijvoorbeeld om de volgende situaties:
+
+* U gaat de activiteit op een andere manier uitvoeren\.
+* U gaat de activiteit voor altijd stoppen\.
+* Iemand anders wordt de persoon die beslist over de activiteit\.
+* Het adres van de persoon die beslist over de activiteit verandert\.]]></content:toelichting>
+                <content:langeToelichting><![CDATA[##### Wie is de persoon die beslist over de activiteit?
+
+De persoon die beslist over de activiteit is meestal de eigenaar of huurder van het perceel of gebouw waar de activiteit plaatsvindt\. Het gaat om de persoon die de activiteit kan laten starten, stoppen of veranderen\.]]></content:langeToelichting>
+                <content:belangrijk>true</content:belangrijk>
+              </content:uitvoeringsregelToelichting>
+            </uitv:optie>
+          </uitv:opties>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_46288_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:bijlage>
+          <uitv:bijlageType>Rapport van een geluidonderzoek</uitv:bijlageType>
+          <uitv:documenttypeGeneriek>Overig</uitv:documenttypeGeneriek>
+        </uitv:bijlage>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Voeg als bijlage toe: een rapport van een geluidonderzoek\. Uit het rapport van het geluidonderzoek moet blijken dat uw activiteiten voldoen aan de geluidnormen\.]]></content:toelichting>
+          <content:langeToelichting><![CDATA[##### Wat geldt er voor het rapport van het geluidonderzoek?
+
+In het rapport van het geluidonderzoek moeten de volgende gegevens staan:
+
+* Resultaten van geluidsmetingen of geluidsberekeningen\. Uit die resultaten moet blijken dat uw activiteiten voldoen aan de geluidnormen\.
+* Een beschrijving van de maatregelen die u treft om te zorgen dat uw activiteiten voldoen aan de geluidnormen\.
+* Gegevens over de relevante geluidbronnen\.
+* Gegevens over de immissiepunten\. Dat zijn meestal woningen in de directe omgeving\.
+
+
+##### Wat geldt er voor het meten of berekenen van het geluid?
+
+De regels voor het meten of berekenen van geluid staan in [paragraaf 6\.2\.1 van de Omgevingsregeling](https://wetten.overheid.nl/jci1.3:c:BWBR0045528&amp;hoofdstuk=6&amp;afdeling=6.2&amp;paragraaf=6.2.1)\.
+
+##### Waar staan de geluidnormen?
+
+De geluidnormen staan in het omgevingsplan\. Heeft u voor uw activiteiten een omgevingsvergunning met daarin geluidnormen? Of heeft u een maatwerkvoorschrift van de gemeente met geluidnormen? Dan moet u voldoen aan de geluidnormen in de omgevingsvergunning of het maatwerkvoorschrift\.]]></content:langeToelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_45932_BizRule">
+        <uitv:regelgroepRef href="#_4889_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat u een activiteit starten een of activiteit wijzigen op een gezoneerd industrieterrein?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Op een gezoneerd industrieterrein mogen bedrijven zich vestigen die veel \(industrie\)lawaai maken\. Voor dit terrein geldt wel een geluidsnorm binnen de zone van het terrein\. Uw bedrijf en de andere bedrijven mogen samen niet meer geluid maken dan de vastgestelde geluidsnorm\. Uw gemeente legt de geluidsnorm en de zone van het industrieterrein vast in het omgevingsplan\.Weet u niet of het gaat om een industrieterrein met een geluidzone? Vraag dit dan na bij de gemeente\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_46292_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:bijlage>
+          <uitv:bijlageType>Gegevens activiteit uitvoeren op een gezoneerd industrieterrein</uitv:bijlageType>
+          <uitv:documenttypeGeneriek>Overig</uitv:documenttypeGeneriek>
+        </uitv:bijlage>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Voeg als bijlage toe: gegevens over de activiteit die u gaat uitvoeren op een gezoneerd industrieterrein\. Hieronder staat welke informatie u moet toevoegen in deze bijlage\.
+
+* een omschrijving van de omvang van de activiteiten en processen
+* de startdatum
+* een plattegrondtekening
+* een situatietekening met noordpijl en schaal van minimaal 1:10\.000]]></content:toelichting>
+          <content:langeToelichting><![CDATA[##### Wat staat er op de plattegrondtekening?
+
+Op de plattegrondtekening zet u de volgende gegevens:
+
+* de grenzen van het terrein
+* de ligging en de indeling van de gebouwen
+* het gebruik van elke ruimte
+
+
+##### Wanneer hoeft u deze gegevens niet aan te leveren?
+
+U hoeft deze gegevens niet aan te leveren als de gemeente al weet dat u een activiteit gaat starten of veranderen op een gezoneerd industrieterrein\. Bijvoorbeeld omdat u al een geluidrapport heeft opgestuurd\. Of voor deze activiteiten een omgevingsvergunning nodig heeft of een melding moet doen\.]]></content:langeToelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_46296_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:bijlage>
+          <uitv:bijlageType>Gewijzigde gegevens geluidonderzoek</uitv:bijlageType>
+          <uitv:documenttypeGeneriek>Overig</uitv:documenttypeGeneriek>
+        </uitv:bijlage>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Gaat u de activiteiten anders uitvoeren dan in het rapport van het geluidonderzoek staat? Voeg dan als bijlage toe: de gewijzigde gegevens\.
+
+Uit de gewijzigde gegevens moet blijken dat uw activiteiten na de verandering voldoen aan de geluidnormen\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_16045_Concept" name="informatieplicht starten uitvoeren veranderen activiteit UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_11088_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4455006" name="informatieplicht starten uitvoeren veranderen activiteit UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_58880_Concept" name="rapport van een geluidonderzoek UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_46288_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_6183899" name="rapport van een geluidonderzoek UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_58509_Concept" name="Gezoneerd industrieterrein UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_45932_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3491221" name="Gezoneerd industrieterrein UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_58883_Concept" name="gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_46292_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_7601223" name="gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_58888_Concept" name="gewijzigde gegevens geluidonderzoek UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_46296_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8188459" name="gewijzigde gegevens geluidonderzoek UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:decision id="_26b84a7e-39b5-42b8-a3d6-54701770564f_1c411473-a34d-410e-81cc-9be43e1fd472" name="Indieningsvereisten - Informatieplicht - GeluidProdAndereAct">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/IndieningsvereistenInformatie${code}GeluidProdAndereAct" />
+    </semantic:extensionElements>
+    <semantic:variable id="_26b84a7e-39b5-42b8-a3d6-54701770564f_1c411473-a34d-410e-81cc-9be43e1fd472_var" name="Indieningsvereisten - Informatieplicht - GeluidProdAndereAct" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_d6874c66-2026-4209-a20e-d5855f773505" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_26b84a7e-39b5-42b8-a3d6-54701770564f_1c411473-a34d-410e-81cc-9be43e1fd472_td" hitPolicy="ANY" outputLabel="Indieningsvereisten - Informatieplicht - GeluidProdAndereAct">
+      <semantic:input id="_4201157">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Op het bepalen Op Artikel 22.72</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3739874" />
+      <semantic:rule id="_609098">
+        <semantic:inputEntry id="_8001758">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6820785">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5723185">
+        <semantic:inputEntry id="_8341353">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1502206">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_d6874c66-2026-4209-a20e-d5855f773505" name="Op het bepalen Op Artikel 22.72">
+    <semantic:variable id="_d6874c66-2026-4209-a20e-d5855f773505_var" name="Op het bepalen Op Artikel 22.72" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46282_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46293_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_d6874c66-2026-4209-a20e-d5855f773505_td" hitPolicy="ANY" outputLabel="Op het bepalen Op Artikel 22.72">
+      <semantic:input id="_878774">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6797260">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4870284" />
+      <semantic:rule id="_5170894">
+        <semantic:inputEntry id="_8483029">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8850654">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1582202">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6898492">
+        <semantic:inputEntry id="_7292521">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7624050">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7001876">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2430578">
+        <semantic:inputEntry id="_9836423">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6600571">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3796179">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46282_BizRule" name="Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct">
+    <semantic:variable id="_46282_BizRule_var" name="Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46283_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46284_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46282_BizRule_td" hitPolicy="ANY" outputLabel="Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct">
+      <semantic:input id="_7241928">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>begin van activiteit starten _of uitvoeren GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_8408880">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4275983" />
+      <semantic:rule id="_1188068">
+        <semantic:inputEntry id="_5112491">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_935116">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1214915">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9215682">
+        <semantic:inputEntry id="_1221082">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1560307">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7750579">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5266685">
+        <semantic:inputEntry id="_6477469">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1621038">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8040568">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46283_BizRule" name="begin van activiteit starten _of uitvoeren GS">
+    <semantic:variable id="_46283_BizRule_var" name="begin van activiteit starten _of uitvoeren GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_11087_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46283_BizRule_td" hitPolicy="UNIQUE" outputLabel="begin van activiteit starten _of uitvoeren GS">
+      <semantic:input id="_2422138">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht starten uitvoeren activiteit CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5728565" />
+      <semantic:rule id="_6711399">
+        <semantic:inputEntry id="_8119813">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_896616">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1857638">
+        <semantic:inputEntry id="_6588662">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6294361">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_11087_BizRule" name="informatieplicht starten uitvoeren activiteit CR">
+    <semantic:variable id="_11087_BizRule_var" name="informatieplicht starten uitvoeren activiteit CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_16045_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_11087_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht starten uitvoeren activiteit CR">
+      <semantic:input id="_8071552">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten uitvoeren veranderen activiteit UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5555724" />
+      <semantic:rule id="_4399955">
+        <semantic:inputEntry id="_4810061">
+          <semantic:text>if ?=null then false else contains(?,"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres") or contains(?,"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7162485">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8559849">
+        <semantic:inputEntry id="_6489345">
+          <semantic:text>if ?=null then false else not(contains(?,"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres") or contains(?,"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5470644">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46284_BizRule" name="Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct">
+    <semantic:variable id="_46284_BizRule_var" name="Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46287_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46313_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46284_BizRule_td" hitPolicy="ANY" outputLabel="Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct">
+      <semantic:input id="_8352035">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>rapport geluidonderzoek GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7600586">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Gezoneerd industrieterrein starten _of uitvoeren activiteit</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9943695" />
+      <semantic:rule id="_3367169">
+        <semantic:inputEntry id="_9592878">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2844802">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4835117">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3528862">
+        <semantic:inputEntry id="_867089">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9663859">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7581577">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3949202">
+        <semantic:inputEntry id="_3910587">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1032450">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3883969">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46287_BizRule" name="rapport geluidonderzoek GS">
+    <semantic:variable id="_46287_BizRule_var" name="rapport geluidonderzoek GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46421_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46287_BizRule_td" hitPolicy="UNIQUE" outputLabel="rapport geluidonderzoek GS">
+      <semantic:input id="_5104733">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>rapport van een geluidonderzoek beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5577453" />
+      <semantic:rule id="_9251952">
+        <semantic:inputEntry id="_5501912">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1573310">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5719179">
+        <semantic:inputEntry id="_2016610">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6003954">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46421_BizRule" name="rapport van een geluidonderzoek beantwoord CR">
+    <semantic:variable id="_46421_BizRule_var" name="rapport van een geluidonderzoek beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_58880_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46421_BizRule_td" hitPolicy="FIRST" outputLabel="rapport van een geluidonderzoek beantwoord CR">
+      <semantic:input id="_2238540">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>rapport van een geluidonderzoek UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_953266" />
+      <semantic:rule id="_2414518">
+        <semantic:inputEntry id="_6204431">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5632343">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46313_BizRule" name="Gezoneerd industrieterrein starten _of uitvoeren activiteit">
+    <semantic:variable id="_46313_BizRule_var" name="Gezoneerd industrieterrein starten _of uitvoeren activiteit" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46314_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46291_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46313_BizRule_td" hitPolicy="ANY" outputLabel="Gezoneerd industrieterrein starten _of uitvoeren activiteit">
+      <semantic:input id="_1012536">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6125054">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gegevens activiteit uitvoeren gezoneerd industrieterrein GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4052430" />
+      <semantic:rule id="_955833">
+        <semantic:inputEntry id="_4731736">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6089663">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9398543">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7666099">
+        <semantic:inputEntry id="_6533774">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8253868">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8447689">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9577336">
+        <semantic:inputEntry id="_1193448">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3482537">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7552723">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46314_BizRule" name="activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS">
+    <semantic:variable id="_46314_BizRule_var" name="activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_58509_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46314_BizRule_td" hitPolicy="UNIQUE" outputLabel="activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS">
+      <semantic:input id="_1232757">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Gezoneerd industrieterrein UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4276060" />
+      <semantic:rule id="_2939460">
+        <semantic:inputEntry id="_2683774">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7339102">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1971755">
+        <semantic:inputEntry id="_9295222">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9232608">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46291_BizRule" name="gegevens activiteit uitvoeren gezoneerd industrieterrein GS">
+    <semantic:variable id="_46291_BizRule_var" name="gegevens activiteit uitvoeren gezoneerd industrieterrein GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46422_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46291_BizRule_td" hitPolicy="UNIQUE" outputLabel="gegevens activiteit uitvoeren gezoneerd industrieterrein GS">
+      <semantic:input id="_7910532">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3357936" />
+      <semantic:rule id="_5216034">
+        <semantic:inputEntry id="_9751464">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6635425">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1896631">
+        <semantic:inputEntry id="_8005155">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2713903">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46422_BizRule" name="gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR">
+    <semantic:variable id="_46422_BizRule_var" name="gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_58883_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46422_BizRule_td" hitPolicy="FIRST" outputLabel="gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR">
+      <semantic:input id="_7478359">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6640370" />
+      <semantic:rule id="_9202773">
+        <semantic:inputEntry id="_2816325">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4742034">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46293_BizRule" name="Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct">
+    <semantic:variable id="_46293_BizRule_var" name="Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46294_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46295_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46293_BizRule_td" hitPolicy="ANY" outputLabel="Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct">
+      <semantic:input id="_5911428">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>veranderen activiteit informatieplicht GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6925743">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gewijzigde gegevens rapport geluidonderzoek GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9217465" />
+      <semantic:rule id="_7820923">
+        <semantic:inputEntry id="_1633906">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6217870">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8570959">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7323585">
+        <semantic:inputEntry id="_1104262">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5924576">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_679862">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2536642">
+        <semantic:inputEntry id="_4463886">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5071197">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7962479">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46294_BizRule" name="veranderen activiteit informatieplicht GS">
+    <semantic:variable id="_46294_BizRule_var" name="veranderen activiteit informatieplicht GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_11100_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46294_BizRule_td" hitPolicy="UNIQUE" outputLabel="veranderen activiteit informatieplicht GS">
+      <semantic:input id="_8013805">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht veranderen activiteit CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9730744" />
+      <semantic:rule id="_8865329">
+        <semantic:inputEntry id="_3960588">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1717314">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6892446">
+        <semantic:inputEntry id="_6141898">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7597897">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_11100_BizRule" name="informatieplicht veranderen activiteit CR">
+    <semantic:variable id="_11100_BizRule_var" name="informatieplicht veranderen activiteit CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_16045_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_11100_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht veranderen activiteit CR">
+      <semantic:input id="_9515701">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten uitvoeren veranderen activiteit UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6338198" />
+      <semantic:rule id="_3063118">
+        <semantic:inputEntry id="_6069467">
+          <semantic:text>if ?=null then false else contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8528618">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5839964">
+        <semantic:inputEntry id="_1269329">
+          <semantic:text>if ?=null then false else not(contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3236965">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46295_BizRule" name="gewijzigde gegevens rapport geluidonderzoek GS">
+    <semantic:variable id="_46295_BizRule_var" name="gewijzigde gegevens rapport geluidonderzoek GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46423_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46295_BizRule_td" hitPolicy="UNIQUE" outputLabel="gewijzigde gegevens rapport geluidonderzoek GS">
+      <semantic:input id="_1990674">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gewijzigde gegevens geluidonderzoek beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_966211" />
+      <semantic:rule id="_3110688">
+        <semantic:inputEntry id="_5321329">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7350317">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3721994">
+        <semantic:inputEntry id="_4862850">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6005195">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46423_BizRule" name="gewijzigde gegevens geluidonderzoek beantwoord CR">
+    <semantic:variable id="_46423_BizRule_var" name="gewijzigde gegevens geluidonderzoek beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_58888_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46423_BizRule_td" hitPolicy="FIRST" outputLabel="gewijzigde gegevens geluidonderzoek beantwoord CR">
+      <semantic:input id="_5753885">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gewijzigde gegevens geluidonderzoek UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1024263" />
+      <semantic:rule id="_2209022">
+        <semantic:inputEntry id="_7106269">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7433360">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

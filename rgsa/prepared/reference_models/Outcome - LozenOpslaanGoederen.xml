@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_5819258" name="Outcome - Afvalwater lozen bij opslaan en overslaan van goederen" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <inter:regelgroepen xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel">
+      <inter:regelgroep id="_4682_RuleGroup">
+        <inter:naam>Afvalwater lozen in het riool of op of in de bodem</inter:naam>
+        <inter:prioriteit>10</inter:prioriteit>
+      </inter:regelgroep>
+    </inter:regelgroepen>
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_19769_BizRule">
+        <uitv:regelgroepRef href="#_4682_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat u afvalwater, dat in contact is geweest met goederen die u opslaat of overslaat, lozen in het riool of op of in de bodem?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Wat zijn goederen?
+
+Het gaat hier om de opslag van allerlei soorten goederen, zowel stukgoederen als stortgoed \(bulkgoederen\)\. Denk hierbij niet alleen aan de opslag van bouwstoffen, grond of baggerspecie maar ook om de opslag van autobanden, metalen, autowrakken of kabels en leidingen\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_25916_BizRule">
+        <uitv:regelgroepRef href="#_4682_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>list</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Geef aan met welke soort goederen het afvalwater dat u gaat lozen in het riool of op of in de bodem in contact is geweest. Kies alle goederen die u opslaat of overslaat in uw bedrijf.]]></uitv:vraagTekst>
+          <uitv:opties>
+            <uitv:optieType>meerdereAntwoorden</uitv:optieType>
+            <uitv:optie>
+              <uitv:sequenceId>1</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Goederen die kunnen lekken]]></uitv:optieText>
+              <content:uitvoeringsregelToelichting>
+                <content:toelichting><![CDATA[##### Wat zijn goederen die kunnen lekken?
+Goederen die kunnen lekken zijn goederen waar vloeistoffen uit kunnen lekken die de bodem vervuilen\. Bijvoorbeeld oude accu's of gebruikte oliefilters\. Een lijst met deze goederen staat in [bijlage IVA, deel A, van het Besluit activiteiten leefomgeving](https://wetten.overheid.nl/jci1.3:c:BWBR0041330&amp;BijlageIVA)\.]]></content:toelichting>
+              </content:uitvoeringsregelToelichting>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>2</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Goederen die kunnen uitlogen]]></uitv:optieText>
+              <content:uitvoeringsregelToelichting>
+                <content:toelichting><![CDATA[##### Wat zijn goederen die kunnen uitlogen?
+Goederen die kunnen uitlogen zijn goederen die de bodem kunnen vervuilen als ze nat worden\. Bijvoorbeeld strooizout of gebruikt straalgrit\. Een lijst met deze goederen staat in [bijlage IVA, deel B, van het Besluit activiteiten leefomgeving](https://wetten.overheid.nl/jci1.3:c:BWBR0041330&amp;BijlageIVA)\.]]></content:toelichting>
+              </content:uitvoeringsregelToelichting>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>3</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Vermestende goederen]]></uitv:optieText>
+              <content:uitvoeringsregelToelichting>
+                <content:toelichting><![CDATA[##### Wat zijn vermestende goederen?
+
+Goederen die kunnen vermesten zijn goederen die extra stikstof in de bodem kunnen brengen\. Bijvoorbeeld groenafval, houtsnippers of voedselafval\. Een lijst met deze goederen staat in [Bijlage IVA, deel C, van het Besluit activiteiten leefomgeving](https://wetten.overheid.nl/jci1.3:c:BWBR0041330&amp;BijlageIVA)\.]]></content:toelichting>
+              </content:uitvoeringsregelToelichting>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>4</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Andere goederen]]></uitv:optieText>
+            </uitv:optie>
+          </uitv:opties>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_25921_BizRule">
+        <uitv:regelgroepRef href="#_4682_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Doet u deze activiteit in of bij uw woning of tuin?]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_29186_Concept" name="lozen afvalwater goederen riool bodem gemeente UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_19769_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8085252" name="lozen afvalwater goederen riool bodem gemeente UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_36485_Concept" name="afvalwater contact soorten goederen UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_25916_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2008388" name="afvalwater contact soorten goederen UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_36494_Concept" name="lozen contact andere goederen bij woning _of tuin UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_25921_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8465447" name="lozen contact andere goederen bij woning _of tuin UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:decision id="_b786092c-bddb-4ac8-aff4-0676c92accb0" name="Outcome - LozenOpslaanGoederen">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/Outcome${code}LozenOpslaanGoederen" />
+    </semantic:extensionElements>
+    <semantic:variable id="_b786092c-bddb-4ac8-aff4-0676c92accb0_var" name="Outcome - LozenOpslaanGoederen" typeRef="feel:string" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_b786092c-bddb-4ac8-aff4-0676c92accb0_td" hitPolicy="COLLECT" outputLabel="Outcome - LozenOpslaanGoederen">
+      <semantic:input id="_5740605">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toepassingsbereik - LozenOpslaanGoederen</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1308661" />
+      <semantic:rule id="_778776">
+        <semantic:inputEntry id="_7140753">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6307350">
+          <semantic:text>"NietVanToepassing"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1106927">
+        <semantic:inputEntry id="_5125005">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7382056">
+          <semantic:extensionElements>
+            <content:conclusieToelichting>
+              <content:toelichting><![CDATA[U moet de overheid minimaal 4 weken voordat u begint informatie geven over de activiteit\.   
+U moet zich ook houden aan de algemene regels voor deze activiteit\. In [Maatregelen op Maat](/maatregelen) vindt u de maatregelen waarmee u aan deze regels kunt voldoen\.]]></content:toelichting>
+            </content:conclusieToelichting>
+          </semantic:extensionElements>
+          <semantic:text>"Informatieplicht"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d" name="Toepassingsbereik - LozenOpslaanGoederen">
+    <semantic:variable id="_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d_var" name="Toepassingsbereik - LozenOpslaanGoederen" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_8766e6ee-cccb-4cb8-88bc-b3640a6672f5" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_08da57f1-ea44-4038-a6e9-802463bfcbea" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d_td" hitPolicy="ANY" outputLabel="Toepassingsbereik - LozenOpslaanGoederen">
+      <semantic:input id="_5348158">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_1347223">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>afkomstig van _ opslaan en overslaan van goederen Op 5 Artikel 22.156 Toepassingsbereik</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9938980">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7604825" />
+      <semantic:rule id="_3541976">
+        <semantic:inputEntry id="_668949">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3386949">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1379996">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6898036">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8495461">
+        <semantic:inputEntry id="_4871243">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7472053">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4899211">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9709863">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5376370">
+        <semantic:inputEntry id="_7891545">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4477648">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4990496">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6208316">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4766073">
+        <semantic:inputEntry id="_5163150">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1195241">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1506472">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3063870">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1" name="lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik">
+    <semantic:variable id="_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1_var" name="lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_29186_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1_td" hitPolicy="UNIQUE" outputLabel="lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik">
+      <semantic:input id="_4881724">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>lozen afvalwater goederen riool bodem gemeente UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2967684" />
+      <semantic:rule id="_9426795">
+        <semantic:inputEntry id="_8066029">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7831252">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2481744">
+        <semantic:inputEntry id="_1450611">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3706775">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_8766e6ee-cccb-4cb8-88bc-b3640a6672f5" name="afkomstig van _ opslaan en overslaan van goederen Op 5 Artikel 22.156 Toepassingsbereik">
+    <semantic:variable id="_8766e6ee-cccb-4cb8-88bc-b3640a6672f5_var" name="afkomstig van _ opslaan en overslaan van goederen Op 5 Artikel 22.156 Toepassingsbereik" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_26118_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_8766e6ee-cccb-4cb8-88bc-b3640a6672f5_td" hitPolicy="UNIQUE" outputLabel="afkomstig van _ opslaan en overslaan van goederen Op 5 Artikel 22.156 Toepassingsbereik">
+      <semantic:input id="_9663136">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>afvalwater contact andere goederen CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3913095" />
+      <semantic:rule id="_2109771">
+        <semantic:inputEntry id="_3931928">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5675210">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5416041">
+        <semantic:inputEntry id="_8508083">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6358762">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_26118_BizRule" name="afvalwater contact andere goederen CR">
+    <semantic:variable id="_26118_BizRule_var" name="afvalwater contact andere goederen CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_36485_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_26118_BizRule_td" hitPolicy="FIRST" outputLabel="afvalwater contact andere goederen CR">
+      <semantic:input id="_7868863">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>afvalwater contact soorten goederen UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6255298" />
+      <semantic:rule id="_844186">
+        <semantic:inputEntry id="_7323797">
+          <semantic:text>if ?=null then false else contains(?,"Andere goederen")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3514008">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4536334">
+        <semantic:inputEntry id="_3866235">
+          <semantic:text>if ?=null then false else not(contains(?,"Andere goederen"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6030741">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_08da57f1-ea44-4038-a6e9-802463bfcbea" name="lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik">
+    <semantic:variable id="_08da57f1-ea44-4038-a6e9-802463bfcbea_var" name="lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_36494_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_08da57f1-ea44-4038-a6e9-802463bfcbea_td" hitPolicy="UNIQUE" outputLabel="lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik">
+      <semantic:input id="_5932291">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>lozen contact andere goederen bij woning _of tuin UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2887231" />
+      <semantic:rule id="_2963105">
+        <semantic:inputEntry id="_1616853">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4898610">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_658932">
+        <semantic:inputEntry id="_2518905">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4452916">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

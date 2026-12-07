@@ -1,0 +1,189 @@
+{
+  "inputs": [
+    {
+      "definition": "Whether propane or propene is to be stored in more than two storage tanks.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "propaan _of propeen opslaan meerdere opslagtanks UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "The established non-null representation is Boolean."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": false,
+          "definition": "No: storage is not in more than two tanks."
+        },
+        {
+          "category": true,
+          "definition": "Yes: storage is in more than two tanks."
+        }
+      ]
+    },
+    {
+      "definition": "The answer to whether the storage tanks have a capacity exceeding 150 litres.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "opslagtank inhoud meer dan 150 liter UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "The established non-null representation is Boolean."
+      ],
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": false,
+          "definition": "No to the question about tanks exceeding 150 litres."
+        },
+        {
+          "category": true,
+          "definition": "Yes to the question about tanks exceeding 150 litres."
+        }
+      ]
+    }
+  ],
+  "model_id": "Outcome - PropaanOpslaan",
+  "output": {
+    "definition": "A collection expressing the result of the permit-requirement assessment for storage of propane or propene under the assessed provision. An empty collection is not a negative decision.",
+    "external_contract": {
+      "allowed_labels": [
+        "NietVanToepassing",
+        "Vergunningplicht"
+      ],
+      "provenance": "REFERENCE_TERMINAL_LITERAL_VOCABULARY_NOT_INDEPENDENT_LEGAL_EVIDENCE",
+      "status": "VOCABULARY_ONLY",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Outcome - PropaanOpslaan",
+    "output_shape": "collection",
+    "semantic_constraints": [
+      "The declared result labels are strings; the output shape is a collection."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:string",
+    "value_definitions": [
+      {
+        "category": "NietVanToepassing",
+        "definition": "The assessed permit requirement does not apply; this does not rule out other requirements."
+      },
+      {
+        "category": "Vergunningplicht",
+        "definition": "An environmental permit is required under the assessed provision; this does not mean a permit has been granted."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

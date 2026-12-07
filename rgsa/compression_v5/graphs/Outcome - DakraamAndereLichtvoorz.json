@@ -1,0 +1,1411 @@
+{
+  "model_id": "Outcome - DakraamAndereLichtvoorz",
+  "inputs": [
+    {
+      "id": "I002",
+      "name": "dak plat schuin dakraam UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I003",
+      "name": "keuze dakvlak plaatsen dakraam UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I004",
+      "name": "zijdakvlak openbaar toegankelijk gebied UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I005",
+      "name": "hoever steekt constructie uit UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "constructie steekt uit buiten dakvlak UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I007",
+      "name": "afstand randen dakraam UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I008",
+      "name": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I009",
+      "name": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I010",
+      "name": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I011",
+      "name": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I012",
+      "name": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I013",
+      "name": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I014",
+      "name": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N030",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_8259993",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I008",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I009",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_8538670",
+          "condition": [
+            "test",
+            "I008",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_6618270",
+          "condition": [
+            "test",
+            "I009",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N035",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_8046549",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I011",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I012",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I013",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I014",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1305088",
+          "condition": [
+            "test",
+            "I011",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_9256379",
+          "condition": [
+            "test",
+            "I012",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_6989878",
+          "condition": [
+            "test",
+            "I013",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_6745612",
+          "condition": [
+            "test",
+            "I014",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N012",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2515145",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "eq",
+                [
+                  "str",
+                  "Zijkant"
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_3313065",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "Zijkant"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "Zijkant"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_458030",
+          "condition": [
+            "test",
+            "I004",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N022",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6996497",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "eq",
+                [
+                  "str",
+                  "Zijkant"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1823155",
+          "condition": [
+            "test",
+            "I004",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_2996286",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "Zijkant"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "Zijkant"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N033",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_5945604",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I010",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N035",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_565452",
+          "condition": [
+            "test",
+            "I010",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_7138170",
+          "condition": [
+            "test",
+            "N035",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N007",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_9765980",
+          "condition": [
+            "and",
+            [
+              "and",
+              [
+                "test",
+                "I002",
+                "string",
+                [
+                  "not_in",
+                  [
+                    [
+                      "null"
+                    ],
+                    [
+                      "str",
+                      "Plat dak"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I002",
+                  "string",
+                  [
+                    "eq",
+                    [
+                      "str",
+                      "Plat dak"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "not_in",
+                  [
+                    [
+                      "null"
+                    ],
+                    [
+                      "str",
+                      "Achterkant"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I003",
+                  "string",
+                  [
+                    "eq",
+                    [
+                      "str",
+                      "Achterkant"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N012",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_8361465",
+          "condition": [
+            "test",
+            "I002",
+            "string",
+            [
+              "eq",
+              [
+                "str",
+                "Plat dak"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_552533",
+          "condition": [
+            "test",
+            "I003",
+            "string",
+            [
+              "eq",
+              [
+                "str",
+                "Achterkant"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1155381",
+          "condition": [
+            "test",
+            "N012",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N019",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4948208",
+          "condition": [
+            "and",
+            [
+              "and",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "not_in",
+                  [
+                    [
+                      "null"
+                    ],
+                    [
+                      "str",
+                      "Voorkant"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I003",
+                  "string",
+                  [
+                    "eq",
+                    [
+                      "str",
+                      "Voorkant"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N022",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_9085443",
+          "condition": [
+            "test",
+            "I003",
+            "string",
+            [
+              "eq",
+              [
+                "str",
+                "Voorkant"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_2614315",
+          "condition": [
+            "test",
+            "N022",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N006",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_5888901",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N007",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "eq",
+                [
+                  "str",
+                  "0,6 meter of minder"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5368537",
+          "condition": [
+            "test",
+            "N007",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_6882260",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "0,6 meter of minder"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I005",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "0,6 meter of minder"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N018",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_1490744",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N019",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I002",
+                "string",
+                [
+                  "not_in",
+                  [
+                    [
+                      "null"
+                    ],
+                    [
+                      "str",
+                      "Plat dak"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I002",
+                  "string",
+                  [
+                    "eq",
+                    [
+                      "str",
+                      "Plat dak"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_7545680",
+          "condition": [
+            "test",
+            "N019",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_8683184",
+          "condition": [
+            "test",
+            "I002",
+            "string",
+            [
+              "eq",
+              [
+                "str",
+                "Plat dak"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_8764860",
+          "condition": [
+            "test",
+            "I006",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N005",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4318587",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N006",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N018",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_7822278",
+          "condition": [
+            "test",
+            "N006",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_885197",
+          "condition": [
+            "test",
+            "N018",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N004",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_5811802",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N005",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I007",
+              "string",
+              [
+                "eq",
+                [
+                  "str",
+                  "Meer dan 0,5 meter"
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N030",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N033",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_728441",
+          "condition": [
+            "test",
+            "N005",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_8186894",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I007",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "Meer dan 0,5 meter"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I007",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "Meer dan 0,5 meter"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_7952501",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I007",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ],
+                  [
+                    "str",
+                    "Meer dan 0,5 meter"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I007",
+                "string",
+                [
+                  "eq",
+                  [
+                    "str",
+                    "Meer dan 0,5 meter"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_2848299",
+          "condition": [
+            "test",
+            "N030",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_3962438",
+          "condition": [
+            "test",
+            "N033",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "COLLECT",
+      "rules": [
+        {
+          "id": "_5661102",
+          "condition": [
+            "test",
+            "N004",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Vergunningplicht"
+          ]
+        },
+        {
+          "id": "_641766",
+          "condition": [
+            "test",
+            "N004",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Toestemmingsvrij"
+          ]
+        }
+      ],
+      "type": "feel:string",
+      "node_mapping_target": false
+    }
+  ]
+}

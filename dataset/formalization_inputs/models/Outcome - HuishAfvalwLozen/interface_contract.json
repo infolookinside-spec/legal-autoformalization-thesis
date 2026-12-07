@@ -1,0 +1,203 @@
+{
+  "inputs": [
+    {
+      "definition": "Boolean answer about discharging domestic wastewater, as described by the question concerning wastewater from a sink, shower or toilet discharged into a sewer or onto or into the ground.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "HuishAfvalwLozen AFWATERGEM UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "The observed non-null representation is Boolean; the meaning or admissibility of missing and null values is not established."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": false,
+          "definition": "No to the discharge question."
+        },
+        {
+          "category": true,
+          "definition": "Yes to the discharge question."
+        }
+      ]
+    },
+    {
+      "definition": "Boolean answer about whether the domestic wastewater is discharged from a rail vehicle or from a military exercise area. The question does not itself establish that a discharge from such an area occurs in the course of military exercises.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "lozen afvalwater vanuit spoorvoertuig _of militair oefenterrein Gemeente UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "The observed non-null representation is Boolean; the meaning or admissibility of missing and null values is not established.",
+        "The supplied explanation includes trains, metros and trams among rail vehicles."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": false,
+          "definition": "No to the question about discharge from either of the two stated sources."
+        },
+        {
+          "category": true,
+          "definition": "Yes to the question about discharge from at least one of the two stated sources."
+        }
+      ]
+    }
+  ],
+  "model_id": "Outcome - HuishAfvalwLozen",
+  "output": {
+    "definition": "A collection of outcome labels concerning the scoped domestic-wastewater discharge and its information obligation.",
+    "external_contract": {
+      "allowed_labels": [
+        "Informatieplicht",
+        "NietVanToepassing",
+        "Toestemmingsvrij"
+      ],
+      "provenance": "REFERENCE_TERMINAL_LITERAL_VOCABULARY_NOT_INDEPENDENT_LEGAL_EVIDENCE",
+      "status": "VOCABULARY_ONLY",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Outcome - HuishAfvalwLozen",
+    "output_shape": "collection",
+    "semantic_constraints": [
+      "The labels are operational outcomes, not evidence that information has actually been submitted or that all applicable requirements have been satisfied.",
+      "The result does not independently establish compliance with other discharge requirements."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:string",
+    "value_definitions": [
+      {
+        "category": "Informatieplicht",
+        "definition": "An information-obligation outcome for the scoped activity."
+      },
+      {
+        "category": "NietVanToepassing",
+        "definition": "An outcome that the scoped domestic-wastewater discharge is not applicable."
+      },
+      {
+        "category": "Toestemmingsvrij",
+        "definition": "The outcome used for the scoped case without the modeled information obligation; it does not independently establish that every permission is unnecessary."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

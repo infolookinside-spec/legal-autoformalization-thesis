@@ -1,0 +1,198 @@
+{
+  "model_id": "Outcome - Parkeergarage",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "parkeergarage mechanische ventilatie UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "parkeergarage meer dan 20 parkeerplaatsen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "aantal parkeerplaatsen parkeergarage voor informatieplicht UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N002",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_9352910",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_3704847",
+          "condition": [
+            "test",
+            "I001",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_4023342",
+          "condition": [
+            "test",
+            "I002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "COLLECT",
+      "rules": [
+        {
+          "id": "_8099450",
+          "condition": [
+            "test",
+            "N002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "NietVanToepassing"
+          ]
+        },
+        {
+          "id": "_9029818",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Informatieplicht"
+          ]
+        },
+        {
+          "id": "_9337572",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Toestemmingsvrij"
+          ]
+        }
+      ],
+      "type": "feel:string",
+      "node_mapping_target": false
+    }
+  ]
+}

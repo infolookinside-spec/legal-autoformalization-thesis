@@ -1,0 +1,640 @@
+{
+  "rule_lineage": {
+    "_2099338": {
+      "original_node_id": "_301f81d5-42cc-4a38-939b-1137a994abdd",
+      "technical_ancestor_node_ids": [
+        "_32385_BizRule",
+        "_32391_BizRule",
+        "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+        "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_3103693",
+        "_2572700",
+        "_2011471",
+        "_7039352",
+        "_1483119",
+        "_1974530",
+        "_2719425",
+        "_5570943"
+      ]
+    },
+    "_3864041": {
+      "original_node_id": "_301f81d5-42cc-4a38-939b-1137a994abdd",
+      "technical_ancestor_node_ids": [
+        "_32385_BizRule",
+        "_32391_BizRule",
+        "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+        "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_3103693",
+        "_2572700",
+        "_2011471",
+        "_7039352",
+        "_1483119",
+        "_1974530",
+        "_2719425",
+        "_5570943"
+      ]
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_44034_Concept",
+        "name": "voertuigen _of werktuigen tanken met LPG UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_3787_Concept",
+        "name": "Vaste Waarde TRUE",
+        "type": "feel:boolean"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_301f81d5-42cc-4a38-939b-1137a994abdd",
+        "name": "Outcome - LPGTanken",
+        "type": "feel:string",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_32385_BizRule"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a"
+          }
+        ],
+        "table_id": "_301f81d5-42cc-4a38-939b-1137a994abdd_td",
+        "hit_policy": "COLLECT",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_7059783",
+            "expression": "Toepassingsbereik - LPGTanken",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_1947470",
+            "expression": "Toestemmingen - Vergunningplicht - LPGTanken",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_6930751"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_2099338",
+            "when": [
+              "false",
+              "-"
+            ],
+            "then": [
+              "\"NietVanToepassing\""
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_864411",
+            "when": [
+              "true",
+              "false"
+            ],
+            "then": [
+              "\"NietVanToepassing\""
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_3864041",
+            "when": [
+              "true",
+              "true"
+            ],
+            "then": [
+              "\"Vergunningplicht\""
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_32385_BizRule",
+        "name": "Toepassingsbereik - LPGTanken",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_32391_BizRule"
+          }
+        ],
+        "table_id": "_32385_BizRule_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4760184",
+            "expression": "voertuigen _of werktuigen tanken met LPG",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_5703090"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_3103693",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2572700",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_32391_BizRule",
+        "name": "voertuigen _of werktuigen tanken met LPG",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_44034_Concept"
+          }
+        ],
+        "table_id": "_32391_BizRule_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_8566814",
+            "expression": "voertuigen _of werktuigen tanken met LPG UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_3950845"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_2011471",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7039352",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "name": "Toestemmingen - Vergunningplicht - LPGTanken",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8"
+          }
+        ],
+        "table_id": "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_6470000",
+            "expression": "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_2789383"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_2719425",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_5570943",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+        "name": "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_3787_Concept"
+          }
+        ],
+        "table_id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_6362319",
+            "expression": "Vaste Waarde TRUE",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_5845572"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_1483119",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1974530",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_301f81d5-42cc-4a38-939b-1137a994abdd"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.26__art_22.263",
+        "article_number": "22.263",
+        "article_heading": "Omgevingsvergunning tanken met LPG",
+        "text": "### Artikel 22.263 – Omgevingsvergunning tanken met LPG\n\n**1.**\n\nHet is verboden zonder omgevingsvergunning voertuigen of werktuigen te tanken met LPG.\n\n**2.**\n\nBij een aanvraag om een omgevingsvergunning worden de volgende gegevens en bescheiden verstrekt:\n\n- a. het aantal opslagtanks dat aanwezig is;\n- b. de coördinaten van:\n  - 1. het vulpunt;\n  - 2. de bovengrondse vloeistofvoerende leiding;\n  - 3. de aansluitpunten van die leiding en pomp;\n  - 4. de bovengrondse opslagtank; en\n  - 5. de tankzuil;\n- c. het brandaandachtsgebied en explosieaandachtsgebied, bedoeld in artikel 5.12 van het Besluit kwaliteit leefomgeving;\n- d. de hoeveelheid LPG die ten hoogste wordt opgeslagen; en\n- e. een inschatting van de doorzet van LPG in m3 per jaar."
+      },
+      "association": {
+        "model_id": "Outcome - LPGTanken",
+        "activity_id": "LPGTanken",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.26__art_22.263",
+        "article_number": "22.263",
+        "article_heading": "Omgevingsvergunning tanken met LPG",
+        "text_characters": "749",
+        "explicit_article_ref_candidates": "5.12; 22.263",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "voertuigen _of werktuigen tanken met LPG UR",
+      "conditions": [
+        {
+          "decision": "voertuigen _of werktuigen tanken met LPG",
+          "rule_id": "_2011471",
+          "rule_index": 1,
+          "input_expression": "voertuigen _of werktuigen tanken met LPG UR",
+          "test": "true"
+        },
+        {
+          "decision": "voertuigen _of werktuigen tanken met LPG",
+          "rule_id": "_7039352",
+          "rule_index": 2,
+          "input_expression": "voertuigen _of werktuigen tanken met LPG UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "Vaste Waarde TRUE",
+      "conditions": [
+        {
+          "decision": "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+          "rule_id": "_1483119",
+          "rule_index": 1,
+          "input_expression": "Vaste Waarde TRUE",
+          "test": "true"
+        },
+        {
+          "decision": "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+          "rule_id": "_1974530",
+          "rule_index": 2,
+          "input_expression": "Vaste Waarde TRUE",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_44034_Concept": "I001",
+    "_3787_Concept": "I002",
+    "_301f81d5-42cc-4a38-939b-1137a994abdd": "N001",
+    "_32385_BizRule": "N002",
+    "_32391_BizRule": "N003",
+    "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a": "N004",
+    "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8": "N005"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_32391_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_2011471",
+        "_7039352"
+      ]
+    },
+    {
+      "node_id": "_32385_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_3103693",
+        "_2572700"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "Outcome - LPGTanken",
+    "reference_sha256": "43166df4a4a7b0ff8e47780950ba599f2e89ce9790fcf68e6caa0d246f1da4e0",
+    "fixed_inputs": [
+      {
+        "input_id": "_3787_Concept",
+        "name": "Vaste Waarde TRUE",
+        "type_ref": "feel:boolean",
+        "value": true,
+        "declarations": [
+          {
+            "rule_id": "_3115_BizRule",
+            "kind": "vasteWaarde",
+            "value": true,
+            "type": "boolean"
+          }
+        ]
+      }
+    ],
+    "derived_decisions": {
+      "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8": {
+        "value": true,
+        "matching_rule_ids": [
+          "_1483119"
+        ],
+        "definite_rule_ids": [
+          "_1483119"
+        ],
+        "hit_policy": "UNIQUE",
+        "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+        "column_values": [
+          {
+            "column_id": "_6362319",
+            "dependency_id": "_3787_Concept",
+            "value": true
+          }
+        ]
+      },
+      "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a": {
+        "value": true,
+        "matching_rule_ids": [
+          "_2719425"
+        ],
+        "definite_rule_ids": [
+          "_2719425"
+        ],
+        "hit_policy": "ANY",
+        "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+        "column_values": [
+          {
+            "column_id": "_6470000",
+            "dependency_id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+            "value": true
+          }
+        ]
+      }
+    },
+    "excluded_rules": [
+      {
+        "node_id": "_301f81d5-42cc-4a38-939b-1137a994abdd",
+        "rule_id": "_864411",
+        "status": "OUT_OF_DOMAIN",
+        "proof": [
+          {
+            "column_id": "_1947470",
+            "dependency_id": "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a",
+            "value": true,
+            "unary_test": "false"
+          }
+        ]
+      },
+      {
+        "node_id": "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "rule_id": "_5570943",
+        "status": "OUT_OF_DOMAIN",
+        "proof": [
+          {
+            "column_id": "_6470000",
+            "dependency_id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+            "value": true,
+            "unary_test": "false"
+          }
+        ]
+      },
+      {
+        "node_id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+        "rule_id": "_1974530",
+        "status": "OUT_OF_DOMAIN",
+        "proof": [
+          {
+            "column_id": "_6362319",
+            "dependency_id": "_3787_Concept",
+            "value": true,
+            "unary_test": "false"
+          }
+        ]
+      }
+    ],
+    "removed_constant_nodes": [
+      {
+        "node_id": "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "name": "Toestemmingen - Vergunningplicht - LPGTanken",
+        "status": "CONSTANT_DECISION",
+        "value": true,
+        "removed_surviving_rule_ids": [
+          "_2719425"
+        ],
+        "proof": {
+          "value": true,
+          "matching_rule_ids": [
+            "_2719425"
+          ],
+          "definite_rule_ids": [
+            "_2719425"
+          ],
+          "hit_policy": "ANY",
+          "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+          "column_values": [
+            {
+              "column_id": "_6470000",
+              "dependency_id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "node_id": "_a0f8e7e6-078d-4a18-9c2a-0a185c5da3e8",
+        "name": "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+        "status": "CONSTANT_DECISION",
+        "value": true,
+        "removed_surviving_rule_ids": [
+          "_1483119"
+        ],
+        "proof": {
+          "value": true,
+          "matching_rule_ids": [
+            "_1483119"
+          ],
+          "definite_rule_ids": [
+            "_1483119"
+          ],
+          "hit_policy": "UNIQUE",
+          "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+          "column_values": [
+            {
+              "column_id": "_6362319",
+              "dependency_id": "_3787_Concept",
+              "value": true
+            }
+          ]
+        }
+      }
+    ],
+    "retained_constant_nodes": {},
+    "fixed_columns": [
+      {
+        "node_id": "_301f81d5-42cc-4a38-939b-1137a994abdd",
+        "column_id": "_1947470",
+        "dependency_id": "_bfb58f40-9e6d-4e1d-8948-94839bc813a3_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "value": true,
+        "action": "REMOVE_ALWAYS_MATCHING_COLUMN"
+      }
+    ],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 2,
+      "free_inputs": 1,
+      "original_rules": 11,
+      "retained_rules": 6,
+      "original_nodes": 5,
+      "nodes": 3,
+      "removed_constant_nodes": 2,
+      "removed_constant_rules": 2
+    }
+  },
+  "source_sha256": "43166df4a4a7b0ff8e47780950ba599f2e89ce9790fcf68e6caa0d246f1da4e0",
+  "verification": {
+    "cases": 2,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_2099338": 1,
+      "_3864041": 1
+    },
+    "overlap_cases": {
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

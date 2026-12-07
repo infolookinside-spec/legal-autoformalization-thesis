@@ -1,0 +1,835 @@
+{
+  "adaptation_targets": [
+    "R001",
+    "R002",
+    "R003",
+    "R004",
+    "R008",
+    "R009",
+    "R011",
+    "R013"
+  ],
+  "context_sha256": "1226af6462919c43f27dc05930b97c35c22d17b793d1835f43d32093da3f8542",
+  "interface_contract": {
+    "inputs": [
+      {
+        "definition": "Waarover informatie wordt gegeven: starten of verplaatsen, een bestaande activiteit uitvoeren, of een activiteit veranderen of uitbreiden.",
+        "domain": {
+          "explicit_values": [
+            "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres",
+            "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven",
+            "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+          ],
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "STRING_SUBSTRING_VOCABULARY",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": false,
+            "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": [
+              {
+                "kind": "SUBSTRING_LITERAL",
+                "literal": "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+              },
+              {
+                "kind": "SUBSTRING_LITERAL",
+                "literal": "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+              },
+              {
+                "kind": "SUBSTRING_LITERAL",
+                "literal": "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+              },
+              {
+                "kind": "NO_OBSERVED_SUBSTRING"
+              }
+            ]
+          },
+          "residual_category": null
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [
+            "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres",
+            "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven",
+            "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+          ],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "SUBSTRING_LITERAL_VOCABULARY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "string",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": [
+            "meerdereAntwoorden"
+          ]
+        },
+        "name": "informatieplicht starten uitvoeren veranderen activiteit UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": null,
+          "classification": "VALUE_SENSITIVE",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": true
+        },
+        "semantic_constraints": [
+          "De invoer is een tekenreeks. De waargenomen antwoordteksten vormen geen vastgesteld gesloten vocabulaire; meerdere antwoorden zijn mogelijk.",
+          "De presentatie en serialisatie van meerdere antwoorden zijn niet vastgesteld."
+        ],
+        "type_ref": "feel:string",
+        "value_definitions": [
+          {
+            "category": {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+            },
+            "definition": "Starten van een nieuwe activiteit of verplaatsen naar een ander adres."
+          },
+          {
+            "category": {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+            },
+            "definition": "Uitvoeren van een bestaande activiteit waarover niet eerder informatie is gegeven. Bij toezicht kan alsnog om die informatie worden gevraagd."
+          },
+          {
+            "category": {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+            },
+            "definition": "Veranderen of uitbreiden van een activiteit waarover eerder informatie is gegeven."
+          },
+          {
+            "category": {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            },
+            "definition": "Een niet-null tekenreeks zonder een van de waargenomen antwoordteksten; dit is geen afzonderlijk vastgesteld antwoord."
+          }
+        ]
+      },
+      {
+        "definition": "Korte omschrijving van de verandering of uitbreiding van de activiteit waarover eerder informatie is gegeven.",
+        "domain": {
+          "explicit_values": [],
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "TYPED_STRING",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": false,
+            "coverage": "TYPE_ONLY",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": [
+              {
+                "kind": "TYPE_ONLY",
+                "type_ref": "feel:string"
+              }
+            ]
+          },
+          "residual_category": null
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "NOT_ESTABLISHED",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "TYPE_ONLY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "string",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": []
+        },
+        "name": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": null,
+          "classification": "PRESENCE_SENSITIVE_VALUE_EFFECT_UNRESOLVED",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": null
+        },
+        "semantic_constraints": [
+          "De invoer is een tekenreeks; er is geen vastgesteld categorisch vocabulaire."
+        ],
+        "type_ref": "feel:string"
+      },
+      {
+        "definition": "De verwachte datum waarop de activiteit wordt veranderd of uitgebreid.",
+        "domain": {
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "TYPED_DATE",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": false,
+            "coverage": "TYPE_ONLY",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": []
+          }
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "NOT_ESTABLISHED",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "TYPE_ONLY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "date",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": []
+        },
+        "name": "datum activiteiten veranderen uitbreiden UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": null,
+          "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": false
+        },
+        "semantic_constraints": [
+          "De invoer is een datum."
+        ],
+        "type_ref": "feel:date"
+      },
+      {
+        "definition": "Waar het afvalwater wordt geloosd; bij lozing in een bedrijfsriool ook waar dat riool op uitkomt.",
+        "domain": {
+          "explicit_values": [],
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "TYPED_STRING",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": false,
+            "coverage": "TYPE_ONLY",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": [
+              {
+                "kind": "TYPE_ONLY",
+                "type_ref": "feel:string"
+              }
+            ]
+          },
+          "residual_category": null
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "NOT_ESTABLISHED",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "TYPE_ONLY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "string",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": []
+        },
+        "name": "lozingsroute afvalwater UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": null,
+          "classification": "PRESENCE_SENSITIVE_VALUE_EFFECT_UNRESOLVED",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": null
+        },
+        "semantic_constraints": [
+          "De invoer is een tekenreeks; er is geen vastgesteld categorisch vocabulaire."
+        ],
+        "type_ref": "feel:string"
+      },
+      {
+        "definition": "Invoer bij de gevraagde bijlage met gegevens over de aard en omvang van de lozing.",
+        "domain": {
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "BOOLEAN",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": true,
+            "coverage": "NON_NULL_BOOLEAN",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": [
+              false,
+              true
+            ]
+          },
+          "values": [
+            false,
+            true
+          ]
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "NOT_ESTABLISHED",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "TYPE_ONLY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "boolean",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": []
+        },
+        "name": "beschrijving aard en omvang lozing UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": false,
+          "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": false
+        },
+        "semantic_constraints": [
+          "De invoer is een Boolean. Een Booleanwaarde bewijst op zichzelf niet dat de bijlage daadwerkelijk is verstrekt of inhoudelijk juist is."
+        ],
+        "type_ref": "feel:boolean",
+        "value_definitions": [
+          {
+            "category": false,
+            "definition": "De Booleanwaarde false; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+          },
+          {
+            "category": true,
+            "definition": "De Booleanwaarde true; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+          }
+        ]
+      },
+      {
+        "definition": "De verwachte datum waarop de activiteit wordt gestart.",
+        "domain": {
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "TYPED_DATE",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": false,
+            "coverage": "TYPE_ONLY",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": []
+          }
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "NOT_ESTABLISHED",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "TYPE_ONLY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "date",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": []
+        },
+        "name": "verwachte datum starten activiteit informatieplicht Bruidsschat UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": null,
+          "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": false
+        },
+        "semantic_constraints": [
+          "De invoer is een datum."
+        ],
+        "type_ref": "feel:date"
+      },
+      {
+        "definition": "De datum waarop met de bestaande activiteit is gestart.",
+        "domain": {
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "TYPED_DATE",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": false,
+            "coverage": "TYPE_ONLY",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": []
+          }
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "NOT_ESTABLISHED",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "TYPE_ONLY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "date",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": []
+        },
+        "name": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": null,
+          "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": false
+        },
+        "semantic_constraints": [
+          "De invoer is een datum."
+        ],
+        "type_ref": "feel:date"
+      },
+      {
+        "definition": "Invoer bij de gevraagde bijlage met gegevens die door een verandering of uitbreiding niet meer overeenkomen met eerder verstrekte informatie.",
+        "domain": {
+          "extraction_status": "OBSERVED_VOCABULARY",
+          "kind": "BOOLEAN",
+          "nullable": "UNSPECIFIED",
+          "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+          "reference_scope": {
+            "authority": "ORIGINAL_DMN_INTERFACE",
+            "closed_non_null_domain": true,
+            "coverage": "NON_NULL_BOOLEAN",
+            "frontend_reachability": "NOT_ASSERTED",
+            "missing_input_admissibility": "UNSPECIFIED",
+            "null_admissibility": "UNSPECIFIED",
+            "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+            "semantic_categories": [
+              false,
+              true
+            ]
+          },
+          "values": [
+            false,
+            true
+          ]
+        },
+        "input_encoding": {
+          "compound_string_coverage": "NOT_CERTIFIED",
+          "compound_string_matching": "NOT_ESTABLISHED",
+          "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+          "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+          "explicit_literals": [],
+          "frontend_serialization": "NOT_ESTABLISHED",
+          "matching": "TYPE_ONLY",
+          "policy": "REFERENCE_INPUT_ENCODING_V1",
+          "reference_exposure": "L2",
+          "representation": "boolean",
+          "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+          "sttr_selection_modes": []
+        },
+        "name": "gewijzigde informatie lozen maken betonmortel UR",
+        "operational_semantics": {
+          "boolean_polarity_sensitive": false,
+          "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+          "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+          "expected_domain_verified": true,
+          "missing_tested": false,
+          "missing_vs_null_sensitive": null,
+          "null_tested": true,
+          "presence_sensitive": true,
+          "reference_exposure": "L2",
+          "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+          "value_sensitive": false
+        },
+        "semantic_constraints": [
+          "De invoer is een Boolean. Een Booleanwaarde bewijst op zichzelf niet dat gewijzigde gegevens bestaan of dat een bijlage daadwerkelijk is verstrekt."
+        ],
+        "type_ref": "feel:boolean",
+        "value_definitions": [
+          {
+            "category": false,
+            "definition": "De Booleanwaarde false; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+          },
+          {
+            "category": true,
+            "definition": "De Booleanwaarde true; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+          }
+        ]
+      }
+    ],
+    "model_id": "SR Notification - LozenMakenBetonmortel",
+    "output": {
+      "definition": "Resultaat van de beoordeling van de indieningsvereisten voor de informatieplicht over lozen bij het maken van betonmortel.",
+      "external_contract": {
+        "allowed_labels": [
+          false,
+          true
+        ],
+        "provenance": "DECLARED_PRIMITIVE_TYPE",
+        "status": "TYPED_BOOLEAN",
+        "undetermined_convention": "UNSPECIFIED"
+      },
+      "name": "Indieningsvereisten - Informatieplicht - LozenMakenBetonmortel",
+      "output_shape": "scalar",
+      "semantic_constraints": [
+        "Het resultaat is een enkele Booleanwaarde of null. Null betekent dat er geen uitkomst is; het is geen vastgesteld negatief besluit.",
+        "Het resultaat stelt niet vast dat gegevens daadwerkelijk zijn ingediend, inhoudelijk juist zijn of tijdig zijn verstrekt."
+      ],
+      "semantic_origin": "REFERENCE_RECONSTRUCTED",
+      "semantic_reconstruction": {
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+        "real_world_satisfaction_verified": false,
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": true,
+          "definition": "De beoordeelde indieningsvereisten zijn voor dit resultaat als vervuld aangemerkt."
+        },
+        {
+          "category": false,
+          "definition": "Een gedeclareerde Booleanwaarde die niet als resultaat wordt geproduceerd."
+        }
+      ]
+    },
+    "policy": {
+      "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+      "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+      "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+      "version": "5.0.7"
+    }
+  },
+  "joint_exit_reason": "PASS",
+  "joint_review_verdict": "PASS",
+  "legal_corpus": {
+    "contextual_provisions": [],
+    "model_id": "SR Notification - LozenMakenBetonmortel",
+    "official_documents": [],
+    "provisions": [
+      {
+        "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177",
+        "kind": "Artikel",
+        "parent_ids": [
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+          "gm0384_1-0__chp_22__subchp_22.3",
+          "gm0384_1-0__chp_22",
+          "body"
+        ],
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177",
+        "text": "Artikel 22.177 Toepassingsbereik Deze paragraaf is van toepassing op het lozen van afvalwater afkomstig van het reinigen van installaties en voorzieningen voor het maken van betonmortel en het inwendig reinigen van voertuigen waarin betonmortel is vervoerd, als een milieubelastende activiteit die is aangewezen in hoofdstuk 3 van het Besluit activiteiten leefomgeving de activiteit omvat.",
+        "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+      },
+      {
+        "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+        "kind": "Lid",
+        "parent_ids": [
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+          "gm0384_1-0__chp_22__subchp_22.3",
+          "gm0384_1-0__chp_22",
+          "body"
+        ],
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2",
+        "text": "2. Ten minste vier weken voordat de activiteit wijzigt, worden de gewijzigde gegevens verstrekt aan het college van burgemeester en wethouders.",
+        "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+      },
+      {
+        "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+        "kind": "lead_in",
+        "parent_ids": [
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+          "gm0384_1-0__chp_22__subchp_22.3",
+          "gm0384_1-0__chp_22",
+          "body"
+        ],
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in",
+        "text": "1. Ten minste vier weken voor het begin van een activiteit als bedoeld in artikel 22.177 worden aan het college van burgemeester en wethouders gegevens en bescheiden verstrekt over:",
+        "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+      },
+      {
+        "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+        "kind": "Li",
+        "parent_ids": [
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+          "gm0384_1-0__chp_22__subchp_22.3",
+          "gm0384_1-0__chp_22",
+          "body"
+        ],
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a",
+        "text": "a. de lozingsroute;",
+        "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+      },
+      {
+        "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+        "kind": "Li",
+        "parent_ids": [
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+          "gm0384_1-0__chp_22__subchp_22.3",
+          "gm0384_1-0__chp_22",
+          "body"
+        ],
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b",
+        "text": "b. de aard en omvang van de lozing; en",
+        "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+      },
+      {
+        "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+        "kind": "Li",
+        "parent_ids": [
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+          "gm0384_1-0__chp_22__subchp_22.3",
+          "gm0384_1-0__chp_22",
+          "body"
+        ],
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c",
+        "text": "c. de verwachte datum van het begin van de activiteit.",
+        "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+      }
+    ]
+  },
+  "official_source_fingerprints": {
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177": "a04da40cd82f8a786f448297f21e91efa22bbc4bc01b439408ef86b1603bdbd6",
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in": "af46c09fb651bc8cc540507ca0165719505f4fce9190ee9869cecbf76bd78e1b",
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a": "c8016b7a660487db6a747c2dc855647dc4597d51e91ae20c4e05f899b5b3ac4e",
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b": "e7731b581504b3512c6a002e741e031fd538d33ad0b7314a52bd21bba89e7072",
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c": "47e728d9dc7d3712e6672ec4eeedc14c79ce864cdef05e332c6f5089d7005e66",
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2": "72ee4ef6f77ce3895c29a343aacf4b621377db210238fb6b05b6ef75d3d60f9a"
+  },
+  "official_source_targets": {
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177": [
+      "R001"
+    ],
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in": [
+      "R005",
+      "R006",
+      "R007",
+      "R013",
+      "R014",
+      "R015"
+    ],
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a": [
+      "R005",
+      "R013",
+      "R014",
+      "R015"
+    ],
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b": [
+      "R005",
+      "R013",
+      "R014",
+      "R015"
+    ],
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c": [
+      "R006",
+      "R007",
+      "R009",
+      "R015"
+    ],
+    "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2": [
+      "R002",
+      "R003",
+      "R004",
+      "R010",
+      "R011",
+      "R012",
+      "R015"
+    ]
+  },
+  "outstanding_joint_issues": [],
+  "review_sha256": "4751b4506e5f04a65c3bc2fcf509d73d39abf0784be2bb09d30d46c447de9e26",
+  "source_decisions": [
+    {
+      "covered_by": null,
+      "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177",
+      "target_keys": [
+        "R001"
+      ]
+    },
+    {
+      "covered_by": null,
+      "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2",
+      "target_keys": [
+        "R002",
+        "R003",
+        "R004",
+        "R010",
+        "R011",
+        "R012",
+        "R015"
+      ]
+    },
+    {
+      "covered_by": null,
+      "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in",
+      "target_keys": [
+        "R005",
+        "R006",
+        "R007",
+        "R013",
+        "R014",
+        "R015"
+      ]
+    },
+    {
+      "covered_by": null,
+      "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a",
+      "target_keys": [
+        "R005",
+        "R013",
+        "R014",
+        "R015"
+      ]
+    },
+    {
+      "covered_by": null,
+      "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b",
+      "target_keys": [
+        "R005",
+        "R013",
+        "R014",
+        "R015"
+      ]
+    },
+    {
+      "covered_by": null,
+      "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c",
+      "target_keys": [
+        "R006",
+        "R007",
+        "R009",
+        "R015"
+      ]
+    }
+  ],
+  "source_verification_queue": {
+    "entries": [],
+    "model_id": "SR Notification - LozenMakenBetonmortel"
+  },
+  "state_sha256": "22d15f43761c90dba36bf9cec8e3d20400a56c32675b6fa45689b646d0eef97a",
+  "status": "JOINT_FROZEN",
+  "unresolved_io_issues": [
+    {
+      "description": "De betekenis en toelaatbaarheid van null en ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I001"
+    },
+    {
+      "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I002"
+    },
+    {
+      "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I003"
+    },
+    {
+      "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I004"
+    },
+    {
+      "description": "De afzonderlijke feitelijke betekenis van de Booleanwaarden en de betekenis van null of ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I005"
+    },
+    {
+      "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I006"
+    },
+    {
+      "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I007"
+    },
+    {
+      "description": "De afzonderlijke feitelijke betekenis van de Booleanwaarden en de betekenis van null of ontbrekende invoer zijn niet vastgesteld.",
+      "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+      "target_key": "I008"
+    }
+  ]
+}

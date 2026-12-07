@@ -1,0 +1,793 @@
+{
+  "rule_lineage": {
+    "_8703343": {
+      "original_node_id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a",
+      "technical_ancestor_node_ids": [
+        "_20231_BizRule",
+        "_20232_BizRule",
+        "_46c2ed0e-2bbf-46f5-9382-77f3f3ee11bf",
+        "_d3321afc-0eb1-4590-be32-a0b13f43927e"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_5500382",
+        "_7848978",
+        "_5611262",
+        "_3703730",
+        "_8525505",
+        "_7066946",
+        "_4758990",
+        "_9216040"
+      ]
+    },
+    "_5636363": {
+      "original_node_id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a",
+      "technical_ancestor_node_ids": [
+        "_20231_BizRule",
+        "_20232_BizRule",
+        "_46c2ed0e-2bbf-46f5-9382-77f3f3ee11bf",
+        "_d3321afc-0eb1-4590-be32-a0b13f43927e"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_5500382",
+        "_7848978",
+        "_5611262",
+        "_3703730",
+        "_8525505",
+        "_7066946",
+        "_4758990",
+        "_9216040"
+      ]
+    },
+    "_9304488": {
+      "original_node_id": "_74538bd7-02d5-4244-9974-a132da53daa2",
+      "technical_ancestor_node_ids": [],
+      "technical_ancestor_rule_ids": []
+    },
+    "_6386779": {
+      "original_node_id": "_74538bd7-02d5-4244-9974-a132da53daa2",
+      "technical_ancestor_node_ids": [],
+      "technical_ancestor_rule_ids": []
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_3787_Concept",
+        "name": "Vaste Waarde TRUE",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_29861_Concept",
+        "name": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+        "type": "feel:string"
+      },
+      {
+        "id": "_29864_Concept",
+        "name": "voorbehoud vergunningplicht polyesterharsverw UR",
+        "type": "feel:boolean"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_74538bd7-02d5-4244-9974-a132da53daa2",
+        "name": "Outcome - PolyesterharsVerw",
+        "type": "feel:string",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a"
+          }
+        ],
+        "table_id": "_74538bd7-02d5-4244-9974-a132da53daa2_td",
+        "hit_policy": "COLLECT",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2035092",
+            "expression": "Toestemmingen - Vergunningplicht - PolyesterharsVerw",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_4922762"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_9304488",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "\"NietVanToepassing\""
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_6386779",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "\"Vergunningplicht\""
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "name": "Toestemmingen - Vergunningplicht - PolyesterharsVerw",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_d3321afc-0eb1-4590-be32-a0b13f43927e"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_46c2ed0e-2bbf-46f5-9382-77f3f3ee11bf"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_20232_BizRule"
+          }
+        ],
+        "table_id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4196824",
+            "expression": "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_9116583",
+            "expression": "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_4249502",
+            "expression": "voorbehoud vergunningplicht polyesterharsverw",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_2727944"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8703343",
+            "when": [
+              "true",
+              "true",
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_4377535",
+            "when": [
+              "false",
+              "-",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_5636363",
+            "when": [
+              "-",
+              "false",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_3951753",
+            "when": [
+              "-",
+              "-",
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_d3321afc-0eb1-4590-be32-a0b13f43927e",
+        "name": "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_3787_Concept"
+          }
+        ],
+        "table_id": "_d3321afc-0eb1-4590-be32-a0b13f43927e_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4520356",
+            "expression": "Vaste Waarde TRUE",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_9598418"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_4758990",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_9216040",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46c2ed0e-2bbf-46f5-9382-77f3f3ee11bf",
+        "name": "_1 kg _of meer organische peroxiden van ADR klasse 5.2 aanwezig Op Artikel 22.259 Lid 1",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_20231_BizRule"
+          }
+        ],
+        "table_id": "_46c2ed0e-2bbf-46f5-9382-77f3f3ee11bf_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_8630337",
+            "expression": "meer dan 1 kg organische peroxiden aanwezig CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_881540"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8525505",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7066946",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_20231_BizRule",
+        "name": "meer dan 1 kg organische peroxiden aanwezig CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_29861_Concept"
+          }
+        ],
+        "table_id": "_20231_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2761044",
+            "expression": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+            "type": "feel:string",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_4669750"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5500382",
+            "when": [
+              "\"1 kg of meer\""
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7848978",
+            "when": [
+              "not(null, \"1 kg of meer\")"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_20232_BizRule",
+        "name": "voorbehoud vergunningplicht polyesterharsverw",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_29864_Concept"
+          }
+        ],
+        "table_id": "_20232_BizRule_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_9286399",
+            "expression": "voorbehoud vergunningplicht polyesterharsverw UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_8572833"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5611262",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_3703730",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_74538bd7-02d5-4244-9974-a132da53daa2"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.26__art_22.259",
+        "article_number": "22.259",
+        "article_heading": "Omgevingsvergunning verwerken polyesterhars",
+        "text": "### Artikel 22.259 – Omgevingsvergunning verwerken polyesterhars\n\n**1.**\n\nHet is verboden zonder omgevingsvergunning het verwerken van polyesterhars waarbij 1 kg of meer organische peroxiden van ADR klasse 5.2 aanwezig is, te beginnen of te veranderen.\n\n**2.**\n\nBij een aanvraag om een omgevingsvergunning wordt een beschrijving verstrekt van de maatregelen die worden getroffen om de emissie van styreen te beperken.\n\n**3.**\n\nDe omgevingsvergunning wordt alleen verleend als geurhinder wordt voorkomen of tot een aanvaardbaar niveau wordt beperkt."
+      },
+      "association": {
+        "model_id": "Outcome - PolyesterharsVerw",
+        "activity_id": "PolyesterharsVerw",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.26__art_22.259",
+        "article_number": "22.259",
+        "article_heading": "Omgevingsvergunning verwerken polyesterhars",
+        "text_characters": "548",
+        "explicit_article_ref_candidates": "22.259",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "Vaste Waarde TRUE",
+      "conditions": [
+        {
+          "decision": "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+          "rule_id": "_4758990",
+          "rule_index": 1,
+          "input_expression": "Vaste Waarde TRUE",
+          "test": "true"
+        },
+        {
+          "decision": "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+          "rule_id": "_9216040",
+          "rule_index": 2,
+          "input_expression": "Vaste Waarde TRUE",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+      "conditions": [
+        {
+          "decision": "meer dan 1 kg organische peroxiden aanwezig CR",
+          "rule_id": "_5500382",
+          "rule_index": 1,
+          "input_expression": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+          "test": "\"1 kg of meer\""
+        },
+        {
+          "decision": "meer dan 1 kg organische peroxiden aanwezig CR",
+          "rule_id": "_7848978",
+          "rule_index": 2,
+          "input_expression": "aanwezigheid organische peroxiden PolyesterharsVerw UR",
+          "test": "not(null, \"1 kg of meer\")"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "voorbehoud vergunningplicht polyesterharsverw UR",
+      "conditions": [
+        {
+          "decision": "voorbehoud vergunningplicht polyesterharsverw",
+          "rule_id": "_5611262",
+          "rule_index": 1,
+          "input_expression": "voorbehoud vergunningplicht polyesterharsverw UR",
+          "test": "true"
+        },
+        {
+          "decision": "voorbehoud vergunningplicht polyesterharsverw",
+          "rule_id": "_3703730",
+          "rule_index": 2,
+          "input_expression": "voorbehoud vergunningplicht polyesterharsverw UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_3787_Concept": "I001",
+    "_29861_Concept": "I002",
+    "_29864_Concept": "I003",
+    "_74538bd7-02d5-4244-9974-a132da53daa2": "N001",
+    "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a": "N002",
+    "_d3321afc-0eb1-4590-be32-a0b13f43927e": "N003",
+    "_46c2ed0e-2bbf-46f5-9382-77f3f3ee11bf": "N004",
+    "_20231_BizRule": "N005",
+    "_20232_BizRule": "N006"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_20231_BizRule",
+      "kind": "STRING_DECODER",
+      "rule_ids": [
+        "_5500382",
+        "_7848978"
+      ]
+    },
+    {
+      "node_id": "_46c2ed0e-2bbf-46f5-9382-77f3f3ee11bf",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_8525505",
+        "_7066946"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "Outcome - PolyesterharsVerw",
+    "reference_sha256": "95d4f9e13b5668b452fbc83b7b4d0a37421b0ff5d0c742a1d339f4976250e64f",
+    "fixed_inputs": [
+      {
+        "input_id": "_3787_Concept",
+        "name": "Vaste Waarde TRUE",
+        "type_ref": "feel:boolean",
+        "value": true,
+        "declarations": [
+          {
+            "rule_id": "_3115_BizRule",
+            "kind": "vasteWaarde",
+            "value": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "input_id": "_29864_Concept",
+        "name": "voorbehoud vergunningplicht polyesterharsverw UR",
+        "type_ref": "feel:boolean",
+        "value": true,
+        "declarations": [
+          {
+            "rule_id": "_20233_BizRule",
+            "kind": "vasteWaardeVoorbehoud",
+            "value": true,
+            "type": "boolean"
+          }
+        ]
+      }
+    ],
+    "derived_decisions": {
+      "_d3321afc-0eb1-4590-be32-a0b13f43927e": {
+        "value": true,
+        "matching_rule_ids": [
+          "_4758990"
+        ],
+        "definite_rule_ids": [
+          "_4758990"
+        ],
+        "hit_policy": "UNIQUE",
+        "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+        "column_values": [
+          {
+            "column_id": "_4520356",
+            "dependency_id": "_3787_Concept",
+            "value": true
+          }
+        ]
+      },
+      "_20232_BizRule": {
+        "value": true,
+        "matching_rule_ids": [
+          "_5611262"
+        ],
+        "definite_rule_ids": [
+          "_5611262"
+        ],
+        "hit_policy": "UNIQUE",
+        "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+        "column_values": [
+          {
+            "column_id": "_9286399",
+            "dependency_id": "_29864_Concept",
+            "value": true
+          }
+        ]
+      }
+    },
+    "excluded_rules": [
+      {
+        "node_id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "rule_id": "_4377535",
+        "status": "OUT_OF_DOMAIN",
+        "proof": [
+          {
+            "column_id": "_4196824",
+            "dependency_id": "_d3321afc-0eb1-4590-be32-a0b13f43927e",
+            "value": true,
+            "unary_test": "false"
+          }
+        ]
+      },
+      {
+        "node_id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "rule_id": "_3951753",
+        "status": "OUT_OF_DOMAIN",
+        "proof": [
+          {
+            "column_id": "_4249502",
+            "dependency_id": "_20232_BizRule",
+            "value": true,
+            "unary_test": "false"
+          }
+        ]
+      },
+      {
+        "node_id": "_d3321afc-0eb1-4590-be32-a0b13f43927e",
+        "rule_id": "_9216040",
+        "status": "OUT_OF_DOMAIN",
+        "proof": [
+          {
+            "column_id": "_4520356",
+            "dependency_id": "_3787_Concept",
+            "value": true,
+            "unary_test": "false"
+          }
+        ]
+      },
+      {
+        "node_id": "_20232_BizRule",
+        "rule_id": "_3703730",
+        "status": "OUT_OF_DOMAIN",
+        "proof": [
+          {
+            "column_id": "_9286399",
+            "dependency_id": "_29864_Concept",
+            "value": true,
+            "unary_test": "false"
+          }
+        ]
+      }
+    ],
+    "removed_constant_nodes": [
+      {
+        "node_id": "_d3321afc-0eb1-4590-be32-a0b13f43927e",
+        "name": "verwerken van polyesterhars Op Artikel 22.259 Lid 1",
+        "status": "CONSTANT_DECISION",
+        "value": true,
+        "removed_surviving_rule_ids": [
+          "_4758990"
+        ],
+        "proof": {
+          "value": true,
+          "matching_rule_ids": [
+            "_4758990"
+          ],
+          "definite_rule_ids": [
+            "_4758990"
+          ],
+          "hit_policy": "UNIQUE",
+          "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+          "column_values": [
+            {
+              "column_id": "_4520356",
+              "dependency_id": "_3787_Concept",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "node_id": "_20232_BizRule",
+        "name": "voorbehoud vergunningplicht polyesterharsverw",
+        "status": "CONSTANT_DECISION",
+        "value": true,
+        "removed_surviving_rule_ids": [
+          "_5611262"
+        ],
+        "proof": {
+          "value": true,
+          "matching_rule_ids": [
+            "_5611262"
+          ],
+          "definite_rule_ids": [
+            "_5611262"
+          ],
+          "hit_policy": "UNIQUE",
+          "proof_kind": "LITERAL_TABLE_WITH_GUARANTEED_MATCH",
+          "column_values": [
+            {
+              "column_id": "_9286399",
+              "dependency_id": "_29864_Concept",
+              "value": true
+            }
+          ]
+        }
+      }
+    ],
+    "retained_constant_nodes": {},
+    "fixed_columns": [
+      {
+        "node_id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "column_id": "_4196824",
+        "dependency_id": "_d3321afc-0eb1-4590-be32-a0b13f43927e",
+        "value": true,
+        "action": "REMOVE_ALWAYS_MATCHING_COLUMN"
+      },
+      {
+        "node_id": "_3dc730ab-f87b-494a-b190-e680a1fae94a_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "column_id": "_4249502",
+        "dependency_id": "_20232_BizRule",
+        "value": true,
+        "action": "REMOVE_ALWAYS_MATCHING_COLUMN"
+      }
+    ],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 3,
+      "free_inputs": 1,
+      "original_rules": 14,
+      "retained_rules": 8,
+      "original_nodes": 6,
+      "nodes": 4,
+      "removed_constant_nodes": 2,
+      "removed_constant_rules": 2
+    }
+  },
+  "source_sha256": "95d4f9e13b5668b452fbc83b7b4d0a37421b0ff5d0c742a1d339f4976250e64f",
+  "verification": {
+    "cases": 3,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_8703343": 1,
+      "_5636363": 1,
+      "_9304488": 1,
+      "_6386779": 1
+    },
+    "overlap_cases": {
+      "N002": 0,
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

@@ -1,0 +1,406 @@
+{
+  "inputs": [
+    {
+      "definition": "Het soort bedrijf waarbij de activiteiten plaatsvinden waarvan het afvalwater afkomstig is.",
+      "domain": {
+        "explicit_values": [
+          "Agrarisch loonwerkbedrijf",
+          "Bedrijf dat gewassen teelt in de openlucht",
+          "Bedrijf dat gewassen teelt in een gebouw",
+          "Glastuinbouwbedrijf"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Agrarisch loonwerkbedrijf"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Bedrijf dat gewassen teelt in de openlucht"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Bedrijf dat gewassen teelt in een gebouw"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Glastuinbouwbedrijf"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Agrarisch loonwerkbedrijf",
+          "Bedrijf dat gewassen teelt in de openlucht",
+          "Bedrijf dat gewassen teelt in een gebouw",
+          "Glastuinbouwbedrijf"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "afvalwater van activiteiten bij soort bedrijf UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een string. De aangegeven tekstfragmenten worden letterlijk en hoofdlettergevoelig herkend; meerdere fragmenten kunnen in dezelfde string voorkomen.",
+        "De waargenomen fragmenten vormen geen bewezen gesloten verzameling en de frontend-serialisatie is niet vastgesteld."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Agrarisch loonwerkbedrijf"
+          },
+          "definition": "Een agrarisch loonwerkbedrijf zoals bedoeld in hoofdstuk 3 van het Bal."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Bedrijf dat gewassen teelt in de openlucht"
+          },
+          "definition": "Een bedrijf dat gewassen teelt in de openlucht zoals bedoeld in hoofdstuk 3 van het Bal."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Bedrijf dat gewassen teelt in een gebouw"
+          },
+          "definition": "Een bedrijf dat gewassen teelt in een gebouw zoals bedoeld in hoofdstuk 3 van het Bal."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Glastuinbouwbedrijf"
+          },
+          "definition": "Een glastuinbouwbedrijf zoals bedoeld in hoofdstuk 3 van het Bal."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde tekstfragmenten. De optie ‘Ander bedrijf’ is daarmee verbonden, maar de structurele categorie bewijst op zichzelf niet dat die optie is gekozen."
+        }
+      ]
+    },
+    {
+      "definition": "Of afvalwater van het telen, kweken, spoelen of sorteren van gewassen wordt geloosd in het riool of op of in de bodem.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een boolean."
+      ],
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": false,
+          "definition": "Nee."
+        },
+        {
+          "category": true,
+          "definition": "Ja."
+        }
+      ]
+    },
+    {
+      "definition": "Of het te lozen afvalwater afkomstig is van activiteiten bij een bedrijf.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "afvalwater van activiteiten bij een bedrijf UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een boolean."
+      ],
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": false,
+          "definition": "Nee."
+        },
+        {
+          "category": true,
+          "definition": "Ja."
+        }
+      ]
+    },
+    {
+      "definition": "De herkomst van het afvalwater dat in het riool of op of in de bodem wordt geloosd.",
+      "domain": {
+        "explicit_values": [
+          "Sorteren van biologisch geteeld fruit",
+          "Telen van gewassen in een gebouw, anders dan een kas"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Sorteren van biologisch geteeld fruit"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Telen van gewassen in een gebouw, anders dan een kas"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Sorteren van biologisch geteeld fruit",
+          "Telen van gewassen in een gebouw, anders dan een kas"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een string. De aangegeven tekstfragmenten worden letterlijk en hoofdlettergevoelig herkend; meerdere fragmenten kunnen in dezelfde string voorkomen.",
+        "De waargenomen fragmenten vormen geen bewezen gesloten verzameling en de frontend-serialisatie is niet vastgesteld."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Sorteren van biologisch geteeld fruit"
+          },
+          "definition": "Afvalwater afkomstig van het sorteren van biologisch geteeld fruit."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Telen van gewassen in een gebouw, anders dan een kas"
+          },
+          "definition": "Afvalwater afkomstig van het telen van gewassen in een gebouw, anders dan een kas."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde tekstfragmenten. De optie ‘Van een andere activiteit’ is daarmee verbonden, maar de structurele categorie bewijst op zichzelf niet dat die optie is gekozen."
+        }
+      ]
+    }
+  ],
+  "model_id": "Outcome - LozenTelenGewassen",
+  "output": {
+    "definition": "Een verzameling resultaatlabels voor de beoordeelde lozing. Als geen resultaat is vastgesteld, is de verzameling leeg.",
+    "external_contract": {
+      "allowed_labels": [
+        "Informatieplicht",
+        "NietVanToepassing",
+        "Toestemmingsvrij"
+      ],
+      "provenance": "REFERENCE_TERMINAL_LITERAL_VOCABULARY_NOT_INDEPENDENT_LEGAL_EVIDENCE",
+      "status": "VOCABULARY_ONLY",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Outcome - LozenTelenGewassen",
+    "output_shape": "collection",
+    "semantic_constraints": [
+      "Een resultaatlabel bevestigt niet dat gegevens daadwerkelijk zijn ingediend of dat aan alle toepasselijke regels is voldaan.",
+      "De resultaten betreffen de beoordeelde activiteit en reikwijdte; zij doen geen algemene uitspraak over alle mogelijk toepasselijke verplichtingen."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:string",
+    "value_definitions": [
+      {
+        "category": "Informatieplicht",
+        "definition": "Voor de beoordeelde lozing is een informatieverplichting aangeduid."
+      },
+      {
+        "category": "NietVanToepassing",
+        "definition": "De beoordeelde regeling is volgens het resultaat niet van toepassing."
+      },
+      {
+        "category": "Toestemmingsvrij",
+        "definition": "Voor de beoordeelde lozing is het resultaat toestemmingsvrij aangeduid. Dit is geen bevestiging van naleving van andere voorschriften."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

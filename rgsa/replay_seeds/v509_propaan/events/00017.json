@@ -1,0 +1,59 @@
+{
+  "index": 17,
+  "kind": "JOINT_REVIEW",
+  "previous_sha256": "cadc9989276d864aa94b5e455bd3b0575b8a0fd0b0c07ddaa5c6d11fe191aaf9",
+  "data": {
+    "policy": "RGSA_V50_JOINT_CONTRACT_V7_SCOPED_GROUNDING",
+    "context_sha256": "4011d26a5da29250a1cda709bc1a3f302b3772a428742f79c3c10ec7b2884d54",
+    "state_sha256": "0ac9219ad933bc7a3a003ef8d982e9ed854765c51ec8d5e8ed8461d8cf4e1f7a",
+    "review": {
+      "verdict": "REVISE",
+      "issues": [
+        {
+          "target_keys": [
+            "I011",
+            "R008"
+          ],
+          "source_ids": [
+            "L0021",
+            "E00019",
+            "E00025"
+          ],
+          "kind": "SOURCE_GAP",
+          "description": "The linked question asks for fire and explosion attention-area distances, while the incorporated statutory definition also includes toxic-cloud attention areas. The assessment does not address whether the narrower supplied fact covers the statutory requirement throughout the activity scope. It cannot assume either that a toxic-cloud area applies or that it is excluded.",
+          "repair_hint": "Assess the factual question and the statutory categories separately, and retain any material uncertainty about their correspondence."
+        },
+        {
+          "target_keys": [
+            "R017"
+          ],
+          "source_ids": [
+            "L0005"
+          ],
+          "kind": "SOURCE_GAP",
+          "description": "R017 is classified as purely technical, but it independently produces the terminal negative control result for a non-null application-subject string containing neither recognized label. Such a string does not establish a contrary application fact, and this result is different from no result. The mapping does not assess the grounding for that substantive rejection.",
+          "repair_hint": "Assess the terminal negative result separately from string decoding, without treating an unrecognized string as a supplied negative answer.",
+          "counterexample_id": "CE002"
+        }
+      ],
+      "adaptation_targets": [
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R011",
+        "R015",
+        "R016"
+      ],
+      "summary": "The threshold-classification objection is adequately assessed, but the attention-area correspondence and the independent terminal rejection need further review.",
+      "notes": [
+        "R017 is not assigned to adaptation while it remains classified NON_NORMATIVE; its assignment should follow the repaired assessment.",
+        "The known output is a control result, not a permit decision or proof of actual submission."
+      ]
+    }
+  },
+  "event_sha256": "3ebb5117f9e343d381461eaa6b0b9dcd7991a31f48645f0b79b8fdb5af11dd3f"
+}

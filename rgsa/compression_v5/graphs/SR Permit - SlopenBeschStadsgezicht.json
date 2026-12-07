@@ -1,0 +1,98 @@
+{
+  "model_id": "SR Permit - SlopenBeschStadsgezicht",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "bewijsmiddel vervangend bouwwerk UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "rapport archeologische waarde terrein UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "vraag bewijsmiddel vervangend bouwwerk SlopenBeschStadsgezicht UR",
+      "type": "feel:string"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6539171",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

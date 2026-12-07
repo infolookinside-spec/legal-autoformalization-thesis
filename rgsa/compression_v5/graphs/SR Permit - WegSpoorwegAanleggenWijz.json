@@ -1,0 +1,194 @@
+{
+  "model_id": "SR Permit - WegSpoorwegAanleggenWijz",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "akoestisch onderzoek UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "beschrijving maatregelen voorkomen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "beschrijving geluidwerende maatregelen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I005",
+      "name": "starten veranderen vergunning UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "situatietekening locatie van werkzaamheden UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_1395506",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit"
+                  ],
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_601490",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I005",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

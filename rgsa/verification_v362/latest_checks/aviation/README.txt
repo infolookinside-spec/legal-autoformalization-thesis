@@ -1,0 +1,1 @@
+Five article extracts from the supplied 2024 Wet luchtvaart RTF, converted with LibreOffice and compared with the supplied 2023 RTF conversion. Four identical, 8.70 amended. Temporal status based on document metadata. Structural verification and RGSA integration not performed. No second-hop expansion.

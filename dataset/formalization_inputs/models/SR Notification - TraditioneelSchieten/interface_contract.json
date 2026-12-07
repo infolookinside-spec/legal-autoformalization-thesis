@@ -1,0 +1,792 @@
+{
+  "inputs": [
+    {
+      "definition": "Het onderwerp waarover informatie wordt gegeven.",
+      "domain": {
+        "explicit_values": [
+          "Iets anders",
+          "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres",
+          "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven",
+          "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Iets anders"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Iets anders",
+          "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres",
+          "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven",
+          "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "informatieplicht starten wijzigen uitvoeren andere informatie UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De waarde is een string. De waargenomen antwoordteksten kunnen ook samen in een waarde voorkomen; de wijze van aanlevering is niet vastgesteld."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Iets anders"
+          },
+          "definition": "Andere informatie, bijvoorbeeld informatie die tijdens het uitvoeren van de activiteit moet worden gegeven."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+          },
+          "definition": "Een nieuwe activiteit starten of een activiteit naar een ander adres verplaatsen."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+          },
+          "definition": "Een bestaande activiteit uitvoeren waarover eerder vereiste informatie nog niet is gegeven."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+          },
+          "definition": "Een eerder gemelde activiteit veranderen of uitbreiden; de toelichting noemt ook definitief stoppen als voorbeeld."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde antwoordteksten. Hiervoor is geen afzonderlijke antwoordbetekenis vastgesteld."
+        }
+      ]
+    },
+    {
+      "definition": "De datum waarop de bestaande activiteit is gestart.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_DATE",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": []
+        }
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "date",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Datumwaarde; de betekenis van een ontbrekende of null waarde is niet vastgesteld."
+      ],
+      "type_ref": "feel:date"
+    },
+    {
+      "definition": "De verwachte datum waarop de activiteit wordt veranderd of uitgebreid.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_DATE",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": []
+        }
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "date",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "datum activiteiten veranderen uitbreiden UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Datumwaarde; de betekenis van een ontbrekende of null waarde is niet vastgesteld."
+      ],
+      "type_ref": "feel:date"
+    },
+    {
+      "definition": "Een korte omschrijving van de verandering of uitbreiding van de eerder gemelde activiteit.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Tekstwaarde; de betekenis van een ontbrekende of null waarde is niet vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Een beschrijving in grote lijnen van de activiteit en wat daarbij hoort.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "beschrijving activiteit indienen informatieplicht UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Tekstwaarde; de betekenis van een ontbrekende of null waarde is niet vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Het bijlageveld voor de plattegrond met de indeling van de locatie van traditioneel schieten.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "indeling locatie traditioneelschieten UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Booleaanse waarde; een waarde op zichzelf bewijst niet dat een bijlage daadwerkelijk is ingediend."
+      ],
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Het bijlageveld voor de situatietekening van de locatie van de activiteit.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Booleaanse waarde; een waarde op zichzelf bewijst niet dat een bijlage daadwerkelijk is ingediend."
+      ],
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Het bijlageveld voor gegevens die door een verandering of uitbreiding niet meer overeenkomen met eerder verstrekte informatie.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "gewijzigde informatie traditioneel schieten UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Booleaanse waarde; een waarde op zichzelf bewijst niet dat gewijzigde gegevens daadwerkelijk zijn ingediend."
+      ],
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "De verwachte startdatum van de activiteit.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_DATE",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": []
+        }
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "date",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "verwachte datum starten activiteit informatieplicht Bruidsschat UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Datumwaarde; de betekenis van een ontbrekende of null waarde is niet vastgesteld."
+      ],
+      "type_ref": "feel:date"
+    },
+    {
+      "definition": "De datum waarop het opruimen van door de activiteit verontreinigde bodem begint.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_DATE",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": []
+        }
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "date",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "begin herstelwerk bodem informatieplicht UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Datumwaarde; de betekenis van een ontbrekende of null waarde is niet vastgesteld."
+      ],
+      "type_ref": "feel:date"
+    },
+    {
+      "definition": "De datum waarop het opruimen van door de activiteit verontreinigde bodem is afgerond.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_DATE",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": []
+        }
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "date",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "einde herstelwerk bodem informatieplicht UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Datumwaarde; de betekenis van een ontbrekende of null waarde is niet vastgesteld."
+      ],
+      "type_ref": "feel:date"
+    },
+    {
+      "definition": "Het bijlageveld voor het rapport van bodemonderzoek bij het stoppen met traditioneel schieten.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "rapport bodemonderzoek informatieplicht BS OP UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Booleaanse waarde; een waarde op zichzelf bewijst niet dat een rapport daadwerkelijk is ingediend."
+      ],
+      "type_ref": "feel:boolean"
+    }
+  ],
+  "model_id": "SR Notification - TraditioneelSchieten",
+  "output": {
+    "definition": "De uitkomst van de controle op indieningsvereisten voor informatie over traditioneel schieten. Dit is geen vaststelling dat informatie daadwerkelijk is ingediend of dat aan alle wettelijke eisen is voldaan.",
+    "external_contract": {
+      "allowed_labels": [
+        false,
+        true
+      ],
+      "provenance": "DECLARED_PRIMITIVE_TYPE",
+      "status": "TYPED_BOOLEAN",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Indieningsvereisten - Informatieplicht - TraditioneelSchieten",
+    "output_shape": "scalar",
+    "semantic_constraints": [
+      "De gedeclareerde uitvoer is één booleaanse waarde. Bij geen positieve uitkomst kan null worden teruggegeven."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:boolean",
+    "value_definitions": [
+      {
+        "category": true,
+        "definition": "Positieve uitkomst van de controle op de in dit model betrokken indieningsvereisten."
+      },
+      {
+        "category": false,
+        "definition": "Gedeclareerde booleaanse waarde; een afzonderlijke negatieve uitkomst is niet vastgesteld."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "index": 7,
+  "kind": "JOINT_REVIEW",
+  "previous_sha256": "7e6ae79873884ee0fbc405b36c30608b11cf08ac383a9da2387913b69ffaeb8d",
+  "data": {
+    "policy": "RGSA_V50_JOINT_CONTRACT_V7_SCOPED_GROUNDING",
+    "context_sha256": "1226af6462919c43f27dc05930b97c35c22d17b793d1835f43d32093da3f8542",
+    "state_sha256": "6f2a093745e6e8dcd7858c8d8270af2824a24950f03de2f559d78b0a147f3201",
+    "review": {
+      "verdict": "REVISE",
+      "issues": [
+        {
+          "target_keys": [
+            "OUTPUT"
+          ],
+          "source_ids": [],
+          "kind": "SEMANTIC_MISMATCH",
+          "description": "De uitvoer noemt null als mogelijke waarde, maar geeft de operationele betekenis daarvan niet: er is geen bevestigend resultaat, en null is niet vastgesteld als een negatief besluit.",
+          "repair_hint": "Beschrijf null als het ontbreken van een uitkomst, zonder er een negatieve beslissing of een reden voor dat ontbreken aan toe te kennen."
+        },
+        {
+          "target_keys": [
+            "R012",
+            "R015"
+          ],
+          "source_ids": [
+            "L0005",
+            "L0006",
+            "L0007",
+            "L0008",
+            "L0009"
+          ],
+          "kind": "SOURCE_GAP",
+          "description": "De bronlacunes bij deze aggregatieregels worden uitsluitend gemotiveerd met ontbrekende grondslagen voor afzonderlijke voorgangers. Daarmee worden hun eigen conjuncties niet onafhankelijk beoordeeld.",
+          "repair_hint": "Beoordeel de samenvoeging gegeven de deelvoorwaarden; reken lacunes in afzonderlijke vereisten toe aan de regels die deze vereisten invoeren."
+        }
+      ],
+      "adaptation_targets": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R008",
+        "R009",
+        "R011",
+        "R013"
+      ],
+      "summary": "De interface en de meeste lokale juridische beoordelingen zijn bruikbaar, maar de betekenis van null in de uitvoer en de zelfstandige beoordeling van de aggregaties vereisen herstel.",
+      "notes": [
+        "De aangevraagde aanvullende bronnen voor de algemene veranderingsvragen en toezicht zijn buiten scope gebleven; dat bewijst niet dat toepasselijke grondslagen ontbreken.",
+        "R011 bevat een afzonderlijk beoordeelde afwijking voor de situatie waarin een activiteit verandert zonder dat eerder verstrekte gegevens zijn gewijzigd."
+      ]
+    }
+  },
+  "event_sha256": "7b3ba2e132df79d94de996d918c5ad3eb33f97dd316f6a450276c08ea6b8b774"
+}

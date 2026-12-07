@@ -1,0 +1,839 @@
+{
+  "rule_lineage": {
+    "_4977224": {
+      "original_node_id": "_6e7c7848-0115-4636-a44b-7b8d32dfd5f2_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea",
+      "technical_ancestor_node_ids": [
+        "_13977_BizRule",
+        "_46306_BizRule",
+        "_46307_BizRule",
+        "_46487_BizRule",
+        "_46633_BizRule",
+        "_46634_BizRule",
+        "_46635_BizRule",
+        "_5c9532ef-f95e-4ec3-b644-3a2df15d1a00",
+        "_f4a56ea0-0f4b-47f2-9c6c-987a873c5533"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_362650",
+        "_4735811",
+        "_3679172",
+        "_906809",
+        "_9640868",
+        "_6679547",
+        "_5679253",
+        "_7777749",
+        "_4194358",
+        "_9326585",
+        "_5769675",
+        "_9712671",
+        "_9573612",
+        "_2381880"
+      ]
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_20452_Concept",
+        "name": "beschrijving soort alarm en werking UR",
+        "type": "feel:string"
+      },
+      {
+        "id": "_20454_Concept",
+        "name": "opgave contactgegevens contactpersonen _of instanties UR",
+        "type": "feel:string"
+      },
+      {
+        "id": "_20456_Concept",
+        "name": "locatie alarminstallatie UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_36919_Concept",
+        "name": "overige gegevens toetsing omgevingsplan UR",
+        "type": "feel:boolean"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_6e7c7848-0115-4636-a44b-7b8d32dfd5f2_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea",
+        "name": "Indieningsvereisten Vergunning - AlarminstallatieHebben",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_f4a56ea0-0f4b-47f2-9c6c-987a873c5533"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_5c9532ef-f95e-4ec3-b644-3a2df15d1a00"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_13977_BizRule"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_46306_BizRule"
+          }
+        ],
+        "table_id": "_6e7c7848-0115-4636-a44b-7b8d32dfd5f2_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_3805274",
+            "expression": "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_4803609",
+            "expression": "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_2464524",
+            "expression": "aanduiding alarminstallatie",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_2578917",
+            "expression": "Herbruikbare set overige gegevens Omgevingsplan",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_4802620"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_4977224",
+            "when": [
+              "true",
+              "true",
+              "true",
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1128030",
+            "when": [
+              "false",
+              "-",
+              "-",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1378087",
+            "when": [
+              "-",
+              "false",
+              "-",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_4591690",
+            "when": [
+              "-",
+              "-",
+              "false",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_5410544",
+            "when": [
+              "-",
+              "-",
+              "-",
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_f4a56ea0-0f4b-47f2-9c6c-987a873c5533",
+        "name": "aard _ werking van _ signalering Op 5 Artikel 22.298 a Indieningsvereisten Vergunning",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46633_BizRule"
+          }
+        ],
+        "table_id": "_f4a56ea0-0f4b-47f2-9c6c-987a873c5533_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_1367329",
+            "expression": "beschrijving soort alarm en werking beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_5777446"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_9573612",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2381880",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46633_BizRule",
+        "name": "beschrijving soort alarm en werking beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_20452_Concept"
+          }
+        ],
+        "table_id": "_46633_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_1639058",
+            "expression": "beschrijving soort alarm en werking UR",
+            "type": "feel:string",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_9794584"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_7777749",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_5c9532ef-f95e-4ec3-b644-3a2df15d1a00",
+        "name": "twee waarschuwingsadressen _ inclusief telefoonnummers en namen van contactpersonen Op 5 Artikel 22.298 b Indieningsvereisten Vergunning",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46634_BizRule"
+          }
+        ],
+        "table_id": "_5c9532ef-f95e-4ec3-b644-3a2df15d1a00_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_781912",
+            "expression": "opgave contactgegevens contactpersonen _of instanties beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_1889386"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5769675",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_9712671",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46634_BizRule",
+        "name": "opgave contactgegevens contactpersonen _of instanties beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_20454_Concept"
+          }
+        ],
+        "table_id": "_46634_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_1597583",
+            "expression": "opgave contactgegevens contactpersonen _of instanties UR",
+            "type": "feel:string",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_7872833"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_4194358",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_13977_BizRule",
+        "name": "aanduiding alarminstallatie",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46635_BizRule"
+          }
+        ],
+        "table_id": "_13977_BizRule_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_7649428",
+            "expression": "locatie alarminstallatie beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_8377999"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_362650",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_4735811",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46635_BizRule",
+        "name": "locatie alarminstallatie beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_20456_Concept"
+          }
+        ],
+        "table_id": "_46635_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2702025",
+            "expression": "locatie alarminstallatie UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_1420774"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_9326585",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46306_BizRule",
+        "name": "Herbruikbare set overige gegevens Omgevingsplan",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46307_BizRule"
+          }
+        ],
+        "table_id": "_46306_BizRule_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_3170747",
+            "expression": "overige gegevens omgevingsplan GS",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_5492697"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_3679172",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_906809",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46307_BizRule",
+        "name": "overige gegevens omgevingsplan GS",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_46487_BizRule"
+          }
+        ],
+        "table_id": "_46307_BizRule_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_9465543",
+            "expression": "overige gegevens toetsing omgevingsplan beantwoord CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_8892470"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_9640868",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_6679547",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_46487_BizRule",
+        "name": "overige gegevens toetsing omgevingsplan beantwoord CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_36919_Concept"
+          }
+        ],
+        "table_id": "_46487_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_9769746",
+            "expression": "overige gegevens toetsing omgevingsplan UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_7904613"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5679253",
+            "when": [
+              "not(null)"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_6e7c7848-0115-4636-a44b-7b8d32dfd5f2_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.5__subsec_22.5.2__subsec_22.5.2.4__art_22.298",
+        "article_number": "22.298",
+        "article_heading": "Omgevingsplanactiviteit: alarminstallatie",
+        "text": "### Artikel 22.298 – Omgevingsplanactiviteit: alarminstallatie\n\nBij een aanvraag om een omgevingsvergunning voor het hebben van een alarminstallatie in, op of aan een onroerende zaak die een voor de omgeving opvallend geluid of lichtsignaal kan produceren, bedoeld in een gemeentelijke verordening, worden de volgende gegevens en bescheiden verstrekt:\n\n- a. de aard en de werking van de signalering; en\n- b. twee waarschuwingsadressen, inclusief telefoonnummers en namen van contactpersonen."
+      },
+      "association": {
+        "model_id": "SR Permit - AlarminstallatieHebben",
+        "activity_id": "AlarminstallatieHebben",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.5__subsec_22.5.2__subsec_22.5.2.4__art_22.298",
+        "article_number": "22.298",
+        "article_heading": "Omgevingsplanactiviteit: alarminstallatie",
+        "text_characters": "491",
+        "explicit_article_ref_candidates": "22.298",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "beschrijving soort alarm en werking UR",
+      "conditions": [
+        {
+          "decision": "beschrijving soort alarm en werking beantwoord CR",
+          "rule_id": "_7777749",
+          "rule_index": 1,
+          "input_expression": "beschrijving soort alarm en werking UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "opgave contactgegevens contactpersonen _of instanties UR",
+      "conditions": [
+        {
+          "decision": "opgave contactgegevens contactpersonen _of instanties beantwoord CR",
+          "rule_id": "_4194358",
+          "rule_index": 1,
+          "input_expression": "opgave contactgegevens contactpersonen _of instanties UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "locatie alarminstallatie UR",
+      "conditions": [
+        {
+          "decision": "locatie alarminstallatie beantwoord CR",
+          "rule_id": "_9326585",
+          "rule_index": 1,
+          "input_expression": "locatie alarminstallatie UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "conditions": [
+        {
+          "decision": "overige gegevens toetsing omgevingsplan beantwoord CR",
+          "rule_id": "_5679253",
+          "rule_index": 1,
+          "input_expression": "overige gegevens toetsing omgevingsplan UR",
+          "test": "not(null)"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_20452_Concept": "I001",
+    "_20454_Concept": "I002",
+    "_20456_Concept": "I003",
+    "_36919_Concept": "I004",
+    "_6e7c7848-0115-4636-a44b-7b8d32dfd5f2_26bf9c76-7b6e-4bef-8bd0-0ecd7561ddea": "N001",
+    "_f4a56ea0-0f4b-47f2-9c6c-987a873c5533": "N002",
+    "_46633_BizRule": "N003",
+    "_5c9532ef-f95e-4ec3-b644-3a2df15d1a00": "N004",
+    "_46634_BizRule": "N005",
+    "_13977_BizRule": "N006",
+    "_46635_BizRule": "N007",
+    "_46306_BizRule": "N008",
+    "_46307_BizRule": "N009",
+    "_46487_BizRule": "N010"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_46633_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_7777749"
+      ]
+    },
+    {
+      "node_id": "_46634_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_4194358"
+      ]
+    },
+    {
+      "node_id": "_46635_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_9326585"
+      ]
+    },
+    {
+      "node_id": "_46487_BizRule",
+      "kind": "PRESENCE",
+      "rule_ids": [
+        "_5679253"
+      ]
+    },
+    {
+      "node_id": "_f4a56ea0-0f4b-47f2-9c6c-987a873c5533",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_9573612",
+        "_2381880"
+      ]
+    },
+    {
+      "node_id": "_5c9532ef-f95e-4ec3-b644-3a2df15d1a00",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_5769675",
+        "_9712671"
+      ]
+    },
+    {
+      "node_id": "_13977_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_362650",
+        "_4735811"
+      ]
+    },
+    {
+      "node_id": "_46307_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_9640868",
+        "_6679547"
+      ]
+    },
+    {
+      "node_id": "_46306_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_3679172",
+        "_906809"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "SR Permit - AlarminstallatieHebben",
+    "reference_sha256": "5adf226779ce716cfdf6073c8469e89210453d70c1431904bb766850bc810a89",
+    "fixed_inputs": [],
+    "derived_decisions": {},
+    "excluded_rules": [],
+    "removed_constant_nodes": [],
+    "retained_constant_nodes": {},
+    "fixed_columns": [],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 4,
+      "free_inputs": 4,
+      "original_rules": 19,
+      "retained_rules": 19,
+      "original_nodes": 10,
+      "nodes": 10,
+      "removed_constant_nodes": 0,
+      "removed_constant_rules": 0
+    }
+  },
+  "source_sha256": "5adf226779ce716cfdf6073c8469e89210453d70c1431904bb766850bc810a89",
+  "verification": {
+    "cases": 36,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_4977224": 4
+    },
+    "overlap_cases": {
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

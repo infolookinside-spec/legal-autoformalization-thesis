@@ -1,0 +1,230 @@
+{
+  "model_id": "SR Permit - LPGTanken",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "starten veranderen vergunning UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "aantal opslagtanks LPG UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I004",
+      "name": "coördinaten tanken LPG UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I005",
+      "name": "brandaandachtsgebied en explosieaandachtsgebied LPGTanken UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "hoeveelheid LPG kubieke meters opgeslagen UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I007",
+      "name": "doorzet kubieke meters per jaar LPG UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I008",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6526887",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit"
+                  ],
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I007",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I008",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_6791303",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

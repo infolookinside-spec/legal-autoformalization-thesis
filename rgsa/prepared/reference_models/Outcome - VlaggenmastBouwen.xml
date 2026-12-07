@@ -1,0 +1,1165 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_712971" name="Outcome - Vlaggenmast bouwen, in stand houden of gebruiken" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <versiebeheerGegevens>
+      <paar>
+        <sleutel>ID</sleutel>
+        <waarde>50193124-1198-4cab-850d-d1a097846855</waarde>
+      </paar>
+      <paar>
+        <sleutel>aanmaakDatumTijd</sleutel>
+        <waarde>2023-05-02 10:42:27</waarde>
+      </paar>
+      <paar>
+        <sleutel>bronsysteem</sleutel>
+        <waarde>RuleXpress</waarde>
+      </paar>
+    </versiebeheerGegevens>
+    <inter:regelgroepen xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel">
+      <inter:regelgroep id="_3912_RuleGroup">
+        <inter:naam>Vlaggenmast</inter:naam>
+        <inter:prioriteit>10</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3501_RuleGroup">
+        <inter:naam>Monument/archeologisch monument en stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>20</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3138_RuleGroup">
+        <inter:naam>Monumenten</inter:naam>
+        <inter:prioriteit>50</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3136_RuleGroup">
+        <inter:naam>Beschermd stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>60</inter:prioriteit>
+      </inter:regelgroep>
+    </inter:regelgroepen>
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_3115_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:vasteWaarde>
+          <uitv:waardeVraag>Vaste Waarde TRUE</uitv:waardeVraag>
+          <uitv:waarde>true</uitv:waarde>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+        </uitv:vasteWaarde>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18745_BizRule">
+        <uitv:regelgroepRef href="#_3912_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Wordt de vlaggenmast geplaatst op een erf?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Een erf is meestal het perceel waarop uw woning of een bedrijfsgebouw staat\.   
+Als het perceel heel groot is dan is niet altijd het gehele perceel aan te merken als erf\.  
+Een erf is een stuk grond dat direct bij een woning of woongebouw of ander hoofdgebouw ligt en is ingericht ten dienste van het gebruik van dat gebouw\. Grond die verder van de woning of het woongebouw ligt, wordt mogelijk niet meer gezien als erf\. Dit zal vooral voorkomen bij grote percelen buiten de bebouwde kom\. Ook als op grond van het omgevingsplan alle vormen van bouwen en verharden verboden zijn, dan is de grond geen erf\. Neem bij twijfel contact op met uw gemeente voor meer informatie
+
+\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18746_BizRule">
+        <uitv:regelgroepRef href="#_3912_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>list</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Hoe hoog is de vlaggenmast?]]></uitv:vraagTekst>
+          <uitv:opties>
+            <uitv:optieType>enkelAntwoord</uitv:optieType>
+            <uitv:optie>
+              <uitv:sequenceId>1</uitv:sequenceId>
+              <uitv:optieText><![CDATA[6 meter of minder]]></uitv:optieText>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>2</uitv:sequenceId>
+              <uitv:optieText><![CDATA[meer dan 6 meter]]></uitv:optieText>
+            </uitv:optie>
+          </uitv:opties>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18748_BizRule">
+        <uitv:regelgroepRef href="#_3912_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>30</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is er al een andere vlaggenmast aanwezig op het erf waar u de mast wil gaan plaatsen?]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_27976_BizRule">
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is er op het perceel een beschermd of voorbeschermd monument of archeologisch monument aanwezig?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Iets is een beschermd monument of archeologisch monument als de gemeente, de provincie of het Rijk het heeft aangewezen als gemeentelijk monument, provinciaal monument of rijksmonument\.   
+Vul hier ook ‘ja’ in als er een procedure tot aanwijzing als gemeentelijk, provinciaal of rijksmonument loopt\. Dan is er sprake van een zogenoemd ‘voorbeschermd’ gemeentelijk monument, provinciaal monument of rijksmonument\.]]></content:toelichting>
+          <content:langeToelichting><![CDATA[Of iets een gemeentelijk monument of provinciaal monument is, kunt u navragen bij de gemeente\.
+
+Of iets een rijksmonument is, kunt u opzoeken in het rijksmonumentenregister \([https://monumentenregister\.cultureelerfgoed\.nl](https://monumentenregister.cultureelerfgoed.nl)\)\. In de omschrijving van het rijksmonument staat om welke onroerende zaak/onroerende zaken of welk terrein het gaat\. U kunt ook contact opnemen met de Rijksdienst voor het Cultureel Erfgoed \([https://cultureelerfgoed\.nl/contact/contactformulier](https://cultureelerfgoed.nl/contact/contactformulier)\)\.]]></content:langeToelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_27977_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om bouwwerkzaamheden in, aan of op het beschermde of voorbeschermde monument of archeologisch monument?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Is dit het geval, dan is daarvoor waarschijnlijk \(ook\) een aparte omgevingsvergunning nodig\. Vul hierna, afhankelijk van de status \(gemeentelijk monument, provinciaal monument of rijksmonument\), ook de vergunningcheck in voor de desbetreffende monumentenactiviteit\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_28236_BizRule">
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Vinden de voorgenomen bouwwerkzaamheden plaats in een rijksbeschermd stads- of dorpsgezicht?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Rijksbeschermd stads\- of dorpsgezicht
+
+Het gaat hier om bouwwerkzaamheden binnen een door het Rijk aangewezen beschermd stads\- of dorpsgezicht\. Neem bij twijfel of voor meer informatie contact op met uw gemeente\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23452_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>50</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om het bouwen van een bouwwerk op het erf aan de achterkant van een hoofdgebouw?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Achtererf
+
+![Weergave van het achtererf](https://iplo.nl/publish/pages/218916/hb0z9yh.jpg)
+
+Het hoofdgebouw is het functioneel belangrijkste gebouw\. Bij de functie wonen is het hoofdgebouw de woning of het woongebouw, bij de functie detailhandel betreft het de winkel en bij bedrijven het bedrijfsgebouw\.
+
+Het erf aan de achterkant van het hoofdgebouw is dat deel dat loodrecht achter de lijn ligt die door de achtergevel loopt\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23514_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>60</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om het bouwen van een bouwwerk op het erf aan de zijkant van het hoofdgebouw?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Zijerf
+
+![Weergave van het zijerf](https://iplo.nl/publish/pages/218916/hwsg2fl.jpg)
+
+Het hoofdgebouw is het functioneel belangrijkste gebouw\. Bij de functie wonen is het hoofdgebouw de woning of het woongebouw, bij de functie detailhandel betreft het de winkel en bij bedrijven het bedrijfsgebouw\.
+
+Het erf aan de zijkant van het hoofdgebouw is dat deel dat loodrecht naast de lijn ligt die door de zijgevel loopt\. Een deel van het erf is dus zowel voorerf als zijerf en een deel zowel achtererf als zijerf\. Ook deze delen behoren dus tot het zijerf\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12703_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>80</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is het erf waarop u van plan bent te gaan bouwen gekeerd naar openbaar toegankelijk gebied?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Wat is openbaar toegankelijk gebied?
+
+De volgende gebieden kunnen een openbaar toegankelijk gebied zijn:
+
+* wegen
+* pleinen
+* voet\- en fietspaden, behalve paden die alleen gebruikt worden voor de ontsluiting van percelen
+* parken
+* plantsoenen
+* vaarwater]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_17529_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vasteWaardeVoorbehoud>
+          <uitv:vasteWaarde>
+            <uitv:waardeVraag>TRUE</uitv:waardeVraag>
+            <uitv:waarde>true</uitv:waarde>
+            <uitv:gegevensType>boolean</uitv:gegevensType>
+          </uitv:vasteWaarde>
+          <uitv:tekstVoorbehoud>Het bouwwerk mag niet ernstig ontsierend zijn, als dit in het omgevingsplan is bepaald. Kijk voor de regels over ernstige ontsiering van het uiterlijk van bouwwerken in het omgevingsplan. Deze regels worden ook wel het repressief welstandsvereiste genoemd. Neem bij twijfel contact op met de gemeente.</uitv:tekstVoorbehoud>
+        </uitv:vasteWaardeVoorbehoud>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_3787_Concept" name="Vaste Waarde TRUE">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_3115_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_9283139" name="Vaste Waarde TRUE" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27728_Concept" name="vlaggenmast op erf UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18745_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3671782" name="vlaggenmast op erf UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27730_Concept" name="hoogte vlaggenmast UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18746_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4186946" name="hoogte vlaggenmast UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_27732_Concept" name="andere vlaggenmast aanwezig op het erf UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18748_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8065057" name="andere vlaggenmast aanwezig op het erf UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_38805_Concept" name="aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_27976_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4809693" name="aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_38806_Concept" name="bouwwerkzaamheden aan op _in monument bbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_27977_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5546392" name="bouwwerkzaamheden aan op _in monument bbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_39163_Concept" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_28236_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3868480" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33735_Concept" name="bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23452_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_9327748" name="bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33831_Concept" name="bouwwerk ook op erf aan de zijkant van het gebouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23514_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_6391718" name="bouwwerk ook op erf aan de zijkant van het gebouw UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18580_Concept" name="erf bouwwerk gekeerd openbaar toegankelijk gebied UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12703_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8624566" name="erf bouwwerk gekeerd openbaar toegankelijk gebied UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_25802_Concept" name="voorbehoud welstand BouwwerkBouwenBbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_17529_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5203670" name="voorbehoud welstand BouwwerkBouwenBbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:decision id="_18749_BizRule" name="Outcome - VlaggenmastBouwen">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/Outcome${code}VlaggenmastBouwen" />
+    </semantic:extensionElements>
+    <semantic:variable id="_18749_BizRule_var" name="Outcome - VlaggenmastBouwen" typeRef="feel:string" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_ab9fe155-772d-4c0c-b607-470af1dcecc8_e78a22be-b5bb-4deb-852f-9e352527e06d" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_ab9fe155-772d-4c0c-b607-470af1dcecc8_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_18749_BizRule_td" hitPolicy="COLLECT" outputLabel="Outcome - VlaggenmastBouwen">
+      <semantic:input id="_9518594">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toepassingsbereik - VlaggenmastBouwen</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7708287">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toestemmingen - Vergunningvrij - VlaggenmastBouwen</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3816935" />
+      <semantic:rule id="_7639121">
+        <semantic:inputEntry id="_3223120">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6379720">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7679555">
+          <semantic:text>"NietVanToepassing"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4501032">
+        <semantic:inputEntry id="_6531041">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8579745">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8328063">
+          <semantic:extensionElements>
+            <content:conclusieToelichting>
+              <content:toelichting><![CDATA[De gemeente gaat beoordelen of uw \(ver\)bouwplannen voldoen aan de regels in het omgevingsplan\. In het omgevingsplan legt de gemeente vast wat er met de ruimte in de gemeente mag gebeuren\. Bijvoorbeeld waar woningen of bedrijven mogen komen en welke afmetingen die mogen hebben\.]]></content:toelichting>
+            </content:conclusieToelichting>
+          </semantic:extensionElements>
+          <semantic:text>"Vergunningplicht"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5578436">
+        <semantic:inputEntry id="_1418699">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2474450">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4353875">
+          <semantic:text>"Toestemmingsvrij"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_ab9fe155-772d-4c0c-b607-470af1dcecc8_e78a22be-b5bb-4deb-852f-9e352527e06d" name="Toepassingsbereik - VlaggenmastBouwen">
+    <semantic:variable id="_ab9fe155-772d-4c0c-b607-470af1dcecc8_e78a22be-b5bb-4deb-852f-9e352527e06d_var" name="Toepassingsbereik - VlaggenmastBouwen" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_5fac2c96-b35f-4745-a4bb-6002d090c2b9" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_ab9fe155-772d-4c0c-b607-470af1dcecc8_e78a22be-b5bb-4deb-852f-9e352527e06d_td" hitPolicy="ANY" outputLabel="Toepassingsbereik - VlaggenmastBouwen">
+      <semantic:input id="_7840006">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>vlaggenmast BBL Artikel 2.15f l</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2588870" />
+      <semantic:rule id="_398658">
+        <semantic:inputEntry id="_456449">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3947324">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_306812">
+        <semantic:inputEntry id="_1915588">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8559938">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_5fac2c96-b35f-4745-a4bb-6002d090c2b9" name="vlaggenmast BBL Artikel 2.15f l">
+    <semantic:variable id="_5fac2c96-b35f-4745-a4bb-6002d090c2b9_var" name="vlaggenmast BBL Artikel 2.15f l" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_3787_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_5fac2c96-b35f-4745-a4bb-6002d090c2b9_td" hitPolicy="UNIQUE" outputLabel="vlaggenmast BBL Artikel 2.15f l">
+      <semantic:input id="_7297697">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Vaste Waarde TRUE</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3146350" />
+      <semantic:rule id="_3637721">
+        <semantic:inputEntry id="_1839756">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5270668">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9286453">
+        <semantic:inputEntry id="_7534548">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2925224">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_ab9fe155-772d-4c0c-b607-470af1dcecc8_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" name="Toestemmingen - Vergunningvrij - VlaggenmastBouwen">
+    <semantic:variable id="_ab9fe155-772d-4c0c-b607-470af1dcecc8_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_var" name="Toestemmingen - Vergunningvrij - VlaggenmastBouwen" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_858f1701-1257-47eb-a473-866438309e89" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_7b282d33-5c1f-4285-a78f-7bcd7ecff8e0" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_d7834a4e-7849-47eb-a6f6-2f1b811f7262" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28779_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28795_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28801_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_ab9fe155-772d-4c0c-b607-470af1dcecc8_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_td" hitPolicy="ANY" outputLabel="Toestemmingen - Vergunningvrij - VlaggenmastBouwen">
+      <semantic:input id="_3562307">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>op _ erf BBL Artikel 2.15f l</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2271738">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>hoger dan 6 m BBL Artikel 2.15f l 1_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7087114">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>ten hoogste één mast per erf BBL Artikel 2.15f l 2_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2624256">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>toestemmingvrij monument VlaggenmastBouwen</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7081527">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_1365833">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorbehoud VlaggenmastBouwen GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7801573" />
+      <semantic:rule id="_607216">
+        <semantic:inputEntry id="_1259358">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3582509">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4016436">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6812798">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2133226">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1255076">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8093346">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3068246">
+        <semantic:inputEntry id="_5890606">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_755818">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7706386">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1579610">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9229089">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6235269">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4977242">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5196858">
+        <semantic:inputEntry id="_7903005">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9148348">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6519238">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4792770">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9585399">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4839963">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2708886">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5214579">
+        <semantic:inputEntry id="_8996492">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5954520">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5065756">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3606697">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4331584">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9850194">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7272348">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6774172">
+        <semantic:inputEntry id="_4787296">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9791441">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9197090">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_664815">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6290376">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5102790">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6726712">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6342621">
+        <semantic:inputEntry id="_5053004">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_869474">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5949150">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4814850">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1880066">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6254938">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3696134">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7327037">
+        <semantic:inputEntry id="_7294496">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2190256">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4721250">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7933178">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4846595">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3308802">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1021817">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_858f1701-1257-47eb-a473-866438309e89" name="op _ erf BBL Artikel 2.15f l">
+    <semantic:variable id="_858f1701-1257-47eb-a473-866438309e89_var" name="op _ erf BBL Artikel 2.15f l" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27728_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_858f1701-1257-47eb-a473-866438309e89_td" hitPolicy="UNIQUE" outputLabel="op _ erf BBL Artikel 2.15f l">
+      <semantic:input id="_6419395">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>vlaggenmast op erf UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1173622" />
+      <semantic:rule id="_8801856">
+        <semantic:inputEntry id="_7816305">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6178705">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6189319">
+        <semantic:inputEntry id="_4786648">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8736661">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_7b282d33-5c1f-4285-a78f-7bcd7ecff8e0" name="hoger dan 6 m BBL Artikel 2.15f l 1_">
+    <semantic:variable id="_7b282d33-5c1f-4285-a78f-7bcd7ecff8e0_var" name="hoger dan 6 m BBL Artikel 2.15f l 1_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_18747_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_7b282d33-5c1f-4285-a78f-7bcd7ecff8e0_td" hitPolicy="UNIQUE" outputLabel="hoger dan 6 m BBL Artikel 2.15f l 1_">
+      <semantic:input id="_6040411">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>hoogte vlaggenmast meer dan 6 m CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3483469" />
+      <semantic:rule id="_1232214">
+        <semantic:inputEntry id="_6792313">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9437648">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7038179">
+        <semantic:inputEntry id="_4612427">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8906482">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_18747_BizRule" name="hoogte vlaggenmast meer dan 6 m CR">
+    <semantic:variable id="_18747_BizRule_var" name="hoogte vlaggenmast meer dan 6 m CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27730_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_18747_BizRule_td" hitPolicy="FIRST" outputLabel="hoogte vlaggenmast meer dan 6 m CR">
+      <semantic:input id="_3100215">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>hoogte vlaggenmast UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2721636" />
+      <semantic:rule id="_476617">
+        <semantic:inputEntry id="_9739765">
+          <semantic:text>"meer dan 6 meter"</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9015924">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8890813">
+        <semantic:inputEntry id="_7894036">
+          <semantic:text>not(null,"meer dan 6 meter")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3634512">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_d7834a4e-7849-47eb-a6f6-2f1b811f7262" name="ten hoogste één mast per erf BBL Artikel 2.15f l 2_">
+    <semantic:variable id="_d7834a4e-7849-47eb-a6f6-2f1b811f7262_var" name="ten hoogste één mast per erf BBL Artikel 2.15f l 2_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27732_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_d7834a4e-7849-47eb-a6f6-2f1b811f7262_td" hitPolicy="UNIQUE" outputLabel="ten hoogste één mast per erf BBL Artikel 2.15f l 2_">
+      <semantic:input id="_3041554">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>andere vlaggenmast aanwezig op het erf UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2558386" />
+      <semantic:rule id="_7738718">
+        <semantic:inputEntry id="_6312201">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2441328">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5428944">
+        <semantic:inputEntry id="_9339170">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2227576">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28779_BizRule" name="toestemmingvrij monument VlaggenmastBouwen">
+    <semantic:variable id="_28779_BizRule_var" name="toestemmingvrij monument VlaggenmastBouwen" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28780_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28985_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28779_BizRule_td" hitPolicy="ANY" outputLabel="toestemmingvrij monument VlaggenmastBouwen">
+      <semantic:input id="_1778493">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>aanwezigheid monument VlaggenmastBouwen GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9069623">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3077695" />
+      <semantic:rule id="_9491192">
+        <semantic:inputEntry id="_7488519">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7286484">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_848006">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_453301">
+        <semantic:inputEntry id="_566355">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2132812">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9908738">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1631380">
+        <semantic:inputEntry id="_947852">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9462625">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4258486">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28780_BizRule" name="aanwezigheid monument VlaggenmastBouwen GS">
+    <semantic:variable id="_28780_BizRule_var" name="aanwezigheid monument VlaggenmastBouwen GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_38805_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28780_BizRule_td" hitPolicy="UNIQUE" outputLabel="aanwezigheid monument VlaggenmastBouwen GS">
+      <semantic:input id="_588858">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2982069" />
+      <semantic:rule id="_3283774">
+        <semantic:inputEntry id="_1921035">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5511541">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4669977">
+        <semantic:inputEntry id="_3569037">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2005892">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28985_BizRule" name="bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS">
+    <semantic:variable id="_28985_BizRule_var" name="bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_38806_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28985_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerkzaamheden _in aan op monument VlaggenmastBouwen GS">
+      <semantic:input id="_7528582">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden aan op _in monument bbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3279586" />
+      <semantic:rule id="_5467343">
+        <semantic:inputEntry id="_5074751">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3920319">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8450600">
+        <semantic:inputEntry id="_8474447">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6595333">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28795_BizRule" name="toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen">
+    <semantic:variable id="_28795_BizRule_var" name="toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28796_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28797_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28795_BizRule_td" hitPolicy="ANY" outputLabel="toestemmingvrij beschermd stads _of dorpsgezicht VlaggenmastBouwen">
+      <semantic:input id="_911467">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_4144299">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9004637" />
+      <semantic:rule id="_5313819">
+        <semantic:inputEntry id="_668024">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4260484">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5121234">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1717962">
+        <semantic:inputEntry id="_5813731">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2173630">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_323316">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9473409">
+        <semantic:inputEntry id="_7183111">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8982074">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6562655">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28796_BizRule" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS">
+    <semantic:variable id="_28796_BizRule_var" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_39163_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28796_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht VlaggenmastBouwen GS">
+      <semantic:input id="_2986660">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3578929" />
+      <semantic:rule id="_8299899">
+        <semantic:inputEntry id="_7449860">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3630132">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9157554">
+        <semantic:inputEntry id="_3807909">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4127628">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28797_BizRule" name="vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen">
+    <semantic:variable id="_28797_BizRule_var" name="vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28798_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28799_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28800_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28797_BizRule_td" hitPolicy="ANY" outputLabel="vergunningvrij bouwen beschermd stads _of dorpsgezicht VlaggenmastBouwen">
+      <semantic:input id="_7557599">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_8209456">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7363731">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5549112" />
+      <semantic:rule id="_6511606">
+        <semantic:inputEntry id="_2321175">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2511732">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6927686">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2002700">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2091908">
+        <semantic:inputEntry id="_5537479">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9297271">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7487081">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1943215">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4448805">
+        <semantic:inputEntry id="_3890462">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6328374">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7860834">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1865811">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6107303">
+        <semantic:inputEntry id="_3637910">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4646661">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4095627">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4822781">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28798_BizRule" name="erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS">
+    <semantic:variable id="_28798_BizRule_var" name="erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33735_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28798_BizRule_td" hitPolicy="UNIQUE" outputLabel="erf aan achterkant van hoofdgebouw VlaggenmastBouwen GS">
+      <semantic:input id="_8546508">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6716931" />
+      <semantic:rule id="_2780683">
+        <semantic:inputEntry id="_1795822">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5620419">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1300740">
+        <semantic:inputEntry id="_5144315">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7437778">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28799_BizRule" name="bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS">
+    <semantic:variable id="_28799_BizRule_var" name="bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33831_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28799_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerk ook op erf aan de zijkant van het gebouw VlaggenmastBouwen GS">
+      <semantic:input id="_7103558">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk ook op erf aan de zijkant van het gebouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_316670" />
+      <semantic:rule id="_1747038">
+        <semantic:inputEntry id="_7104362">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3304293">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8711371">
+        <semantic:inputEntry id="_8609628">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9396787">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28800_BizRule" name="erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS">
+    <semantic:variable id="_28800_BizRule_var" name="erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18580_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28800_BizRule_td" hitPolicy="UNIQUE" outputLabel="erf bouwwerk gekeerd openbaar toegankelijk gebied VlaggenmastBouwen GS">
+      <semantic:input id="_3601998">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erf bouwwerk gekeerd openbaar toegankelijk gebied UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5245943" />
+      <semantic:rule id="_8320615">
+        <semantic:inputEntry id="_7681501">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1945632">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9684802">
+        <semantic:inputEntry id="_9075574">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1343445">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28801_BizRule" name="voorbehoud VlaggenmastBouwen GS">
+    <semantic:variable id="_28801_BizRule_var" name="voorbehoud VlaggenmastBouwen GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_25802_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28801_BizRule_td" hitPolicy="UNIQUE" outputLabel="voorbehoud VlaggenmastBouwen GS">
+      <semantic:input id="_9130123">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorbehoud welstand BouwwerkBouwenBbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4709437" />
+      <semantic:rule id="_1421485">
+        <semantic:inputEntry id="_5769297">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7591743">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7700605">
+        <semantic:inputEntry id="_789718">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3210937">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

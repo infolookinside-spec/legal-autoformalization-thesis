@@ -1,0 +1,471 @@
+{
+  "model_id": "Outcome - DierenSlachten",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "werkzaamheden slachten van dieren UR inpu",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "levend gewicht aan dieren slachten UR inpu",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N004",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_7757771",
+          "condition": [
+            "and",
+            [
+              "and",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Slachten van dieren"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I001",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Slachten van dieren"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Broeien, koken of pekelen van de bij het slachten vrijkomende dierlijke bijproducten"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I001",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Broeien, koken of pekelen van de bij het slachten vrijkomende dierlijke bijproducten"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_8859924",
+          "condition": [
+            "test",
+            "I001",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Slachten van dieren"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_502384",
+          "condition": [
+            "test",
+            "I001",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Broeien, koken of pekelen van de bij het slachten vrijkomende dierlijke bijproducten"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N003",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2494156",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N004",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_5790063",
+          "condition": [
+            "test",
+            "N004",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_9079865",
+          "condition": [
+            "test",
+            "I002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N002",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4482212",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Uitsnijden van vlees van karkassen of karkasdelen"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I001",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Uitsnijden van vlees van karkassen of karkasdelen"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Uitsnijden van vis"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I001",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Uitsnijden van vis"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Uitsnijden en pekelen van organen"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I001",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Uitsnijden en pekelen van organen"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_9829231",
+          "condition": [
+            "test",
+            "N003",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_3810813",
+          "condition": [
+            "test",
+            "I001",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Uitsnijden van vlees van karkassen of karkasdelen"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_3048506",
+          "condition": [
+            "test",
+            "I001",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Uitsnijden van vis"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1009343",
+          "condition": [
+            "test",
+            "I001",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Uitsnijden en pekelen van organen"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "COLLECT",
+      "rules": [
+        {
+          "id": "_4001757",
+          "condition": [
+            "test",
+            "N002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "NietVanToepassing"
+          ]
+        },
+        {
+          "id": "_7601276",
+          "condition": [
+            "test",
+            "N002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Informatieplicht"
+          ]
+        }
+      ],
+      "type": "feel:string",
+      "node_mapping_target": false
+    }
+  ]
+}

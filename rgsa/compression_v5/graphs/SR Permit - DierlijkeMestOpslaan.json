@@ -1,0 +1,400 @@
+{
+  "model_id": "SR Permit - DierlijkeMestOpslaan",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "starten veranderen vergunning UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "opgave opslaan dierlijke meststoffen UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I004",
+      "name": "opgave totaal volume opslagcapaciteit vaste mest kubieke meters UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I005",
+      "name": "opgave totaal volume van mestbassins UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "opgave totale oppervlakte van mestbassins UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I007",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N008",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2574352",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Opslaan van meer dan 600 m3 vaste mest"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Opslaan van meer dan 600 m3 vaste mest"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_4799325",
+          "condition": [
+            "test",
+            "I004",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N013",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_8072052",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke inhoud groter dan 2.500 m3"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke inhoud groter dan 2.500 m3"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_6259726",
+          "condition": [
+            "test",
+            "I005",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N018",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_948502",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke oppervlakte groter dan 750 m2"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke oppervlakte groter dan 750 m2"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_2846874",
+          "condition": [
+            "test",
+            "I006",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_7051645",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit"
+                  ],
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N008",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N013",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N018",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I007",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_7369737",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

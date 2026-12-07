@@ -1,0 +1,933 @@
+{
+  "inputs": [
+    {
+      "definition": "Waarover de vergunningaanvraag gaat.",
+      "domain": {
+        "explicit_values": [
+          "Starten van een nieuwe activiteit",
+          "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Starten van een nieuwe activiteit"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Starten van een nieuwe activiteit",
+          "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "starten veranderen vergunning UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een string. De genoemde teksten worden hoofdlettergevoelig als deelstring herkend; meerdere teksten kunnen in dezelfde string voorkomen.",
+        "De waargenomen teksten vormen geen bewezen gesloten antwoordverzameling."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Starten van een nieuwe activiteit"
+          },
+          "definition": "De aanvraag betreft het starten van een nieuwe activiteit."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+          },
+          "definition": "De aanvraag betreft het veranderen of uitbreiden van een activiteit waarvoor al een vergunning bestaat."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde deelstrings; dit is geen afzonderlijk vastgesteld antwoord."
+        }
+      ]
+    },
+    {
+      "definition": "Antwoord bij de informatie over de begrenzing van de locatie van de activiteit.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Aanwezigheid van een antwoord bewijst niet zelfstandig dat een bijlage daadwerkelijk is ingediend of inhoudelijk juist is."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Antwoord bij het overzicht met gegevens van iedere opslagtank.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bijlage gegevens opslagtank UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Een aanwezig antwoord bewijst niet zelfstandig de daadwerkelijke indiening of volledigheid van de bijlage."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "De opgegeven totale hoeveelheid propaan of propeen in de opslagtanks waarop de aanvraag betrekking heeft.",
+      "domain": {
+        "explicit_values": [
+          "Meer dan 50 m3",
+          "Niet meer dan 50 m3"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Meer dan 50 m3"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Niet meer dan 50 m3"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Meer dan 50 m3",
+          "Niet meer dan 50 m3"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "enkelAntwoord"
+        ]
+      },
+      "name": "opgave totale opslag propaan _of propeen UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een string. De genoemde teksten worden hoofdlettergevoelig als deelstring herkend; zij vormen geen bewezen gesloten of onderling uitsluitende verzameling."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Meer dan 50 m3"
+          },
+          "definition": "Het genoemde antwoord duidt een totale opslag van meer dan 50 m³ aan."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Niet meer dan 50 m3"
+          },
+          "definition": "Het genoemde antwoord duidt een totale opslag van ten hoogste 50 m³ aan."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde deelstrings; dit is geen afzonderlijk vastgesteld antwoord."
+        }
+      ]
+    },
+    {
+      "definition": "De opgegeven jaarlijkse doorzet van propaan of propeen.",
+      "domain": {
+        "explicit_values": [
+          "Meer dan 600 m3",
+          "Niet meer dan 600 m3"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Meer dan 600 m3"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Niet meer dan 600 m3"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Meer dan 600 m3",
+          "Niet meer dan 600 m3"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "enkelAntwoord"
+        ]
+      },
+      "name": "opgave jaarlijkse doorzet propaan _of propeen UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De invoer is een string. De genoemde teksten worden hoofdlettergevoelig als deelstring herkend; zij vormen geen bewezen gesloten of onderling uitsluitende verzameling."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Meer dan 600 m3"
+          },
+          "definition": "Het genoemde antwoord duidt een jaarlijkse doorzet van meer dan 600 m³ aan."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Niet meer dan 600 m3"
+          },
+          "definition": "Het genoemde antwoord duidt een jaarlijkse doorzet van ten hoogste 600 m³ aan."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde deelstrings; dit is geen afzonderlijk vastgesteld antwoord."
+        }
+      ]
+    },
+    {
+      "definition": "De opgegeven jaarlijkse doorzet van propaan of propeen in kubieke meters.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_NUMBER",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": []
+        }
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "number",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "jaarlijkse doorzet propaan _of propeen _in kubieke meters UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is een getal. Binnen het geteste domein zijn aanwezige getalswaarden onderling uitwisselbaar voor het eindresultaat."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:number"
+    },
+    {
+      "definition": "Antwoord bij de coördinaten van bovengrondse opslagtanks en hun vulpunten.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "coördinaten vulpunt en bovengrondse opslagtank UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Een aanwezig antwoord bewijst niet zelfstandig de daadwerkelijke indiening of juistheid van coördinaten."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Antwoord bij de coördinaten van het vulpunt, de bovengrondse vloeistofvoerende leiding en de aansluitpunten van die leiding en pomp bij ondergrondse opslagtanks.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "coördinaten ondergrondse opslagtank UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Een aanwezig antwoord bewijst niet zelfstandig de daadwerkelijke indiening of juistheid van coördinaten."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Antwoord bij de beschrijving van mogelijke ongewone voorvallen, hun nadelige gevolgen en de maatregelen ter voorkoming daarvan.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "beschrijving ongewone voorvallen en nadelige gevolgen UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Een aanwezig antwoord bewijst niet zelfstandig de daadwerkelijke indiening of volledigheid van de beschrijving."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Antwoord bij de berekende afstanden voor het plaatsgebonden risico en de onderliggende rekenbestanden.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "afstanden en rekenbestanden plaatsgebonden risico UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Een aanwezig antwoord bewijst niet zelfstandig de daadwerkelijke indiening of juistheid van de gegevens."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Antwoord bij de berekende afstanden voor brand- en explosieaandachtsgebieden en de onderliggende rekenbestanden.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "afstanden en rekenbestanden aandachtsgebieden UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Een aanwezig antwoord bewijst niet zelfstandig de daadwerkelijke indiening of juistheid van de gegevens."
+      ],
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Antwoord bij eventuele overige gegevens voor toetsing aan het omgevingsplan.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De invoer is boolean. Binnen het geteste domein zijn beide aanwezige booleanwaarden onderling uitwisselbaar; hun afzonderlijke feitelijke polariteit is niet vastgesteld.",
+        "Een aanwezig antwoord bewijst niet zelfstandig dat overige gegevens daadwerkelijk zijn ingediend of juridisch vereist zijn."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean"
+    }
+  ],
+  "model_id": "SR Permit - PropaanOpslaan",
+  "output": {
+    "definition": "Een booleaanse uitkomst over de opgegeven antwoorden bij de indieningsvereisten voor een vergunningaanvraag voor opslag van propaan of propeen.",
+    "external_contract": {
+      "allowed_labels": [
+        false,
+        true
+      ],
+      "provenance": "DECLARED_PRIMITIVE_TYPE",
+      "status": "TYPED_BOOLEAN",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Indieningsvereisten Vergunning - PropaanOpslaan",
+    "output_shape": "scalar",
+    "semantic_constraints": [
+      "De uitkomst is geen vergunningverlening en bewijst niet dat gegevens daadwerkelijk zijn ingediend of inhoudelijk aan alle wettelijke eisen voldoen.",
+      "Als geen uitkomst wordt vastgesteld, is het resultaat null; dat is geen negatieve beslissing."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:boolean",
+    "value_definitions": [
+      {
+        "category": true,
+        "definition": "De gecontroleerde antwoorden leveren een positieve uitkomst voor deze controle op."
+      },
+      {
+        "category": false,
+        "definition": "Een negatieve uitkomst voor deze controle; dit is geen weigering van een vergunning."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

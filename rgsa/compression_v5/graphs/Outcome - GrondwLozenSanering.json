@@ -1,0 +1,1010 @@
+{
+  "model_id": "Outcome - GrondwLozenSanering",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "impliciet antwoord - BodemsaneringUitvoeren UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "impliciet antwoord - WaterUitDeGrondHalen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "herkomst te lozen water gemeente UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I004",
+      "name": "grondwater lozen riool bodem UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I005",
+      "name": "tijdsduur lozing UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I006",
+      "name": "ontwatering woonhuis GrondwLozenSanering UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N020",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6838973",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I005",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_3127465",
+          "condition": [
+            "test",
+            "I005",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_9751522",
+          "condition": [
+            "test",
+            "I006",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N007",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_3305765",
+          "condition": [
+            "and",
+            [
+              "and",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Ergens anders vandaan"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I003",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Ergens anders vandaan"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Onderzoek voorafgaand aan een grondwatersanering"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I003",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Onderzoek voorafgaand aan een grondwatersanering"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Grondwatersanering"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I003",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Grondwatersanering"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_3175985",
+          "condition": [
+            "test",
+            "I003",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Ergens anders vandaan"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_4809475",
+          "condition": [
+            "test",
+            "I003",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Onderzoek voorafgaand aan een grondwatersanering"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_9711470",
+          "condition": [
+            "test",
+            "I003",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Grondwatersanering"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N018",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2629352",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "contains",
+                  "Ergens anders vandaan"
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N020",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_361570",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Ergens anders vandaan"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Ergens anders vandaan"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_770358",
+          "condition": [
+            "test",
+            "N020",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N005",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6981697",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N007",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_4122097",
+          "condition": [
+            "test",
+            "I002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_5771659",
+          "condition": [
+            "test",
+            "N007",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N017",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_341001",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N018",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "or",
+                      [
+                        "contains",
+                        "Grondwatersanering"
+                      ],
+                      [
+                        "contains",
+                        "Onderzoek voorafgaand aan een grondwatersanering"
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I003",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "or",
+                      [
+                        "contains",
+                        "Grondwatersanering"
+                      ],
+                      [
+                        "contains",
+                        "Onderzoek voorafgaand aan een grondwatersanering"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_9000725",
+          "condition": [
+            "test",
+            "N018",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1403173",
+          "condition": [
+            "test",
+            "I003",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "or",
+                [
+                  "contains",
+                  "Grondwatersanering"
+                ],
+                [
+                  "contains",
+                  "Onderzoek voorafgaand aan een grondwatersanering"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N003",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_9620113",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N005",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_425712",
+          "condition": [
+            "test",
+            "I001",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_7939974",
+          "condition": [
+            "test",
+            "N005",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N016",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4467002",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N017",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_3878959",
+          "condition": [
+            "test",
+            "I002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_5450527",
+          "condition": [
+            "test",
+            "N017",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N002",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2452214",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1615118",
+          "condition": [
+            "test",
+            "N003",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_1528200",
+          "condition": [
+            "test",
+            "I004",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N015",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_7479716",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N016",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_7276094",
+          "condition": [
+            "test",
+            "I001",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1022308",
+          "condition": [
+            "test",
+            "N016",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "COLLECT",
+      "rules": [
+        {
+          "id": "_5180796",
+          "condition": [
+            "test",
+            "N002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "NietVanToepassing"
+          ]
+        },
+        {
+          "id": "_672317",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N015",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Toestemmingsvrij"
+          ]
+        },
+        {
+          "id": "_9635746",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N015",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Informatieplicht"
+          ]
+        }
+      ],
+      "type": "feel:string",
+      "node_mapping_target": false
+    }
+  ]
+}

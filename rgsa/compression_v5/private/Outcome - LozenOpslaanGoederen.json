@@ -1,0 +1,775 @@
+{
+  "rule_lineage": {
+    "_3541976": {
+      "original_node_id": "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d",
+      "technical_ancestor_node_ids": [
+        "_08da57f1-ea44-4038-a6e9-802463bfcbea",
+        "_26118_BizRule",
+        "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5",
+        "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_2963105",
+        "_658932",
+        "_844186",
+        "_4536334",
+        "_2109771",
+        "_5416041",
+        "_9426795",
+        "_2481744"
+      ]
+    },
+    "_8495461": {
+      "original_node_id": "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d",
+      "technical_ancestor_node_ids": [
+        "_08da57f1-ea44-4038-a6e9-802463bfcbea",
+        "_26118_BizRule",
+        "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5",
+        "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_2963105",
+        "_658932",
+        "_844186",
+        "_4536334",
+        "_2109771",
+        "_5416041",
+        "_9426795",
+        "_2481744"
+      ]
+    },
+    "_5376370": {
+      "original_node_id": "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d",
+      "technical_ancestor_node_ids": [
+        "_08da57f1-ea44-4038-a6e9-802463bfcbea",
+        "_26118_BizRule",
+        "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5",
+        "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_2963105",
+        "_658932",
+        "_844186",
+        "_4536334",
+        "_2109771",
+        "_5416041",
+        "_9426795",
+        "_2481744"
+      ]
+    },
+    "_4766073": {
+      "original_node_id": "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d",
+      "technical_ancestor_node_ids": [
+        "_08da57f1-ea44-4038-a6e9-802463bfcbea",
+        "_26118_BizRule",
+        "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5",
+        "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_2963105",
+        "_658932",
+        "_844186",
+        "_4536334",
+        "_2109771",
+        "_5416041",
+        "_9426795",
+        "_2481744"
+      ]
+    },
+    "_778776": {
+      "original_node_id": "_b786092c-bddb-4ac8-aff4-0676c92accb0",
+      "technical_ancestor_node_ids": [],
+      "technical_ancestor_rule_ids": []
+    },
+    "_1106927": {
+      "original_node_id": "_b786092c-bddb-4ac8-aff4-0676c92accb0",
+      "technical_ancestor_node_ids": [],
+      "technical_ancestor_rule_ids": []
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_29186_Concept",
+        "name": "lozen afvalwater goederen riool bodem gemeente UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_36485_Concept",
+        "name": "afvalwater contact soorten goederen UR",
+        "type": "feel:string"
+      },
+      {
+        "id": "_36494_Concept",
+        "name": "lozen contact andere goederen bij woning _of tuin UR",
+        "type": "feel:boolean"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_b786092c-bddb-4ac8-aff4-0676c92accb0",
+        "name": "Outcome - LozenOpslaanGoederen",
+        "type": "feel:string",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d"
+          }
+        ],
+        "table_id": "_b786092c-bddb-4ac8-aff4-0676c92accb0_td",
+        "hit_policy": "COLLECT",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_5740605",
+            "expression": "Toepassingsbereik - LozenOpslaanGoederen",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_1308661"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_778776",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "\"NietVanToepassing\""
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1106927",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "\"Informatieplicht\""
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d",
+        "name": "Toepassingsbereik - LozenOpslaanGoederen",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_08da57f1-ea44-4038-a6e9-802463bfcbea"
+          }
+        ],
+        "table_id": "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_5348158",
+            "expression": "lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_1347223",
+            "expression": "afkomstig van _ opslaan en overslaan van goederen Op 5 Artikel 22.156 Toepassingsbereik",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_9938980",
+            "expression": "lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_7604825"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_3541976",
+            "when": [
+              "true",
+              "true",
+              "false"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_8495461",
+            "when": [
+              "false",
+              "-",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_5376370",
+            "when": [
+              "-",
+              "false",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_4766073",
+            "when": [
+              "-",
+              "-",
+              "true"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1",
+        "name": "lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_29186_Concept"
+          }
+        ],
+        "table_id": "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_4881724",
+            "expression": "lozen afvalwater goederen riool bodem gemeente UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_2967684"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_9426795",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2481744",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5",
+        "name": "afkomstig van _ opslaan en overslaan van goederen Op 5 Artikel 22.156 Toepassingsbereik",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_26118_BizRule"
+          }
+        ],
+        "table_id": "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_9663136",
+            "expression": "afvalwater contact andere goederen CR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_3913095"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_2109771",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_5416041",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_26118_BizRule",
+        "name": "afvalwater contact andere goederen CR",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_36485_Concept"
+          }
+        ],
+        "table_id": "_26118_BizRule_td",
+        "hit_policy": "FIRST",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_7868863",
+            "expression": "afvalwater contact soorten goederen UR",
+            "type": "feel:string",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_6255298"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_844186",
+            "when": [
+              "if ?=null then false else contains(?,\"Andere goederen\")"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_4536334",
+            "when": [
+              "if ?=null then false else not(contains(?,\"Andere goederen\"))"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_08da57f1-ea44-4038-a6e9-802463bfcbea",
+        "name": "lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_36494_Concept"
+          }
+        ],
+        "table_id": "_08da57f1-ea44-4038-a6e9-802463bfcbea_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_5932291",
+            "expression": "lozen contact andere goederen bij woning _of tuin UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_2887231"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_2963105",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_658932",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_b786092c-bddb-4ac8-aff4-0676c92accb0"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.156",
+        "article_number": "22.156",
+        "article_heading": "Toepassingsbereik",
+        "text": "### Artikel 22.156 – Toepassingsbereik\n\nDeze paragraaf is van toepassing op het lozen van afvalwater afkomstig van het opslaan en overslaan van goederen."
+      },
+      "association": {
+        "model_id": "Outcome - LozenOpslaanGoederen",
+        "activity_id": "LozenOpslaanGoederen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.156",
+        "article_number": "22.156",
+        "article_heading": "Toepassingsbereik",
+        "text_characters": "153",
+        "explicit_article_ref_candidates": "22.156",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.157",
+        "article_number": "22.157",
+        "article_heading": "Inerte goederen",
+        "text": "### Artikel 22.157 – Inerte goederen\n\nVoor de toepassing van deze paragraaf worden in ieder geval de volgende goederen als inerte goederen beschouwd, voor zover deze niet verontreinigd zijn:\n\n- a. bouwstoffen als bedoeld in paragraaf 4.123 van het Besluit activiteiten leefomgeving;\n- b. grond en baggerspecie als bedoeld in paragraaf 4.124 van het Besluit activiteiten leefomgeving;\n- c. A-hout en ongeshredderd B-hout;\n- d. snoeihout;\n- e. banden van voertuigen;\n- f. autowrakken bij een autodemontagebedrijf waaruit alle vloeistoffen zijn afgetapt en wrakken van tweewielige motorvoertuigen bij een demontagebedrijf voor tweewielige motorvoertuigen waaruit alle vloeistoffen zijn afgetapt;\n- g. straatmeubilair;\n- h. tuinmeubilair;\n- i. aluminium, ijzer en roestvrij staal;\n- j. kunststof anders dan lege, ongereinigde verpakkingen van voedingsmiddelen, smeerolie, verf, lak of drukinkt, gewasbeschermingsmiddelen, biociden of gevaarlijke stoffen;\n- k. kunststofgeïsoleerde kabels anders dan oliedrukkabels, gepantserde papier-loodkabels en papiergeïsoleerde grondkabels;\n- l. papier en karton;\n- m. textiel en tapijt; en\n- n. vlakglas."
+      },
+      "association": {
+        "model_id": "Outcome - LozenOpslaanGoederen",
+        "activity_id": "LozenOpslaanGoederen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.157",
+        "article_number": "22.157",
+        "article_heading": "Inerte goederen",
+        "text_characters": "1139",
+        "explicit_article_ref_candidates": "22.157",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.158",
+        "article_number": "22.158",
+        "article_heading": "Gegevens en bescheiden",
+        "text": "### Artikel 22.158 – Gegevens en bescheiden\n\n**1.**\n\nTen minste vier weken voor het begin van de activiteit, bedoeld in artikel 22.156, worden aan het college van burgemeester en wethouders gegevens en bescheiden verstrekt over:\n\n- a. de opgeslagen goederen; en\n- b. de verwachte datum van het begin van de activiteit.\n\n**2.**\n\nTen minste vier weken voordat de activiteit wijzigt, worden de gewijzigde gegevens verstrekt aan het college van burgemeester en wethouders.\n\n**3.**\n\nDit artikel is niet van toepassing op het lozen van afvalwater afkomstig van wonen."
+      },
+      "association": {
+        "model_id": "Outcome - LozenOpslaanGoederen",
+        "activity_id": "LozenOpslaanGoederen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.158",
+        "article_number": "22.158",
+        "article_heading": "Gegevens en bescheiden",
+        "text_characters": "561",
+        "explicit_article_ref_candidates": "22.156; 22.158",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.159",
+        "article_number": "22.159",
+        "article_heading": "Lozen bij opslaan van inerte goederen",
+        "text": "### Artikel 22.159 – Lozen bij opslaan van inerte goederen\n\n**1.**\n\nMet het oog op het doelmatig beheer van afvalwater kan afvalwater dat in contact is geweest met opgeslagen inerte goederen, worden geloosd op of in de bodem of in een voorziening voor de inzameling en het transport van afvalwater.\n\n**2.**\n\nDat afvalwater wordt alleen in een vuilwaterriool geloosd, als het lozen op of in de bodem, op een oppervlaktewaterlichaam of in een schoonwaterriool redelijkerwijs niet mogelijk is.\n\n**3.**\n\nVoor het lozen van dat afvalwater in een voorziening voor de inzameling en het transport van afvalwater is de emissiegrenswaarde voor onopgeloste stoffen 300 mg/l, gemeten in een steekmonster.\n\n**4.**\n\nAls de opgeslagen inerte goederen worden bevochtigd, wordt afvalwater dat met opgeslagen goederen in contact is geweest, zoveel mogelijk voor dit bevochtigen gebruikt.\n\n**5.**\n\nHet tweede tot en met vierde lid zijn niet van toepassing op het lozen van afvalwater afkomstig van wonen."
+      },
+      "association": {
+        "model_id": "Outcome - LozenOpslaanGoederen",
+        "activity_id": "LozenOpslaanGoederen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.159",
+        "article_number": "22.159",
+        "article_heading": "Lozen bij opslaan van inerte goederen",
+        "text_characters": "985",
+        "explicit_article_ref_candidates": "22.159",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.160",
+        "article_number": "22.160",
+        "article_heading": "Meet- en rekenbepalingen",
+        "text": "### Artikel 22.160 – Meet- en rekenbepalingen\n\n**1.**\n\nOp het bemonsteren van afvalwater is NEN 6600-1 van toepassing, en een monster is niet gefiltreerd.\n\n**2.**\n\nOp het conserveren van een monster is NEN-EN-ISO 5667-3 van toepassing.\n\n**3.**\n\nOp het analyseren van onopgeloste stoffen is NEN-EN 872 van toepassing."
+      },
+      "association": {
+        "model_id": "Outcome - LozenOpslaanGoederen",
+        "activity_id": "LozenOpslaanGoederen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.160",
+        "article_number": "22.160",
+        "article_heading": "Meet- en rekenbepalingen",
+        "text_characters": "316",
+        "explicit_article_ref_candidates": "22.160",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    },
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.161",
+        "article_number": "22.161",
+        "article_heading": "Uitzondering voorgeschreven lozingsroute bij opslaan van lekkende, uitlogende en vermestende goederen",
+        "text": "### Artikel 22.161 – Uitzondering voorgeschreven lozingsroute bij opslaan van lekkende, uitlogende en vermestende goederen\n\nAls in de waterschapsverordening een andere lozingsroute is toegestaan, wordt, in afwijking van artikel 4.1057, eerste lid, van het Besluit activiteiten leefomgeving, het te lozen afvalwater, bedoeld in dat artikel, geloosd in een vuilwaterriool of via die andere route."
+      },
+      "association": {
+        "model_id": "Outcome - LozenOpslaanGoederen",
+        "activity_id": "LozenOpslaanGoederen",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.8__subsec_22.3.8.6__art_22.161",
+        "article_number": "22.161",
+        "article_heading": "Uitzondering voorgeschreven lozingsroute bij opslaan van lekkende, uitlogende en vermestende goederen",
+        "text_characters": "394",
+        "explicit_article_ref_candidates": "22.161; 4.1057",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "lozen afvalwater goederen riool bodem gemeente UR",
+      "conditions": [
+        {
+          "decision": "lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik",
+          "rule_id": "_9426795",
+          "rule_index": 1,
+          "input_expression": "lozen afvalwater goederen riool bodem gemeente UR",
+          "test": "true"
+        },
+        {
+          "decision": "lozen van afvalwater Op 5 Artikel 22.156 Toepassingsbereik",
+          "rule_id": "_2481744",
+          "rule_index": 2,
+          "input_expression": "lozen afvalwater goederen riool bodem gemeente UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "afvalwater contact soorten goederen UR",
+      "conditions": [
+        {
+          "decision": "afvalwater contact andere goederen CR",
+          "rule_id": "_844186",
+          "rule_index": 1,
+          "input_expression": "afvalwater contact soorten goederen UR",
+          "test": "if ?=null then false else contains(?,\"Andere goederen\")"
+        },
+        {
+          "decision": "afvalwater contact andere goederen CR",
+          "rule_id": "_4536334",
+          "rule_index": 2,
+          "input_expression": "afvalwater contact soorten goederen UR",
+          "test": "if ?=null then false else not(contains(?,\"Andere goederen\"))"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "lozen contact andere goederen bij woning _of tuin UR",
+      "conditions": [
+        {
+          "decision": "lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik",
+          "rule_id": "_2963105",
+          "rule_index": 1,
+          "input_expression": "lozen contact andere goederen bij woning _of tuin UR",
+          "test": "true"
+        },
+        {
+          "decision": "lozen _ afvalwater afkomstig _ wonen Op 5 Artikel 22.158 Lid 3 Toepassingsbereik",
+          "rule_id": "_658932",
+          "rule_index": 2,
+          "input_expression": "lozen contact andere goederen bij woning _of tuin UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_29186_Concept": "I001",
+    "_36485_Concept": "I002",
+    "_36494_Concept": "I003",
+    "_b786092c-bddb-4ac8-aff4-0676c92accb0": "N001",
+    "_c4354ad6-ea11-45f7-b404-64ee851e1cd4_e78a22be-b5bb-4deb-852f-9e352527e06d": "N002",
+    "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1": "N003",
+    "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5": "N004",
+    "_26118_BizRule": "N005",
+    "_08da57f1-ea44-4038-a6e9-802463bfcbea": "N006"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_f61a0b9b-f9cd-4074-adda-7dfd6f8e54e1",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_9426795",
+        "_2481744"
+      ]
+    },
+    {
+      "node_id": "_26118_BizRule",
+      "kind": "STRING_DECODER",
+      "rule_ids": [
+        "_844186",
+        "_4536334"
+      ]
+    },
+    {
+      "node_id": "_08da57f1-ea44-4038-a6e9-802463bfcbea",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_2963105",
+        "_658932"
+      ]
+    },
+    {
+      "node_id": "_8766e6ee-cccb-4cb8-88bc-b3640a6672f5",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_2109771",
+        "_5416041"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "Outcome - LozenOpslaanGoederen",
+    "reference_sha256": "587abd97bc15b762259201beef67fdeab4c53def6ae281e860482fbe1cef2fcc",
+    "fixed_inputs": [],
+    "derived_decisions": {},
+    "excluded_rules": [],
+    "removed_constant_nodes": [],
+    "retained_constant_nodes": {},
+    "fixed_columns": [],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 3,
+      "free_inputs": 3,
+      "original_rules": 14,
+      "retained_rules": 14,
+      "original_nodes": 6,
+      "nodes": 6,
+      "removed_constant_nodes": 0,
+      "removed_constant_rules": 0
+    }
+  },
+  "source_sha256": "587abd97bc15b762259201beef67fdeab4c53def6ae281e860482fbe1cef2fcc",
+  "verification": {
+    "cases": 12,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_3541976": 1,
+      "_8495461": 6,
+      "_5376370": 4,
+      "_4766073": 6,
+      "_778776": 10,
+      "_1106927": 1
+    },
+    "overlap_cases": {
+      "N002": 5,
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

@@ -1,0 +1,1033 @@
+{
+  "inputs": [
+    {
+      "definition": "Gegevens naast de eerder gevraagde informatie, voor toetsing aan het omgevingsplan.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Boolean; de betekenis van de afzonderlijke waarden als bijlage- of indieningsstatus is niet vastgesteld."
+      ],
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "De werkzaamheden die de aanvrager bij de in- of uitrit wil uitvoeren.",
+      "domain": {
+        "explicit_values": [
+          "Anders",
+          "Een bestaande in- of uitrit veranderen",
+          "Een nieuwe in- of uitrit aanleggen"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Anders"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Een bestaande in- of uitrit veranderen"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Een nieuwe in- of uitrit aanleggen"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Anders",
+          "Een bestaande in- of uitrit veranderen",
+          "Een nieuwe in- of uitrit aanleggen"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "opties maken hebben veranderen uitweg UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "String; meerdere antwoorden zijn mogelijk. De waargenomen tekstfragmenten zijn hoofdlettergevoelig en kunnen overlappen. De frontend-serialisatie is niet vastgesteld."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Anders"
+          },
+          "definition": "Andere werkzaamheden dan de afzonderlijk genoemde aanleg of verandering."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Een bestaande in- of uitrit veranderen"
+          },
+          "definition": "Een bestaande in- of uitrit veranderen."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Een nieuwe in- of uitrit aanleggen"
+          },
+          "definition": "Een nieuwe in- of uitrit aanleggen."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde tekstfragmenten; dit is geen afzonderlijk vastgesteld antwoord."
+        }
+      ]
+    },
+    {
+      "definition": "De afmetingen van de nieuwe in- of uitrit.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "afmetingen nieuwe uitweg UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String; geen gesloten waardenlijst of meeteenheid is vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "De materialen die voor de in- of uitrit zullen worden gebruikt.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "gebruikte materialen _in-_of uitrit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String; geen gesloten waardenlijst is vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Het erf waaraan de in- of uitrit ligt.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "locatie erf _in- _of uitrit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String. De gedocumenteerde antwoorden zijn voorerf, zijerf en achtererf; een gesloten vocabulaire of serialisatie voor meerdere antwoorden is niet vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "De afmetingen van de in- of uitrit in de beoogde nieuwe situatie.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "afmetingen beoogde verandering bestaande uitweg UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String; geen gesloten waardenlijst of meeteenheid is vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "De afmetingen van de bestaande in- of uitrit.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "afmeting bestaande uitweg UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String; geen gesloten waardenlijst of meeteenheid is vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Omschrijving van andere voorgenomen werkzaamheden aan de in- of uitrit.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "beschrijving andere werkzaamheid uitweg UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String; geen gesloten waardenlijst is vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Of obstakels aanwezig zijn die het aanleggen of gebruiken van de in- of uitrit in de weg staan.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "obstakels aanleggen gebruiken _in-_of uitrit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": true,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": false,
+        "presence_sensitive": null,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "Boolean."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:boolean",
+      "value_definitions": [
+        {
+          "category": false,
+          "definition": "Er zijn volgens het antwoord geen dergelijke obstakels aanwezig."
+        },
+        {
+          "category": true,
+          "definition": "Er zijn volgens het antwoord dergelijke obstakels aanwezig."
+        }
+      ]
+    },
+    {
+      "definition": "De aanwezige obstakels voor het aanleggen of gebruiken van de in- of uitrit.",
+      "domain": {
+        "explicit_values": [
+          "Anders",
+          "Boom",
+          "Lantaarnpaal",
+          "Nutsvoorziening"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Anders"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Boom"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Lantaarnpaal"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Nutsvoorziening"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Anders",
+          "Boom",
+          "Lantaarnpaal",
+          "Nutsvoorziening"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "obstakels bomen lantaarnpalen nutsvoorzieningen UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "String; meerdere antwoorden zijn mogelijk. De waargenomen tekstfragmenten zijn hoofdlettergevoelig en kunnen overlappen. De frontend-serialisatie is niet vastgesteld."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Anders"
+          },
+          "definition": "Een ander type obstakel."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Boom"
+          },
+          "definition": "Een boom."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Lantaarnpaal"
+          },
+          "definition": "Een lantaarnpaal."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Nutsvoorziening"
+          },
+          "definition": "Een nutsvoorziening."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde tekstfragmenten; dit is geen afzonderlijk vastgesteld antwoord."
+        }
+      ]
+    },
+    {
+      "definition": "Beschrijving van een ander obstakel dat het aanleggen of gebruiken van de in- of uitrit in de weg staat.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "beschrijving obstakel anders _in-_of uitrit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String; geen gesloten waardenlijst is vastgesteld."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "De straatnaam waarop de in- of uitrit uitkomt.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "locatie _in-_of uitrit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "String; geen gesloten waardenlijst is vastgesteld."
+      ],
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Gegeven over de situatietekening van de uitrit.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "situatietekening uitrit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Boolean; de afzonderlijke waarden hebben geen vastgestelde betekenis als daadwerkelijke bijlage- of indieningsstatus."
+      ],
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Gegeven over de tekening van de vormgeving van de nieuwe of gewijzigde uitrit.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "tekening vormgeving uitrit UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "Boolean; de afzonderlijke waarden hebben geen vastgestelde betekenis als daadwerkelijke bijlage- of indieningsstatus."
+      ],
+      "type_ref": "feel:boolean"
+    }
+  ],
+  "model_id": "SR Permit - UitwegMakenHebbenVeranderen",
+  "output": {
+    "definition": "Uitkomst van de beoordeling van gegevens en bescheiden voor een vergunningaanvraag betreffende een uitweg.",
+    "external_contract": {
+      "allowed_labels": [
+        false,
+        true
+      ],
+      "provenance": "DECLARED_PRIMITIVE_TYPE",
+      "status": "TYPED_BOOLEAN",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Indieningsvereisten Vergunning - UitwegMakenHebbenVeranderen",
+    "output_shape": "scalar",
+    "semantic_constraints": [
+      "Scalaire boolean wanneer een uitkomst wordt gegeven. Geen uitkomst is niet hetzelfde als false. De uitkomst stelt op zichzelf geen daadwerkelijke indiening, vergunningverlening of volledige wettelijke naleving vast."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:boolean",
+    "value_definitions": [
+      {
+        "category": true,
+        "definition": "De beoordeelde gegevens zijn volgens deze beoordeling voldoende voor een positieve uitkomst."
+      },
+      {
+        "category": false,
+        "definition": "De beoordeling geeft een negatieve uitkomst wegens onvoldoende gegevens over obstakels; dit is niet een algemene aanduiding voor iedere mogelijke onvolledigheid."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

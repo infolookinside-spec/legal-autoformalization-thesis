@@ -1,0 +1,176 @@
+{
+  "model_id": "SR Permit - GenetischGemOrganGebr",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "starten veranderen vergunning UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "gegevens werkruimten ingeperkt gebruik genetisch gemodificeerde organismen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "plattegrond van _ locatie waarop _ ggo-gebied is aangegeven UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I005",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_7811448",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit"
+                  ],
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_2189729",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

@@ -1,0 +1,1584 @@
+{
+  "adaptation_attempts_used": 5,
+  "adaptation_review": {
+    "freeze_sha256": "efaf38419f3810d570e731ff70b5a62e0634686a5de3ae1e783ad0cf30d70fc7",
+    "overlay_sha256": "f7bcc2a3d1ddd4fbbd170e106d7d5dff66e5e249b3ba5f2e0a90638a28955b12",
+    "review": {
+      "issues": [],
+      "notes": [],
+      "summary": "The provisions address the material departures in the final external behaviour without changing the frozen interface or mapping.",
+      "verdict": "PASS"
+    }
+  },
+  "context_sha256": "1226af6462919c43f27dc05930b97c35c22d17b793d1835f43d32093da3f8542",
+  "joint_freeze": {
+    "adaptation_targets": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R008",
+      "R009",
+      "R011",
+      "R013"
+    ],
+    "context_sha256": "1226af6462919c43f27dc05930b97c35c22d17b793d1835f43d32093da3f8542",
+    "interface_contract": {
+      "inputs": [
+        {
+          "definition": "Waarover informatie wordt gegeven: starten of verplaatsen, een bestaande activiteit uitvoeren, of een activiteit veranderen of uitbreiden.",
+          "domain": {
+            "explicit_values": [
+              "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres",
+              "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven",
+              "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+            ],
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "STRING_SUBSTRING_VOCABULARY",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": false,
+              "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": [
+                {
+                  "kind": "SUBSTRING_LITERAL",
+                  "literal": "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+                },
+                {
+                  "kind": "SUBSTRING_LITERAL",
+                  "literal": "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+                },
+                {
+                  "kind": "SUBSTRING_LITERAL",
+                  "literal": "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+                },
+                {
+                  "kind": "NO_OBSERVED_SUBSTRING"
+                }
+              ]
+            },
+            "residual_category": null
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [
+              "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres",
+              "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven",
+              "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+            ],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "SUBSTRING_LITERAL_VOCABULARY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "string",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": [
+              "meerdereAntwoorden"
+            ]
+          },
+          "name": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": null,
+            "classification": "VALUE_SENSITIVE",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": true
+          },
+          "semantic_constraints": [
+            "De invoer is een tekenreeks. De waargenomen antwoordteksten vormen geen vastgesteld gesloten vocabulaire; meerdere antwoorden zijn mogelijk.",
+            "De presentatie en serialisatie van meerdere antwoorden zijn niet vastgesteld."
+          ],
+          "type_ref": "feel:string",
+          "value_definitions": [
+            {
+              "category": {
+                "kind": "SUBSTRING_LITERAL",
+                "literal": "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+              },
+              "definition": "Starten van een nieuwe activiteit of verplaatsen naar een ander adres."
+            },
+            {
+              "category": {
+                "kind": "SUBSTRING_LITERAL",
+                "literal": "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+              },
+              "definition": "Uitvoeren van een bestaande activiteit waarover niet eerder informatie is gegeven. Bij toezicht kan alsnog om die informatie worden gevraagd."
+            },
+            {
+              "category": {
+                "kind": "SUBSTRING_LITERAL",
+                "literal": "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+              },
+              "definition": "Veranderen of uitbreiden van een activiteit waarover eerder informatie is gegeven."
+            },
+            {
+              "category": {
+                "kind": "NO_OBSERVED_SUBSTRING"
+              },
+              "definition": "Een niet-null tekenreeks zonder een van de waargenomen antwoordteksten; dit is geen afzonderlijk vastgesteld antwoord."
+            }
+          ]
+        },
+        {
+          "definition": "Korte omschrijving van de verandering of uitbreiding van de activiteit waarover eerder informatie is gegeven.",
+          "domain": {
+            "explicit_values": [],
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "TYPED_STRING",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": false,
+              "coverage": "TYPE_ONLY",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": [
+                {
+                  "kind": "TYPE_ONLY",
+                  "type_ref": "feel:string"
+                }
+              ]
+            },
+            "residual_category": null
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "NOT_ESTABLISHED",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "TYPE_ONLY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "string",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": []
+          },
+          "name": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": null,
+            "classification": "PRESENCE_SENSITIVE_VALUE_EFFECT_UNRESOLVED",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": null
+          },
+          "semantic_constraints": [
+            "De invoer is een tekenreeks; er is geen vastgesteld categorisch vocabulaire."
+          ],
+          "type_ref": "feel:string"
+        },
+        {
+          "definition": "De verwachte datum waarop de activiteit wordt veranderd of uitgebreid.",
+          "domain": {
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "TYPED_DATE",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": false,
+              "coverage": "TYPE_ONLY",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": []
+            }
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "NOT_ESTABLISHED",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "TYPE_ONLY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "date",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": []
+          },
+          "name": "datum activiteiten veranderen uitbreiden UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": null,
+            "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": false
+          },
+          "semantic_constraints": [
+            "De invoer is een datum."
+          ],
+          "type_ref": "feel:date"
+        },
+        {
+          "definition": "Waar het afvalwater wordt geloosd; bij lozing in een bedrijfsriool ook waar dat riool op uitkomt.",
+          "domain": {
+            "explicit_values": [],
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "TYPED_STRING",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": false,
+              "coverage": "TYPE_ONLY",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": [
+                {
+                  "kind": "TYPE_ONLY",
+                  "type_ref": "feel:string"
+                }
+              ]
+            },
+            "residual_category": null
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "NOT_ESTABLISHED",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "TYPE_ONLY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "string",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": []
+          },
+          "name": "lozingsroute afvalwater UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": null,
+            "classification": "PRESENCE_SENSITIVE_VALUE_EFFECT_UNRESOLVED",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": null
+          },
+          "semantic_constraints": [
+            "De invoer is een tekenreeks; er is geen vastgesteld categorisch vocabulaire."
+          ],
+          "type_ref": "feel:string"
+        },
+        {
+          "definition": "Invoer bij de gevraagde bijlage met gegevens over de aard en omvang van de lozing.",
+          "domain": {
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "BOOLEAN",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": true,
+              "coverage": "NON_NULL_BOOLEAN",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": [
+                false,
+                true
+              ]
+            },
+            "values": [
+              false,
+              true
+            ]
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "NOT_ESTABLISHED",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "TYPE_ONLY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "boolean",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": []
+          },
+          "name": "beschrijving aard en omvang lozing UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": false,
+            "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": false
+          },
+          "semantic_constraints": [
+            "De invoer is een Boolean. Een Booleanwaarde bewijst op zichzelf niet dat de bijlage daadwerkelijk is verstrekt of inhoudelijk juist is."
+          ],
+          "type_ref": "feel:boolean",
+          "value_definitions": [
+            {
+              "category": false,
+              "definition": "De Booleanwaarde false; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+            },
+            {
+              "category": true,
+              "definition": "De Booleanwaarde true; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+            }
+          ]
+        },
+        {
+          "definition": "De verwachte datum waarop de activiteit wordt gestart.",
+          "domain": {
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "TYPED_DATE",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": false,
+              "coverage": "TYPE_ONLY",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": []
+            }
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "NOT_ESTABLISHED",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "TYPE_ONLY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "date",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": []
+          },
+          "name": "verwachte datum starten activiteit informatieplicht Bruidsschat UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": null,
+            "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": false
+          },
+          "semantic_constraints": [
+            "De invoer is een datum."
+          ],
+          "type_ref": "feel:date"
+        },
+        {
+          "definition": "De datum waarop met de bestaande activiteit is gestart.",
+          "domain": {
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "TYPED_DATE",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": false,
+              "coverage": "TYPE_ONLY",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": []
+            }
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "NOT_ESTABLISHED",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "TYPE_ONLY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "date",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": []
+          },
+          "name": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": null,
+            "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": false
+          },
+          "semantic_constraints": [
+            "De invoer is een datum."
+          ],
+          "type_ref": "feel:date"
+        },
+        {
+          "definition": "Invoer bij de gevraagde bijlage met gegevens die door een verandering of uitbreiding niet meer overeenkomen met eerder verstrekte informatie.",
+          "domain": {
+            "extraction_status": "OBSERVED_VOCABULARY",
+            "kind": "BOOLEAN",
+            "nullable": "UNSPECIFIED",
+            "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+            "reference_scope": {
+              "authority": "ORIGINAL_DMN_INTERFACE",
+              "closed_non_null_domain": true,
+              "coverage": "NON_NULL_BOOLEAN",
+              "frontend_reachability": "NOT_ASSERTED",
+              "missing_input_admissibility": "UNSPECIFIED",
+              "null_admissibility": "UNSPECIFIED",
+              "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+              "semantic_categories": [
+                false,
+                true
+              ]
+            },
+            "values": [
+              false,
+              true
+            ]
+          },
+          "input_encoding": {
+            "compound_string_coverage": "NOT_CERTIFIED",
+            "compound_string_matching": "NOT_ESTABLISHED",
+            "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+            "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+            "explicit_literals": [],
+            "frontend_serialization": "NOT_ESTABLISHED",
+            "matching": "TYPE_ONLY",
+            "policy": "REFERENCE_INPUT_ENCODING_V1",
+            "reference_exposure": "L2",
+            "representation": "boolean",
+            "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+            "sttr_selection_modes": []
+          },
+          "name": "gewijzigde informatie lozen maken betonmortel UR",
+          "operational_semantics": {
+            "boolean_polarity_sensitive": false,
+            "classification": "PRESENCE_ONLY_IN_EXPECTED_DOMAIN",
+            "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+            "expected_domain_verified": true,
+            "missing_tested": false,
+            "missing_vs_null_sensitive": null,
+            "null_tested": true,
+            "presence_sensitive": true,
+            "reference_exposure": "L2",
+            "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+            "value_sensitive": false
+          },
+          "semantic_constraints": [
+            "De invoer is een Boolean. Een Booleanwaarde bewijst op zichzelf niet dat gewijzigde gegevens bestaan of dat een bijlage daadwerkelijk is verstrekt."
+          ],
+          "type_ref": "feel:boolean",
+          "value_definitions": [
+            {
+              "category": false,
+              "definition": "De Booleanwaarde false; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+            },
+            {
+              "category": true,
+              "definition": "De Booleanwaarde true; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld."
+            }
+          ]
+        }
+      ],
+      "model_id": "SR Notification - LozenMakenBetonmortel",
+      "output": {
+        "definition": "Resultaat van de beoordeling van de indieningsvereisten voor de informatieplicht over lozen bij het maken van betonmortel.",
+        "external_contract": {
+          "allowed_labels": [
+            false,
+            true
+          ],
+          "provenance": "DECLARED_PRIMITIVE_TYPE",
+          "status": "TYPED_BOOLEAN",
+          "undetermined_convention": "UNSPECIFIED"
+        },
+        "name": "Indieningsvereisten - Informatieplicht - LozenMakenBetonmortel",
+        "output_shape": "scalar",
+        "semantic_constraints": [
+          "Het resultaat is een enkele Booleanwaarde of null. Null betekent dat er geen uitkomst is; het is geen vastgesteld negatief besluit.",
+          "Het resultaat stelt niet vast dat gegevens daadwerkelijk zijn ingediend, inhoudelijk juist zijn of tijdig zijn verstrekt."
+        ],
+        "semantic_origin": "REFERENCE_RECONSTRUCTED",
+        "semantic_reconstruction": {
+          "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+          "real_world_satisfaction_verified": false,
+          "reference_exposure": "L2",
+          "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+        },
+        "type_ref": "feel:boolean",
+        "value_definitions": [
+          {
+            "category": true,
+            "definition": "De beoordeelde indieningsvereisten zijn voor dit resultaat als vervuld aangemerkt."
+          },
+          {
+            "category": false,
+            "definition": "Een gedeclareerde Booleanwaarde die niet als resultaat wordt geproduceerd."
+          }
+        ]
+      },
+      "policy": {
+        "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+        "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+        "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+        "version": "5.0.7"
+      }
+    },
+    "joint_exit_reason": "PASS",
+    "joint_review_verdict": "PASS",
+    "legal_corpus": {
+      "contextual_provisions": [],
+      "model_id": "SR Notification - LozenMakenBetonmortel",
+      "official_documents": [],
+      "provisions": [
+        {
+          "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177",
+          "kind": "Artikel",
+          "parent_ids": [
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+            "gm0384_1-0__chp_22__subchp_22.3",
+            "gm0384_1-0__chp_22",
+            "body"
+          ],
+          "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177",
+          "text": "Artikel 22.177 Toepassingsbereik Deze paragraaf is van toepassing op het lozen van afvalwater afkomstig van het reinigen van installaties en voorzieningen voor het maken van betonmortel en het inwendig reinigen van voertuigen waarin betonmortel is vervoerd, als een milieubelastende activiteit die is aangewezen in hoofdstuk 3 van het Besluit activiteiten leefomgeving de activiteit omvat.",
+          "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+        },
+        {
+          "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "kind": "Lid",
+          "parent_ids": [
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+            "gm0384_1-0__chp_22__subchp_22.3",
+            "gm0384_1-0__chp_22",
+            "body"
+          ],
+          "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2",
+          "text": "2. Ten minste vier weken voordat de activiteit wijzigt, worden de gewijzigde gegevens verstrekt aan het college van burgemeester en wethouders.",
+          "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+        },
+        {
+          "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "kind": "lead_in",
+          "parent_ids": [
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+            "gm0384_1-0__chp_22__subchp_22.3",
+            "gm0384_1-0__chp_22",
+            "body"
+          ],
+          "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in",
+          "text": "1. Ten minste vier weken voor het begin van een activiteit als bedoeld in artikel 22.177 worden aan het college van burgemeester en wethouders gegevens en bescheiden verstrekt over:",
+          "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+        },
+        {
+          "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "kind": "Li",
+          "parent_ids": [
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+            "gm0384_1-0__chp_22__subchp_22.3",
+            "gm0384_1-0__chp_22",
+            "body"
+          ],
+          "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a",
+          "text": "a. de lozingsroute;",
+          "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+        },
+        {
+          "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "kind": "Li",
+          "parent_ids": [
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+            "gm0384_1-0__chp_22__subchp_22.3",
+            "gm0384_1-0__chp_22",
+            "body"
+          ],
+          "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b",
+          "text": "b. de aard en omvang van de lozing; en",
+          "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+        },
+        {
+          "article_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+          "kind": "Li",
+          "parent_ids": [
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+            "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10",
+            "gm0384_1-0__chp_22__subchp_22.3",
+            "gm0384_1-0__chp_22",
+            "body"
+          ],
+          "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c",
+          "text": "c. de verwachte datum van het begin van de activiteit.",
+          "version": "/akn/nl/act/gemeente/2024/CVDR900076/nld@2024-01-01"
+        }
+      ]
+    },
+    "official_source_fingerprints": {
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177": "a04da40cd82f8a786f448297f21e91efa22bbc4bc01b439408ef86b1603bdbd6",
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in": "af46c09fb651bc8cc540507ca0165719505f4fce9190ee9869cecbf76bd78e1b",
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a": "c8016b7a660487db6a747c2dc855647dc4597d51e91ae20c4e05f899b5b3ac4e",
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b": "e7731b581504b3512c6a002e741e031fd538d33ad0b7314a52bd21bba89e7072",
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c": "47e728d9dc7d3712e6672ec4eeedc14c79ce864cdef05e332c6f5089d7005e66",
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2": "72ee4ef6f77ce3895c29a343aacf4b621377db210238fb6b05b6ef75d3d60f9a"
+    },
+    "official_source_targets": {
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177": [
+        "R001"
+      ],
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in": [
+        "R005",
+        "R006",
+        "R007",
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a": [
+        "R005",
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b": [
+        "R005",
+        "R013",
+        "R014",
+        "R015"
+      ],
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c": [
+        "R006",
+        "R007",
+        "R009",
+        "R015"
+      ],
+      "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2": [
+        "R002",
+        "R003",
+        "R004",
+        "R010",
+        "R011",
+        "R012",
+        "R015"
+      ]
+    },
+    "outstanding_joint_issues": [],
+    "review_sha256": "4751b4506e5f04a65c3bc2fcf509d73d39abf0784be2bb09d30d46c447de9e26",
+    "source_decisions": [
+      {
+        "covered_by": null,
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177",
+        "target_keys": [
+          "R001"
+        ]
+      },
+      {
+        "covered_by": null,
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2",
+        "target_keys": [
+          "R002",
+          "R003",
+          "R004",
+          "R010",
+          "R011",
+          "R012",
+          "R015"
+        ]
+      },
+      {
+        "covered_by": null,
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in",
+        "target_keys": [
+          "R005",
+          "R006",
+          "R007",
+          "R013",
+          "R014",
+          "R015"
+        ]
+      },
+      {
+        "covered_by": null,
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a",
+        "target_keys": [
+          "R005",
+          "R013",
+          "R014",
+          "R015"
+        ]
+      },
+      {
+        "covered_by": null,
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b",
+        "target_keys": [
+          "R005",
+          "R013",
+          "R014",
+          "R015"
+        ]
+      },
+      {
+        "covered_by": null,
+        "source_id": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c",
+        "target_keys": [
+          "R006",
+          "R007",
+          "R009",
+          "R015"
+        ]
+      }
+    ],
+    "source_verification_queue": {
+      "entries": [],
+      "model_id": "SR Notification - LozenMakenBetonmortel"
+    },
+    "state_sha256": "22d15f43761c90dba36bf9cec8e3d20400a56c32675b6fa45689b646d0eef97a",
+    "status": "JOINT_FROZEN",
+    "unresolved_io_issues": [
+      {
+        "description": "De betekenis en toelaatbaarheid van null en ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I001"
+      },
+      {
+        "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I002"
+      },
+      {
+        "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I003"
+      },
+      {
+        "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I004"
+      },
+      {
+        "description": "De afzonderlijke feitelijke betekenis van de Booleanwaarden en de betekenis van null of ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I005"
+      },
+      {
+        "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I006"
+      },
+      {
+        "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I007"
+      },
+      {
+        "description": "De afzonderlijke feitelijke betekenis van de Booleanwaarden en de betekenis van null of ontbrekende invoer zijn niet vastgesteld.",
+        "kind": "SEMANTIC_ALIGNMENT_UNRESOLVED",
+        "target_key": "I008"
+      }
+    ]
+  },
+  "joint_review": {
+    "context_sha256": "1226af6462919c43f27dc05930b97c35c22d17b793d1835f43d32093da3f8542",
+    "policy": "RGSA_V50_JOINT_CONTRACT_V7_SCOPED_GROUNDING",
+    "review": {
+      "adaptation_targets": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R008",
+        "R009",
+        "R011",
+        "R013"
+      ],
+      "issues": [],
+      "notes": [
+        "The requested additional legal lookups were outside scope; their absence does not establish that no applicable law exists.",
+        "The Boolean attachment inputs do not establish actual submission or content, and null output is not a negative decision."
+      ],
+      "summary": "The assessment is adequate for subsequent adaptation; PASS does not establish legal or behavioural equivalence.",
+      "verdict": "PASS"
+    },
+    "state_sha256": "22d15f43761c90dba36bf9cec8e3d20400a56c32675b6fa45689b646d0eef97a"
+  },
+  "local_provisions": {
+    "R002": [
+      {
+        "instruction": "Require an answered short description of the change or expansion when a change is indicated or the information subject is null, independently of whether previously supplied data become inaccurate. Assess presence only, not substantive quality; a null subject does not establish that a change occurs.",
+        "source_ids": [
+          "L0009"
+        ],
+        "type": "NORMATIVE_ADAPTATION"
+      }
+    ],
+    "R004": [
+      {
+        "instruction": "Require an answered expected change or expansion date when a change is indicated or the information subject is null. A null subject does not establish that a change occurs, and the date’s presence does not establish timely provision of information.",
+        "source_ids": [
+          "L0009"
+        ],
+        "type": "NORMATIVE_ADAPTATION"
+      }
+    ],
+    "R007": [
+      {
+        "instruction": "Extend the expected start-date answer requirement to apply when the information subject is null, without treating the null subject as proof that the activity starts.",
+        "source_ids": [
+          "L0005",
+          "L0008"
+        ],
+        "type": "NORMATIVE_ADAPTATION"
+      }
+    ],
+    "R009": [
+      {
+        "instruction": "Require an answered actual original start date when reporting an existing activity about which information was not previously given or when the information subject is null. This does not establish that an existing activity is being reported, a supervisory power, or actual submission.",
+        "source_ids": [
+          "L0005",
+          "L0008"
+        ],
+        "type": "NORMATIVE_ADAPTATION"
+      }
+    ],
+    "R011": [
+      {
+        "instruction": "When a change or expansion is indicated or the information subject is null, require an answer to the changed-information attachment input even if no previously supplied data become inaccurate. Either Boolean value counts as an answer; neither proves that data changed or an attachment was submitted.",
+        "source_ids": [
+          "L0009"
+        ],
+        "type": "NORMATIVE_ADAPTATION"
+      }
+    ],
+    "R013": [
+      {
+        "instruction": "Extend the discharge-route and discharge-description answer requirements to reporting an existing activity about which information was not previously given and to a null information subject. This does not establish that an existing activity is being reported, a supervisory power, or actual submission.",
+        "source_ids": [
+          "L0005",
+          "L0006",
+          "L0007"
+        ],
+        "type": "NORMATIVE_ADAPTATION"
+      }
+    ]
+  },
+  "phase": "FINAL",
+  "policy": "RGSA_V50_COMPRESSED_JOINT_RUNTIME_V8_CONDITIONAL_ADAPTATION",
+  "retrieval_rounds": [
+    {
+      "added_source_ids": [],
+      "deferred_source_ids": [],
+      "keyword_input_source_ids": [
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__lead_in",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__lead_in",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__para_1",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__para_2",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__para_3",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__lead_in",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_1",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_2",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3__lead_in",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3__list_o_1__item_a",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3__list_o_1__item_b"
+      ],
+      "keyword_text_bytes": 0,
+      "reassessment_target_keys": [],
+      "requests": {
+        "266b33a59039c35d8e44ff785dc440dab42641770f36e106379b65ef4d3d523e": {
+          "article": "5:13",
+          "document": "BWBR0005537",
+          "matched_ids": [],
+          "paragraph": null,
+          "reason": "Onderzoek de wettelijke begrenzing van een eventuele toezichtsbevoegdheid bij de afzonderlijke vraag naar de feitelijke startdatum.",
+          "request_id": "266b33a59039c35d8e44ff785dc440dab42641770f36e106379b65ef4d3d523e",
+          "request_type": "DIRECT_LOOKUP",
+          "retrieval_status": "OUTSIDE_SCOPE",
+          "retrieved_ids": [],
+          "source_ids": [],
+          "target_keys": [
+            "R008",
+            "R009",
+            "R013",
+            "R015"
+          ],
+          "target_questions": [
+            {
+              "reason": "Onderzoek de wettelijke begrenzing van een eventuele toezichtsbevoegdheid bij de afzonderlijke vraag naar de feitelijke startdatum.",
+              "target_key": "R008"
+            },
+            {
+              "reason": "Onderzoek de wettelijke begrenzing van een eventuele toezichtsbevoegdheid bij de afzonderlijke vraag naar de feitelijke startdatum.",
+              "target_key": "R009"
+            },
+            {
+              "reason": "Onderzoek de wettelijke begrenzing van een eventuele toezichtsbevoegdheid bij de afzonderlijke vraag naar de feitelijke startdatum.",
+              "target_key": "R013"
+            },
+            {
+              "reason": "Onderzoek de wettelijke begrenzing van een eventuele toezichtsbevoegdheid bij de afzonderlijke vraag naar de feitelijke startdatum.",
+              "target_key": "R015"
+            }
+          ]
+        },
+        "6e76f3173e5185e368b7175b2c7a63cb3393b72d1e88dd5d8e9531c50e0951a1": {
+          "article": "5:16",
+          "document": "BWBR0005537",
+          "matched_ids": [],
+          "paragraph": null,
+          "reason": "Onderzoek de bevoegdheid om bij toezicht alsnog inlichtingen over een bestaande activiteit te vragen.",
+          "request_id": "6e76f3173e5185e368b7175b2c7a63cb3393b72d1e88dd5d8e9531c50e0951a1",
+          "request_type": "DIRECT_LOOKUP",
+          "retrieval_status": "OUTSIDE_SCOPE",
+          "retrieved_ids": [],
+          "source_ids": [],
+          "target_keys": [
+            "R008",
+            "R009",
+            "R013",
+            "R015"
+          ],
+          "target_questions": [
+            {
+              "reason": "Onderzoek de bevoegdheid om bij toezicht alsnog inlichtingen over een bestaande activiteit te vragen.",
+              "target_key": "R008"
+            },
+            {
+              "reason": "Onderzoek de bevoegdheid om bij toezicht alsnog inlichtingen over een bestaande activiteit te vragen.",
+              "target_key": "R009"
+            },
+            {
+              "reason": "Onderzoek de bevoegdheid om bij toezicht alsnog inlichtingen over een bestaande activiteit te vragen.",
+              "target_key": "R013"
+            },
+            {
+              "reason": "Onderzoek de bevoegdheid om bij toezicht alsnog inlichtingen over een bestaande activiteit te vragen.",
+              "target_key": "R015"
+            }
+          ]
+        },
+        "a2ad7512f597e963ae77049b1afd57c59135f1ada34899ffcd77b169869f601b": {
+          "article": "22.45",
+          "document": "CVDR900076",
+          "matched_ids": [],
+          "paragraph": null,
+          "reason": "Onderzoek de in de veranderingsvoorwaarden genoemde algemene informatieverplichting, in het bijzonder omschrijving en datum van wijziging.",
+          "request_id": "a2ad7512f597e963ae77049b1afd57c59135f1ada34899ffcd77b169869f601b",
+          "request_type": "DIRECT_LOOKUP",
+          "retrieval_status": "OUTSIDE_SCOPE",
+          "retrieved_ids": [],
+          "source_ids": [],
+          "target_keys": [
+            "R001",
+            "R002",
+            "R003",
+            "R004",
+            "R012",
+            "R015"
+          ],
+          "target_questions": [
+            {
+              "reason": "Onderzoek de in de veranderingsvoorwaarden genoemde algemene informatieverplichting, in het bijzonder omschrijving en datum van wijziging.",
+              "target_key": "R001"
+            },
+            {
+              "reason": "Onderzoek de in de veranderingsvoorwaarden genoemde algemene informatieverplichting, in het bijzonder omschrijving en datum van wijziging.",
+              "target_key": "R002"
+            },
+            {
+              "reason": "Onderzoek de in de veranderingsvoorwaarden genoemde algemene informatieverplichting, in het bijzonder omschrijving en datum van wijziging.",
+              "target_key": "R003"
+            },
+            {
+              "reason": "Onderzoek de in de veranderingsvoorwaarden genoemde algemene informatieverplichting, in het bijzonder omschrijving en datum van wijziging.",
+              "target_key": "R004"
+            },
+            {
+              "reason": "Onderzoek de in de veranderingsvoorwaarden genoemde algemene informatieverplichting, in het bijzonder omschrijving en datum van wijziging.",
+              "target_key": "R012"
+            },
+            {
+              "reason": "Onderzoek de in de veranderingsvoorwaarden genoemde algemene informatieverplichting, in het bijzonder omschrijving en datum van wijziging.",
+              "target_key": "R015"
+            }
+          ]
+        }
+      },
+      "round": 1,
+      "skipped_requests": [],
+      "stage": "INITIAL",
+      "working_source_fingerprints": {
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.177": "a04da40cd82f8a786f448297f21e91efa22bbc4bc01b439408ef86b1603bdbd6",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178": "f647dc3bd6d067b04611b93331133ec212f5c0d8437fa4fc0d9a3d982abd535c",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__lead_in": "701cd81f79b7eac8b73ca7bc9aeef93502794e28f088723dc1f2a599e6a2e498",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1": "dbb026cebb2bebd12fbb1122f1c1c2bd5cbd9eb6ce26c0070f6284581ea0b1ee",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__lead_in": "af46c09fb651bc8cc540507ca0165719505f4fce9190ee9869cecbf76bd78e1b",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_a": "c8016b7a660487db6a747c2dc855647dc4597d51e91ae20c4e05f899b5b3ac4e",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_b": "e7731b581504b3512c6a002e741e031fd538d33ad0b7314a52bd21bba89e7072",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_1__list_o_1__item_c": "47e728d9dc7d3712e6672ec4eeedc14c79ce864cdef05e332c6f5089d7005e66",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.178__para_2": "72ee4ef6f77ce3895c29a343aacf4b621377db210238fb6b05b6ef75d3d60f9a",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179": "6581aef31d6c51ad0e3f64e78e2277303ef9b51b4a88a654527e6e5c87cb1cd7",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__lead_in": "192918f6a9d7bd423e38b0182bdb493d92f97f1637774afd24059ce931346472",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__para_1": "0b7a839bb0f7bf6def0666da0085f275ce90d72f567001380e18b3ac405c2098",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__para_2": "5b26cab7a8c320170038540fb7b0296f0f15cf999b7d5f6c0c1d06b222192462",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.179__para_3": "328031955e5691018a07d7c613bcecc1354100cb2e9efb2fff471c40a956d3db",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180": "82dfccfe194214ea177b503d0c547963102237f1a1e31d51c3330a5a9fc18795",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__lead_in": "f69c594a700fb43c5b32cffc49a86305294601597ad4ca5ab192ea0e80e18d8f",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_1": "636509d94776202004648cacec0998c8a74aab8f381d71d67d0bb7eb9e3beca3",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_2": "772daede0328fe759d09760607f1449a4a3bb12bd6ed4b8409425a6f561758aa",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3": "10eeca95f16c6789351f96e37d18437ce6ec99cb24567b66f0644942e583b404",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3__lead_in": "50a0d728c7ec4bc5ceb70e85889b8586237f3109b52d4240eeb4b2f572e2b889",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3__list_o_1__item_a": "c9caa05a8fa919244573c851b246f717f227739d4cec73db77cbbee42501d8ca",
+        "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.10__art_22.180__para_3__list_o_1__item_b": "3d457790450cd1468e5fe20f1d7e34bf898c16eaef279ddfe8e92cb080f696bf"
+      }
+    }
+  ],
+  "state": {
+    "io_records": {
+      "I001": {
+        "definition": "Waarover informatie wordt gegeven: starten of verplaatsen, een bestaande activiteit uitvoeren, of een activiteit veranderen of uitbreiden.",
+        "evidence_refs": [
+          "STTR_TEXT_1",
+          "INPUT_ENCODING_f6db83e8b8abd7b2"
+        ],
+        "semantic_constraints": [
+          "De invoer is een tekenreeks. De waargenomen antwoordteksten vormen geen vastgesteld gesloten vocabulaire; meerdere antwoorden zijn mogelijk.",
+          "De presentatie en serialisatie van meerdere antwoorden zijn niet vastgesteld."
+        ],
+        "target_key": "I001",
+        "unresolved_issues": [
+          {
+            "description": "De betekenis en toelaatbaarheid van null en ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": [
+          {
+            "category": {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"
+            },
+            "definition": "Starten van een nieuwe activiteit of verplaatsen naar een ander adres.",
+            "evidence_refs": [
+              "STTR_TEXT_2",
+              "INPUT_ENCODING_f6db83e8b8abd7b2"
+            ]
+          },
+          {
+            "category": {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"
+            },
+            "definition": "Uitvoeren van een bestaande activiteit waarover niet eerder informatie is gegeven. Bij toezicht kan alsnog om die informatie worden gevraagd.",
+            "evidence_refs": [
+              "STTR_TEXT_3",
+              "STTR_TEXT_5",
+              "INPUT_ENCODING_f6db83e8b8abd7b2"
+            ]
+          },
+          {
+            "category": {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"
+            },
+            "definition": "Veranderen of uitbreiden van een activiteit waarover eerder informatie is gegeven.",
+            "evidence_refs": [
+              "STTR_TEXT_4",
+              "STTR_TEXT_6",
+              "INPUT_ENCODING_f6db83e8b8abd7b2"
+            ]
+          },
+          {
+            "category": {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            },
+            "definition": "Een niet-null tekenreeks zonder een van de waargenomen antwoordteksten; dit is geen afzonderlijk vastgesteld antwoord.",
+            "evidence_refs": [
+              "INPUT_ENCODING_f6db83e8b8abd7b2"
+            ]
+          }
+        ]
+      },
+      "I002": {
+        "definition": "Korte omschrijving van de verandering of uitbreiding van de activiteit waarover eerder informatie is gegeven.",
+        "evidence_refs": [
+          "STTR_TEXT_8",
+          "STTR_TEXT_10",
+          "INPUT_ENCODING_bf1e9d8d837429a3"
+        ],
+        "semantic_constraints": [
+          "De invoer is een tekenreeks; er is geen vastgesteld categorisch vocabulaire."
+        ],
+        "target_key": "I002",
+        "unresolved_issues": [
+          {
+            "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": []
+      },
+      "I003": {
+        "definition": "De verwachte datum waarop de activiteit wordt veranderd of uitgebreid.",
+        "evidence_refs": [
+          "STTR_TEXT_11",
+          "INPUT_ENCODING_3778893bc1c18293"
+        ],
+        "semantic_constraints": [
+          "De invoer is een datum."
+        ],
+        "target_key": "I003",
+        "unresolved_issues": [
+          {
+            "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": []
+      },
+      "I004": {
+        "definition": "Waar het afvalwater wordt geloosd; bij lozing in een bedrijfsriool ook waar dat riool op uitkomt.",
+        "evidence_refs": [
+          "STTR_TEXT_12",
+          "STTR_TEXT_13",
+          "INPUT_ENCODING_c3bea6392a01ef51"
+        ],
+        "semantic_constraints": [
+          "De invoer is een tekenreeks; er is geen vastgesteld categorisch vocabulaire."
+        ],
+        "target_key": "I004",
+        "unresolved_issues": [
+          {
+            "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": []
+      },
+      "I005": {
+        "definition": "Invoer bij de gevraagde bijlage met gegevens over de aard en omvang van de lozing.",
+        "evidence_refs": [
+          "STTR_TEXT_16",
+          "INPUT_ENCODING_97fbbbb19029a62f"
+        ],
+        "semantic_constraints": [
+          "De invoer is een Boolean. Een Booleanwaarde bewijst op zichzelf niet dat de bijlage daadwerkelijk is verstrekt of inhoudelijk juist is."
+        ],
+        "target_key": "I005",
+        "unresolved_issues": [
+          {
+            "description": "De afzonderlijke feitelijke betekenis van de Booleanwaarden en de betekenis van null of ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": [
+          {
+            "category": false,
+            "definition": "De Booleanwaarde false; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld.",
+            "evidence_refs": [
+              "STTR_TEXT_14",
+              "STTR_TEXT_16",
+              "INPUT_SEMANTICS_97fbbbb19029a62f",
+              "INPUT_BEHAVIOR_97fbbbb19029a62f"
+            ]
+          },
+          {
+            "category": true,
+            "definition": "De Booleanwaarde true; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld.",
+            "evidence_refs": [
+              "STTR_TEXT_14",
+              "STTR_TEXT_16",
+              "INPUT_SEMANTICS_97fbbbb19029a62f",
+              "INPUT_BEHAVIOR_97fbbbb19029a62f"
+            ]
+          }
+        ]
+      },
+      "I006": {
+        "definition": "De verwachte datum waarop de activiteit wordt gestart.",
+        "evidence_refs": [
+          "STTR_TEXT_17",
+          "INPUT_ENCODING_2307a718f9481642"
+        ],
+        "semantic_constraints": [
+          "De invoer is een datum."
+        ],
+        "target_key": "I006",
+        "unresolved_issues": [
+          {
+            "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": []
+      },
+      "I007": {
+        "definition": "De datum waarop met de bestaande activiteit is gestart.",
+        "evidence_refs": [
+          "STTR_TEXT_18",
+          "INPUT_ENCODING_54781379073f75e0"
+        ],
+        "semantic_constraints": [
+          "De invoer is een datum."
+        ],
+        "target_key": "I007",
+        "unresolved_issues": [
+          {
+            "description": "De toelaatbaarheid en betekenis van null en ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": []
+      },
+      "I008": {
+        "definition": "Invoer bij de gevraagde bijlage met gegevens die door een verandering of uitbreiding niet meer overeenkomen met eerder verstrekte informatie.",
+        "evidence_refs": [
+          "STTR_TEXT_20",
+          "INPUT_ENCODING_ef4d8043b20b5fee"
+        ],
+        "semantic_constraints": [
+          "De invoer is een Boolean. Een Booleanwaarde bewijst op zichzelf niet dat gewijzigde gegevens bestaan of dat een bijlage daadwerkelijk is verstrekt."
+        ],
+        "target_key": "I008",
+        "unresolved_issues": [
+          {
+            "description": "De afzonderlijke feitelijke betekenis van de Booleanwaarden en de betekenis van null of ontbrekende invoer zijn niet vastgesteld."
+          }
+        ],
+        "value_definitions": [
+          {
+            "category": false,
+            "definition": "De Booleanwaarde false; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld.",
+            "evidence_refs": [
+              "STTR_TEXT_19",
+              "STTR_TEXT_20",
+              "INPUT_SEMANTICS_ef4d8043b20b5fee",
+              "INPUT_BEHAVIOR_ef4d8043b20b5fee"
+            ]
+          },
+          {
+            "category": true,
+            "definition": "De Booleanwaarde true; een zelfstandige feitelijke betekenis voor deze polariteit is niet vastgesteld.",
+            "evidence_refs": [
+              "STTR_TEXT_19",
+              "STTR_TEXT_20",
+              "INPUT_SEMANTICS_ef4d8043b20b5fee",
+              "INPUT_BEHAVIOR_ef4d8043b20b5fee"
+            ]
+          }
+        ]
+      },
+      "OUTPUT": {
+        "definition": "Resultaat van de beoordeling van de indieningsvereisten voor de informatieplicht over lozen bij het maken van betonmortel.",
+        "evidence_refs": [
+          "OUTPUT_SEMANTICS_50bebe59625331f8"
+        ],
+        "semantic_constraints": [
+          "Het resultaat is een enkele Booleanwaarde of null. Null betekent dat er geen uitkomst is; het is geen vastgesteld negatief besluit.",
+          "Het resultaat stelt niet vast dat gegevens daadwerkelijk zijn ingediend, inhoudelijk juist zijn of tijdig zijn verstrekt."
+        ],
+        "target_key": "OUTPUT",
+        "unresolved_issues": [],
+        "value_definitions": [
+          {
+            "category": true,
+            "definition": "De beoordeelde indieningsvereisten zijn voor dit resultaat als vervuld aangemerkt.",
+            "evidence_refs": [
+              "OUTPUT_SEMANTICS_50bebe59625331f8"
+            ]
+          },
+          {
+            "category": false,
+            "definition": "Een gedeclareerde Booleanwaarde die niet als resultaat wordt geproduceerd.",
+            "evidence_refs": [
+              "OUTPUT_SEMANTICS_50bebe59625331f8"
+            ]
+          }
+        ]
+      }
+    },
+    "mappings": {
+      "R001": {
+        "assessment": "SOURCE_GAP",
+        "basis": [
+          {
+            "reason": "Bepaalt de betrokken lozingsactiviteit en de beperking tot een aangewezen milieubelastende activiteit.",
+            "source_id": "L0001"
+          }
+        ],
+        "rationale": "De regel behandelt de veranderingsomschrijving als niet nodig buiten de veranderingscategorie. Voor de afzonderlijke verplichting tot een algemene veranderingsomschrijving ontbreekt nog de toepasselijke wettelijke grondslag. De taak betreft indieningsvereisten voor lozingen binnen het toepassingsbereik van artikel 22.177, niet een algemene vergunning- of nalevingstoets.",
+        "target_key": "R001"
+      },
+      "R002": {
+        "assessment": "SOURCE_GAP",
+        "basis": [
+          {
+            "reason": "Vereist vóór wijziging de verstrekking van gewijzigde gegevens.",
+            "source_id": "L0009"
+          }
+        ],
+        "rationale": "De aanwezigheid van een korte veranderingsomschrijving wordt als voldoende voor deze deelvoorwaarde behandeld. Artikel 22.178 vereist gewijzigde gegevens, maar grondslag voor deze afzonderlijke algemene omschrijving moet nog worden vastgesteld.",
+        "target_key": "R002"
+      },
+      "R003": {
+        "assessment": "SOURCE_GAP",
+        "basis": [
+          {
+            "reason": "Regelt de termijn voor verstrekking van gewijzigde gegevens vóór wijziging.",
+            "source_id": "L0009"
+          }
+        ],
+        "rationale": "De regel zondert niet-veranderingen uit van de deelvoorwaarde over de veranderingsdatum. De wettelijke grondslag voor het afzonderlijk opgeven van die datum is nog niet volledig vastgesteld.",
+        "target_key": "R003"
+      },
+      "R004": {
+        "assessment": "SOURCE_GAP",
+        "basis": [
+          {
+            "reason": "Bepaalt wanneer gewijzigde gegevens moeten worden verstrekt.",
+            "source_id": "L0009"
+          }
+        ],
+        "rationale": "Een opgegeven veranderingsdatum vervult deze deelvoorwaarde. Artikel 22.178 noemt een termijn vóór wijziging, maar niet zelf de verstrekking van de datum als afzonderlijk gegeven; een eventuele aanvullende algemene grondslag moet worden nagegaan.",
+        "target_key": "R004"
+      },
+      "R005": {
+        "assessment": "SUPPORTED",
+        "basis": [
+          {
+            "reason": "Vereist vooraf verstrekking van gegevens over de activiteit.",
+            "source_id": "L0005"
+          },
+          {
+            "reason": "Noemt de lozingsroute.",
+            "source_id": "L0006"
+          },
+          {
+            "reason": "Noemt de aard en omvang van de lozing.",
+            "source_id": "L0007"
+          }
+        ],
+        "rationale": "De deelvoorwaarde verlangt zowel een lozingsroute als een beantwoorde invoer voor de beschrijving van de lozing. De Boolean wordt hier als beantwoorde invoer behandeld, niet als bewijs van daadwerkelijke indiening of inhoudelijke juistheid.",
+        "target_key": "R005"
+      },
+      "R006": {
+        "assessment": "SUPPORTED",
+        "basis": [
+          {
+            "reason": "Plaatst de verstrekking vóór het begin van de activiteit.",
+            "source_id": "L0005"
+          },
+          {
+            "reason": "Noemt de verwachte begindatum.",
+            "source_id": "L0008"
+          }
+        ],
+        "rationale": "De deelvoorwaarde voor de verwachte begindatum is niet van toepassing wanneer geen start is opgegeven. De wettelijke informatieplicht over de verwachte begindatum ziet op het begin van de activiteit.",
+        "target_key": "R006"
+      },
+      "R007": {
+        "assessment": "SUPPORTED",
+        "basis": [
+          {
+            "reason": "Vereist gegevens voorafgaand aan het begin.",
+            "source_id": "L0005"
+          },
+          {
+            "reason": "Vereist gegevens over de verwachte begindatum.",
+            "source_id": "L0008"
+          }
+        ],
+        "rationale": "Aanwezigheid van de verwachte begindatum vervult deze deelvoorwaarde. Dit is geen beoordeling van de wettelijke termijn of van daadwerkelijke verstrekking.",
+        "target_key": "R007"
+      },
+      "R008": {
+        "assessment": "SOURCE_GAP",
+        "basis": [],
+        "rationale": "De regel zondert andere situaties uit van de deelvoorwaarde over de oorspronkelijke startdatum bij een bestaande activiteit. De wettelijke grondslag voor deze afzonderlijke vraag bij het alsnog verstrekken van informatie is nog niet vastgesteld.",
+        "target_key": "R008"
+      },
+      "R009": {
+        "assessment": "SOURCE_GAP",
+        "basis": [
+          {
+            "reason": "Onderscheidt de wettelijk genoemde verwachte begindatum van de hier gevraagde feitelijke startdatum.",
+            "source_id": "L0008"
+          }
+        ],
+        "rationale": "Een opgegeven oorspronkelijke startdatum vervult deze deelvoorwaarde. Artikel 22.178 noemt de verwachte begindatum vooraf, niet zonder meer een verplichting om bij herstel achteraf de feitelijke startdatum op te geven. De mogelijke toezichtsgrondslag moet nog worden onderzocht.",
+        "target_key": "R009"
+      },
+      "R010": {
+        "assessment": "SUPPORTED",
+        "basis": [
+          {
+            "reason": "Koppelt verstrekking van gewijzigde gegevens aan wijziging van de activiteit.",
+            "source_id": "L0009"
+          }
+        ],
+        "rationale": "De deelvoorwaarde betreffende gewijzigde gegevens wordt buiten de veranderingscategorie niet verlangd; de desbetreffende wettelijke verplichting is gekoppeld aan wijziging van de activiteit.",
+        "target_key": "R010"
+      },
+      "R011": {
+        "assessment": "LEGAL_MISMATCH",
+        "basis": [
+          {
+            "reason": "Verlangt verstrekking van de gewijzigde gegevens vóór wijziging, niet gegevens die niet zijn gewijzigd.",
+            "source_id": "L0009"
+          }
+        ],
+        "rationale": "Bij een verandering verlangt deze deelvoorwaarde steeds een beantwoorde invoer voor gewijzigde informatie, ook als geen eerder verstrekte gegevens door de verandering zijn gewijzigd. Artikel 22.178, tweede lid, verlangt de gewijzigde gegevens en schept daarmee niet zonder meer een verplichting om een bijlage met gewijzigde gegevens te verstrekken wanneer zulke gegevens ontbreken.",
+        "target_key": "R011"
+      },
+      "R012": {
+        "assessment": "SUPPORTED",
+        "basis": [
+          {
+            "reason": "Verbindt verstrekking van gewijzigde gegevens met de wijziging van de activiteit en de daaraan voorafgaande termijn.",
+            "source_id": "L0009"
+          }
+        ],
+        "rationale": "Gegeven de afzonderlijke deelvoorwaarden is het samen vereisen daarvan een correcte conjunctie voor de beoordeling bij wijziging. Een eventuele lacune in de grondslag voor een afzonderlijke deelvoorwaarde wordt toegerekend aan de regel die die voorwaarde invoert, niet aan deze samenvoeging.",
+        "target_key": "R012"
+      },
+      "R013": {
+        "assessment": "SOURCE_GAP",
+        "basis": [
+          {
+            "reason": "Koppelt de informatieverstrekking aan het begin van de activiteit.",
+            "source_id": "L0005"
+          },
+          {
+            "reason": "Noemt de lozingsroute.",
+            "source_id": "L0006"
+          },
+          {
+            "reason": "Noemt de aard en omvang van de lozing.",
+            "source_id": "L0007"
+          }
+        ],
+        "rationale": "De regel zondert andere situaties uit van gegevens over lozingsroute en lozing bij starten of alsnog informeren over uitvoering. Voor starten is de koppeling aan het begin onderbouwd; voor de route waarbij achteraf op verzoek informatie wordt gegeven is aanvullende grondslag nodig.",
+        "target_key": "R013"
+      },
+      "R014": {
+        "assessment": "SUPPORTED",
+        "basis": [
+          {
+            "reason": "Vereist vooraf gegevens over de activiteit.",
+            "source_id": "L0005"
+          },
+          {
+            "reason": "Noemt de lozingsroute.",
+            "source_id": "L0006"
+          },
+          {
+            "reason": "Noemt de aard en omvang van de lozing.",
+            "source_id": "L0007"
+          }
+        ],
+        "rationale": "Deze regel neemt de vervulling van de gecombineerde deelvoorwaarde voor lozingsroute en aard en omvang over. De combinatie sluit aan bij de beide wettelijk genoemde gegevenscategorieën; het is geen afzonderlijke controle op daadwerkelijke verstrekking.",
+        "target_key": "R014"
+      },
+      "R015": {
+        "assessment": "SUPPORTED",
+        "basis": [
+          {
+            "reason": "Vereist gegevens en bescheiden voorafgaand aan het begin van de activiteit.",
+            "source_id": "L0005"
+          },
+          {
+            "reason": "Noemt de lozingsroute als gegevenscategorie.",
+            "source_id": "L0006"
+          },
+          {
+            "reason": "Noemt de aard en omvang van de lozing als gegevenscategorie.",
+            "source_id": "L0007"
+          },
+          {
+            "reason": "Noemt de verwachte begindatum als gegevenscategorie.",
+            "source_id": "L0008"
+          },
+          {
+            "reason": "Vereist gewijzigde gegevens voorafgaand aan wijziging van de activiteit.",
+            "source_id": "L0009"
+          }
+        ],
+        "rationale": "Gegeven de toepasselijkheid en vervulling van de afzonderlijke deelvoorwaarden is de conjunctieve eindbeoordeling een correcte samenvoeging. Lacunes of afwijkingen in afzonderlijke deelvoorwaarden worden aan de oorsprong daarvan toegerekend; de samenvoeging voegt geen zelfstandige afwijking toe. De beoordeling betreft indieningsvereisten binnen het toepassingsbereik, niet daadwerkelijke verstrekking of volledige naleving.",
+        "target_key": "R015"
+      }
+    },
+    "model_id": "SR Notification - LozenMakenBetonmortel",
+    "source_requests": []
+  }
+}

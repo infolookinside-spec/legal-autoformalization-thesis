@@ -1,0 +1,825 @@
+{
+  "model_id": "SR Permit - PropaanOpslaan",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "starten veranderen vergunning UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "bijlage gegevens opslagtank UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "opgave totale opslag propaan _of propeen UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I005",
+      "name": "opgave jaarlijkse doorzet propaan _of propeen UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "jaarlijkse doorzet propaan _of propeen _in kubieke meters UR",
+      "type": "feel:number"
+    },
+    {
+      "id": "I007",
+      "name": "coördinaten vulpunt en bovengrondse opslagtank UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I008",
+      "name": "coördinaten ondergrondse opslagtank UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I009",
+      "name": "beschrijving ongewone voorvallen en nadelige gevolgen UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I010",
+      "name": "afstanden en rekenbestanden plaatsgebonden risico UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I011",
+      "name": "afstanden en rekenbestanden aandachtsgebieden UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I012",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N011",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6236787",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "contains",
+                  "Niet meer dan 50 m3"
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "contains",
+                  "Niet meer dan 600 m3"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_7687542",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Niet meer dan 50 m3"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I004",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Niet meer dan 50 m3"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_5253567",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Niet meer dan 600 m3"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I005",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Niet meer dan 600 m3"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N016",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_7216680",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I006",
+              "number",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I007",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I008",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I009",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N027",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2902187",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "contains",
+                  "Niet meer dan 50 m3"
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "contains",
+                  "Meer dan 600 m3"
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "number",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I007",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I008",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I009",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_8616224",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Niet meer dan 50 m3"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I004",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Niet meer dan 50 m3"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_5778759",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I005",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Meer dan 600 m3"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I005",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Meer dan 600 m3"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N037",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_3224821",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I010",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I011",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N010",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_6461960",
+          "condition": [
+            "test",
+            "N011",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_1698719",
+          "condition": [
+            "test",
+            "N016",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N026",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_329543",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N027",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  false
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I004",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "contains",
+                      "Meer dan 50 m3"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I004",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "contains",
+                      "Meer dan 50 m3"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_8258672",
+          "condition": [
+            "test",
+            "N027",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_3890781",
+          "condition": [
+            "test",
+            "I004",
+            "string",
+            [
+              "guarded_contains",
+              [
+                "contains",
+                "Meer dan 50 m3"
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N025",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_8643769",
+          "condition": [
+            "test",
+            "N026",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_8921812",
+          "condition": [
+            "test",
+            "N037",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                true
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_4659982",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "contains",
+                    "Starten van een nieuwe activiteit"
+                  ],
+                  [
+                    "contains",
+                    "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N010",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N025",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I012",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_661069",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "contains",
+                      "Starten van een nieuwe activiteit"
+                    ],
+                    [
+                      "contains",
+                      "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

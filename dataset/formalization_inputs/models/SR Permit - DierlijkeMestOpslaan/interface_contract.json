@@ -1,0 +1,575 @@
+{
+  "inputs": [
+    {
+      "definition": "Waarover de vergunningaanvraag gaat: het starten van een activiteit of het veranderen of uitbreiden van een activiteit waarvoor al een vergunning bestaat.",
+      "domain": {
+        "explicit_values": [
+          "Starten van een nieuwe activiteit",
+          "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Starten van een nieuwe activiteit"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Starten van een nieuwe activiteit",
+          "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "starten veranderen vergunning UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De waarde is een string. De aangegeven tekstfragmenten kunnen ook in een samengestelde string voorkomen en kunnen elkaar overlappen; een specifieke serialisatie is niet vastgesteld.",
+        "Een ontbrekende waarde is niet automatisch een negatieve beantwoording."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Starten van een nieuwe activiteit"
+          },
+          "definition": "De aanvraag betreft het starten van een nieuwe activiteit."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Veranderen of uitbreiden van een activiteit waarvoor u al een vergunning heeft"
+          },
+          "definition": "De aanvraag betreft het veranderen of uitbreiden van een activiteit waarvoor al een vergunning bestaat."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde tekstfragmenten. Dit is een structurele categorie, geen zelfstandig vastgesteld antwoord."
+        }
+      ]
+    },
+    {
+      "definition": "Beantwoording van de vraag naar een bijlage met informatie over de begrenzing van de locatie van de activiteit.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De representatie is booleaans. Voor de gecontroleerde uitkomst zijn de aanwezige waarden true en false onderling uitwisselbaar.",
+        "Een aanwezige booleaanse waarde bewijst op zichzelf niet dat een bijlage daadwerkelijk is ingediend."
+      ],
+      "type_ref": "feel:boolean"
+    },
+    {
+      "definition": "Opgave van de opslagactiviteiten waarop de vergunningaanvraag betrekking heeft.",
+      "domain": {
+        "explicit_values": [
+          "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke inhoud groter dan 2.500 m3",
+          "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke oppervlakte groter dan 750 m2",
+          "Opslaan van meer dan 600 m3 vaste mest"
+        ],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "STRING_SUBSTRING_VOCABULARY",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "OVERLAPPING_SUBSTRING_CLASSES",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke inhoud groter dan 2.500 m3"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke oppervlakte groter dan 750 m2"
+            },
+            {
+              "kind": "SUBSTRING_LITERAL",
+              "literal": "Opslaan van meer dan 600 m3 vaste mest"
+            },
+            {
+              "kind": "NO_OBSERVED_SUBSTRING"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "MULTIPLE_LITERAL_MATCHES_POSSIBLE",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [
+          "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke inhoud groter dan 2.500 m3",
+          "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke oppervlakte groter dan 750 m2",
+          "Opslaan van meer dan 600 m3 vaste mest"
+        ],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "SUBSTRING_LITERAL_VOCABULARY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": [
+          "meerdereAntwoorden"
+        ]
+      },
+      "name": "opgave opslaan dierlijke meststoffen UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "VALUE_SENSITIVE",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": true
+      },
+      "semantic_constraints": [
+        "De waarde is een string. De genoemde tekstfragmenten kunnen elkaar overlappen; de wijze waarop meerdere antwoorden worden geserialiseerd is niet vastgesteld.",
+        "Een ontbrekende waarde is niet automatisch een negatieve beantwoording."
+      ],
+      "type_ref": "feel:string",
+      "value_definitions": [
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke inhoud groter dan 2.500 m3"
+          },
+          "definition": "Opslag van drijfmest, digestaat of dunne fractie in een of meer mestbassins met een gezamenlijke inhoud groter dan 2.500 m³."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Opslaan van drijfmest, digestaat of dunne fractie in 1 of meer mestbassins met een gezamenlijke oppervlakte groter dan 750 m2"
+          },
+          "definition": "Opslag van drijfmest, digestaat of dunne fractie in een of meer mestbassins met een gezamenlijke oppervlakte groter dan 750 m²."
+        },
+        {
+          "category": {
+            "kind": "SUBSTRING_LITERAL",
+            "literal": "Opslaan van meer dan 600 m3 vaste mest"
+          },
+          "definition": "Opslag van meer dan 600 m³ vaste mest."
+        },
+        {
+          "category": {
+            "kind": "NO_OBSERVED_SUBSTRING"
+          },
+          "definition": "Een niet-null string zonder een van de genoemde tekstfragmenten. Dit is een structurele categorie, geen zelfstandig vastgesteld antwoord."
+        }
+      ]
+    },
+    {
+      "definition": "Opgave van de opslagcapaciteit voor vaste mest in kubieke meters.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "opgave totaal volume opslagcapaciteit vaste mest kubieke meters UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De waarde heeft het type string. Voor de gecontroleerde uitkomst zijn aanwezige stringwaarden onderling uitwisselbaar; dit stelt geen numerieke geldigheid of feitelijke indiening vast."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Opgave van de totale inhoud van de mestbassins in kubieke meters.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "opgave totaal volume van mestbassins UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De waarde heeft het type string. Voor de gecontroleerde uitkomst zijn aanwezige stringwaarden onderling uitwisselbaar; dit stelt geen numerieke geldigheid of feitelijke indiening vast."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Opgave van de totale oppervlakte van de mestbassins in vierkante meters.",
+      "domain": {
+        "explicit_values": [],
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "TYPED_STRING",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": false,
+          "coverage": "TYPE_ONLY",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            {
+              "kind": "TYPE_ONLY",
+              "type_ref": "feel:string"
+            }
+          ]
+        },
+        "residual_category": null
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "string",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "opgave totale oppervlakte van mestbassins UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": null,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De waarde heeft het type string. Voor de gecontroleerde uitkomst zijn aanwezige stringwaarden onderling uitwisselbaar; dit stelt geen numerieke geldigheid of feitelijke indiening vast."
+      ],
+      "semantic_origin": "MIXED",
+      "semantic_reconstruction": {
+        "frontend_meaning_verified": false,
+        "private_evidence_scope": "COMPRESSED_GRAPH_AND_INPUT_LOCAL_HINTS",
+        "reference_exposure": "L2",
+        "scope": "EXPERIMENTAL_INPUT_MEANING_ONLY"
+      },
+      "type_ref": "feel:string"
+    },
+    {
+      "definition": "Beantwoording over overige gegevens voor toetsing aan het omgevingsplan, waaronder eventueel door de gemeente gevraagde of vrijwillig toegevoegde gegevens.",
+      "domain": {
+        "extraction_status": "OBSERVED_VOCABULARY",
+        "kind": "BOOLEAN",
+        "nullable": "UNSPECIFIED",
+        "provenance": "REFERENCE_INPUT_COLUMN_VOCABULARY_NOT_BEHAVIORAL_PARTITION",
+        "reference_scope": {
+          "authority": "ORIGINAL_DMN_INTERFACE",
+          "closed_non_null_domain": true,
+          "coverage": "NON_NULL_BOOLEAN",
+          "frontend_reachability": "NOT_ASSERTED",
+          "missing_input_admissibility": "UNSPECIFIED",
+          "null_admissibility": "UNSPECIFIED",
+          "policy": "REFERENCE_DOMAIN_SCOPED_V1",
+          "semantic_categories": [
+            false,
+            true
+          ]
+        },
+        "values": [
+          false,
+          true
+        ]
+      },
+      "input_encoding": {
+        "compound_string_coverage": "NOT_CERTIFIED",
+        "compound_string_matching": "NOT_ESTABLISHED",
+        "direct_vocabulary_status": "OBSERVED_VOCABULARY",
+        "evidence_origin": "REFERENCE_DMN_INTERFACE_AND_STTR_METADATA",
+        "explicit_literals": [],
+        "frontend_serialization": "NOT_ESTABLISHED",
+        "matching": "TYPE_ONLY",
+        "policy": "REFERENCE_INPUT_ENCODING_V1",
+        "reference_exposure": "L2",
+        "representation": "boolean",
+        "scope": "OBSERVED_DIRECT_INPUT_COLUMN_VOCABULARY",
+        "sttr_selection_modes": []
+      },
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "operational_semantics": {
+        "boolean_polarity_sensitive": false,
+        "classification": "PRESENCE_ONLY_STATICALLY_PROVEN",
+        "evidence_origin": "EXHAUSTIVE_REFERENCE_EXECUTION",
+        "expected_domain_verified": true,
+        "missing_tested": false,
+        "missing_vs_null_sensitive": null,
+        "null_tested": true,
+        "presence_sensitive": true,
+        "reference_exposure": "L2",
+        "scope": "FINAL_OUTPUT_ON_VERIFIED_FINITE_GRID_WITH_FIXED_STTR_INPUTS",
+        "value_independence_evidence": "STATIC_COMPRESSED_GRAPH_ANALYSIS",
+        "value_independence_scope": "COMPRESSED_GRAPH_ALL_VALID_NON_NULL_VALUES_OF_DECLARED_TYPE_WITH_FIXED_STTR_INPUTS",
+        "value_sensitive": false
+      },
+      "semantic_constraints": [
+        "De representatie is booleaans. Voor de gecontroleerde uitkomst zijn de aanwezige waarden true en false onderling uitwisselbaar.",
+        "Een aanwezige booleaanse waarde bewijst op zichzelf niet dat overige gegevens daadwerkelijk zijn ingediend."
+      ],
+      "type_ref": "feel:boolean"
+    }
+  ],
+  "model_id": "SR Permit - DierlijkeMestOpslaan",
+  "output": {
+    "definition": "Uitkomst van de controle op de in deze taak beoordeelde gegevens voor een vergunningaanvraag voor het opslaan van dierlijke meststoffen.",
+    "external_contract": {
+      "allowed_labels": [
+        false,
+        true
+      ],
+      "provenance": "DECLARED_PRIMITIVE_TYPE",
+      "status": "TYPED_BOOLEAN",
+      "undetermined_convention": "UNSPECIFIED"
+    },
+    "name": "Indieningsvereisten - Vergunning - DierlijkeMestOpslaan",
+    "output_shape": "scalar",
+    "semantic_constraints": [
+      "De uitkomst is een scalaire booleaanse waarde. Als geen uitkomst wordt vastgesteld, is de uitkomst null; dat is geen negatieve beslissing.",
+      "De uitkomst stelt niet vast dat een aanvraag daadwerkelijk is ingediend, dat een vergunning is verleend of dat aan alle wettelijke eisen is voldaan."
+    ],
+    "semantic_origin": "MIXED",
+    "semantic_reconstruction": {
+      "private_evidence_scope": "COMPRESSED_GRAPH_AND_OUTPUT_LOCAL_HINTS",
+      "real_world_satisfaction_verified": false,
+      "reference_exposure": "L2",
+      "scope": "EXPERIMENTAL_OUTPUT_MEANING_ONLY"
+    },
+    "type_ref": "feel:boolean",
+    "value_definitions": [
+      {
+        "category": true,
+        "definition": "Positieve uitkomst van de controle van de beoordeelde aanvraaggegevens."
+      },
+      {
+        "category": false,
+        "definition": "Negatieve uitkomst van de controle; dit is op zichzelf geen vaststelling dat een aanvraag juridisch onvolledig is."
+      }
+    ]
+  },
+  "policy": {
+    "domain": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+    "non_leakage": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+    "principle": "Interpret already supplied facts and named classifications; separate interface semantics from fact acquisition and normative consequences.",
+    "version": "5.0.7"
+  }
+}

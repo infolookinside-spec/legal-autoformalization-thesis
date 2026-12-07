@@ -1,0 +1,638 @@
+{
+  "rule_lineage": {
+    "_6760897": {
+      "original_node_id": "_c322b11e-a2a6-42f1-9bb9-bbda16287080_0ad89ed1-6d75-45fa-a242-6152304c475a",
+      "technical_ancestor_node_ids": [
+        "_72b67b3f-0c02-40df-bb54-4345df997902",
+        "_bd1d6ef0-241d-4ea0-994d-68369f073c6b"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_4773696",
+        "_8007214",
+        "_8363883",
+        "_7021101"
+      ]
+    },
+    "_1920125": {
+      "original_node_id": "_c322b11e-a2a6-42f1-9bb9-bbda16287080_0ad89ed1-6d75-45fa-a242-6152304c475a",
+      "technical_ancestor_node_ids": [
+        "_72b67b3f-0c02-40df-bb54-4345df997902",
+        "_bd1d6ef0-241d-4ea0-994d-68369f073c6b"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_4773696",
+        "_8007214",
+        "_8363883",
+        "_7021101"
+      ]
+    },
+    "_2422467": {
+      "original_node_id": "_c322b11e-a2a6-42f1-9bb9-bbda16287080_0ad89ed1-6d75-45fa-a242-6152304c475a",
+      "technical_ancestor_node_ids": [
+        "_72b67b3f-0c02-40df-bb54-4345df997902",
+        "_bd1d6ef0-241d-4ea0-994d-68369f073c6b"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_4773696",
+        "_8007214",
+        "_8363883",
+        "_7021101"
+      ]
+    },
+    "_4515593": {
+      "original_node_id": "_c2dc85fa-c038-4bec-ac5e-c5c38bf16ca8",
+      "technical_ancestor_node_ids": [
+        "_20493_BizRule",
+        "_20494_BizRule"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_8737419",
+        "_5955794",
+        "_5433303",
+        "_5541395"
+      ]
+    },
+    "_7391332": {
+      "original_node_id": "_c2dc85fa-c038-4bec-ac5e-c5c38bf16ca8",
+      "technical_ancestor_node_ids": [
+        "_20493_BizRule",
+        "_20494_BizRule"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_8737419",
+        "_5955794",
+        "_5433303",
+        "_5541395"
+      ]
+    },
+    "_9513691": {
+      "original_node_id": "_c2dc85fa-c038-4bec-ac5e-c5c38bf16ca8",
+      "technical_ancestor_node_ids": [
+        "_20493_BizRule",
+        "_20494_BizRule"
+      ],
+      "technical_ancestor_rule_ids": [
+        "_8737419",
+        "_5955794",
+        "_5433303",
+        "_5541395"
+      ]
+    }
+  },
+  "original_index": {
+    "inputs": [
+      {
+        "id": "_30265_Concept",
+        "name": "schokgolf opwekken UR",
+        "type": "feel:boolean"
+      },
+      {
+        "id": "_30267_Concept",
+        "name": "gassen mengen en ontbranden UR",
+        "type": "feel:boolean"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "_c2dc85fa-c038-4bec-ac5e-c5c38bf16ca8",
+        "name": "Outcome - AntihagelkanonHebben",
+        "type": "feel:string",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_20493_BizRule"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_c322b11e-a2a6-42f1-9bb9-bbda16287080_0ad89ed1-6d75-45fa-a242-6152304c475a"
+          }
+        ],
+        "table_id": "_c2dc85fa-c038-4bec-ac5e-c5c38bf16ca8_td",
+        "hit_policy": "COLLECT",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2111985",
+            "expression": "Toepassingsbereik - AntihagelkanonHebben",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_8502640",
+            "expression": "Toestemmingen - Vergunningplicht - AntihagelkanonHebben",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_1048369"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_4515593",
+            "when": [
+              "false",
+              "-"
+            ],
+            "then": [
+              "\"NietVanToepassing\""
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7391332",
+            "when": [
+              "true",
+              "true"
+            ],
+            "then": [
+              "\"Vergunningplicht\""
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_9513691",
+            "when": [
+              "true",
+              "false"
+            ],
+            "then": [
+              "\"Toestemmingsvrij\""
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_20493_BizRule",
+        "name": "Toepassingsbereik - AntihagelkanonHebben",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_20494_BizRule"
+          }
+        ],
+        "table_id": "_20493_BizRule_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_9753285",
+            "expression": "schokgolf opwekken",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_482750"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8737419",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_5955794",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_20494_BizRule",
+        "name": "schokgolf opwekken",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_30265_Concept"
+          }
+        ],
+        "table_id": "_20494_BizRule_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_8297116",
+            "expression": "schokgolf opwekken UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_775348"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_5433303",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_5541395",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_c322b11e-a2a6-42f1-9bb9-bbda16287080_0ad89ed1-6d75-45fa-a242-6152304c475a",
+        "name": "Toestemmingen - Vergunningplicht - AntihagelkanonHebben",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredDecision",
+            "id": "_72b67b3f-0c02-40df-bb54-4345df997902"
+          },
+          {
+            "kind": "requiredDecision",
+            "id": "_bd1d6ef0-241d-4ea0-994d-68369f073c6b"
+          }
+        ],
+        "table_id": "_c322b11e-a2a6-42f1-9bb9-bbda16287080_0ad89ed1-6d75-45fa-a242-6152304c475a_td",
+        "hit_policy": "ANY",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_7286805",
+            "expression": "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+            "type": "feel:boolean",
+            "input_values": null
+          },
+          {
+            "id": "_8656190",
+            "expression": "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_1250069"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_6760897",
+            "when": [
+              "true",
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_1920125",
+            "when": [
+              "false",
+              "-"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_2422467",
+            "when": [
+              "-",
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_72b67b3f-0c02-40df-bb54-4345df997902",
+        "name": "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_30267_Concept"
+          }
+        ],
+        "table_id": "_72b67b3f-0c02-40df-bb54-4345df997902_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_2196066",
+            "expression": "gassen mengen en ontbranden UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_8651502"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_4773696",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_8007214",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "id": "_bd1d6ef0-241d-4ea0-994d-68369f073c6b",
+        "name": "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1",
+        "type": "feel:boolean",
+        "dependencies": [
+          {
+            "kind": "requiredInput",
+            "id": "_30267_Concept"
+          }
+        ],
+        "table_id": "_bd1d6ef0-241d-4ea0-994d-68369f073c6b_td",
+        "hit_policy": "UNIQUE",
+        "aggregation": null,
+        "columns": [
+          {
+            "id": "_1884551",
+            "expression": "gassen mengen en ontbranden UR",
+            "type": "feel:boolean",
+            "input_values": null
+          }
+        ],
+        "outputs": [
+          {
+            "attributes": {
+              "id": "_6573890"
+            },
+            "output_values": null,
+            "default": null
+          }
+        ],
+        "rules": [
+          {
+            "id": "_8363883",
+            "when": [
+              "true"
+            ],
+            "then": [
+              "true"
+            ],
+            "annotations": []
+          },
+          {
+            "id": "_7021101",
+            "when": [
+              "false"
+            ],
+            "then": [
+              "false"
+            ],
+            "annotations": []
+          }
+        ],
+        "annotations": []
+      }
+    ],
+    "terminal_ids": [
+      "_c2dc85fa-c038-4bec-ac5e-c5c38bf16ca8"
+    ]
+  },
+  "original_legal_corpus": [
+    {
+      "source": {
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.26__art_22.264",
+        "article_number": "22.264",
+        "article_heading": "Omgevingsvergunning antihagelkanonnen",
+        "text": "### Artikel 22.264 – Omgevingsvergunning antihagelkanonnen\n\n**1.**\n\nHet is verboden zonder omgevingsvergunning een installatie in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht met als doel het opwekken van een schokgolf.\n\n**2.**\n\nBij een aanvraag om een omgevingsvergunning voor het in werking hebben van een installatie waarin gassen worden gemengd en tot ontbranding gebracht, worden de volgende gegevens verstrekt:\n\n- a. de aard en omvang van de geluidemissies;\n- b. de door de activiteit veroorzaakte geluidimmissie; en\n- c. een beschrijving van de maatregelen die worden getroffen om geluidemissies te beperken."
+      },
+      "association": {
+        "model_id": "Outcome - AntihagelkanonHebben",
+        "activity_id": "AntihagelkanonHebben",
+        "article_wid": "gm0384_1-0__chp_22__subchp_22.3__subsec_22.3.26__art_22.264",
+        "article_number": "22.264",
+        "article_heading": "Omgevingsvergunning antihagelkanonnen",
+        "text_characters": "652",
+        "explicit_article_ref_candidates": "22.264",
+        "graus_link_method": "activity_index",
+        "provision_role": "UNREVIEWED",
+        "necessity": "UNREVIEWED",
+        "sufficiency": "UNREVIEWED",
+        "source_version": "UNVERIFIED",
+        "audit_notes": ""
+      }
+    }
+  ],
+  "original_reference_conditions": [
+    {
+      "name": "schokgolf opwekken UR",
+      "conditions": [
+        {
+          "decision": "schokgolf opwekken",
+          "rule_id": "_5433303",
+          "rule_index": 1,
+          "input_expression": "schokgolf opwekken UR",
+          "test": "true"
+        },
+        {
+          "decision": "schokgolf opwekken",
+          "rule_id": "_5541395",
+          "rule_index": 2,
+          "input_expression": "schokgolf opwekken UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    },
+    {
+      "name": "gassen mengen en ontbranden UR",
+      "conditions": [
+        {
+          "decision": "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+          "rule_id": "_4773696",
+          "rule_index": 1,
+          "input_expression": "gassen mengen en ontbranden UR",
+          "test": "true"
+        },
+        {
+          "decision": "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+          "rule_id": "_8007214",
+          "rule_index": 2,
+          "input_expression": "gassen mengen en ontbranden UR",
+          "test": "false"
+        },
+        {
+          "decision": "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1",
+          "rule_id": "_8363883",
+          "rule_index": 1,
+          "input_expression": "gassen mengen en ontbranden UR",
+          "test": "true"
+        },
+        {
+          "decision": "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1",
+          "rule_id": "_7021101",
+          "rule_index": 2,
+          "input_expression": "gassen mengen en ontbranden UR",
+          "test": "false"
+        }
+      ],
+      "indirect_conditions": []
+    }
+  ],
+  "aliases": {
+    "_30265_Concept": "I001",
+    "_30267_Concept": "I002",
+    "_c2dc85fa-c038-4bec-ac5e-c5c38bf16ca8": "N001",
+    "_20493_BizRule": "N002",
+    "_20494_BizRule": "N003",
+    "_c322b11e-a2a6-42f1-9bb9-bbda16287080_0ad89ed1-6d75-45fa-a242-6152304c475a": "N004",
+    "_72b67b3f-0c02-40df-bb54-4345df997902": "N005",
+    "_bd1d6ef0-241d-4ea0-994d-68369f073c6b": "N006"
+  },
+  "removed_adapters": [
+    {
+      "node_id": "_20494_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_5433303",
+        "_5541395"
+      ]
+    },
+    {
+      "node_id": "_72b67b3f-0c02-40df-bb54-4345df997902",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_4773696",
+        "_8007214"
+      ]
+    },
+    {
+      "node_id": "_bd1d6ef0-241d-4ea0-994d-68369f073c6b",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_8363883",
+        "_7021101"
+      ]
+    },
+    {
+      "node_id": "_20493_BizRule",
+      "kind": "IDENTITY",
+      "rule_ids": [
+        "_8737419",
+        "_5955794"
+      ]
+    }
+  ],
+  "fixed_projection": {
+    "policy": "FIXED_INPUT_PROJECTION_V2_CONSTANT_ELIGIBILITY",
+    "model_id": "Outcome - AntihagelkanonHebben",
+    "reference_sha256": "dce6e85f56d8411f75ac727620f87acbb5bb84ca466ac7ab22763029000cbd6c",
+    "fixed_inputs": [],
+    "derived_decisions": {},
+    "excluded_rules": [],
+    "removed_constant_nodes": [],
+    "retained_constant_nodes": {},
+    "fixed_columns": [],
+    "model_eligibility": "NOT_PROVEN_CONSTANT",
+    "constant_output": null,
+    "counts": {
+      "original_inputs": 2,
+      "free_inputs": 2,
+      "original_rules": 14,
+      "retained_rules": 14,
+      "original_nodes": 6,
+      "nodes": 6,
+      "removed_constant_nodes": 0,
+      "removed_constant_rules": 0
+    }
+  },
+  "source_sha256": "dce6e85f56d8411f75ac727620f87acbb5bb84ca466ac7ab22763029000cbd6c",
+  "verification": {
+    "cases": 4,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "rule_hits": {
+      "_6760897": 2,
+      "_1920125": 2,
+      "_2422467": 2,
+      "_4515593": 2,
+      "_7391332": 1,
+      "_9513691": 1
+    },
+    "overlap_cases": {
+      "N004": 2,
+      "N001": 0
+    }
+  },
+  "additional_unreachable_rules": []
+}

@@ -1,0 +1,883 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_5339975" name="Outcome - Verrichten gewoon onderhoud aan een bouwwerk v2" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <inter:regelgroepen xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel">
+      <inter:regelgroep id="_3534_RuleGroup">
+        <inter:naam>Regulier onderhoud</inter:naam>
+        <inter:prioriteit>55</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3501_RuleGroup">
+        <inter:naam>Monument/archeologisch monument en stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>20</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3138_RuleGroup">
+        <inter:naam>Monumenten</inter:naam>
+        <inter:prioriteit>50</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3136_RuleGroup">
+        <inter:naam>Beschermd stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>60</inter:prioriteit>
+      </inter:regelgroep>
+    </inter:regelgroepen>
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_3115_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:vasteWaarde>
+          <uitv:waardeVraag>Vaste Waarde TRUE</uitv:waardeVraag>
+          <uitv:waarde>true</uitv:waarde>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+        </uitv:vasteWaarde>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_16533_BizRule">
+        <uitv:regelgroepRef href="#_3534_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat u tijdens het onderhoud het uiterlijk van het bouwwerk wijzigen?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Gaat u hier ‘Ja’ antwoorden? Dan gaat u meer doen dan alleen maar regulier onderhoud\. Ga terug naar stap 2: Kies werkzaamheden\. Zoek daar naar bijvoorbeeld ‘veranderen’, ‘verbouwen’, ‘renoveren’ of restaureren’ en beantwoordt de vragen\.]]></content:toelichting>
+          <content:langeToelichting><![CDATA[Dit is bijvoorbeeld het geval indien u een kozijn vervangt door een raam met een andere indeling\. Dan verandert het uiterlijk van het bouwwerk\. Het maakt in dit geval niet uit welk materiaal u gebruikt\.
+
+Gaat u alleen schilderwerkzaamheden uitvoeren? Dan wijzigt het uiterlijk van het bouwwerk daardoor niet\.]]></content:langeToelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_17529_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vasteWaardeVoorbehoud>
+          <uitv:vasteWaarde>
+            <uitv:waardeVraag>TRUE</uitv:waardeVraag>
+            <uitv:waarde>true</uitv:waarde>
+            <uitv:gegevensType>boolean</uitv:gegevensType>
+          </uitv:vasteWaarde>
+          <uitv:tekstVoorbehoud>Het bouwwerk mag niet ernstig ontsierend zijn, als dit in het omgevingsplan is bepaald. Kijk voor de regels over ernstige ontsiering van het uiterlijk van bouwwerken in het omgevingsplan. Deze regels worden ook wel het repressief welstandsvereiste genoemd. Neem bij twijfel contact op met de gemeente.</uitv:tekstVoorbehoud>
+        </uitv:vasteWaardeVoorbehoud>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_27976_BizRule">
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is er op het perceel een beschermd of voorbeschermd monument of archeologisch monument aanwezig?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Iets is een beschermd monument of archeologisch monument als de gemeente, de provincie of het Rijk het heeft aangewezen als gemeentelijk monument, provinciaal monument of rijksmonument\.   
+Vul hier ook ‘ja’ in als er een procedure tot aanwijzing als gemeentelijk, provinciaal of rijksmonument loopt\. Dan is er sprake van een zogenoemd ‘voorbeschermd’ gemeentelijk monument, provinciaal monument of rijksmonument\.]]></content:toelichting>
+          <content:langeToelichting><![CDATA[Of iets een gemeentelijk monument of provinciaal monument is, kunt u navragen bij de gemeente\.
+
+Of iets een rijksmonument is, kunt u opzoeken in het rijksmonumentenregister \([https://monumentenregister\.cultureelerfgoed\.nl](https://monumentenregister.cultureelerfgoed.nl)\)\. In de omschrijving van het rijksmonument staat om welke onroerende zaak/onroerende zaken of welk terrein het gaat\. U kunt ook contact opnemen met de Rijksdienst voor het Cultureel Erfgoed \([https://cultureelerfgoed\.nl/contact/contactformulier](https://cultureelerfgoed.nl/contact/contactformulier)\)\.]]></content:langeToelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_27977_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om bouwwerkzaamheden in, aan of op het beschermde of voorbeschermde monument of archeologisch monument?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Is dit het geval, dan is daarvoor waarschijnlijk \(ook\) een aparte omgevingsvergunning nodig\. Vul hierna, afhankelijk van de status \(gemeentelijk monument, provinciaal monument of rijksmonument\), ook de vergunningcheck in voor de desbetreffende monumentenactiviteit\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_27978_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om bouwwerkzaamheden bij (naast of vlakbij) een (voor)beschermd monument of archeologisch monument?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Iets is een beschermd monument of archeologisch monument als de gemeente, de provincie of het Rijk het heeft aangewezen als gemeentelijk monument, provinciaal monument of rijksmonument\.
+
+Vul hier ook ‘ja’ in als er een procedure tot aanwijzing als gemeentelijk, provinciaal of rijksmonument loopt\. Dan is er sprake van een zogenoemd ‘voorbeschermd’ gemeentelijk monument, provinciaal monument of rijksmonument\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_16536_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>90</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat u de kleur of materiaalsoort van het bouwwerk wijzigen?]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_28236_BizRule">
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Vinden de voorgenomen bouwwerkzaamheden plaats in een rijksbeschermd stads- of dorpsgezicht?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Rijksbeschermd stads\- of dorpsgezicht
+
+Het gaat hier om bouwwerkzaamheden binnen een door het Rijk aangewezen beschermd stads\- of dorpsgezicht\. Neem bij twijfel of voor meer informatie contact op met uw gemeente\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_28983_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>90</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat u de kleur of materiaalsoort van het bouwwerk wijzigen?]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_3787_Concept" name="Vaste Waarde TRUE">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_3115_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5790811" name="Vaste Waarde TRUE" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_24198_Concept" name="detaillering profilering vormgeving wijzigen UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_16533_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5715529" name="detaillering profilering vormgeving wijzigen UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_25802_Concept" name="voorbehoud welstand BouwwerkBouwenBbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_17529_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2990234" name="voorbehoud welstand BouwwerkBouwenBbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_38805_Concept" name="aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_27976_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_531916" name="aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_38806_Concept" name="bouwwerkzaamheden aan op _in monument bbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_27977_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5310999" name="bouwwerkzaamheden aan op _in monument bbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_38807_Concept" name="bouwwerkzaamheden bij UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_27978_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_1473138" name="bouwwerkzaamheden bij UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_24202_Concept" name="wijzigen kleur materiaalsoort UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_16536_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5289752" name="wijzigen kleur materiaalsoort UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_39163_Concept" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_28236_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3006571" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_40424_Concept" name="wijzigen kleur materiaalsoort stads _of dorpsgezicht UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_28983_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8796332" name="wijzigen kleur materiaalsoort stads _of dorpsgezicht UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:decision id="_16537_BizRule" name="Outcome - GewoonOnderhoud">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/Outcome${code}GewoonOnderhoud" />
+    </semantic:extensionElements>
+    <semantic:variable id="_16537_BizRule_var" name="Outcome - GewoonOnderhoud" typeRef="feel:string" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_d68d885a-1a87-4919-9917-c39515dcd240_e78a22be-b5bb-4deb-852f-9e352527e06d" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_d68d885a-1a87-4919-9917-c39515dcd240_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_16537_BizRule_td" hitPolicy="COLLECT" outputLabel="Outcome - GewoonOnderhoud">
+      <semantic:input id="_817225">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toepassingsbereik - GewoonOnderhoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9046061">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toestemmingen - Vergunningvrij - GewoonOnderhoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5652848" />
+      <semantic:rule id="_3301290">
+        <semantic:inputEntry id="_4552272">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7370329">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_644300">
+          <semantic:text>"NietVanToepassing"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2428829">
+        <semantic:inputEntry id="_5728224">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6488233">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4628648">
+          <semantic:extensionElements>
+            <content:conclusieToelichting>
+              <content:toelichting><![CDATA[U moet een vergunning aanvragen\.]]></content:toelichting>
+            </content:conclusieToelichting>
+          </semantic:extensionElements>
+          <semantic:text>"Vergunningplicht"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9952723">
+        <semantic:inputEntry id="_9410922">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2708102">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8884124">
+          <semantic:text>"Toestemmingsvrij"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_d68d885a-1a87-4919-9917-c39515dcd240_e78a22be-b5bb-4deb-852f-9e352527e06d" name="Toepassingsbereik - GewoonOnderhoud">
+    <semantic:variable id="_d68d885a-1a87-4919-9917-c39515dcd240_e78a22be-b5bb-4deb-852f-9e352527e06d_var" name="Toepassingsbereik - GewoonOnderhoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_30451d9c-404d-4438-8131-342f7e1d9700" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_fe6f5410-9625-4336-a586-81f028b7e1d1" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_d68d885a-1a87-4919-9917-c39515dcd240_e78a22be-b5bb-4deb-852f-9e352527e06d_td" hitPolicy="ANY" outputLabel="Toepassingsbereik - GewoonOnderhoud">
+      <semantic:input id="_478762">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gewoon onderhoud BBL Artikel 2.15f a</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_8873329">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3429759" />
+      <semantic:rule id="_8706320">
+        <semantic:inputEntry id="_1826250">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7989146">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6871272">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5343451">
+        <semantic:inputEntry id="_7687049">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5808055">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1227217">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4412654">
+        <semantic:inputEntry id="_7739691">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6096055">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2993623">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_30451d9c-404d-4438-8131-342f7e1d9700" name="gewoon onderhoud BBL Artikel 2.15f a">
+    <semantic:variable id="_30451d9c-404d-4438-8131-342f7e1d9700_var" name="gewoon onderhoud BBL Artikel 2.15f a" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_3787_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_30451d9c-404d-4438-8131-342f7e1d9700_td" hitPolicy="UNIQUE" outputLabel="gewoon onderhoud BBL Artikel 2.15f a">
+      <semantic:input id="_8315741">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Vaste Waarde TRUE</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7117301" />
+      <semantic:rule id="_5903909">
+        <semantic:inputEntry id="_7880016">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6668221">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2726982">
+        <semantic:inputEntry id="_9239623">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5868478">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_fe6f5410-9625-4336-a586-81f028b7e1d1" name="daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a">
+    <semantic:variable id="_fe6f5410-9625-4336-a586-81f028b7e1d1_var" name="daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_24198_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_fe6f5410-9625-4336-a586-81f028b7e1d1_td" hitPolicy="UNIQUE" outputLabel="daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a">
+      <semantic:input id="_7187967">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>detaillering profilering vormgeving wijzigen UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7357074" />
+      <semantic:rule id="_6871647">
+        <semantic:inputEntry id="_1600405">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7039022">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7985254">
+        <semantic:inputEntry id="_6557777">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5387252">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_d68d885a-1a87-4919-9917-c39515dcd240_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" name="Toestemmingen - Vergunningvrij - GewoonOnderhoud">
+    <semantic:variable id="_d68d885a-1a87-4919-9917-c39515dcd240_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_var" name="Toestemmingen - Vergunningvrij - GewoonOnderhoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28980_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28959_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28981_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_d68d885a-1a87-4919-9917-c39515dcd240_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_td" hitPolicy="ANY" outputLabel="Toestemmingen - Vergunningvrij - GewoonOnderhoud">
+      <semantic:input id="_6379888">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorbehoud GewoonOnderhoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_3307426">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>toestemmingvrij monument GewoonOnderhoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_4106110">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_353153" />
+      <semantic:rule id="_6437670">
+        <semantic:inputEntry id="_8043379">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6583432">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1480320">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1107185">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3945953">
+        <semantic:inputEntry id="_4002609">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7965799">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7493235">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3625054">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3257675">
+        <semantic:inputEntry id="_2904608">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6332773">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3034601">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8172491">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7511346">
+        <semantic:inputEntry id="_4348813">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1830906">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6039881">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6457141">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28980_BizRule" name="voorbehoud GewoonOnderhoud">
+    <semantic:variable id="_28980_BizRule_var" name="voorbehoud GewoonOnderhoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_25802_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28980_BizRule_td" hitPolicy="UNIQUE" outputLabel="voorbehoud GewoonOnderhoud">
+      <semantic:input id="_1239139">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorbehoud welstand BouwwerkBouwenBbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3304850" />
+      <semantic:rule id="_6241792">
+        <semantic:inputEntry id="_1649245">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4954603">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6688740">
+        <semantic:inputEntry id="_9832249">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7358197">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28959_BizRule" name="toestemmingvrij monument GewoonOnderhoud">
+    <semantic:variable id="_28959_BizRule_var" name="toestemmingvrij monument GewoonOnderhoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28960_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28962_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28979_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28959_BizRule_td" hitPolicy="ANY" outputLabel="toestemmingvrij monument GewoonOnderhoud">
+      <semantic:input id="_1429272">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>aanwezigheid monument GewoonOnderhoud GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_720803">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>vergunningvrij bouwen monument aanwezig GewoonOnderhoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_4847328">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>wijzigen kleur materiaalsoort GewoonOnderhoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1405227" />
+      <semantic:rule id="_3933580">
+        <semantic:inputEntry id="_6042902">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6555952">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_572362">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_833869">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4723588">
+        <semantic:inputEntry id="_7072830">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3022267">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8724373">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1573824">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8375243">
+        <semantic:inputEntry id="_3862912">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4399399">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4267038">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5267632">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4304421">
+        <semantic:inputEntry id="_9812762">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9046431">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1338438">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4848982">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28960_BizRule" name="aanwezigheid monument GewoonOnderhoud GS">
+    <semantic:variable id="_28960_BizRule_var" name="aanwezigheid monument GewoonOnderhoud GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_38805_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28960_BizRule_td" hitPolicy="UNIQUE" outputLabel="aanwezigheid monument GewoonOnderhoud GS">
+      <semantic:input id="_7267544">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7648968" />
+      <semantic:rule id="_9114014">
+        <semantic:inputEntry id="_3432820">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2101587">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5234187">
+        <semantic:inputEntry id="_6525717">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4418445">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28962_BizRule" name="vergunningvrij bouwen monument aanwezig GewoonOnderhoud">
+    <semantic:variable id="_28962_BizRule_var" name="vergunningvrij bouwen monument aanwezig GewoonOnderhoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28977_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28978_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28962_BizRule_td" hitPolicy="ANY" outputLabel="vergunningvrij bouwen monument aanwezig GewoonOnderhoud">
+      <semantic:input id="_4113703">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6644411">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden bij monument GewoonOnderhoud GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6836526" />
+      <semantic:rule id="_7072432">
+        <semantic:inputEntry id="_8777725">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2152447">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8971028">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_589870">
+        <semantic:inputEntry id="_6478648">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7900129">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6977477">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9625225">
+        <semantic:inputEntry id="_4758075">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3317614">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7732768">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28977_BizRule" name="bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS">
+    <semantic:variable id="_28977_BizRule_var" name="bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_38806_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28977_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS">
+      <semantic:input id="_9665314">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden aan op _in monument bbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4929606" />
+      <semantic:rule id="_2678879">
+        <semantic:inputEntry id="_7249845">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_987565">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1721108">
+        <semantic:inputEntry id="_5827828">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7545435">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28978_BizRule" name="bouwwerkzaamheden bij monument GewoonOnderhoud GS">
+    <semantic:variable id="_28978_BizRule_var" name="bouwwerkzaamheden bij monument GewoonOnderhoud GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_38807_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28978_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerkzaamheden bij monument GewoonOnderhoud GS">
+      <semantic:input id="_2382841">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden bij UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9382364" />
+      <semantic:rule id="_9998346">
+        <semantic:inputEntry id="_4137683">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6284611">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6928888">
+        <semantic:inputEntry id="_3423132">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8470774">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28979_BizRule" name="wijzigen kleur materiaalsoort GewoonOnderhoud">
+    <semantic:variable id="_28979_BizRule_var" name="wijzigen kleur materiaalsoort GewoonOnderhoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_24202_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28979_BizRule_td" hitPolicy="UNIQUE" outputLabel="wijzigen kleur materiaalsoort GewoonOnderhoud">
+      <semantic:input id="_5599682">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>wijzigen kleur materiaalsoort UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8197871" />
+      <semantic:rule id="_2954385">
+        <semantic:inputEntry id="_8908564">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2379961">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4737297">
+        <semantic:inputEntry id="_1602811">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5085187">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28981_BizRule" name="toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud">
+    <semantic:variable id="_28981_BizRule_var" name="toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28982_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_28984_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28981_BizRule_td" hitPolicy="ANY" outputLabel="toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud">
+      <semantic:input id="_2546952">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_5296010">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>wijzigen kleur materiaalsoort stads dorpsgezicht GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4977761" />
+      <semantic:rule id="_7825772">
+        <semantic:inputEntry id="_2212632">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2368953">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1713213">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_390906">
+        <semantic:inputEntry id="_4249930">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9916200">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9448699">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8503213">
+        <semantic:inputEntry id="_9422707">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7984341">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5838152">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28982_BizRule" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS">
+    <semantic:variable id="_28982_BizRule_var" name="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_39163_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28982_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS">
+      <semantic:input id="_2997336">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8285874" />
+      <semantic:rule id="_9098976">
+        <semantic:inputEntry id="_4753685">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7690067">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8779378">
+        <semantic:inputEntry id="_8014764">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2986416">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_28984_BizRule" name="wijzigen kleur materiaalsoort stads dorpsgezicht GS">
+    <semantic:variable id="_28984_BizRule_var" name="wijzigen kleur materiaalsoort stads dorpsgezicht GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_40424_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_28984_BizRule_td" hitPolicy="UNIQUE" outputLabel="wijzigen kleur materiaalsoort stads dorpsgezicht GS">
+      <semantic:input id="_3660982">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>wijzigen kleur materiaalsoort stads _of dorpsgezicht UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3355516" />
+      <semantic:rule id="_9429354">
+        <semantic:inputEntry id="_1677794">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1727354">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2103690">
+        <semantic:inputEntry id="_4409049">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5652807">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

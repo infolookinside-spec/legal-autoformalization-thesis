@@ -1,0 +1,363 @@
+{
+  "model_id": "SR Permit - MakenHandelsreclame",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "overige gegevens toetsing omgevingsplan UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I002",
+      "name": "beschrijving andere activiteit handelsreclame maken _of voeren UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I003",
+      "name": "welke activiteit handelsreclame maken _of voeren UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I004",
+      "name": "wie voert handelsreclame UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I005",
+      "name": "naam adres woonplaats handelsreclame voeren UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I006",
+      "name": "aantal reclameobjecten UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I007",
+      "name": "afmetingen reclame UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I008",
+      "name": "hoogte reclame UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I009",
+      "name": "uiterlijk materialen verlichting reclame UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I010",
+      "name": "tekst handelsreclame UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I011",
+      "name": "kleurenfoto handelsreclame UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I012",
+      "name": "tekening reclame UR",
+      "type": "feel:boolean"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N005",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_1048372",
+          "condition": [
+            "test",
+            "I002",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_7316901",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I003",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Anders"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I003",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Anders"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N010",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_3371187",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "contains",
+                    "Anders"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I004",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "contains",
+                    "Anders"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_4958988",
+          "condition": [
+            "test",
+            "I005",
+            "string",
+            [
+              "not_in",
+              [
+                [
+                  "null"
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_2525129",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N005",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "N010",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I006",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I007",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I008",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I009",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I010",
+              "string",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I011",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I012",
+              "boolean",
+              [
+                "not_in",
+                [
+                  [
+                    "null"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    }
+  ]
+}

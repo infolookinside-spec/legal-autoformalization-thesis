@@ -1,0 +1,2258 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_1213061" name="Indieningsvereisten - Informatieplicht - Traditioneel schieten" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <inter:regelgroepen xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel">
+      <inter:regelgroep id="_2740_RuleGroup">
+        <inter:naam>Nieuwe of bestaande activiteit</inter:naam>
+        <inter:prioriteit>5</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_2065_RuleGroup">
+        <inter:naam>Informatie over de activiteit</inter:naam>
+        <inter:prioriteit>10</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_1515_RuleGroup">
+        <inter:naam>Diverse vragen</inter:naam>
+        <inter:prioriteit>990</inter:prioriteit>
+      </inter:regelgroep>
+    </inter:regelgroepen>
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_12755_BizRule">
+        <uitv:regelgroepRef href="#_2740_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>list</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Waarover wilt u informatie geven?]]></uitv:vraagTekst>
+          <uitv:opties>
+            <uitv:optieType>meerdereAntwoorden</uitv:optieType>
+            <uitv:optie>
+              <uitv:sequenceId>1</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres]]></uitv:optieText>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>2</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven]]></uitv:optieText>
+              <content:uitvoeringsregelToelichting>
+                <content:toelichting><![CDATA[Bij toezicht kan blijken dat u een activiteit uitvoert waarover u informatie had moeten geven bij het starten van deze activiteit\. De toezichthouder kan u dan vragen om deze informatie toch nog te geven\.
+
+Gaat het om informatie die u tijdens het uitvoeren van een activiteit moet geven? Kies dan de optie ‘Iets anders'\.]]></content:toelichting>
+              </content:uitvoeringsregelToelichting>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>3</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven]]></uitv:optieText>
+              <content:uitvoeringsregelToelichting>
+                <content:toelichting><![CDATA[Bij het veranderen van een activiteit gaat het bijvoorbeeld om de volgende situaties:
+
+* U gaat de activiteit op een andere manier uitvoeren\.
+* U gaat de activiteit voor altijd stoppen\.
+* Iemand anders wordt de persoon die beslist over de activiteit\.
+* Het adres van de persoon die beslist over de activiteit verandert\.]]></content:toelichting>
+                <content:langeToelichting><![CDATA[##### Wie is de persoon die beslist over de activiteit?
+
+De persoon die beslist over de activiteit is meestal de eigenaar of huurder van het perceel of gebouw waar de activiteit plaatsvindt\. Het gaat om de persoon die de activiteit kan laten starten, stoppen of veranderen\.]]></content:langeToelichting>
+                <content:belangrijk>true</content:belangrijk>
+              </content:uitvoeringsregelToelichting>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>4</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Iets anders]]></uitv:optieText>
+            </uitv:optie>
+          </uitv:opties>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_20620_BizRule">
+        <uitv:regelgroepRef href="#_2065_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>date</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Geef de datum waarop u bent gestart met deze activiteit.]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_20612_BizRule">
+        <uitv:regelgroepRef href="#_1515_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>date</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Geef de datum waarop u verwacht deze activiteit te gaan veranderen of uitbreiden.]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_11101_BizRule">
+        <uitv:regelgroepRef href="#_1515_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>500</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>string</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Geef een korte omschrijving van het veranderen of uitbreiden van de activiteit waarover u al eerder informatie heeft gegeven.]]></uitv:vraagTekst>
+          <inter:inputType>textarea</inter:inputType>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Gaat u de activiteit uitbreiden? Omschrijf dan hoe of waarmee u de activiteit gaat uitbreiden\.
+
+Gaat u de activiteit veranderen? Omschrijf dan wat u gaat veranderen\. Het gaat erom wat  u anders gaat doen vergeleken met de informatie die u eerder heeft gegeven\.
+
+Denk daarbij bijvoorbeeld aan het volgende:
+
+* verplaatsen van een activiteit
+* stoppen van een activiteit
+* veranderen van de naam of het adres van de persoon die beslist over de activiteit
+
+
+##### Wie is de persoon die beslist over de activiteit?
+
+De persoon die beslist over de activiteit is de eigenaar of huurder van het perceel of gebouw waar de activiteit plaatsvindt\. Het gaat om de persoon die de activiteit kan laten starten, stoppen of veranderen\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_20607_BizRule">
+        <uitv:regelgroepRef href="#_2065_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>string</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Beschrijf de activiteit waarover u informatie geeft.]]></uitv:vraagTekst>
+          <inter:inputType>textarea</inter:inputType>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Beschrijf in grote lijnen de activiteit en wat daarbij hoort\. Het gaat erom dat de gemeente een goed beeld krijgt van wat u gaat doen\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_17337_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:bijlage>
+          <uitv:bijlageType>Plattegrond locatie traditioneel schieten</uitv:bijlageType>
+          <uitv:documenttypeGeneriek>Overig</uitv:documenttypeGeneriek>
+        </uitv:bijlage>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Voeg als bijlage toe: een plattegrond met de indeling van de locatie waar u de activiteit uitvoert\.   
+Zet op de plattegrond de volgende gegevens:
+
+* de grenzen van het terrein
+* de ligging en de indeling van de gebouwen
+* de plaatsen waar de activiteiten de bodem kunnen vervuilen, zoals de standplaats van de schutter en de plek waar kogels en hulzen terecht kunnen komen]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_20614_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:bijlage>
+          <uitv:bijlageType>Situatietekening</uitv:bijlageType>
+          <uitv:documenttypeGeneriek>Overig</uitv:documenttypeGeneriek>
+        </uitv:bijlage>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Voeg als bijlage toe: een situatietekening van de locatie van de activiteit\.
+
+Voor de situatietekening geldt het volgende:
+
+* geef duidelijk de locatie aan van de activiteit
+* gebruik een schaal van minimaal 1:10\.000 \(1 cm is 100 meter\)
+* geef met een pijl aan waar het noorden is]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_26114_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:bijlage>
+          <uitv:bijlageType>Gewijzigde informatie</uitv:bijlageType>
+          <uitv:documenttypeGeneriek>Overig</uitv:documenttypeGeneriek>
+        </uitv:bijlage>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Klopt de informatie die u eerder heeft gegeven door de verandering of uitbreiding niet meer? Voeg dan de gewijzigde gegevens toe als bijlage\.
+
+U moet de volgende gegevens opnemen in de bijlage als deze niet meer kloppen met de informatie die u eerder heeft gegeven:
+
+* beschrijving van de activiteit en wat daarbij hoort
+* situatietekening op een schaal van minimaal 1:10\.00
+* plattegrond met daarop de volgende gegevens:
+    * de grenzen van het terrein
+    * de ligging en de indeling van de gebouwen
+    * de plaatsen waar de activiteiten de bodem kunnen vervuilen, zoals de standplaats van de schutter en de plek waar kogels en hulzen terecht kunnen komen]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_15809_BizRule">
+        <uitv:herbruikbaarId>_15809_BizRule_2</uitv:herbruikbaarId>
+        <uitv:regelgroepRef href="#_1515_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>date</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Geef de datum waarop u verwacht te gaan starten met deze activiteit.]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_25910_BizRule">
+        <uitv:regelgroepRef href="#_1515_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>date</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Hebben uw activiteiten de bodem vervuild en gaat u de vervuilde bodem laten opruimen? Geef dan aan wanneer u daarmee begint.]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[U moet dit uiterlijk 5 dagen voor u begint doorgeven aan de gemeente\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_25911_BizRule">
+        <uitv:regelgroepRef href="#_1515_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>date</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Hebben uw activiteiten de bodem vervuild en heeft u de vervuilde bodem laten opruimen? Geef dan aan wanneer het klaar was.]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[U moet dit uiterlijk 5 dagen nadat het klaar is doorgeven aan de gemeente\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_25915_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:bijlage>
+          <uitv:bijlageType>Rapport van bodemonderzoek</uitv:bijlageType>
+          <uitv:documenttypeGeneriek>Overig</uitv:documenttypeGeneriek>
+        </uitv:bijlage>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Gaat u stoppen met traditioneel schieten? Laat dan een bodemonderzoek uitvoeren en voeg het rapport van dit onderzoek toe als bijlage\.
+
+Het rapport moet uiterlijk 6 maanden nadat u met de activiteit bent gestopt bij de gemeente zijn\.  
+Voor het bodemonderzoek geldt het volgende:
+
+* Laat alleen de plaatsen onderzoeken van activiteiten die stoppen\.
+* De onderzoekers hoeven alleen te kijken naar stoffen die in de munitie zitten en die de bodem kunnen vervuilen\.
+* Het onderzoek moet voldoen aan de normen NEN 5725 en NEN 5740\.
+
+
+Vraag de onderzoekers om de opzet van het onderzoek met de gemeente te bespreken\.]]></content:toelichting>
+          <content:langeToelichting><![CDATA[##### Welke gegevens moeten er in het rapport van het bodemonderzoek staan?
+
+In het rapport van het bodemonderzoek moeten de volgende gegevens staan:
+
+* de naam en het adres van de onderzoekers
+* hoe het onderzoek is gedaan
+* als de bodem is vervuild: met welke stoffen dat is, om hoeveel het gaat en waar deze stoffen vandaan komen
+* hoe u de locatie van de vervuiling vroeger heeft gebruikt en nu gebruikt
+* gegevens over de toestand van de bodem en het grondwater uit eerdere onderzoeken
+* gegevens over de toestand van de bodem en het grondwater uit onderzoek dat is uitgevoerd nadat u met de activiteit bent gestopt
+* als u de vervuilde bodem gaat opruimen: hoe u dit gaat doen en wat het resultaat daarvan zal zijn
+
+
+##### Welke bedrijven mogen het bodemonderzoek uitvoeren?
+
+Alleen erkende bedrijven mogen het bodemonderzoek uitvoeren\. De erkenning moet gaan over BRL SIKB 2000 of AS SIKB 2000\.]]></content:langeToelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_18672_Concept" name="informatieplicht starten wijzigen uitvoeren andere informatie UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12755_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5172923" name="informatieplicht starten wijzigen uitvoeren andere informatie UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_30449_Concept" name="Datum start activiteit - MilieubelastendeAct bij uitvoeren UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_20620_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8552634" name="Datum start activiteit - MilieubelastendeAct bij uitvoeren UR" typeRef="feel:date" />
+  </semantic:inputData>
+  <semantic:inputData id="_30440_Concept" name="datum activiteiten veranderen uitbreiden UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_20612_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3893901" name="datum activiteiten veranderen uitbreiden UR" typeRef="feel:date" />
+  </semantic:inputData>
+  <semantic:inputData id="_16061_Concept" name="informatieplicht korte omschrijving veranderen uitbreiden activiteit UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_11101_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_6033613" name="informatieplicht korte omschrijving veranderen uitbreiden activiteit UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_30434_Concept" name="beschrijving activiteit indienen informatieplicht UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_20607_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_9861377" name="beschrijving activiteit indienen informatieplicht UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_25522_Concept" name="indeling locatie traditioneelschieten UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_17337_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4945821" name="indeling locatie traditioneelschieten UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_30442_Concept" name="situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_20614_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5590430" name="situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_36709_Concept" name="gewijzigde informatie traditioneel schieten UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_26114_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_9949877" name="gewijzigde informatie traditioneel schieten UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_23079_Concept" name="verwachte datum starten activiteit informatieplicht Bruidsschat UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_15809_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_7188432" name="verwachte datum starten activiteit informatieplicht Bruidsschat UR" typeRef="feel:date" />
+  </semantic:inputData>
+  <semantic:inputData id="_36474_Concept" name="begin herstelwerk bodem informatieplicht UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_25910_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4769238" name="begin herstelwerk bodem informatieplicht UR" typeRef="feel:date" />
+  </semantic:inputData>
+  <semantic:inputData id="_36476_Concept" name="einde herstelwerk bodem informatieplicht UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_25911_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3851384" name="einde herstelwerk bodem informatieplicht UR" typeRef="feel:date" />
+  </semantic:inputData>
+  <semantic:inputData id="_36483_Concept" name="rapport bodemonderzoek informatieplicht BS OP UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_25915_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3438547" name="rapport bodemonderzoek informatieplicht BS OP UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:decision id="_f2c0f187-f16f-4e81-9802-02ac733a613c_1c411473-a34d-410e-81cc-9be43e1fd472" name="Indieningsvereisten - Informatieplicht - TraditioneelSchieten">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/IndieningsvereistenInformatie${code}TraditioneelSchieten" />
+    </semantic:extensionElements>
+    <semantic:variable id="_f2c0f187-f16f-4e81-9802-02ac733a613c_1c411473-a34d-410e-81cc-9be43e1fd472_var" name="Indieningsvereisten - Informatieplicht - TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_35d2d044-be44-42cc-b86d-21c67e952cac" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_17335_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_17338_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21410_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21418_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_17955_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_f2c0f187-f16f-4e81-9802-02ac733a613c_1c411473-a34d-410e-81cc-9be43e1fd472_td" hitPolicy="ANY" outputLabel="Indieningsvereisten - Informatieplicht - TraditioneelSchieten">
+      <semantic:input id="_6516577">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gegevens en bescheiden verstrekt Op Artikel 22.223 Lid 1</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2660716">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Informatieplicht starten uitvoeren TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_3635691">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Informatieplicht veranderen uitbreiden TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_4984902">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Informatieplicht starten TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_1382603">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Informatieplicht andere informatie dan rest van opties TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_5451641">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Aanvullende gegevens veranderen iets anders TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2820503" />
+      <semantic:rule id="_8984016">
+        <semantic:inputEntry id="_7208462">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2877860">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6896270">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6854034">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5935005">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8150719">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1845574">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6201384">
+        <semantic:inputEntry id="_525733">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2483018">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1911035">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7284126">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9444653">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2614653">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5985806">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8550974">
+        <semantic:inputEntry id="_4452618">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6428951">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3157611">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6874029">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8273628">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9909772">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3827141">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3550138">
+        <semantic:inputEntry id="_2633177">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1224939">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3026549">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1278269">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8177468">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_532644">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6199237">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8665249">
+        <semantic:inputEntry id="_4799674">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2018067">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4004598">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2595062">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1956364">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7039866">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_398607">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2010658">
+        <semantic:inputEntry id="_3400247">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9389046">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9724143">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5005413">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3158202">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6567258">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3993894">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4201923">
+        <semantic:inputEntry id="_6674910">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5084717">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_832283">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4953651">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2594030">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5946474">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1010387">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_35d2d044-be44-42cc-b86d-21c67e952cac" name="gegevens en bescheiden verstrekt Op Artikel 22.223 Lid 1">
+    <semantic:variable id="_35d2d044-be44-42cc-b86d-21c67e952cac_var" name="gegevens en bescheiden verstrekt Op Artikel 22.223 Lid 1" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21398_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21402_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21405_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_35d2d044-be44-42cc-b86d-21c67e952cac_td" hitPolicy="ANY" outputLabel="gegevens en bescheiden verstrekt Op Artikel 22.223 Lid 1">
+      <semantic:input id="_7298690">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Indieningsvereisten Informatieplicht bij uitvoeren versie andere informatie optie - MilieubelastendeAct</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9050719">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden andere informatie optie</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_3646132">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Indieningsvereisten Informatieplicht - MilieubelastendeAct korte omschrijving andere informatie optie</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4520857" />
+      <semantic:rule id="_5010066">
+        <semantic:inputEntry id="_5424169">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_867304">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8023915">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9993089">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6283781">
+        <semantic:inputEntry id="_3245785">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2784451">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7726586">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8610055">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3690743">
+        <semantic:inputEntry id="_6894610">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7412751">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6330344">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1446952">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3773782">
+        <semantic:inputEntry id="_8884582">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_485628">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8821727">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_691935">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21398_BizRule" name="Indieningsvereisten Informatieplicht bij uitvoeren versie andere informatie optie - MilieubelastendeAct">
+    <semantic:variable id="_21398_BizRule_var" name="Indieningsvereisten Informatieplicht bij uitvoeren versie andere informatie optie - MilieubelastendeAct" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21399_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21401_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21398_BizRule_td" hitPolicy="ANY" outputLabel="Indieningsvereisten Informatieplicht bij uitvoeren versie andere informatie optie - MilieubelastendeAct">
+      <semantic:input id="_6065918">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht bij uitvoeren versie andere informatie optie</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7231044">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Datum start activiteit versie andere informatie optie - MilieubelastendeAct</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8824626" />
+      <semantic:rule id="_4603359">
+        <semantic:inputEntry id="_3392750">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9700360">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1545585">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6371219">
+        <semantic:inputEntry id="_8853200">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1307679">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6705908">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3544342">
+        <semantic:inputEntry id="_8310231">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2819008">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5388540">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21399_BizRule" name="informatieplicht bij uitvoeren versie andere informatie optie">
+    <semantic:variable id="_21399_BizRule_var" name="informatieplicht bij uitvoeren versie andere informatie optie" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21400_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21399_BizRule_td" hitPolicy="UNIQUE" outputLabel="informatieplicht bij uitvoeren versie andere informatie optie">
+      <semantic:input id="_6586488">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht andere informatie uitvoeren CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2832942" />
+      <semantic:rule id="_1665130">
+        <semantic:inputEntry id="_9731054">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8721632">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9912417">
+        <semantic:inputEntry id="_4082806">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6267307">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21400_BizRule" name="informatieplicht andere informatie uitvoeren CR">
+    <semantic:variable id="_21400_BizRule_var" name="informatieplicht andere informatie uitvoeren CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18672_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21400_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht andere informatie uitvoeren CR">
+      <semantic:input id="_5591868">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten wijzigen uitvoeren andere informatie UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3284166" />
+      <semantic:rule id="_8190107">
+        <semantic:inputEntry id="_3419531">
+          <semantic:text>if ?=null then false else contains(?,"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8623307">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1447077">
+        <semantic:inputEntry id="_2472691">
+          <semantic:text>if ?=null then false else not(contains(?,"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2125804">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21401_BizRule" name="Datum start activiteit versie andere informatie optie - MilieubelastendeAct">
+    <semantic:variable id="_21401_BizRule_var" name="Datum start activiteit versie andere informatie optie - MilieubelastendeAct" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_29970_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21401_BizRule_td" hitPolicy="UNIQUE" outputLabel="Datum start activiteit versie andere informatie optie - MilieubelastendeAct">
+      <semantic:input id="_7113061">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_528992" />
+      <semantic:rule id="_3254196">
+        <semantic:inputEntry id="_8454938">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7779021">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6599543">
+        <semantic:inputEntry id="_6263944">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4931165">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_29970_BizRule" name="Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR">
+    <semantic:variable id="_29970_BizRule_var" name="Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_30449_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_29970_BizRule_td" hitPolicy="FIRST" outputLabel="Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR">
+      <semantic:input id="_592728">
+        <semantic:inputExpression typeRef="feel:date">
+          <semantic:text>Datum start activiteit - MilieubelastendeAct bij uitvoeren UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5038195" />
+      <semantic:rule id="_6874565">
+        <semantic:inputEntry id="_3931251">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6718906">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21402_BizRule" name="Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden andere informatie optie">
+    <semantic:variable id="_21402_BizRule_var" name="Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden andere informatie optie" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21403_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21404_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21402_BizRule_td" hitPolicy="ANY" outputLabel="Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden andere informatie optie">
+      <semantic:input id="_2204146">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bruidsschat veranderen uitbreiden voor datum uitvraag andere informatie optie</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_446401">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat andere informatie optie</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8584378" />
+      <semantic:rule id="_4893743">
+        <semantic:inputEntry id="_1241803">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4860464">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1240839">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7519451">
+        <semantic:inputEntry id="_754573">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_400094">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_779517">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2283112">
+        <semantic:inputEntry id="_1263736">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3532757">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1619193">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21403_BizRule" name="bruidsschat veranderen uitbreiden voor datum uitvraag andere informatie optie">
+    <semantic:variable id="_21403_BizRule_var" name="bruidsschat veranderen uitbreiden voor datum uitvraag andere informatie optie" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_12802_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21403_BizRule_td" hitPolicy="UNIQUE" outputLabel="bruidsschat veranderen uitbreiden voor datum uitvraag andere informatie optie">
+      <semantic:input id="_5202642">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatie veranderen activiteit andere informatie CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6580829" />
+      <semantic:rule id="_2922278">
+        <semantic:inputEntry id="_5224141">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6680508">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9181874">
+        <semantic:inputEntry id="_9592847">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3315350">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_12802_BizRule" name="informatie veranderen activiteit andere informatie CR">
+    <semantic:variable id="_12802_BizRule_var" name="informatie veranderen activiteit andere informatie CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18672_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_12802_BizRule_td" hitPolicy="FIRST" outputLabel="informatie veranderen activiteit andere informatie CR">
+      <semantic:input id="_5356034">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten wijzigen uitvoeren andere informatie UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4364069" />
+      <semantic:rule id="_7609519">
+        <semantic:inputEntry id="_9986945">
+          <semantic:text>if ?=null then false else contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6568997">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6733965">
+        <semantic:inputEntry id="_9438325">
+          <semantic:text>if ?=null then false else not(contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3983436">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21404_BizRule" name="datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat andere informatie optie">
+    <semantic:variable id="_21404_BizRule_var" name="datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat andere informatie optie" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_29967_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21404_BizRule_td" hitPolicy="UNIQUE" outputLabel="datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat andere informatie optie">
+      <semantic:input id="_3337851">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>datum activiteiten veranderen uitbreiden beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_451554" />
+      <semantic:rule id="_9548401">
+        <semantic:inputEntry id="_3687721">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3137765">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9605729">
+        <semantic:inputEntry id="_8525788">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7681503">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_29967_BizRule" name="datum activiteiten veranderen uitbreiden beantwoord CR">
+    <semantic:variable id="_29967_BizRule_var" name="datum activiteiten veranderen uitbreiden beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_30440_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_29967_BizRule_td" hitPolicy="FIRST" outputLabel="datum activiteiten veranderen uitbreiden beantwoord CR">
+      <semantic:input id="_6586613">
+        <semantic:inputExpression typeRef="feel:date">
+          <semantic:text>datum activiteiten veranderen uitbreiden UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1531852" />
+      <semantic:rule id="_4606353">
+        <semantic:inputEntry id="_6658487">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_428897">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21405_BizRule" name="Indieningsvereisten Informatieplicht - MilieubelastendeAct korte omschrijving andere informatie optie">
+    <semantic:variable id="_21405_BizRule_var" name="Indieningsvereisten Informatieplicht - MilieubelastendeAct korte omschrijving andere informatie optie" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21406_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21409_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21405_BizRule_td" hitPolicy="ANY" outputLabel="Indieningsvereisten Informatieplicht - MilieubelastendeAct korte omschrijving andere informatie optie">
+      <semantic:input id="_2774679">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>info plicht wijzigen MilieubelastendeAct voor korte omschrijving andere informatie optie</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6471826">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>MilieubelastendeAct voor korte omschrijving andere informatie optie</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6815284" />
+      <semantic:rule id="_3366785">
+        <semantic:inputEntry id="_4944751">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9728522">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4011899">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2415917">
+        <semantic:inputEntry id="_1950424">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7250742">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7537031">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2611299">
+        <semantic:inputEntry id="_7131051">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3528343">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_829673">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21406_BizRule" name="info plicht wijzigen MilieubelastendeAct voor korte omschrijving andere informatie optie">
+    <semantic:variable id="_21406_BizRule_var" name="info plicht wijzigen MilieubelastendeAct voor korte omschrijving andere informatie optie" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_12802_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21406_BizRule_td" hitPolicy="UNIQUE" outputLabel="info plicht wijzigen MilieubelastendeAct voor korte omschrijving andere informatie optie">
+      <semantic:input id="_3632284">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatie veranderen activiteit andere informatie CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4873518" />
+      <semantic:rule id="_4671841">
+        <semantic:inputEntry id="_1085486">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1316248">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6416658">
+        <semantic:inputEntry id="_7441665">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2131557">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21409_BizRule" name="MilieubelastendeAct voor korte omschrijving andere informatie optie">
+    <semantic:variable id="_21409_BizRule_var" name="MilieubelastendeAct voor korte omschrijving andere informatie optie" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_19173_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21409_BizRule_td" hitPolicy="UNIQUE" outputLabel="MilieubelastendeAct voor korte omschrijving andere informatie optie">
+      <semantic:input id="_1715335">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9845036" />
+      <semantic:rule id="_8481428">
+        <semantic:inputEntry id="_5596913">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8055040">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5240774">
+        <semantic:inputEntry id="_8637527">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5448656">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_19173_BizRule" name="informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR">
+    <semantic:variable id="_19173_BizRule_var" name="informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_16061_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_19173_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR">
+      <semantic:input id="_4875521">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht korte omschrijving veranderen uitbreiden activiteit UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3234359" />
+      <semantic:rule id="_3186452">
+        <semantic:inputEntry id="_2881355">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7892243">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_17335_BizRule" name="Informatieplicht starten uitvoeren TraditioneelSchieten">
+    <semantic:variable id="_17335_BizRule_var" name="Informatieplicht starten uitvoeren TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_660d5a5d-ccb2-476a-a866-1fc5e9fe63dc" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_17336_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_17335_BizRule_td" hitPolicy="ANY" outputLabel="Informatieplicht starten uitvoeren TraditioneelSchieten">
+      <semantic:input id="_1094234">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>begin van _ activiteit Op Artikel 22.223 Lid 1</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6920159">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Aanvullende gegevens TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1924246" />
+      <semantic:rule id="_7005442">
+        <semantic:inputEntry id="_5726426">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1867518">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1687427">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3200812">
+        <semantic:inputEntry id="_2311369">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1376422">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6006714">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6377386">
+        <semantic:inputEntry id="_7996115">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4349219">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2013094">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_660d5a5d-ccb2-476a-a866-1fc5e9fe63dc" name="begin van _ activiteit Op Artikel 22.223 Lid 1">
+    <semantic:variable id="_660d5a5d-ccb2-476a-a866-1fc5e9fe63dc_var" name="begin van _ activiteit Op Artikel 22.223 Lid 1" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_12797_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_660d5a5d-ccb2-476a-a866-1fc5e9fe63dc_td" hitPolicy="UNIQUE" outputLabel="begin van _ activiteit Op Artikel 22.223 Lid 1">
+      <semantic:input id="_6860010">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht starten uitvoeren anderen informatie CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3820866" />
+      <semantic:rule id="_5642239">
+        <semantic:inputEntry id="_4012239">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5333014">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4640268">
+        <semantic:inputEntry id="_5399949">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3521749">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_12797_BizRule" name="informatieplicht starten uitvoeren anderen informatie CR">
+    <semantic:variable id="_12797_BizRule_var" name="informatieplicht starten uitvoeren anderen informatie CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18672_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_12797_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht starten uitvoeren anderen informatie CR">
+      <semantic:input id="_6463323">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten wijzigen uitvoeren andere informatie UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4431609" />
+      <semantic:rule id="_5956859">
+        <semantic:inputEntry id="_7175142">
+          <semantic:text>if ?=null then false else contains(?,"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres") or contains(?,"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3312896">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2102086">
+        <semantic:inputEntry id="_2961510">
+          <semantic:text>if ?=null then false else not(contains(?,"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres") or contains(?,"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9376940">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_17336_BizRule" name="Aanvullende gegevens TraditioneelSchieten">
+    <semantic:variable id="_17336_BizRule_var" name="Aanvullende gegevens TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_e9489f8a-6eba-412e-8ba0-57819fecd823" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_34b2208d-166c-4407-b97a-fb4461998f65" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_7833d41e-3bfc-4eb5-bb3e-36825a688028" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_17336_BizRule_td" hitPolicy="ANY" outputLabel="Aanvullende gegevens TraditioneelSchieten">
+      <semantic:input id="_4244598">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op Artikel 22.223 Lid 1 a</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_946987">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>indeling van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.223 Lid 1 b</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2937429">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>situatieschets_ met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op Artikel 22.223 Lid 1 c</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2838050" />
+      <semantic:rule id="_7953359">
+        <semantic:inputEntry id="_3047595">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4080043">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5589821">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4849139">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6054237">
+        <semantic:inputEntry id="_8930745">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9403965">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8768613">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2774713">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9219526">
+        <semantic:inputEntry id="_358925">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1191555">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6924433">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8588645">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1354654">
+        <semantic:inputEntry id="_7592119">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9174213">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7548341">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3551974">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_e9489f8a-6eba-412e-8ba0-57819fecd823" name="aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op Artikel 22.223 Lid 1 a">
+    <semantic:variable id="_e9489f8a-6eba-412e-8ba0-57819fecd823_var" name="aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op Artikel 22.223 Lid 1 a" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_29991_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_e9489f8a-6eba-412e-8ba0-57819fecd823_td" hitPolicy="UNIQUE" outputLabel="aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op Artikel 22.223 Lid 1 a">
+      <semantic:input id="_5694284">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>beschrijving activiteit indienen informatieplicht beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3698410" />
+      <semantic:rule id="_5460922">
+        <semantic:inputEntry id="_2873833">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9769567">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4692376">
+        <semantic:inputEntry id="_8374530">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1398726">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_29991_BizRule" name="beschrijving activiteit indienen informatieplicht beantwoord CR">
+    <semantic:variable id="_29991_BizRule_var" name="beschrijving activiteit indienen informatieplicht beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_30434_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_29991_BizRule_td" hitPolicy="FIRST" outputLabel="beschrijving activiteit indienen informatieplicht beantwoord CR">
+      <semantic:input id="_9349859">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>beschrijving activiteit indienen informatieplicht UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1999482" />
+      <semantic:rule id="_2062115">
+        <semantic:inputEntry id="_5730398">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5358685">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_34b2208d-166c-4407-b97a-fb4461998f65" name="indeling van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.223 Lid 1 b">
+    <semantic:variable id="_34b2208d-166c-4407-b97a-fb4461998f65_var" name="indeling van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.223 Lid 1 b" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_30070_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_34b2208d-166c-4407-b97a-fb4461998f65_td" hitPolicy="UNIQUE" outputLabel="indeling van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.223 Lid 1 b">
+      <semantic:input id="_1811169">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>indeling locatie traditioneelschieten beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4059735" />
+      <semantic:rule id="_4112415">
+        <semantic:inputEntry id="_9740822">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_352417">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9163099">
+        <semantic:inputEntry id="_9278776">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5709523">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_30070_BizRule" name="indeling locatie traditioneelschieten beantwoord CR">
+    <semantic:variable id="_30070_BizRule_var" name="indeling locatie traditioneelschieten beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_25522_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_30070_BizRule_td" hitPolicy="FIRST" outputLabel="indeling locatie traditioneelschieten beantwoord CR">
+      <semantic:input id="_5995983">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>indeling locatie traditioneelschieten UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4753135" />
+      <semantic:rule id="_3988609">
+        <semantic:inputEntry id="_5212083">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5897933">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_7833d41e-3bfc-4eb5-bb3e-36825a688028" name="situatieschets_ met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op Artikel 22.223 Lid 1 c">
+    <semantic:variable id="_7833d41e-3bfc-4eb5-bb3e-36825a688028_var" name="situatieschets_ met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op Artikel 22.223 Lid 1 c" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_29993_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_7833d41e-3bfc-4eb5-bb3e-36825a688028_td" hitPolicy="UNIQUE" outputLabel="situatieschets_ met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op Artikel 22.223 Lid 1 c">
+      <semantic:input id="_6283587">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6388463" />
+      <semantic:rule id="_3513440">
+        <semantic:inputEntry id="_1906855">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2084820">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5070385">
+        <semantic:inputEntry id="_3398646">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9385455">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_29993_BizRule" name="situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR">
+    <semantic:variable id="_29993_BizRule_var" name="situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_30442_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_29993_BizRule_td" hitPolicy="FIRST" outputLabel="situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR">
+      <semantic:input id="_7143765">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4554948" />
+      <semantic:rule id="_7586672">
+        <semantic:inputEntry id="_1506210">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5820254">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_17338_BizRule" name="Informatieplicht veranderen uitbreiden TraditioneelSchieten">
+    <semantic:variable id="_17338_BizRule_var" name="Informatieplicht veranderen uitbreiden TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_b1a1303a-b314-4408-bcb1-96d6e2666ab8" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_b1119034-5157-4aed-92f5-55a60c956550" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_17338_BizRule_td" hitPolicy="ANY" outputLabel="Informatieplicht veranderen uitbreiden TraditioneelSchieten">
+      <semantic:input id="_456763">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>beëindigen van _ traditioneel schieten Op Artikel 22.229</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7679706">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gewijzigde gegevens Op Artikel 22.223 Lid 2</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7832018" />
+      <semantic:rule id="_354106">
+        <semantic:inputEntry id="_7069131">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1012598">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3789127">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5000240">
+        <semantic:inputEntry id="_9380385">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3164697">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4776230">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1613831">
+        <semantic:inputEntry id="_7539701">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_311113">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8269564">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_b1a1303a-b314-4408-bcb1-96d6e2666ab8" name="beëindigen van _ traditioneel schieten Op Artikel 22.229">
+    <semantic:variable id="_b1a1303a-b314-4408-bcb1-96d6e2666ab8_var" name="beëindigen van _ traditioneel schieten Op Artikel 22.229" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_12754_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_b1a1303a-b314-4408-bcb1-96d6e2666ab8_td" hitPolicy="UNIQUE" outputLabel="beëindigen van _ traditioneel schieten Op Artikel 22.229">
+      <semantic:input id="_7842450">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht wijzigen andere informatie CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9698300" />
+      <semantic:rule id="_8945274">
+        <semantic:inputEntry id="_1772312">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7661749">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4171633">
+        <semantic:inputEntry id="_8408788">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2286067">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_12754_BizRule" name="informatieplicht wijzigen andere informatie CR">
+    <semantic:variable id="_12754_BizRule_var" name="informatieplicht wijzigen andere informatie CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18672_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_12754_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht wijzigen andere informatie CR">
+      <semantic:input id="_7885285">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten wijzigen uitvoeren andere informatie UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7743004" />
+      <semantic:rule id="_9914662">
+        <semantic:inputEntry id="_6991729">
+          <semantic:text>if ?=null then false else contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2631752">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5973229">
+        <semantic:inputEntry id="_4667403">
+          <semantic:text>if ?=null then false else not(contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9504787">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_b1119034-5157-4aed-92f5-55a60c956550" name="gewijzigde gegevens Op Artikel 22.223 Lid 2">
+    <semantic:variable id="_b1119034-5157-4aed-92f5-55a60c956550_var" name="gewijzigde gegevens Op Artikel 22.223 Lid 2" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_30071_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_b1119034-5157-4aed-92f5-55a60c956550_td" hitPolicy="UNIQUE" outputLabel="gewijzigde gegevens Op Artikel 22.223 Lid 2">
+      <semantic:input id="_6525742">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gewijzigde informatie traditioneel schieten beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8534612" />
+      <semantic:rule id="_4532163">
+        <semantic:inputEntry id="_9006336">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1899069">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7877504">
+        <semantic:inputEntry id="_5941877">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7684004">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_30071_BizRule" name="gewijzigde informatie traditioneel schieten beantwoord CR">
+    <semantic:variable id="_30071_BizRule_var" name="gewijzigde informatie traditioneel schieten beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_36709_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_30071_BizRule_td" hitPolicy="FIRST" outputLabel="gewijzigde informatie traditioneel schieten beantwoord CR">
+      <semantic:input id="_3276011">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gewijzigde informatie traditioneel schieten UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1722955" />
+      <semantic:rule id="_1197693">
+        <semantic:inputEntry id="_6903202">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3523765">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21410_BizRule" name="Informatieplicht starten TraditioneelSchieten">
+    <semantic:variable id="_21410_BizRule_var" name="Informatieplicht starten TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21411_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_74367265-401a-4880-b467-b39d09cb84cf" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21410_BizRule_td" hitPolicy="ANY" outputLabel="Informatieplicht starten TraditioneelSchieten">
+      <semantic:input id="_8737210">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>starten TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_593023">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>verwachte datum van _ begin van _ activiteit Op Artikel 22.223 Lid 1 d</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4545118" />
+      <semantic:rule id="_5059271">
+        <semantic:inputEntry id="_5129081">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1843004">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7445464">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5609673">
+        <semantic:inputEntry id="_6114360">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3844460">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1948621">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2047974">
+        <semantic:inputEntry id="_5693639">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9946733">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2611102">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21411_BizRule" name="starten TraditioneelSchieten">
+    <semantic:variable id="_21411_BizRule_var" name="starten TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21412_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21411_BizRule_td" hitPolicy="UNIQUE" outputLabel="starten TraditioneelSchieten">
+      <semantic:input id="_7154469">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht andere informatie alleen starten CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4020868" />
+      <semantic:rule id="_1457375">
+        <semantic:inputEntry id="_9027010">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5012981">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3659910">
+        <semantic:inputEntry id="_8250487">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3079219">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21412_BizRule" name="informatieplicht andere informatie alleen starten CR">
+    <semantic:variable id="_21412_BizRule_var" name="informatieplicht andere informatie alleen starten CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18672_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21412_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht andere informatie alleen starten CR">
+      <semantic:input id="_3307538">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten wijzigen uitvoeren andere informatie UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1304777" />
+      <semantic:rule id="_6670495">
+        <semantic:inputEntry id="_9964945">
+          <semantic:text>if ?=null then false else contains(?,"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4056423">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1561270">
+        <semantic:inputEntry id="_8496301">
+          <semantic:text>if ?=null then false else not(contains(?,"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6238794">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_74367265-401a-4880-b467-b39d09cb84cf" name="verwachte datum van _ begin van _ activiteit Op Artikel 22.223 Lid 1 d">
+    <semantic:variable id="_74367265-401a-4880-b467-b39d09cb84cf_var" name="verwachte datum van _ begin van _ activiteit Op Artikel 22.223 Lid 1 d" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_29969_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_74367265-401a-4880-b467-b39d09cb84cf_td" hitPolicy="UNIQUE" outputLabel="verwachte datum van _ begin van _ activiteit Op Artikel 22.223 Lid 1 d">
+      <semantic:input id="_3273940">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1805586" />
+      <semantic:rule id="_8762301">
+        <semantic:inputEntry id="_9148075">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7449980">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5669543">
+        <semantic:inputEntry id="_2232458">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7502670">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_29969_BizRule" name="verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR">
+    <semantic:variable id="_29969_BizRule_var" name="verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_23079_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_29969_BizRule_td" hitPolicy="FIRST" outputLabel="verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR">
+      <semantic:input id="_4430224">
+        <semantic:inputExpression typeRef="feel:date">
+          <semantic:text>verwachte datum starten activiteit informatieplicht Bruidsschat UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7221939" />
+      <semantic:rule id="_4195113">
+        <semantic:inputEntry id="_711382">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4990151">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21418_BizRule" name="Informatieplicht andere informatie dan rest van opties TraditioneelSchieten">
+    <semantic:variable id="_21418_BizRule_var" name="Informatieplicht andere informatie dan rest van opties TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25909_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21426_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21418_BizRule_td" hitPolicy="ANY" outputLabel="Informatieplicht andere informatie dan rest van opties TraditioneelSchieten">
+      <semantic:input id="_2883541">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>keuze andere informatie traditioneel schieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7258361">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>varianten informatieplicht andere informatie dan rest van opties TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6205429" />
+      <semantic:rule id="_7930771">
+        <semantic:inputEntry id="_3630774">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_829535">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9255143">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_565579">
+        <semantic:inputEntry id="_2170682">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2190220">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9863855">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_786722">
+        <semantic:inputEntry id="_7513803">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1537579">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4054493">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25909_BizRule" name="keuze andere informatie traditioneel schieten">
+    <semantic:variable id="_25909_BizRule_var" name="keuze andere informatie traditioneel schieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_12803_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25909_BizRule_td" hitPolicy="UNIQUE" outputLabel="keuze andere informatie traditioneel schieten">
+      <semantic:input id="_8458586">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht andere informatie CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1878059" />
+      <semantic:rule id="_3689040">
+        <semantic:inputEntry id="_4348403">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7618058">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7605666">
+        <semantic:inputEntry id="_8674681">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_542387">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_12803_BizRule" name="informatieplicht andere informatie CR">
+    <semantic:variable id="_12803_BizRule_var" name="informatieplicht andere informatie CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18672_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_12803_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht andere informatie CR">
+      <semantic:input id="_6931337">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten wijzigen uitvoeren andere informatie UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1098657" />
+      <semantic:rule id="_5161121">
+        <semantic:inputEntry id="_1784925">
+          <semantic:text>if ?=null then false else contains(?,"Iets anders")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2088409">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3954705">
+        <semantic:inputEntry id="_4896785">
+          <semantic:text>if ?=null then false else not(contains(?,"Iets anders"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7791042">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21426_BizRule" name="varianten informatieplicht andere informatie dan rest van opties TraditioneelSchieten">
+    <semantic:variable id="_21426_BizRule_var" name="varianten informatieplicht andere informatie dan rest van opties TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21430_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21444_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21426_BizRule_td" hitPolicy="ANY" outputLabel="varianten informatieplicht andere informatie dan rest van opties TraditioneelSchieten">
+      <semantic:input id="_9464797">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Begin herstel verontreinigde bodem TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7839104">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Beëindigen herstel verontreinigde bodem TraditioneelSchieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8089068" />
+      <semantic:rule id="_723997">
+        <semantic:inputEntry id="_4046416">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_765065">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2334173">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_725648">
+        <semantic:inputEntry id="_1031735">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9241158">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5973215">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1403257">
+        <semantic:inputEntry id="_9615366">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8898445">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8661352">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21430_BizRule" name="Begin herstel verontreinigde bodem TraditioneelSchieten">
+    <semantic:variable id="_21430_BizRule_var" name="Begin herstel verontreinigde bodem TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_29995_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21430_BizRule_td" hitPolicy="UNIQUE" outputLabel="Begin herstel verontreinigde bodem TraditioneelSchieten">
+      <semantic:input id="_9936176">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>begin herstelwerk bodem informatieplicht beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4431964" />
+      <semantic:rule id="_8177964">
+        <semantic:inputEntry id="_9044083">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2852165">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3832898">
+        <semantic:inputEntry id="_9846710">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3093323">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_29995_BizRule" name="begin herstelwerk bodem informatieplicht beantwoord CR">
+    <semantic:variable id="_29995_BizRule_var" name="begin herstelwerk bodem informatieplicht beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_36474_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_29995_BizRule_td" hitPolicy="FIRST" outputLabel="begin herstelwerk bodem informatieplicht beantwoord CR">
+      <semantic:input id="_7384485">
+        <semantic:inputExpression typeRef="feel:date">
+          <semantic:text>begin herstelwerk bodem informatieplicht UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4208860" />
+      <semantic:rule id="_7015974">
+        <semantic:inputEntry id="_9274092">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7132113">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21444_BizRule" name="Beëindigen herstel verontreinigde bodem TraditioneelSchieten">
+    <semantic:variable id="_21444_BizRule_var" name="Beëindigen herstel verontreinigde bodem TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_29996_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21444_BizRule_td" hitPolicy="UNIQUE" outputLabel="Beëindigen herstel verontreinigde bodem TraditioneelSchieten">
+      <semantic:input id="_8469652">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>einde herstelwerk bodem informatieplicht beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9044609" />
+      <semantic:rule id="_7466733">
+        <semantic:inputEntry id="_6610873">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7273897">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4399177">
+        <semantic:inputEntry id="_699058">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2947618">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_29996_BizRule" name="einde herstelwerk bodem informatieplicht beantwoord CR">
+    <semantic:variable id="_29996_BizRule_var" name="einde herstelwerk bodem informatieplicht beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_36476_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_29996_BizRule_td" hitPolicy="FIRST" outputLabel="einde herstelwerk bodem informatieplicht beantwoord CR">
+      <semantic:input id="_9424735">
+        <semantic:inputExpression typeRef="feel:date">
+          <semantic:text>einde herstelwerk bodem informatieplicht UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1113582" />
+      <semantic:rule id="_308077">
+        <semantic:inputEntry id="_7993520">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9543885">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_17955_BizRule" name="Aanvullende gegevens veranderen iets anders TraditioneelSchieten">
+    <semantic:variable id="_17955_BizRule_var" name="Aanvullende gegevens veranderen iets anders TraditioneelSchieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25912_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_e3cabbe5-d156-4c1a-948a-55085f0bfd75" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_17955_BizRule_td" hitPolicy="ANY" outputLabel="Aanvullende gegevens veranderen iets anders TraditioneelSchieten">
+      <semantic:input id="_3263392">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>keuze veranderen iets anders traditioneel schieten</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_3616667">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>rapport van _ eindonderzoek bodem Op Artikel 22.229</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8376900" />
+      <semantic:rule id="_1932450">
+        <semantic:inputEntry id="_7571423">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_927021">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8032891">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2437305">
+        <semantic:inputEntry id="_5224945">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7352960">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3910445">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4910621">
+        <semantic:inputEntry id="_2344620">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4258144">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9618086">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25912_BizRule" name="keuze veranderen iets anders traditioneel schieten">
+    <semantic:variable id="_25912_BizRule_var" name="keuze veranderen iets anders traditioneel schieten" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25914_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25912_BizRule_td" hitPolicy="UNIQUE" outputLabel="keuze veranderen iets anders traditioneel schieten">
+      <semantic:input id="_5045780">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>informatieplicht keuze veranderen iets anders CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1004582" />
+      <semantic:rule id="_6515136">
+        <semantic:inputEntry id="_7030441">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1490973">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5202059">
+        <semantic:inputEntry id="_2255995">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1987125">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25914_BizRule" name="informatieplicht keuze veranderen iets anders CR">
+    <semantic:variable id="_25914_BizRule_var" name="informatieplicht keuze veranderen iets anders CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18672_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25914_BizRule_td" hitPolicy="FIRST" outputLabel="informatieplicht keuze veranderen iets anders CR">
+      <semantic:input id="_2074424">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>informatieplicht starten wijzigen uitvoeren andere informatie UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9362341" />
+      <semantic:rule id="_4129360">
+        <semantic:inputEntry id="_5516188">
+          <semantic:text>if ?=null then false else contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven") or contains(?,"Iets anders")
+</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8499387">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6013734">
+        <semantic:inputEntry id="_811440">
+          <semantic:text>if ?=null then false else not(contains(?,"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven") or contains(?,"Iets anders"))</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3618382">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_e3cabbe5-d156-4c1a-948a-55085f0bfd75" name="rapport van _ eindonderzoek bodem Op Artikel 22.229">
+    <semantic:variable id="_e3cabbe5-d156-4c1a-948a-55085f0bfd75_var" name="rapport van _ eindonderzoek bodem Op Artikel 22.229" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_30072_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_e3cabbe5-d156-4c1a-948a-55085f0bfd75_td" hitPolicy="UNIQUE" outputLabel="rapport van _ eindonderzoek bodem Op Artikel 22.229">
+      <semantic:input id="_8169886">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>rapport bodemonderzoek informatieplicht BS OP beantwoord CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1350563" />
+      <semantic:rule id="_3308279">
+        <semantic:inputEntry id="_869506">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6530042">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4716423">
+        <semantic:inputEntry id="_5752034">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6637436">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_30072_BizRule" name="rapport bodemonderzoek informatieplicht BS OP beantwoord CR">
+    <semantic:variable id="_30072_BizRule_var" name="rapport bodemonderzoek informatieplicht BS OP beantwoord CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_36483_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_30072_BizRule_td" hitPolicy="FIRST" outputLabel="rapport bodemonderzoek informatieplicht BS OP beantwoord CR">
+      <semantic:input id="_6388953">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>rapport bodemonderzoek informatieplicht BS OP UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1541200" />
+      <semantic:rule id="_4994808">
+        <semantic:inputEntry id="_3544707">
+          <semantic:text>not(null)</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1991649">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

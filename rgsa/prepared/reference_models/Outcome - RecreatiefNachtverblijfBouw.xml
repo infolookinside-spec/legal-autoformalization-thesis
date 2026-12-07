@@ -1,0 +1,1903 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_9336104" name="Outcome - Recreatief nachtverblijf bouwen, in stand houden of gebruiken" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <versiebeheerGegevens>
+      <paar>
+        <sleutel>ID</sleutel>
+        <waarde>0b11ae30-4321-485e-abc7-851ce855aa61</waarde>
+      </paar>
+      <paar>
+        <sleutel>aanmaakDatumTijd</sleutel>
+        <waarde>2023-05-02 10:44:42</waarde>
+      </paar>
+      <paar>
+        <sleutel>bronsysteem</sleutel>
+        <waarde>RuleXpress</waarde>
+      </paar>
+    </versiebeheerGegevens>
+    <inter:regelgroepen xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel">
+      <inter:regelgroep id="_4058_RuleGroup">
+        <inter:naam>Vakantiehuis, stacaravan of ander recreatief nachtverblijf</inter:naam>
+        <inter:prioriteit>10</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3138_RuleGroup">
+        <inter:naam>Monumenten</inter:naam>
+        <inter:prioriteit>50</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3501_RuleGroup">
+        <inter:naam>Monument/archeologisch monument en stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>20</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3136_RuleGroup">
+        <inter:naam>Beschermd stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>60</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3951_RuleGroup">
+        <inter:naam>Archeologie</inter:naam>
+        <inter:prioriteit>65</inter:prioriteit>
+      </inter:regelgroep>
+    </inter:regelgroepen>
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_19959_BizRule">
+        <uitv:regelgroepRef href="#_4058_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Blijft het vakantiehuis, stacaravan of ander recreatief nachtverblijf langer dan drie maanden staan?]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18510_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om bouwwerkzaamheden in, aan of op het beschermde of voorbeschermde monument of archeologisch monument?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Is dit het geval, dan is daarvoor waarschijnlijk \(ook\) een aparte omgevingsvergunning nodig\. Vul hierna, afhankelijk van de status \(gemeentelijk monument, provinciaal monument of rijksmonument\), ook de vergunningcheck in voor de desbetreffende monumentenactiviteit\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12664_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om bouwwerkzaamheden bij (naast of vlakbij) een (voor)beschermd monument of archeologisch monument?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Iets is een beschermd monument of archeologisch monument als de gemeente, de provincie of het Rijk het heeft aangewezen als gemeentelijk monument, provinciaal monument of rijksmonument\.
+
+Vul hier ook ‘ja’ in als er een procedure tot aanwijzing als gemeentelijk, provinciaal of rijksmonument loopt\. Dan is er sprake van een zogenoemd ‘voorbeschermd’ gemeentelijk monument, provinciaal monument of rijksmonument\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18508_BizRule">
+        <uitv:herbruikbaarId>_18508_BizRule_2</uitv:herbruikbaarId>
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is er op het perceel een beschermd of voorbeschermd monument of archeologisch monument aanwezig?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Iets is een beschermd monument of archeologisch monument als de gemeente, de provincie of het Rijk het heeft aangewezen als gemeentelijk monument, provinciaal monument of rijksmonument\.   
+Vul hier ook ‘ja’ in als er een procedure tot aanwijzing als gemeentelijk, provinciaal of rijksmonument loopt\. Dan is er sprake van een zogenoemd ‘voorbeschermd’ gemeentelijk monument, provinciaal monument of rijksmonument\.]]></content:toelichting>
+          <content:langeToelichting><![CDATA[Of iets een gemeentelijk monument of provinciaal monument is, kunt u navragen bij de gemeente\.
+
+Of iets een rijksmonument is, kunt u opzoeken in het rijksmonumentenregister \([https://monumentenregister\.cultureelerfgoed\.nl](https://monumentenregister.cultureelerfgoed.nl)\)\. In de omschrijving van het rijksmonument staat om welke onroerende zaak/onroerende zaken of welk terrein het gaat\. U kunt ook contact opnemen met de Rijksdienst voor het Cultureel Erfgoed \([https://cultureelerfgoed\.nl/contact/contactformulier](https://cultureelerfgoed.nl/contact/contactformulier)\)\.]]></content:langeToelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12696_BizRule">
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Vinden de voorgenomen bouwwerkzaamheden plaats in een rijksbeschermd stads- of dorpsgezicht?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Rijksbeschermd stads\- of dorpsgezicht
+
+Het gaat hier om bouwwerkzaamheden binnen een door het Rijk aangewezen beschermd stads\- of dorpsgezicht\. Neem bij twijfel of voor meer informatie contact op met uw gemeente\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12697_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Vinden deze bouwwerkzaamheden alleen plaats aan de binnenkant van een gebouw (inpandig)?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Kies hier “Nee” als de bouwwerkzaamheden \(ook\) aan de buitenkant van het bouwwerk plaatsvinden\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_22714_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>40</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om het bouwen van een bouwwerk op een erf?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Bouwwerk op een erf
+
+Een erf is meestal het perceel waarop uw woning of een bedrijfsgebouw staat\.   
+Als het perceel heel groot is dan is niet altijd het gehele perceel aan te merken als erf\.  
+Een erf is een stuk grond dat direct bij een hoofdgebouw ligt en is ingericht ten dienste van het gebruik van dat gebouw\. Soms verbiedt het omgevingsplan de inrichting van een stuk grond als erf\. Dit is vaak het geval bij functies als 'bos', 'agrarisch', 'landschappelijke waarden', 'natuur' of 'duingebied'\. Informeer bij de gemeente als u twijfelt of een bepaalde functie de inrichting van een stuk grond als erf verbiedt\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23452_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>50</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om het bouwen van een bouwwerk op het erf aan de achterkant van een hoofdgebouw?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Achtererf
+
+![Weergave van het achtererf](https://iplo.nl/publish/pages/218916/hb0z9yh.jpg)
+
+Het hoofdgebouw is het functioneel belangrijkste gebouw\. Bij de functie wonen is het hoofdgebouw de woning of het woongebouw, bij de functie detailhandel betreft het de winkel en bij bedrijven het bedrijfsgebouw\.
+
+Het erf aan de achterkant van het hoofdgebouw is dat deel dat loodrecht achter de lijn ligt die door de achtergevel loopt\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23514_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>60</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om het bouwen van een bouwwerk op het erf aan de zijkant van het hoofdgebouw?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Zijerf
+
+![Weergave van het zijerf](https://iplo.nl/publish/pages/218916/hwsg2fl.jpg)
+
+Het hoofdgebouw is het functioneel belangrijkste gebouw\. Bij de functie wonen is het hoofdgebouw de woning of het woongebouw, bij de functie detailhandel betreft het de winkel en bij bedrijven het bedrijfsgebouw\.
+
+Het erf aan de zijkant van het hoofdgebouw is dat deel dat loodrecht naast de lijn ligt die door de zijgevel loopt\. Een deel van het erf is dus zowel voorerf als zijerf en een deel zowel achtererf als zijerf\. Ook deze delen behoren dus tot het zijerf\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23521_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>70</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is het erf waarop u van plan bent te gaan bouwen gekeerd naar openbaar toegankelijk gebied?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Wat is openbaar toegankelijk gebied?
+
+De volgende gebieden kunnen een openbaar toegankelijk gebied zijn:
+
+* wegen
+* pleinen
+* voet\- en fietspaden, behalve paden die alleen gebruikt worden voor de ontsluiting van percelen
+* parken
+* plantsoenen
+* vaarwater]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12704_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Bent u van plan het bouwwerk te bouwen op een locatie die onderdeel is van openbaar toegankelijk gebied?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Wat is openbaar toegankelijk gebied?
+
+De volgende gebieden kunnen een openbaar toegankelijk gebied zijn:
+
+* wegen
+* pleinen
+* voet\- en fietspaden, behalve paden die alleen gebruikt worden voor de ontsluiting van percelen
+* parken
+* plantsoenen
+* vaarwater]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12706_BizRule">
+        <uitv:regelgroepRef href="#_3951_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Zijn er voor het bouwen op de locatie waar u van plan bent te bouwen in het (tijdelijk deel van het) omgevingsplan regels gesteld over het uitvoeren van archeologisch onderzoek?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Het kan zijn dat in het omgevingsplan voor de locatie waar u wilt gaan bouwen regels zijn gesteld over het verrichten van archeologisch \(voor\)onderzoek\. Dit kan de gemeente doen om \(te verwachten\) archeologische monumenten in de bodem te behouden of om ze deskundig te laten opgraven\. Kunt u deze vraag niet beantwoorden? Neem dan contact op met de gemeente\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12707_BizRule">
+        <uitv:regelgroepRef href="#_3951_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Heeft het bouwwerk dat u van plan bent te bouwen een oppervlakte van minder dan 50 m2?]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12981_BizRule">
+        <uitv:regelgroepRef href="#_3951_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is er voor het verrichten van grondwerkzaamheden op de locatie waar u wilt gaan bouwen in het (tijdelijk deel van het) omgevingsplan een omgevingsvergunning verplicht gesteld en zijn daarbij regels gesteld over archeologisch onderzoek?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Het kan zijn dat het verrichten van grondwerkzaamheden verboden is zonder een omgevingsvergunning\. Vul “Ja” in als dit het geval is èn daarbij ook regels zijn gesteld over archeologisch onderzoek\. Kunt u deze vraag niet beantwoorden? Neem dan contact op met de gemeente\.\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_17470_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vasteWaardeVoorbehoud>
+          <uitv:vasteWaarde>
+            <uitv:waardeVraag>TRUE</uitv:waardeVraag>
+            <uitv:waarde>true</uitv:waarde>
+            <uitv:gegevensType>boolean</uitv:gegevensType>
+          </uitv:vasteWaarde>
+          <uitv:tekstVoorbehoud>De conclusie "Geen omgevingsvergunning nodig" betekent niet dat u direct kunt beginnen met de bouw van het bouwwerk. Uw bouwplan moet namelijk ook voldoen aan de regels uit het omgevingsplan. Voldoet uw bouwplan hieraan, dan mag u vergunningvrij bouwen. Voldoet uw bouwplan hier niet aan, dan moet u een omgevingsvergunning aanvragen om af te mogen wijken van de regels in het omgevingsplan. Neem bij twijfel contact op met de gemeente voor meer informatie.</uitv:tekstVoorbehoud>
+        </uitv:vasteWaardeVoorbehoud>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_19975_BizRule">
+        <uitv:regelgroepRef href="#_4058_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Komt het bouwwerk op de grond te staan?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Met op de grond is niet bedoeld dat het bouwwerk niet zou mogen worden voorzien van een fundering op staal of een fundering bestaande uit heipalen\.   
+Heeft het bouwwerk een normale kruipruimte? Kies hier dan voor ‘Ja’\.  
+Gaat u het bouwwerk bouwen bovenop een kelder of geheel onder de grond? Kies hier dan voor ‘Nee’\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_19977_BizRule">
+        <uitv:regelgroepRef href="#_4058_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>30</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>list</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Hoe hoog is het bouwwerk?]]></uitv:vraagTekst>
+          <uitv:opties>
+            <uitv:optieType>enkelAntwoord</uitv:optieType>
+            <uitv:optie>
+              <uitv:sequenceId>1</uitv:sequenceId>
+              <uitv:optieText><![CDATA[5 meter of lager dan 5 meter]]></uitv:optieText>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>2</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Hoger dan 5 meter]]></uitv:optieText>
+            </uitv:optie>
+          </uitv:opties>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_19978_BizRule">
+        <uitv:regelgroepRef href="#_4058_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>list</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Wat is de oppervlakte van het bouwwerk?]]></uitv:vraagTekst>
+          <uitv:opties>
+            <uitv:optieType>enkelAntwoord</uitv:optieType>
+            <uitv:optie>
+              <uitv:sequenceId>1</uitv:sequenceId>
+              <uitv:optieText><![CDATA[70 m2 of minder]]></uitv:optieText>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>2</uitv:sequenceId>
+              <uitv:optieText><![CDATA[meer dan 70 m2]]></uitv:optieText>
+            </uitv:optie>
+          </uitv:opties>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_29439_Concept" name="caravan ander recreatief nachtverblijf drie maanden UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_19959_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2727982" name="caravan ander recreatief nachtverblijf drie maanden UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27394_Concept" name="Bbl werkzaamheden uitvoeren op aan _of _in het monument UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18510_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8158812" name="Bbl werkzaamheden uitvoeren op aan _of _in het monument UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18519_Concept" name="werkzaamheden naast vlakbij monument UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12664_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2911943" name="werkzaamheden naast vlakbij monument UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27392_Concept" name="Bbl werkzaamheden op aan _in monument UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18508_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3747309" name="Bbl werkzaamheden op aan _in monument UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18568_Concept" name="rijksbeschermd stadsgezicht dorpsgezicht UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12696_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8052830" name="rijksbeschermd stadsgezicht dorpsgezicht UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18570_Concept" name="inpandige wijzigingen UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12697_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_7931560" name="inpandige wijzigingen UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_32992_Concept" name="bijbehorendbouwwerk bouwen op een erf UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_22714_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2767506" name="bijbehorendbouwwerk bouwen op een erf UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33735_Concept" name="bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23452_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2139064" name="bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33831_Concept" name="bouwwerk ook op erf aan de zijkant van het gebouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23514_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5453007" name="bouwwerk ook op erf aan de zijkant van het gebouw UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33843_Concept" name="bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23521_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4728657" name="bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18581_Concept" name="bouwen locatie openbaar toegankelijk gebied UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12704_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2238271" name="bouwen locatie openbaar toegankelijk gebied UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18583_Concept" name="bouwlocatie gemeente regels archeologisch onderzoek UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12706_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_6174911" name="bouwlocatie gemeente regels archeologisch onderzoek UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18585_Concept" name="bouwwerk oppervlakte minder dan 50 m2 UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12707_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_1585964" name="bouwwerk oppervlakte minder dan 50 m2 UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_19031_Concept" name="verbod gemeente grondwerkzaamheden bouwen UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12981_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8360761" name="verbod gemeente grondwerkzaamheden bouwen UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_25707_Concept" name="voorbehoud voldoen aan omgevingsplan UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_17470_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5163890" name="voorbehoud voldoen aan omgevingsplan UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_29456_Concept" name="wijze bouwwerk bouwen RecreatiefNachtverblijfBouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_19975_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4027635" name="wijze bouwwerk bouwen RecreatiefNachtverblijfBouw UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_29459_Concept" name="hoogte bouwwerk RecreatiefNachtverblijfBouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_19977_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_8321212" name="hoogte bouwwerk RecreatiefNachtverblijfBouw UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_29460_Concept" name="oppervlakte bouwwerk RecreatiefNachtverblijfBouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_19978_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_1246830" name="oppervlakte bouwwerk RecreatiefNachtverblijfBouw UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:decision id="_19981_BizRule" name="Outcome - RecreatiefNachtverblijfBouw">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/Outcome${code}RecreatiefNachtverblijfBouw" />
+    </semantic:extensionElements>
+    <semantic:variable id="_19981_BizRule_var" name="Outcome - RecreatiefNachtverblijfBouw" typeRef="feel:string" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_3d66e6a4-f0d6-4945-bf6a-63727630be20_e78a22be-b5bb-4deb-852f-9e352527e06d" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_3d66e6a4-f0d6-4945-bf6a-63727630be20_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_19981_BizRule_td" hitPolicy="COLLECT" outputLabel="Outcome - RecreatiefNachtverblijfBouw">
+      <semantic:input id="_7010632">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toepassingsbereik - RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9655464">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toestemmingen - Vergunningvrij - RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3772414" />
+      <semantic:rule id="_6367122">
+        <semantic:inputEntry id="_9103881">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8406323">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4810486">
+          <semantic:text>"NietVanToepassing"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7244112">
+        <semantic:inputEntry id="_9664864">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8451138">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5313665">
+          <semantic:extensionElements>
+            <content:conclusieToelichting>
+              <content:toelichting><![CDATA[De gemeente gaat beoordelen of uw \(ver\)bouwplannen voldoen aan de regels in het omgevingsplan\. In het omgevingsplan legt de gemeente vast wat er met de ruimte in de gemeente mag gebeuren\. Bijvoorbeeld waar woningen of bedrijven mogen komen en welke afmetingen die mogen hebben\.]]></content:toelichting>
+            </content:conclusieToelichting>
+          </semantic:extensionElements>
+          <semantic:text>"Vergunningplicht"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6909100">
+        <semantic:inputEntry id="_7539511">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2475535">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3748206">
+          <semantic:text>"Toestemmingsvrij"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_3d66e6a4-f0d6-4945-bf6a-63727630be20_e78a22be-b5bb-4deb-852f-9e352527e06d" name="Toepassingsbereik - RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_3d66e6a4-f0d6-4945-bf6a-63727630be20_e78a22be-b5bb-4deb-852f-9e352527e06d_var" name="Toepassingsbereik - RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_bea60b20-4f63-492a-a326-2b0ec2a58dd2" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_3d66e6a4-f0d6-4945-bf6a-63727630be20_e78a22be-b5bb-4deb-852f-9e352527e06d_td" hitPolicy="ANY" outputLabel="Toepassingsbereik - RecreatiefNachtverblijfBouw">
+      <semantic:input id="_5000751">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk voor recreatief nachtverblijf Op Artikel 22.28 b</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8456794" />
+      <semantic:rule id="_3077250">
+        <semantic:inputEntry id="_6064305">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3267705">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2164122">
+        <semantic:inputEntry id="_4597454">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3152901">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_bea60b20-4f63-492a-a326-2b0ec2a58dd2" name="bouwwerk voor recreatief nachtverblijf Op Artikel 22.28 b">
+    <semantic:variable id="_bea60b20-4f63-492a-a326-2b0ec2a58dd2_var" name="bouwwerk voor recreatief nachtverblijf Op Artikel 22.28 b" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_29439_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_bea60b20-4f63-492a-a326-2b0ec2a58dd2_td" hitPolicy="UNIQUE" outputLabel="bouwwerk voor recreatief nachtverblijf Op Artikel 22.28 b">
+      <semantic:input id="_1769839">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>caravan ander recreatief nachtverblijf drie maanden UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4086998" />
+      <semantic:rule id="_8869896">
+        <semantic:inputEntry id="_5960389">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9682881">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4680380">
+        <semantic:inputEntry id="_4253708">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7434777">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_3d66e6a4-f0d6-4945-bf6a-63727630be20_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" name="Toestemmingen - Vergunningvrij - RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_3d66e6a4-f0d6-4945-bf6a-63727630be20_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_var" name="Toestemmingen - Vergunningvrij - RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23849_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23866_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23858_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_24098_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_3e529797-3795-49e8-880e-01c1e688f8f3" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_589b9b07-551f-4450-872d-18e8e5fa3a6f" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_e7cb751a-03d5-45db-afae-8821cdd7bfcd" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_3d66e6a4-f0d6-4945-bf6a-63727630be20_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_td" hitPolicy="ANY" outputLabel="Toestemmingen - Vergunningvrij - RecreatiefNachtverblijfBouw">
+      <semantic:input id="_6146839">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Mogelijk vergunningvrij monument RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9049077">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7905594">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Archeologisch onderzoek op bouwplek RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_4064026">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>aan omgevingsplan voldoen RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2578935">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>op _ grond staand Op Artikel 22.28 b 1_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_5863690">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>hoger dan 5 m Op Artikel 22.28 b 2_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6360859">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>oppervlakte _ meer dan 70 m2 Op Artikel 22.28 b 3_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9054931" />
+      <semantic:rule id="_4505620">
+        <semantic:inputEntry id="_8936822">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1108718">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8266696">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4316368">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6825398">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8543906">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7189145">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9762736">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2726705">
+        <semantic:inputEntry id="_6585213">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9903966">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2386639">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7963329">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5353506">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9082708">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2713177">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6802563">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2302574">
+        <semantic:inputEntry id="_2580124">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_533984">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2745934">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5127605">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2863732">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5711155">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1316360">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9166826">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7860023">
+        <semantic:inputEntry id="_9633917">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8411508">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1469271">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9137060">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2395935">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4022318">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1858685">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4330883">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1355404">
+        <semantic:inputEntry id="_6330757">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8836533">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4944440">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5543091">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1980751">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6197652">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7256176">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8095167">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4349742">
+        <semantic:inputEntry id="_5348137">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8183509">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3995571">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8822886">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1650848">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5776372">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3861115">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4080735">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8820947">
+        <semantic:inputEntry id="_2059686">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4109217">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8244985">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2855541">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3300007">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7658572">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_983883">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7555228">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1651228">
+        <semantic:inputEntry id="_1557433">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7448152">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7808031">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8364321">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6404644">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1322623">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8027304">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6382420">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23849_BizRule" name="Mogelijk vergunningvrij monument RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_23849_BizRule_var" name="Mogelijk vergunningvrij monument RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23850_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23855_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23849_BizRule_td" hitPolicy="ANY" outputLabel="Mogelijk vergunningvrij monument RecreatiefNachtverblijfBouw">
+      <semantic:input id="_7966029">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Wel monument aanwezig op perceel RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7358134">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>op perceel voorbeschermd monument aanwezig</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7037032" />
+      <semantic:rule id="_8553233">
+        <semantic:inputEntry id="_6548281">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7871428">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4768565">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1661412">
+        <semantic:inputEntry id="_5968223">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1283317">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4164452">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1111030">
+        <semantic:inputEntry id="_7060659">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5692898">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5575945">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23850_BizRule" name="Wel monument aanwezig op perceel RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_23850_BizRule_var" name="Wel monument aanwezig op perceel RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23853_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_24556_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23850_BizRule_td" hitPolicy="ANY" outputLabel="Wel monument aanwezig op perceel RecreatiefNachtverblijfBouw">
+      <semantic:input id="_8315199">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>aan _of _in het monument werkzaamheden uitvoeren</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_5201370">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>werkzaamheden bij monument caravan</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9798999" />
+      <semantic:rule id="_521665">
+        <semantic:inputEntry id="_3110418">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3775216">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5836526">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7285868">
+        <semantic:inputEntry id="_4859208">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4425522">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4846424">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5998742">
+        <semantic:inputEntry id="_947014">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6541711">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6983815">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23853_BizRule" name="aan _of _in het monument werkzaamheden uitvoeren">
+    <semantic:variable id="_23853_BizRule_var" name="aan _of _in het monument werkzaamheden uitvoeren" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27394_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23853_BizRule_td" hitPolicy="UNIQUE" outputLabel="aan _of _in het monument werkzaamheden uitvoeren">
+      <semantic:input id="_2078864">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Bbl werkzaamheden uitvoeren op aan _of _in het monument UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2972947" />
+      <semantic:rule id="_1095581">
+        <semantic:inputEntry id="_5268428">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7810343">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6502981">
+        <semantic:inputEntry id="_7043702">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_567714">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_24556_BizRule" name="werkzaamheden bij monument caravan">
+    <semantic:variable id="_24556_BizRule_var" name="werkzaamheden bij monument caravan" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18519_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_24556_BizRule_td" hitPolicy="UNIQUE" outputLabel="werkzaamheden bij monument caravan">
+      <semantic:input id="_5511404">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>werkzaamheden naast vlakbij monument UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6237788" />
+      <semantic:rule id="_3776420">
+        <semantic:inputEntry id="_1494128">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7331783">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6675254">
+        <semantic:inputEntry id="_6819431">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6744197">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23855_BizRule" name="op perceel voorbeschermd monument aanwezig">
+    <semantic:variable id="_23855_BizRule_var" name="op perceel voorbeschermd monument aanwezig" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27392_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23855_BizRule_td" hitPolicy="UNIQUE" outputLabel="op perceel voorbeschermd monument aanwezig">
+      <semantic:input id="_4590568">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Bbl werkzaamheden op aan _in monument UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5864535" />
+      <semantic:rule id="_2172207">
+        <semantic:inputEntry id="_9492831">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3462951">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6605644">
+        <semantic:inputEntry id="_1100957">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5216885">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23866_BizRule" name="Beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_23866_BizRule_var" name="Beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23857_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23867_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23868_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23873_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23866_BizRule_td" hitPolicy="ANY" outputLabel="Beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw">
+      <semantic:input id="_2907204">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2429502">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>uitvoeren van werkzaamheden binnen een gebouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_372265">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Voorwaarden beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2477824">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk bouwen op gronden onderdeel van openbaar toegankelijk gebied</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4427710" />
+      <semantic:rule id="_2001857">
+        <semantic:inputEntry id="_2172686">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4121550">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5119701">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8984407">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9204452">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1491504">
+        <semantic:inputEntry id="_315448">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2092231">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7882554">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9072963">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1571497">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4933656">
+        <semantic:inputEntry id="_4587594">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4283877">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9333998">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2581087">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8504742">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_910613">
+        <semantic:inputEntry id="_8039777">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7681324">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_555855">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_434206">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8774807">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7048879">
+        <semantic:inputEntry id="_3820864">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5473219">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2171990">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5878695">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2661224">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23857_BizRule" name="bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht">
+    <semantic:variable id="_23857_BizRule_var" name="bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18568_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23857_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerk ligt _in rijksbeschermd stads- _of dorpsgezicht">
+      <semantic:input id="_5680840">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>rijksbeschermd stadsgezicht dorpsgezicht UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6430716" />
+      <semantic:rule id="_4865878">
+        <semantic:inputEntry id="_6140004">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3809547">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4365102">
+        <semantic:inputEntry id="_9654869">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6374427">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23867_BizRule" name="uitvoeren van werkzaamheden binnen een gebouw">
+    <semantic:variable id="_23867_BizRule_var" name="uitvoeren van werkzaamheden binnen een gebouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18570_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23867_BizRule_td" hitPolicy="UNIQUE" outputLabel="uitvoeren van werkzaamheden binnen een gebouw">
+      <semantic:input id="_8347376">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>inpandige wijzigingen UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7470802" />
+      <semantic:rule id="_5627927">
+        <semantic:inputEntry id="_6728748">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2798336">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7981980">
+        <semantic:inputEntry id="_3099243">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8221334">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23868_BizRule" name="Voorwaarden beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_23868_BizRule_var" name="Voorwaarden beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_24940_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23870_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23871_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23872_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23868_BizRule_td" hitPolicy="ANY" outputLabel="Voorwaarden beschermd stads _of dorpsgezicht RecreatiefNachtverblijfBouw">
+      <semantic:input id="_8529295">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk op een erf RecreatiefNachtverblijf</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2318050">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk op erf aan achterkant van hoofdgebouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6817080">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk op erf aan zijkant van gebouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_5882887">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk op erf gekeerd naar openbaar toegankelijk gebied</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_626116" />
+      <semantic:rule id="_3924760">
+        <semantic:inputEntry id="_9461652">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4438047">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6746385">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1746001">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2038479">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5346742">
+        <semantic:inputEntry id="_8070821">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5463543">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4031232">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9319513">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4436752">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9431007">
+        <semantic:inputEntry id="_2501714">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2942247">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6705618">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8793651">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1078047">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9918774">
+        <semantic:inputEntry id="_9679128">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6206660">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_457366">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3439811">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2711850">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1252575">
+        <semantic:inputEntry id="_7757518">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2452226">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5975564">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8827545">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5291569">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_24940_BizRule" name="bouwwerk op een erf RecreatiefNachtverblijf">
+    <semantic:variable id="_24940_BizRule_var" name="bouwwerk op een erf RecreatiefNachtverblijf" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_32992_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_24940_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerk op een erf RecreatiefNachtverblijf">
+      <semantic:input id="_3455169">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bijbehorendbouwwerk bouwen op een erf UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5354910" />
+      <semantic:rule id="_9995808">
+        <semantic:inputEntry id="_2335107">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2056079">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6969063">
+        <semantic:inputEntry id="_727831">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9393618">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23870_BizRule" name="bouwwerk op erf aan achterkant van hoofdgebouw">
+    <semantic:variable id="_23870_BizRule_var" name="bouwwerk op erf aan achterkant van hoofdgebouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33735_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23870_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerk op erf aan achterkant van hoofdgebouw">
+      <semantic:input id="_2363545">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2626623" />
+      <semantic:rule id="_4608126">
+        <semantic:inputEntry id="_8303605">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3183832">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3739569">
+        <semantic:inputEntry id="_6308413">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2591996">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23871_BizRule" name="bouwwerk op erf aan zijkant van gebouw">
+    <semantic:variable id="_23871_BizRule_var" name="bouwwerk op erf aan zijkant van gebouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33831_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23871_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerk op erf aan zijkant van gebouw">
+      <semantic:input id="_3367329">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk ook op erf aan de zijkant van het gebouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5780266" />
+      <semantic:rule id="_456996">
+        <semantic:inputEntry id="_1815715">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9735643">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1540002">
+        <semantic:inputEntry id="_6898305">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6203759">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23872_BizRule" name="bouwwerk op erf gekeerd naar openbaar toegankelijk gebied">
+    <semantic:variable id="_23872_BizRule_var" name="bouwwerk op erf gekeerd naar openbaar toegankelijk gebied" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33843_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23872_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerk op erf gekeerd naar openbaar toegankelijk gebied">
+      <semantic:input id="_4419455">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3767394" />
+      <semantic:rule id="_6321841">
+        <semantic:inputEntry id="_2026197">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5793809">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3988482">
+        <semantic:inputEntry id="_9586252">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9371178">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23873_BizRule" name="bouwwerk bouwen op gronden onderdeel van openbaar toegankelijk gebied">
+    <semantic:variable id="_23873_BizRule_var" name="bouwwerk bouwen op gronden onderdeel van openbaar toegankelijk gebied" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18581_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23873_BizRule_td" hitPolicy="UNIQUE" outputLabel="bouwwerk bouwen op gronden onderdeel van openbaar toegankelijk gebied">
+      <semantic:input id="_9243276">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwen locatie openbaar toegankelijk gebied UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_471973" />
+      <semantic:rule id="_876063">
+        <semantic:inputEntry id="_4264603">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4440944">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7395899">
+        <semantic:inputEntry id="_745634">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5973183">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23858_BizRule" name="Archeologisch onderzoek op bouwplek RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_23858_BizRule_var" name="Archeologisch onderzoek op bouwplek RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23859_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23861_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23858_BizRule_td" hitPolicy="ANY" outputLabel="Archeologisch onderzoek op bouwplek RecreatiefNachtverblijfBouw">
+      <semantic:input id="_6277787">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>door gemeente gestelde regels over uitvoeren archeologisch onderzoek</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9400033">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Geen regels door gemeente gesteld over uitvoeren archeologisch onderzoek</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8714501" />
+      <semantic:rule id="_7592151">
+        <semantic:inputEntry id="_5371001">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7903055">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7273533">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9700241">
+        <semantic:inputEntry id="_6403436">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8660579">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4690189">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6671960">
+        <semantic:inputEntry id="_5818567">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7311829">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5555926">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23859_BizRule" name="door gemeente gestelde regels over uitvoeren archeologisch onderzoek">
+    <semantic:variable id="_23859_BizRule_var" name="door gemeente gestelde regels over uitvoeren archeologisch onderzoek" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18583_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23859_BizRule_td" hitPolicy="UNIQUE" outputLabel="door gemeente gestelde regels over uitvoeren archeologisch onderzoek">
+      <semantic:input id="_2215167">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwlocatie gemeente regels archeologisch onderzoek UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8456604" />
+      <semantic:rule id="_4092048">
+        <semantic:inputEntry id="_7915651">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8288685">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_947222">
+        <semantic:inputEntry id="_8701634">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3899808">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23861_BizRule" name="Geen regels door gemeente gesteld over uitvoeren archeologisch onderzoek">
+    <semantic:variable id="_23861_BizRule_var" name="Geen regels door gemeente gesteld over uitvoeren archeologisch onderzoek" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23862_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_23864_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23861_BizRule_td" hitPolicy="ANY" outputLabel="Geen regels door gemeente gesteld over uitvoeren archeologisch onderzoek">
+      <semantic:input id="_8375063">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>oppervlakte bouwwerk minder dan 50 m2</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_3040370">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>uitvoeren grondwerkzaamheden op bouwplek verboden door gemeente</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5236947" />
+      <semantic:rule id="_9060328">
+        <semantic:inputEntry id="_3011858">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3163506">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2343810">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8151051">
+        <semantic:inputEntry id="_5971429">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5334631">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4483812">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5537928">
+        <semantic:inputEntry id="_635609">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2825500">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9306154">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23862_BizRule" name="oppervlakte bouwwerk minder dan 50 m2">
+    <semantic:variable id="_23862_BizRule_var" name="oppervlakte bouwwerk minder dan 50 m2" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18585_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23862_BizRule_td" hitPolicy="UNIQUE" outputLabel="oppervlakte bouwwerk minder dan 50 m2">
+      <semantic:input id="_1132757">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk oppervlakte minder dan 50 m2 UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6516400" />
+      <semantic:rule id="_6493860">
+        <semantic:inputEntry id="_6621599">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5622760">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7133229">
+        <semantic:inputEntry id="_9298293">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3214292">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_23864_BizRule" name="uitvoeren grondwerkzaamheden op bouwplek verboden door gemeente">
+    <semantic:variable id="_23864_BizRule_var" name="uitvoeren grondwerkzaamheden op bouwplek verboden door gemeente" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_19031_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_23864_BizRule_td" hitPolicy="UNIQUE" outputLabel="uitvoeren grondwerkzaamheden op bouwplek verboden door gemeente">
+      <semantic:input id="_3852610">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>verbod gemeente grondwerkzaamheden bouwen UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2231446" />
+      <semantic:rule id="_4916047">
+        <semantic:inputEntry id="_8660896">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5807998">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_648896">
+        <semantic:inputEntry id="_9480247">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2456948">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_24098_BizRule" name="aan omgevingsplan voldoen RecreatiefNachtverblijfBouw">
+    <semantic:variable id="_24098_BizRule_var" name="aan omgevingsplan voldoen RecreatiefNachtverblijfBouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_25707_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_24098_BizRule_td" hitPolicy="UNIQUE" outputLabel="aan omgevingsplan voldoen RecreatiefNachtverblijfBouw">
+      <semantic:input id="_5325960">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorbehoud voldoen aan omgevingsplan UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7576153" />
+      <semantic:rule id="_5800224">
+        <semantic:inputEntry id="_639438">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4851780">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_434053">
+        <semantic:inputEntry id="_8842726">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4561674">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_3e529797-3795-49e8-880e-01c1e688f8f3" name="op _ grond staand Op Artikel 22.28 b 1_">
+    <semantic:variable id="_3e529797-3795-49e8-880e-01c1e688f8f3_var" name="op _ grond staand Op Artikel 22.28 b 1_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_29456_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_3e529797-3795-49e8-880e-01c1e688f8f3_td" hitPolicy="UNIQUE" outputLabel="op _ grond staand Op Artikel 22.28 b 1_">
+      <semantic:input id="_6836734">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>wijze bouwwerk bouwen RecreatiefNachtverblijfBouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4359625" />
+      <semantic:rule id="_809528">
+        <semantic:inputEntry id="_8718759">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1637328">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1634754">
+        <semantic:inputEntry id="_2073901">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5220316">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_589b9b07-551f-4450-872d-18e8e5fa3a6f" name="hoger dan 5 m Op Artikel 22.28 b 2_">
+    <semantic:variable id="_589b9b07-551f-4450-872d-18e8e5fa3a6f_var" name="hoger dan 5 m Op Artikel 22.28 b 2_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_19980_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_589b9b07-551f-4450-872d-18e8e5fa3a6f_td" hitPolicy="UNIQUE" outputLabel="hoger dan 5 m Op Artikel 22.28 b 2_">
+      <semantic:input id="_9389666">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>hoger dan 5 meter RecreatiefNachtverblijfBouw CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9150450" />
+      <semantic:rule id="_3259291">
+        <semantic:inputEntry id="_1699251">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2094824">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4325623">
+        <semantic:inputEntry id="_3378873">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6766579">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_19980_BizRule" name="hoger dan 5 meter RecreatiefNachtverblijfBouw CR">
+    <semantic:variable id="_19980_BizRule_var" name="hoger dan 5 meter RecreatiefNachtverblijfBouw CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_29459_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_19980_BizRule_td" hitPolicy="FIRST" outputLabel="hoger dan 5 meter RecreatiefNachtverblijfBouw CR">
+      <semantic:input id="_9076769">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>hoogte bouwwerk RecreatiefNachtverblijfBouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9826077" />
+      <semantic:rule id="_1684336">
+        <semantic:inputEntry id="_7128881">
+          <semantic:text>"Hoger dan 5 meter"	</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8095810">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4502610">
+        <semantic:inputEntry id="_6535812">
+          <semantic:text>not(null, "Hoger dan 5 meter")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7802155">
+          <semantic:text>false	</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_e7cb751a-03d5-45db-afae-8821cdd7bfcd" name="oppervlakte _ meer dan 70 m2 Op Artikel 22.28 b 3_">
+    <semantic:variable id="_e7cb751a-03d5-45db-afae-8821cdd7bfcd_var" name="oppervlakte _ meer dan 70 m2 Op Artikel 22.28 b 3_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_19979_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_e7cb751a-03d5-45db-afae-8821cdd7bfcd_td" hitPolicy="UNIQUE" outputLabel="oppervlakte _ meer dan 70 m2 Op Artikel 22.28 b 3_">
+      <semantic:input id="_6491182">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>oppervlakte meer dan 70m2 CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_3177682" />
+      <semantic:rule id="_9157852">
+        <semantic:inputEntry id="_7961774">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4835385">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2486062">
+        <semantic:inputEntry id="_4754373">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_998703">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_19979_BizRule" name="oppervlakte meer dan 70m2 CR">
+    <semantic:variable id="_19979_BizRule_var" name="oppervlakte meer dan 70m2 CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_29460_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_19979_BizRule_td" hitPolicy="FIRST" outputLabel="oppervlakte meer dan 70m2 CR">
+      <semantic:input id="_7673674">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>oppervlakte bouwwerk RecreatiefNachtverblijfBouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2232186" />
+      <semantic:rule id="_9784865">
+        <semantic:inputEntry id="_1563134">
+          <semantic:text>"meer dan 70 m2"	</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6623701">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_879533">
+        <semantic:inputEntry id="_1876964">
+          <semantic:text>not(null, "meer dan 70 m2")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2517856">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

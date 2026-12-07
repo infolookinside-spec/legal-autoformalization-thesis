@@ -1,0 +1,360 @@
+{
+  "model_id": "Outcome - LozenTelenGewassen",
+  "inputs": [
+    {
+      "id": "I001",
+      "name": "afvalwater van activiteiten bij soort bedrijf UR",
+      "type": "feel:string"
+    },
+    {
+      "id": "I002",
+      "name": "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I003",
+      "name": "afvalwater van activiteiten bij een bedrijf UR",
+      "type": "feel:boolean"
+    },
+    {
+      "id": "I004",
+      "name": "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR",
+      "type": "feel:string"
+    }
+  ],
+  "terminal": "N001",
+  "nodes": [
+    {
+      "id": "N002",
+      "policy": "ANY",
+      "rules": [
+        {
+          "id": "_8498413",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "or",
+                    [
+                      "or",
+                      [
+                        "contains",
+                        "Agrarisch loonwerkbedrijf"
+                      ],
+                      [
+                        "contains",
+                        "Bedrijf dat gewassen teelt in een gebouw"
+                      ]
+                    ],
+                    [
+                      "contains",
+                      "Glastuinbouwbedrijf"
+                    ]
+                  ],
+                  [
+                    "contains",
+                    "Bedrijf dat gewassen teelt in de openlucht"
+                  ]
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I003",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            true
+          ]
+        },
+        {
+          "id": "_438875",
+          "condition": [
+            "and",
+            [
+              "test",
+              "I001",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "not",
+                  [
+                    "or",
+                    [
+                      "or",
+                      [
+                        "or",
+                        [
+                          "contains",
+                          "Agrarisch loonwerkbedrijf"
+                        ],
+                        [
+                          "contains",
+                          "Bedrijf dat gewassen teelt in een gebouw"
+                        ]
+                      ],
+                      [
+                        "contains",
+                        "Glastuinbouwbedrijf"
+                      ]
+                    ],
+                    [
+                      "contains",
+                      "Bedrijf dat gewassen teelt in de openlucht"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "not",
+              [
+                "test",
+                "I001",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "or",
+                    [
+                      "or",
+                      [
+                        "or",
+                        [
+                          "contains",
+                          "Agrarisch loonwerkbedrijf"
+                        ],
+                        [
+                          "contains",
+                          "Bedrijf dat gewassen teelt in een gebouw"
+                        ]
+                      ],
+                      [
+                        "contains",
+                        "Glastuinbouwbedrijf"
+                      ]
+                    ],
+                    [
+                      "contains",
+                      "Bedrijf dat gewassen teelt in de openlucht"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_5335032",
+          "condition": [
+            "test",
+            "I002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        },
+        {
+          "id": "_6915806",
+          "condition": [
+            "test",
+            "I003",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "bool",
+            false
+          ]
+        }
+      ],
+      "type": "feel:boolean",
+      "node_mapping_target": false
+    },
+    {
+      "id": "N001",
+      "policy": "COLLECT",
+      "rules": [
+        {
+          "id": "_2600515",
+          "condition": [
+            "test",
+            "N002",
+            "boolean",
+            [
+              "eq",
+              [
+                "bool",
+                false
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "NietVanToepassing"
+          ]
+        },
+        {
+          "id": "_7041605",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "test",
+              "I004",
+              "string",
+              [
+                "guarded_contains",
+                [
+                  "or",
+                  [
+                    "contains",
+                    "Telen van gewassen in een gebouw, anders dan een kas"
+                  ],
+                  [
+                    "contains",
+                    "Sorteren van biologisch geteeld fruit"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Informatieplicht"
+          ]
+        },
+        {
+          "id": "_3107629",
+          "condition": [
+            "and",
+            [
+              "test",
+              "N002",
+              "boolean",
+              [
+                "eq",
+                [
+                  "bool",
+                  true
+                ]
+              ]
+            ],
+            [
+              "and",
+              [
+                "test",
+                "I004",
+                "string",
+                [
+                  "guarded_contains",
+                  [
+                    "not",
+                    [
+                      "or",
+                      [
+                        "contains",
+                        "Telen van gewassen in een gebouw, anders dan een kas"
+                      ],
+                      [
+                        "contains",
+                        "Sorteren van biologisch geteeld fruit"
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "not",
+                [
+                  "test",
+                  "I004",
+                  "string",
+                  [
+                    "guarded_contains",
+                    [
+                      "or",
+                      [
+                        "contains",
+                        "Telen van gewassen in een gebouw, anders dan een kas"
+                      ],
+                      [
+                        "contains",
+                        "Sorteren van biologisch geteeld fruit"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "output": [
+            "str",
+            "Toestemmingsvrij"
+          ]
+        }
+      ],
+      "type": "feel:string",
+      "node_mapping_target": false
+    }
+  ]
+}

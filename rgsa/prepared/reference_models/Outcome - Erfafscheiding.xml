@@ -1,0 +1,1720 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" xmlns="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}" xmlns:feel="http://www.omg.org/spec/FEEL/20140401" xmlns:bedr="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Bedrijfsregel" xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel" xmlns:triso="http://www.rulearts.com/modeling" xmlns:trisofeed="http://rulearts.com/feed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uitv="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Uitvoeringsregel" xmlns:content="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Content" exporter="RuleArts STTR Export" exporterVersion="0.2.0" id="_3969114" name="Outcome - Erf- of perceelafscheiding bouwen, in stand houden of gebruiken" namespace="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}">
+  <semantic:extensionElements xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd">
+    <versiebeheerGegevens>
+      <paar>
+        <sleutel>ID</sleutel>
+        <waarde>12e450cf-75e2-45f1-b543-901574eff1ef</waarde>
+      </paar>
+      <paar>
+        <sleutel>aanmaakDatumTijd</sleutel>
+        <waarde>2023-05-02 10:51:08</waarde>
+      </paar>
+      <paar>
+        <sleutel>bronsysteem</sleutel>
+        <waarde>RuleXpress</waarde>
+      </paar>
+    </versiebeheerGegevens>
+    <inter:regelgroepen xmlns:inter="http://toepasbare-regels.omgevingswet.overheid.nl/v1.0/Interactieregel">
+      <inter:regelgroep id="_3889_RuleGroup">
+        <inter:naam>Soort afscheiding</inter:naam>
+        <inter:prioriteit>6</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3876_RuleGroup">
+        <inter:naam>Hoogte van de afscheiding</inter:naam>
+        <inter:prioriteit>8</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_4105_RuleGroup">
+        <inter:naam>Plaats afscheiding</inter:naam>
+        <inter:prioriteit>10</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3501_RuleGroup">
+        <inter:naam>Monument/archeologisch monument en stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>20</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3138_RuleGroup">
+        <inter:naam>Monumenten</inter:naam>
+        <inter:prioriteit>50</inter:prioriteit>
+      </inter:regelgroep>
+      <inter:regelgroep id="_3136_RuleGroup">
+        <inter:naam>Beschermd stads- of dorpsgezicht</inter:naam>
+        <inter:prioriteit>60</inter:prioriteit>
+      </inter:regelgroep>
+    </inter:regelgroepen>
+    <uitv:uitvoeringsregels>
+      <uitv:uitvoeringsregel id="_15811_BizRule">
+        <uitv:regelgroepRef href="#_3889_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Bestaat de afscheiding alleen uit beplanting?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Bomen, struiken en andere planten zijn geen bouwwerk en vallen dan ook niet onder de omgevingsvergunningplicht voor bouwen\. Gaat u wel een ondersteunings\- of draagconstructie plaatsen voor bijvoorbeeld een klimop? Dan bestaat de afscheiding niet alleen uit beplanting en moet u hier ‘Nee’ antwoorden\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18528_BizRule">
+        <uitv:regelgroepRef href="#_3876_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>list</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Wat is de hoogte van de afscheiding?]]></uitv:vraagTekst>
+          <uitv:opties>
+            <uitv:optieType>enkelAntwoord</uitv:optieType>
+            <uitv:optie>
+              <uitv:sequenceId>1</uitv:sequenceId>
+              <uitv:optieText><![CDATA[1 meter of lager dan 1 meter]]></uitv:optieText>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>2</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Meer dan 1 meter tot maximaal 2 meter]]></uitv:optieText>
+            </uitv:optie>
+            <uitv:optie>
+              <uitv:sequenceId>3</uitv:sequenceId>
+              <uitv:optieText><![CDATA[Hoger dan 2 meter]]></uitv:optieText>
+            </uitv:optie>
+          </uitv:opties>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Hoogte afscheiding
+
+![Bepalen hoogte afscheiding: lees uitleg in onderschrift.](https://iplo.nl/publish/pages/218916/rkhopiw.jpg)  
+  
+Meet de hoogte \(h\) in een rechte lijn vanaf de grond tot aan de bovenkant van de afscheiding\. Als de afscheiding op de erfgrens wordt geplaatst en de hoogte van het terrein aan weerszijden van de afscheiding verschilt, meet dan vanaf het hoogst gelegen terrein\. Staat de schutting van uw buren op een hoger gelegen terrein? Tel dan hoogte 1 \(h1\) en hoogte 2 \(h2\) bij elkaar op\. Is dit samen meer dan 2 meter? Dan heeft u een vergunning nodig\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_17529_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vasteWaardeVoorbehoud>
+          <uitv:vasteWaarde>
+            <uitv:waardeVraag>TRUE</uitv:waardeVraag>
+            <uitv:waarde>true</uitv:waarde>
+            <uitv:gegevensType>boolean</uitv:gegevensType>
+          </uitv:vasteWaarde>
+          <uitv:tekstVoorbehoud>Het bouwwerk mag niet ernstig ontsierend zijn, als dit in het omgevingsplan is bepaald. Kijk voor de regels over ernstige ontsiering van het uiterlijk van bouwwerken in het omgevingsplan. Deze regels worden ook wel het repressief welstandsvereiste genoemd. Neem bij twijfel contact op met de gemeente.</uitv:tekstVoorbehoud>
+        </uitv:vasteWaardeVoorbehoud>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_13614_BizRule">
+        <uitv:regelgroepRef href="#_4105_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>30</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Staat er al een gebouw op het terrein waar u de afscheiding gaat bouwen?]]></uitv:vraagTekst>
+        </uitv:vraag>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_16535_BizRule">
+        <uitv:regelgroepRef href="#_4105_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>40</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Heeft de afscheiding die u gaat plaatsen een functionele relatie met het gebouw dat er al staat?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Gebouw op perceel met functionele relatie
+
+Gaat het om een  erfafscheiding bij een woning? Dan heeft de afscheiding vrijwel altijd een functionele relatie met de woning\. De erfafscheiding is bijvoorbeeld bedoeld om ongewenst bezoek van het terrein te weren of om privacy in de tuin te bieden\.   
+Gaat het om het plaatsen van een afscheiding bij woningen of gebouwen op een groot perceel? En gaat het om afscheidingen die \(een deel van\) het perceel afschermen? Dan hebben die afscheidingen niet altijd een functionele relatie met het gebouw of de woning\. Neem bij twijfel contact op met uw gemeente\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_13028_BizRule">
+        <uitv:regelgroepRef href="#_4105_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Komt de afscheiding achter de voorgevelrooilijn te staan?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Voorgevelrooilijn
+
+![voorgevelrooilijn weergegeven in een rode stippellijn: lees uitleg in onderschrift.](https://iplo.nl/publish/pages/218916/5arz8ai.jpg)
+
+De voorgevelrooilijn \(rode stippellijn\) is een denkbeeldige lijn waarop doorgaans de voorgevel van de woning is geplaatst\. Soms ligt de voorgevelrooilijn voor de voorgevel van de woning\. Op dat moment staat de woning dus niet op, maar achter de voorgevelrooilijn\. De ligging van de voorgevelrooilijn is vastgelegd in het omgevingsplan\.
+
+##### Meer dan één voorgevelrooilijn bij hoekwoningen
+Gaat u de afscheiding plaatsen bij een hoekwoning? Dan is het mogelijk dat op het perceel meerdere voorgevelrooilijnen van toepassing zijn\. Er is dan bijvoorbeeld één rooilijn die de ligging van de weg voor de voorgevel van de woning volgt en één rooilijn, de weg langs de zijgevel van de woning volgt\.  
+Als u wilt weten waar de rooilijnen op uw erf liggen, kunt u dit bij de gemeente navragen\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_3115_BizRule">
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:vasteWaarde>
+          <uitv:waardeVraag>Vaste Waarde TRUE</uitv:waardeVraag>
+          <uitv:waarde>true</uitv:waarde>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+        </uitv:vasteWaarde>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18508_BizRule">
+        <uitv:herbruikbaarId>_18508_BizRule_2</uitv:herbruikbaarId>
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is er op het perceel een beschermd of voorbeschermd monument of archeologisch monument aanwezig?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Iets is een beschermd monument of archeologisch monument als de gemeente, de provincie of het Rijk het heeft aangewezen als gemeentelijk monument, provinciaal monument of rijksmonument\.   
+Vul hier ook ‘ja’ in als er een procedure tot aanwijzing als gemeentelijk, provinciaal of rijksmonument loopt\. Dan is er sprake van een zogenoemd ‘voorbeschermd’ gemeentelijk monument, provinciaal monument of rijksmonument\.]]></content:toelichting>
+          <content:langeToelichting><![CDATA[Of iets een gemeentelijk monument of provinciaal monument is, kunt u navragen bij de gemeente\.
+
+Of iets een rijksmonument is, kunt u opzoeken in het rijksmonumentenregister \([https://monumentenregister\.cultureelerfgoed\.nl](https://monumentenregister.cultureelerfgoed.nl)\)\. In de omschrijving van het rijksmonument staat om welke onroerende zaak/onroerende zaken of welk terrein het gaat\. U kunt ook contact opnemen met de Rijksdienst voor het Cultureel Erfgoed \([https://cultureelerfgoed\.nl/contact/contactformulier](https://cultureelerfgoed.nl/contact/contactformulier)\)\.]]></content:langeToelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18510_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>10</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om bouwwerkzaamheden in, aan of op het beschermde of voorbeschermde monument of archeologisch monument?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Is dit het geval, dan is daarvoor waarschijnlijk \(ook\) een aparte omgevingsvergunning nodig\. Vul hierna, afhankelijk van de status \(gemeentelijk monument, provinciaal monument of rijksmonument\), ook de vergunningcheck in voor de desbetreffende monumentenactiviteit\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_12664_BizRule">
+        <uitv:regelgroepRef href="#_3138_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om bouwwerkzaamheden bij (naast of vlakbij) een (voor)beschermd monument of archeologisch monument?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[Iets is een beschermd monument of archeologisch monument als de gemeente, de provincie of het Rijk het heeft aangewezen als gemeentelijk monument, provinciaal monument of rijksmonument\.
+
+Vul hier ook ‘ja’ in als er een procedure tot aanwijzing als gemeentelijk, provinciaal of rijksmonument loopt\. Dan is er sprake van een zogenoemd ‘voorbeschermd’ gemeentelijk monument, provinciaal monument of rijksmonument\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_18509_BizRule">
+        <uitv:regelgroepRef href="#_3501_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>20</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Vinden de voorgenomen bouwwerkzaamheden plaats in een rijksbeschermd stads- of dorpsgezicht?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Rijksbeschermd stads\- of dorpsgezicht
+
+Het gaat hier om bouwwerkzaamheden binnen een door het Rijk aangewezen beschermd stads\- of dorpsgezicht\. Neem bij twijfel of voor meer informatie contact op met uw gemeente\.]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23452_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>50</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om het bouwen van een bouwwerk op het erf aan de achterkant van een hoofdgebouw?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Achtererf
+
+![Weergave van het achtererf](https://iplo.nl/publish/pages/218916/hb0z9yh.jpg)
+
+Het hoofdgebouw is het functioneel belangrijkste gebouw\. Bij de functie wonen is het hoofdgebouw de woning of het woongebouw, bij de functie detailhandel betreft het de winkel en bij bedrijven het bedrijfsgebouw\.
+
+Het erf aan de achterkant van het hoofdgebouw is dat deel dat loodrecht achter de lijn ligt die door de achtergevel loopt\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23514_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>60</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Gaat het om het bouwen van een bouwwerk op het erf aan de zijkant van het hoofdgebouw?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Zijerf
+
+![Weergave van het zijerf](https://iplo.nl/publish/pages/218916/hwsg2fl.jpg)
+
+Het hoofdgebouw is het functioneel belangrijkste gebouw\. Bij de functie wonen is het hoofdgebouw de woning of het woongebouw, bij de functie detailhandel betreft het de winkel en bij bedrijven het bedrijfsgebouw\.
+
+Het erf aan de zijkant van het hoofdgebouw is dat deel dat loodrecht naast de lijn ligt die door de zijgevel loopt\. Een deel van het erf is dus zowel voorerf als zijerf en een deel zowel achtererf als zijerf\. Ook deze delen behoren dus tot het zijerf\.]]></content:toelichting>
+          <content:belangrijk>true</content:belangrijk>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+      <uitv:uitvoeringsregel id="_23521_BizRule">
+        <uitv:regelgroepRef href="#_3136_RuleGroup" />
+        <uitv:bereik>werkzaamheid</uitv:bereik>
+        <inter:classificatie>activiteit</inter:classificatie>
+        <uitv:publiceerbaar>true</uitv:publiceerbaar>
+        <uitv:potentieelVertrouwelijk>true</uitv:potentieelVertrouwelijk>
+        <inter:prioriteit>70</inter:prioriteit>
+        <uitv:vraag>
+          <uitv:gegevensType>boolean</uitv:gegevensType>
+          <uitv:vraagTekst><![CDATA[Is het erf waarop u van plan bent te gaan bouwen gekeerd naar openbaar toegankelijk gebied?]]></uitv:vraagTekst>
+        </uitv:vraag>
+        <content:uitvoeringsregelToelichting>
+          <content:toelichting><![CDATA[##### Wat is openbaar toegankelijk gebied?
+
+De volgende gebieden kunnen een openbaar toegankelijk gebied zijn:
+
+* wegen
+* pleinen
+* voet\- en fietspaden, behalve paden die alleen gebruikt worden voor de ontsluiting van percelen
+* parken
+* plantsoenen
+* vaarwater]]></content:toelichting>
+        </content:uitvoeringsregelToelichting>
+      </uitv:uitvoeringsregel>
+    </uitv:uitvoeringsregels>
+  </semantic:extensionElements>
+  <semantic:inputData id="_23081_Concept" name="materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_15811_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_7747160" name="materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27413_Concept" name="Hoogte van de afscheiding erfafscheidinghoog UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18528_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_9064723" name="Hoogte van de afscheiding erfafscheidinghoog UR" typeRef="feel:string" />
+  </semantic:inputData>
+  <semantic:inputData id="_25802_Concept" name="voorbehoud welstand BouwwerkBouwenBbl UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_17529_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_9563240" name="voorbehoud welstand BouwwerkBouwenBbl UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_19940_Concept" name="gebouw op het terrein erfafscheiding UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_13614_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5173877" name="gebouw op het terrein erfafscheiding UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_24201_Concept" name="functionele relatie met het gebouw erfafscheiding UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_16535_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_1604245" name="functionele relatie met het gebouw erfafscheiding UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_19102_Concept" name="erfafscheiding voorgevelrooilijn UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_13028_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3739786" name="erfafscheiding voorgevelrooilijn UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_3787_Concept" name="Vaste Waarde TRUE">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_3115_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_6755122" name="Vaste Waarde TRUE" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27392_Concept" name="Bbl werkzaamheden op aan _in monument UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18508_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_3096313" name="Bbl werkzaamheden op aan _in monument UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27394_Concept" name="Bbl werkzaamheden uitvoeren op aan _of _in het monument UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18510_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_6226436" name="Bbl werkzaamheden uitvoeren op aan _of _in het monument UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_18519_Concept" name="werkzaamheden naast vlakbij monument UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_12664_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_4236025" name="werkzaamheden naast vlakbij monument UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_27393_Concept" name="Bbl rijksbeschermd stadsgezicht dorpsgezicht UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_18509_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_9205966" name="Bbl rijksbeschermd stadsgezicht dorpsgezicht UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33735_Concept" name="bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23452_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_5248319" name="bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33831_Concept" name="bouwwerk ook op erf aan de zijkant van het gebouw UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23514_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_2444356" name="bouwwerk ook op erf aan de zijkant van het gebouw UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:inputData id="_33843_Concept" name="bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR">
+    <semantic:extensionElements>
+      <uitv:uitvoeringsregelRef href="#_23521_BizRule" />
+    </semantic:extensionElements>
+    <semantic:variable id="_6279119" name="bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR" typeRef="feel:boolean" />
+  </semantic:inputData>
+  <semantic:decision id="_13254_BizRule" name="Outcome - Erfafscheiding">
+    <semantic:extensionElements>
+      <bedr:functioneleStructuurRef href="http://toepasbare-regels.omgevingswet.overheid.nl/${oin}/id/concept/Outcome${code}Erfafscheiding" />
+    </semantic:extensionElements>
+    <semantic:variable id="_13254_BizRule_var" name="Outcome - Erfafscheiding" typeRef="feel:string" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_5bf992cf-5817-43e5-9f50-1ca88fded456_e78a22be-b5bb-4deb-852f-9e352527e06d" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_5bf992cf-5817-43e5-9f50-1ca88fded456_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_13254_BizRule_td" hitPolicy="COLLECT" outputLabel="Outcome - Erfafscheiding">
+      <semantic:input id="_2385629">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toepassingsbereik - Erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_8107430">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toestemmingen Vergunningvrij - Erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2887159" />
+      <semantic:rule id="_5090883">
+        <semantic:inputEntry id="_2040249">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6812550">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6230885">
+          <semantic:text>"NietVanToepassing"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3061674">
+        <semantic:inputEntry id="_5513522">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5711241">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5916619">
+          <semantic:extensionElements>
+            <content:conclusieToelichting>
+              <content:toelichting><![CDATA[De gemeente gaat beoordelen of uw \(ver\)bouwplannen voldoen aan de regels in het omgevingsplan\. In het omgevingsplan legt de gemeente vast wat er met de ruimte in de gemeente mag gebeuren\. Bijvoorbeeld waar woningen of bedrijven mogen komen en welke afmetingen die mogen hebben\.]]></content:toelichting>
+            </content:conclusieToelichting>
+          </semantic:extensionElements>
+          <semantic:text>"Vergunningplicht"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8103681">
+        <semantic:inputEntry id="_9484709">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7164775">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_315164">
+          <semantic:text>"Toestemmingsvrij"</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_5bf992cf-5817-43e5-9f50-1ca88fded456_e78a22be-b5bb-4deb-852f-9e352527e06d" name="Toepassingsbereik - Erfafscheiding">
+    <semantic:variable id="_5bf992cf-5817-43e5-9f50-1ca88fded456_e78a22be-b5bb-4deb-852f-9e352527e06d_var" name="Toepassingsbereik - Erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_b792469a-6ec5-4862-9056-2d873d67c45a" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_5bf992cf-5817-43e5-9f50-1ca88fded456_e78a22be-b5bb-4deb-852f-9e352527e06d_td" hitPolicy="ANY" outputLabel="Toepassingsbereik - Erfafscheiding">
+      <semantic:input id="_5102213">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erf _of perceelafscheiding Op Artikel 22.28 f</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6764809" />
+      <semantic:rule id="_3273125">
+        <semantic:inputEntry id="_5288259">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4628321">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5115588">
+        <semantic:inputEntry id="_2164257">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9096108">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_b792469a-6ec5-4862-9056-2d873d67c45a" name="erf _of perceelafscheiding Op Artikel 22.28 f">
+    <semantic:variable id="_b792469a-6ec5-4862-9056-2d873d67c45a_var" name="erf _of perceelafscheiding Op Artikel 22.28 f" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_23081_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_b792469a-6ec5-4862-9056-2d873d67c45a_td" hitPolicy="UNIQUE" outputLabel="erf _of perceelafscheiding Op Artikel 22.28 f">
+      <semantic:input id="_4210371">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9979594" />
+      <semantic:rule id="_2498027">
+        <semantic:inputEntry id="_3102741">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3316381">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1653944">
+        <semantic:inputEntry id="_7717722">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1634880">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_5bf992cf-5817-43e5-9f50-1ca88fded456_e98577c2-78a6-4bdd-871a-6a5da6a2d1da" name="Toestemmingen Vergunningvrij - Erfafscheiding">
+    <semantic:variable id="_5bf992cf-5817-43e5-9f50-1ca88fded456_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_var" name="Toestemmingen Vergunningvrij - Erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_20221_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25125_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25150_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_5bf992cf-5817-43e5-9f50-1ca88fded456_e98577c2-78a6-4bdd-871a-6a5da6a2d1da_td" hitPolicy="ANY" outputLabel="Toestemmingen Vergunningvrij - Erfafscheiding">
+      <semantic:input id="_2812744">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorwaarden hoogte erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_8417299">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erfafscheiding monument</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7367155">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>beschermd stadsgezicht erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8499257" />
+      <semantic:rule id="_9479932">
+        <semantic:inputEntry id="_1971252">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4481464">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8006938">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3941742">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7738228">
+        <semantic:inputEntry id="_4985485">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3851200">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4151998">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9257257">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3500563">
+        <semantic:inputEntry id="_4255076">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9590347">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3081149">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1424223">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7471215">
+        <semantic:inputEntry id="_6232841">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9960059">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7816034">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1463530">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_20221_BizRule" name="voorwaarden hoogte erfafscheiding">
+    <semantic:variable id="_20221_BizRule_var" name="voorwaarden hoogte erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_20160_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_20161_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_20221_BizRule_td" hitPolicy="ANY" outputLabel="voorwaarden hoogte erfafscheiding">
+      <semantic:input id="_521372">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bij 1 m _of lager erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9011321">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bij hoger dan 1 meter erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8676788" />
+      <semantic:rule id="_5111289">
+        <semantic:inputEntry id="_9542222">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4009809">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3214503">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1707729">
+        <semantic:inputEntry id="_7795800">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4376360">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3403874">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9686382">
+        <semantic:inputEntry id="_2417554">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8665517">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_835232">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_20160_BizRule" name="bij 1 m _of lager erfafscheiding">
+    <semantic:variable id="_20160_BizRule_var" name="bij 1 m _of lager erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_2649c771-ae67-4bd6-90b7-410461a69f93" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_17528_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_20160_BizRule_td" hitPolicy="ANY" outputLabel="bij 1 m _of lager erfafscheiding">
+      <semantic:input id="_3430960">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>hoger dan 1 m Op Artikel 22.28 f 1_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_2583344">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_5266187" />
+      <semantic:rule id="_1646517">
+        <semantic:inputEntry id="_6890092">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_430102">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8313056">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5244110">
+        <semantic:inputEntry id="_4953113">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6779030">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8242950">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_3512394">
+        <semantic:inputEntry id="_535232">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_529721">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_546506">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_2649c771-ae67-4bd6-90b7-410461a69f93" name="hoger dan 1 m Op Artikel 22.28 f 1_">
+    <semantic:variable id="_2649c771-ae67-4bd6-90b7-410461a69f93_var" name="hoger dan 1 m Op Artikel 22.28 f 1_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_18529_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_2649c771-ae67-4bd6-90b7-410461a69f93_td" hitPolicy="UNIQUE" outputLabel="hoger dan 1 m Op Artikel 22.28 f 1_">
+      <semantic:input id="_5402039">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Hoogte van de afscheiding erfafscheidinghoog CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2852685" />
+      <semantic:rule id="_901264">
+        <semantic:inputEntry id="_6203624">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8277885">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_768610">
+        <semantic:inputEntry id="_3294464">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9370175">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_18529_BizRule" name="Hoogte van de afscheiding erfafscheidinghoog CR">
+    <semantic:variable id="_18529_BizRule_var" name="Hoogte van de afscheiding erfafscheidinghoog CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27413_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_18529_BizRule_td" hitPolicy="FIRST" outputLabel="Hoogte van de afscheiding erfafscheidinghoog CR">
+      <semantic:input id="_8464716">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>Hoogte van de afscheiding erfafscheidinghoog UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_9931933" />
+      <semantic:rule id="_4823725">
+        <semantic:inputEntry id="_3577756">
+          <semantic:text>"1 meter of lager dan 1 meter"</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6055400">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9775637">
+        <semantic:inputEntry id="_6153382">
+          <semantic:text>not(null,"1 meter of lager dan 1 meter")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3814181">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_17528_BizRule" name="Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud">
+    <semantic:variable id="_17528_BizRule_var" name="Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_07d6ac51-88bd-446e-ad87-bed32eec82c1" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_17528_BizRule_td" hitPolicy="ANY" outputLabel="Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud">
+      <semantic:input id="_2137522">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1224829" />
+      <semantic:rule id="_2545916">
+        <semantic:inputEntry id="_7993262">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5187871">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1266654">
+        <semantic:inputEntry id="_8613542">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1225941">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_07d6ac51-88bd-446e-ad87-bed32eec82c1" name="Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f">
+    <semantic:variable id="_07d6ac51-88bd-446e-ad87-bed32eec82c1_var" name="Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_25802_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_07d6ac51-88bd-446e-ad87-bed32eec82c1_td" hitPolicy="UNIQUE" outputLabel="Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f">
+      <semantic:input id="_1333427">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorbehoud welstand BouwwerkBouwenBbl UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2208316" />
+      <semantic:rule id="_4067211">
+        <semantic:inputEntry id="_4023674">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8332259">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1599271">
+        <semantic:inputEntry id="_797414">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2979270">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_20161_BizRule" name="bij hoger dan 1 meter erfafscheiding">
+    <semantic:variable id="_20161_BizRule_var" name="bij hoger dan 1 meter erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_d5a96e58-b1c9-4c18-943e-4360290dd648" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_2698cae4-7011-4575-89cb-fee366155a12" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_18494_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_21b08757-341f-489c-9b14-4c269d3cd0c0" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_e8558d7a-94a3-45b8-9bb7-6718b00208ad" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_cbc4cf97-d547-4446-ac50-9e34a14cc91f" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_20161_BizRule_td" hitPolicy="ANY" outputLabel="bij hoger dan 1 meter erfafscheiding">
+      <semantic:input id="_1478007">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>hoger dan 2 m Op Artikel 22.28 f 1_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7549294">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_8974321">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>functionele relatie met het gebouw erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_851189">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_9085117">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_6213930">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_687632" />
+      <semantic:rule id="_366621">
+        <semantic:inputEntry id="_436496">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3213169">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6801471">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1714583">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2366367">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6852346">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2557656">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5468472">
+        <semantic:inputEntry id="_8799731">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3264849">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6405427">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2587565">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7989315">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2536459">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5358635">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4435385">
+        <semantic:inputEntry id="_4239142">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9675322">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5170196">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6369569">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6701399">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9270790">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1337915">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7165444">
+        <semantic:inputEntry id="_9434518">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2144454">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2399748">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8506106">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1101315">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5602192">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4729063">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5923592">
+        <semantic:inputEntry id="_837196">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2479295">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7856766">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2274702">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4465182">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7198958">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8859574">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4481081">
+        <semantic:inputEntry id="_9650660">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8598738">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5223943">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5367409">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5193843">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_8209849">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4989954">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8941548">
+        <semantic:inputEntry id="_2490658">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4838936">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6612047">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9409795">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1343733">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4318063">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3665222">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_d5a96e58-b1c9-4c18-943e-4360290dd648" name="hoger dan 2 m Op Artikel 22.28 f 1_">
+    <semantic:variable id="_d5a96e58-b1c9-4c18-943e-4360290dd648_var" name="hoger dan 2 m Op Artikel 22.28 f 1_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_13868_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_d5a96e58-b1c9-4c18-943e-4360290dd648_td" hitPolicy="UNIQUE" outputLabel="hoger dan 2 m Op Artikel 22.28 f 1_">
+      <semantic:input id="_1165705">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Hoogte van de afscheiding hoger dan 1 tot 2 meter CR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2175253" />
+      <semantic:rule id="_9636026">
+        <semantic:inputEntry id="_2280065">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_521912">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4752597">
+        <semantic:inputEntry id="_4051549">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4667156">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_13868_BizRule" name="Hoogte van de afscheiding hoger dan 1 tot 2 meter CR">
+    <semantic:variable id="_13868_BizRule_var" name="Hoogte van de afscheiding hoger dan 1 tot 2 meter CR" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27413_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_13868_BizRule_td" hitPolicy="FIRST" outputLabel="Hoogte van de afscheiding hoger dan 1 tot 2 meter CR">
+      <semantic:input id="_3497538">
+        <semantic:inputExpression typeRef="feel:string">
+          <semantic:text>Hoogte van de afscheiding erfafscheidinghoog UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8535786" />
+      <semantic:rule id="_781835">
+        <semantic:inputEntry id="_2050368">
+          <semantic:text>"Meer dan 1 meter tot maximaal 2 meter"</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5810020">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4679692">
+        <semantic:inputEntry id="_3383933">
+          <semantic:text>not(null,"Meer dan 1 meter tot maximaal 2 meter")</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9970202">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_2698cae4-7011-4575-89cb-fee366155a12" name="op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_">
+    <semantic:variable id="_2698cae4-7011-4575-89cb-fee366155a12_var" name="op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_19940_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_2698cae4-7011-4575-89cb-fee366155a12_td" hitPolicy="UNIQUE" outputLabel="op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_">
+      <semantic:input id="_7040184">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gebouw op het terrein erfafscheiding UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1115747" />
+      <semantic:rule id="_989115">
+        <semantic:inputEntry id="_6718909">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8102660">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4346847">
+        <semantic:inputEntry id="_5970506">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2271600">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_18494_BizRule" name="functionele relatie met het gebouw erfafscheiding">
+    <semantic:variable id="_18494_BizRule_var" name="functionele relatie met het gebouw erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_24201_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_18494_BizRule_td" hitPolicy="UNIQUE" outputLabel="functionele relatie met het gebouw erfafscheiding">
+      <semantic:input id="_1524668">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>functionele relatie met het gebouw erfafscheiding UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7154499" />
+      <semantic:rule id="_3458200">
+        <semantic:inputEntry id="_6315447">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6262379">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8990145">
+        <semantic:inputEntry id="_5319267">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4879859">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_21b08757-341f-489c-9b14-4c269d3cd0c0" name="achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_">
+    <semantic:variable id="_21b08757-341f-489c-9b14-4c269d3cd0c0_var" name="achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_19102_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_21b08757-341f-489c-9b14-4c269d3cd0c0_td" hitPolicy="UNIQUE" outputLabel="achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_">
+      <semantic:input id="_6519133">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erfafscheiding voorgevelrooilijn UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8814073" />
+      <semantic:rule id="_6991060">
+        <semantic:inputEntry id="_399448">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4829156">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_5218892">
+        <semantic:inputEntry id="_8637661">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9728483">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_e8558d7a-94a3-45b8-9bb7-6718b00208ad" name="bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b">
+    <semantic:variable id="_e8558d7a-94a3-45b8-9bb7-6718b00208ad_var" name="bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_3787_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_e8558d7a-94a3-45b8-9bb7-6718b00208ad_td" hitPolicy="UNIQUE" outputLabel="bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b">
+      <semantic:input id="_5899110">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Vaste Waarde TRUE</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4231581" />
+      <semantic:rule id="_2026404">
+        <semantic:inputEntry id="_6831623">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4712008">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6459481">
+        <semantic:inputEntry id="_9179934">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4561855">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_cbc4cf97-d547-4446-ac50-9e34a14cc91f" name="bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b">
+    <semantic:variable id="_cbc4cf97-d547-4446-ac50-9e34a14cc91f_var" name="bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_3787_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_cbc4cf97-d547-4446-ac50-9e34a14cc91f_td" hitPolicy="UNIQUE" outputLabel="bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b">
+      <semantic:input id="_9106725">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Vaste Waarde TRUE</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_4868734" />
+      <semantic:rule id="_9571862">
+        <semantic:inputEntry id="_8594047">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_654617">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7599153">
+        <semantic:inputEntry id="_5562561">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6818858">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25125_BizRule" name="erfafscheiding monument">
+    <semantic:variable id="_25125_BizRule_var" name="erfafscheiding monument" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25126_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46225_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25125_BizRule_td" hitPolicy="ANY" outputLabel="erfafscheiding monument">
+      <semantic:input id="_6204747">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>op het perceel monument aanwezig erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7664426">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorwaarden wel monument aanwezig erfascheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1055396" />
+      <semantic:rule id="_3367412">
+        <semantic:inputEntry id="_1594397">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7736102">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8404777">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4507392">
+        <semantic:inputEntry id="_3516518">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5901976">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5531234">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6995947">
+        <semantic:inputEntry id="_7688632">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3284484">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5441046">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25126_BizRule" name="op het perceel monument aanwezig erfafscheiding">
+    <semantic:variable id="_25126_BizRule_var" name="op het perceel monument aanwezig erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27392_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25126_BizRule_td" hitPolicy="UNIQUE" outputLabel="op het perceel monument aanwezig erfafscheiding">
+      <semantic:input id="_2121291">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Bbl werkzaamheden op aan _in monument UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2478086" />
+      <semantic:rule id="_1260632">
+        <semantic:inputEntry id="_1119798">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_4171078">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2620442">
+        <semantic:inputEntry id="_9138882">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7559591">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46225_BizRule" name="voorwaarden wel monument aanwezig erfascheiding">
+    <semantic:variable id="_46225_BizRule_var" name="voorwaarden wel monument aanwezig erfascheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25127_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_46226_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46225_BizRule_td" hitPolicy="ANY" outputLabel="voorwaarden wel monument aanwezig erfascheiding">
+      <semantic:input id="_5065187">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>op aan _of _in het monument erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7974565">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>nabij monument erfafscheiding GS</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8896344" />
+      <semantic:rule id="_7208721">
+        <semantic:inputEntry id="_1693645">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_9418283">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6725220">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4525241">
+        <semantic:inputEntry id="_8919979">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_3551511">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_472201">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_4194701">
+        <semantic:inputEntry id="_7164729">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4463496">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5570249">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25127_BizRule" name="op aan _of _in het monument erfafscheiding">
+    <semantic:variable id="_25127_BizRule_var" name="op aan _of _in het monument erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27394_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25127_BizRule_td" hitPolicy="UNIQUE" outputLabel="op aan _of _in het monument erfafscheiding">
+      <semantic:input id="_8434085">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Bbl werkzaamheden uitvoeren op aan _of _in het monument UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_8163008" />
+      <semantic:rule id="_5826804">
+        <semantic:inputEntry id="_7519012">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3615104">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8810032">
+        <semantic:inputEntry id="_1228247">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2483986">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_46226_BizRule" name="nabij monument erfafscheiding GS">
+    <semantic:variable id="_46226_BizRule_var" name="nabij monument erfafscheiding GS" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_18519_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_46226_BizRule_td" hitPolicy="UNIQUE" outputLabel="nabij monument erfafscheiding GS">
+      <semantic:input id="_6873222">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>werkzaamheden naast vlakbij monument UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6122241" />
+      <semantic:rule id="_9427687">
+        <semantic:inputEntry id="_7750570">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_6415961">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_9393984">
+        <semantic:inputEntry id="_6779355">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1691482">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25150_BizRule" name="beschermd stadsgezicht erfafscheiding">
+    <semantic:variable id="_25150_BizRule_var" name="beschermd stadsgezicht erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25151_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25162_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25150_BizRule_td" hitPolicy="ANY" outputLabel="beschermd stadsgezicht erfafscheiding">
+      <semantic:input id="_4498416">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_7065864">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>voorwaarden beschermd stadsgezicht erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_404834" />
+      <semantic:rule id="_5990209">
+        <semantic:inputEntry id="_5392847">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_2698052">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_827380">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_7011132">
+        <semantic:inputEntry id="_5089109">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6791298">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1676734">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6611254">
+        <semantic:inputEntry id="_3744435">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7516430">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9089783">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25151_BizRule" name="erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht">
+    <semantic:variable id="_25151_BizRule_var" name="erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_27393_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25151_BizRule_td" hitPolicy="UNIQUE" outputLabel="erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht">
+      <semantic:input id="_8276316">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>Bbl rijksbeschermd stadsgezicht dorpsgezicht UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7657795" />
+      <semantic:rule id="_6907836">
+        <semantic:inputEntry id="_2826546">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_2956790">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8344274">
+        <semantic:inputEntry id="_5101430">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5823777">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25162_BizRule" name="voorwaarden beschermd stadsgezicht erfafscheiding">
+    <semantic:variable id="_25162_BizRule_var" name="voorwaarden beschermd stadsgezicht erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25173_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25174_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:informationRequirement>
+      <semantic:requiredDecision href="#_25175_BizRule" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25162_BizRule_td" hitPolicy="ANY" outputLabel="voorwaarden beschermd stadsgezicht erfafscheiding">
+      <semantic:input id="_8749559">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erfafscheiding op het erf aan de achterkant van een hoofdgebouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_4136940">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>erfafscheiding op het erf aan de zijkant van het gebouw</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:input id="_5790578">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>gekeerd naar openbaar toegankelijk gebied erfafscheiding</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_2323121" />
+      <semantic:rule id="_1386480">
+        <semantic:inputEntry id="_2265957">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_1967712">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_609258">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5131257">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2440624">
+        <semantic:inputEntry id="_2160028">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_5973785">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7128836">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_7059894">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_8473286">
+        <semantic:inputEntry id="_477401">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_6036033">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7635627">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8815672">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_2729902">
+        <semantic:inputEntry id="_6823806">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_7433297">
+          <semantic:text>-</semantic:text>
+        </semantic:inputEntry>
+        <semantic:inputEntry id="_4616992">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_8739550">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25173_BizRule" name="erfafscheiding op het erf aan de achterkant van een hoofdgebouw">
+    <semantic:variable id="_25173_BizRule_var" name="erfafscheiding op het erf aan de achterkant van een hoofdgebouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33735_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25173_BizRule_td" hitPolicy="UNIQUE" outputLabel="erfafscheiding op het erf aan de achterkant van een hoofdgebouw">
+      <semantic:input id="_9356792">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_7032458" />
+      <semantic:rule id="_1451370">
+        <semantic:inputEntry id="_392774">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9508124">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_6867437">
+        <semantic:inputEntry id="_4122564">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_3347208">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25174_BizRule" name="erfafscheiding op het erf aan de zijkant van het gebouw">
+    <semantic:variable id="_25174_BizRule_var" name="erfafscheiding op het erf aan de zijkant van het gebouw" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33831_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25174_BizRule_td" hitPolicy="UNIQUE" outputLabel="erfafscheiding op het erf aan de zijkant van het gebouw">
+      <semantic:input id="_9396986">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bouwwerk ook op erf aan de zijkant van het gebouw UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_1542087" />
+      <semantic:rule id="_1655274">
+        <semantic:inputEntry id="_2153269">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_9602268">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_674930">
+        <semantic:inputEntry id="_9440900">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_5045175">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+  <semantic:decision id="_25175_BizRule" name="gekeerd naar openbaar toegankelijk gebied erfafscheiding">
+    <semantic:variable id="_25175_BizRule_var" name="gekeerd naar openbaar toegankelijk gebied erfafscheiding" typeRef="feel:boolean" />
+    <semantic:informationRequirement>
+      <semantic:requiredInput href="#_33843_Concept" />
+    </semantic:informationRequirement>
+    <semantic:decisionTable id="_25175_BizRule_td" hitPolicy="UNIQUE" outputLabel="gekeerd naar openbaar toegankelijk gebied erfafscheiding">
+      <semantic:input id="_3421396">
+        <semantic:inputExpression typeRef="feel:boolean">
+          <semantic:text>bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR</semantic:text>
+        </semantic:inputExpression>
+      </semantic:input>
+      <semantic:output id="_6482039" />
+      <semantic:rule id="_6545477">
+        <semantic:inputEntry id="_4470630">
+          <semantic:text>true</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1884407">
+          <semantic:text>true</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule id="_1842645">
+        <semantic:inputEntry id="_2260946">
+          <semantic:text>false</semantic:text>
+        </semantic:inputEntry>
+        <semantic:outputEntry id="_1516422">
+          <semantic:text>false</semantic:text>
+        </semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>

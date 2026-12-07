@@ -1,0 +1,289 @@
+{
+  "R001": {
+    "assessment": "SUPPORTED",
+    "basis": [
+      {
+        "reason": "Stelt beide grenzen voor onderdeel b.",
+        "source_id": "L0012"
+      }
+    ],
+    "rationale": "De gezamenlijke grenzen komen overeen met de toepasselijkheid van de gegevens onder b. De taak betreft indieningsgegevens bij een aanvraag, niet de zelfstandige vaststelling van vergunningplicht.",
+    "target_key": "R001"
+  },
+  "R002": {
+    "assessment": "SOURCE_GAP",
+    "basis": [
+      {
+        "reason": "Begrenst onderdeel b tot opslag van ten hoogste 50 m³.",
+        "source_id": "L0012"
+      }
+    ],
+    "rationale": "Een vastgesteld antwoord boven 50 m³ sluit de combinatie onder b uit. De regel geeft echter ook false bij een niet-null opslagstring zonder het lage-grenslabel. Daaruit volgt niet dat de opslag boven 50 m³ ligt; de wettelijke grondslag voor die negatieve classificatie ontbreekt.",
+    "target_key": "R002"
+  },
+  "R003": {
+    "assessment": "SOURCE_GAP",
+    "basis": [
+      {
+        "reason": "Begrenst onderdeel b tot een jaarlijkse doorzet van ten hoogste 600 m³.",
+        "source_id": "L0012"
+      }
+    ],
+    "rationale": "Een vastgesteld antwoord boven 600 m³ per jaar sluit de combinatie onder b uit. De regel geeft echter ook false bij een niet-null doorzetstring zonder het lage-grenslabel. Daaruit volgt niet dat de doorzet boven 600 m³ ligt; die negatieve classificatie is niet wettelijk onderbouwd.",
+    "target_key": "R003"
+  },
+  "R004": {
+    "assessment": "LEGAL_MISMATCH",
+    "basis": [
+      {
+        "reason": "Verlangt de jaarlijkse doorzet.",
+        "source_id": "L0013"
+      },
+      {
+        "reason": "Verlangt coördinaten voor bovengrondse tanks.",
+        "source_id": "L0014"
+      },
+      {
+        "reason": "Verlangt andere coördinaten voor ondergrondse tanks.",
+        "source_id": "L0015"
+      },
+      {
+        "reason": "Verlangt de beschrijving van ongewone voorvallen en maatregelen.",
+        "source_id": "L0016"
+      }
+    ],
+    "rationale": "De regel verlangt antwoorden voor zowel bovengrondse als ondergrondse coördinaten zonder vast te stellen dat beide soorten tanks aanwezig zijn. De wettelijke coördinatenvereisten gelden ieder voor het betreffende type tank.",
+    "target_key": "R004"
+  },
+  "R005": {
+    "assessment": "LEGAL_MISMATCH",
+    "basis": [
+      {
+        "reason": "Bepaalt de toepasselijke hoeveelheid- en doorzetgrenzen.",
+        "source_id": "L0018"
+      },
+      {
+        "reason": "Verlangt ook de gegevens en bescheiden onder b.",
+        "source_id": "L0019"
+      },
+      {
+        "reason": "Beperkt het eerste coördinatenvereiste tot bovengrondse tanks.",
+        "source_id": "L0014"
+      },
+      {
+        "reason": "Beperkt het tweede coördinatenvereiste tot ondergrondse tanks.",
+        "source_id": "L0015"
+      },
+      {
+        "reason": "Verlangt de jaarlijkse doorzet.",
+        "source_id": "L0013"
+      },
+      {
+        "reason": "Verlangt de beschrijving van ongewone voorvallen en maatregelen.",
+        "source_id": "L0016"
+      }
+    ],
+    "rationale": "De hoeveelheid en doorzet corresponderen met een route onder c, maar de regel verlangt daarbij onvoorwaardelijk antwoorden voor beide soorten tankcoördinaten. De wet koppelt ieder coördinatenvereiste aan het betreffende tanktype.",
+    "target_key": "R005"
+  },
+  "R006": {
+    "assessment": "SOURCE_GAP",
+    "basis": [
+      {
+        "reason": "Onderscheidt de combinatie van opslag tot en met 50 m³ en hoge doorzet van de afzonderlijke route boven 50 m³.",
+        "source_id": "L0018"
+      }
+    ],
+    "rationale": "Een vastgesteld antwoord boven 50 m³ sluit de specifieke combinatie van lage opslag en hoge doorzet uit. De regel geeft echter ook false bij een niet-null opslagstring zonder het lage-grenslabel, terwijl daarmee de opslagcategorie niet is vastgesteld. De afzonderlijke route boven 50 m³ blijft daarvan te onderscheiden.",
+    "target_key": "R006"
+  },
+  "R007": {
+    "assessment": "SOURCE_GAP",
+    "basis": [
+      {
+        "reason": "Vereist voor de combinatie met opslag tot en met 50 m³ een jaarlijkse doorzet boven 600 m³.",
+        "source_id": "L0018"
+      }
+    ],
+    "rationale": "Een vastgesteld antwoord van ten hoogste 600 m³ per jaar sluit deze specifieke combinatie uit. De regel geeft echter ook false bij een niet-null doorzetstring zonder het hoge-grenslabel, terwijl daarmee de doorzetcategorie niet is vastgesteld.",
+    "target_key": "R007"
+  },
+  "R008": {
+    "assessment": "SOURCE_GAP",
+    "basis": [
+      {
+        "reason": "Verlangt berekende plaatsgebonden-risicoafstanden en de onderliggende rekenbestanden.",
+        "source_id": "L0020"
+      },
+      {
+        "reason": "Verlangt berekende afstanden voor de bedoelde aandachtsgebieden en de onderliggende rekenbestanden.",
+        "source_id": "L0021"
+      },
+      {
+        "reason": "Omschrijft de categorieën aandachtsgebieden waarnaar de aanvraagvereiste verwijst, waaronder het gifwolkaandachtsgebied.",
+        "source_id": "E00019"
+      },
+      {
+        "reason": "Beschrijft voor specifiek afgebakende propaan- en propeenactiviteiten vaste of te berekenen afstanden, zonder uitsluiting van een gifwolkaandachtsgebied voor het gehele lokale vergunningbereik vast te stellen.",
+        "source_id": "E00028"
+      }
+    ],
+    "rationale": "De regel bundelt antwoorden over plaatsgebonden-risicoafstanden en afstanden voor aandachtsgebieden. De vraag over aandachtsgebieden betreft brand en explosie, terwijl de wettelijke verwijzing ook gifwolkaandachtsgebieden omvat. De beschikbare bronnen stellen niet vast dat de beperktere vraag de wettelijke gegevensvereiste in het gehele bereik van deze lokale vergunningaanvragen dekt. Evenmin is vastgesteld dat een gifwolkaandachtsgebied daarin steeds van toepassing is.",
+    "target_key": "R008"
+  },
+  "R009": {
+    "assessment": "SUPPORTED",
+    "basis": [
+      {
+        "reason": "Begrenst de directe toepasselijkheid van onderdeel b.",
+        "source_id": "L0012"
+      },
+      {
+        "reason": "Verlangt gegevens onder b ook in de gevallen van onderdeel c.",
+        "source_id": "L0019"
+      }
+    ],
+    "rationale": "Als de combinatie onder b niet geldt, hoeft deze specifieke route niet zelfstandig aan haar gegevensvoorwaarde te voldoen. De afzonderlijke verplichting onder c om ook gegevens onder b te verstrekken blijft van belang.",
+    "target_key": "R009"
+  },
+  "R010": {
+    "assessment": "SUPPORTED",
+    "basis": [
+      {
+        "reason": "Geeft de context van de gegevensset.",
+        "source_id": "L0012"
+      },
+      {
+        "reason": "Verlangt de jaarlijkse doorzet.",
+        "source_id": "L0013"
+      },
+      {
+        "reason": "Verlangt de relevante bovengrondse coördinaten.",
+        "source_id": "L0014"
+      },
+      {
+        "reason": "Verlangt de relevante ondergrondse coördinaten.",
+        "source_id": "L0015"
+      },
+      {
+        "reason": "Verlangt de beschrijving en maatregelen.",
+        "source_id": "L0016"
+      }
+    ],
+    "rationale": "Het aanvaarden van de aangeleverde gegevensset als voldoende voor deze route is een aggregatiestap; de afzonderlijke fout in de samenstelling van de voorganger wordt niet opnieuw aan deze regel toegerekend.",
+    "target_key": "R010"
+  },
+  "R011": {
+    "assessment": "SOURCE_GAP",
+    "basis": [
+      {
+        "reason": "Formuleert de twee alternatieve toepassingsroutes voor onderdeel c.",
+        "source_id": "L0018"
+      }
+    ],
+    "rationale": "Als beide alternatieven van onderdeel c daadwerkelijk zijn uitgesloten, is een negatieve uitkomst voor de combinatie gerechtvaardigd. De regel behandelt echter zelfstandig het ontbreken van het hoge-opslaglabel als uitsluiting van opslag boven 50 m³, ook wanneer de opslagcategorie onbekend is. Een eventuele onterechte negatieve uitkomst van de voorganger is een afzonderlijk upstream gebrek.",
+    "target_key": "R011"
+  },
+  "R012": {
+    "assessment": "SUPPORTED",
+    "basis": [
+      {
+        "reason": "Geeft de eerste alternatieve route onder c.",
+        "source_id": "L0018"
+      }
+    ],
+    "rationale": "Een positieve uitkomst voor de eerste route volstaat voor de alternatieve combinatie. De fout in de voorwaarden van de voorganger wordt niet uitsluitend wegens deze doorgifte aan deze regel toegerekend.",
+    "target_key": "R012"
+  },
+  "R013": {
+    "assessment": "SUPPORTED",
+    "basis": [
+      {
+        "reason": "Noemt opslag van meer dan 50 m³ als zelfstandig alternatief.",
+        "source_id": "L0018"
+      },
+      {
+        "reason": "Verlangt in die gevallen ook de gegevens onder b.",
+        "source_id": "L0019"
+      }
+    ],
+    "rationale": "Opslag van meer dan 50 m³ is een zelfstandige toepassingsroute onder c. Dat de gegevens onder b ook vereist zijn, moet afzonderlijk in de gegevenscontrole worden gewaarborgd.",
+    "target_key": "R013"
+  },
+  "R014": {
+    "assessment": "SUPPORTED",
+    "basis": [
+      {
+        "reason": "Begrenst de toepasselijkheid van de gegevens onder c.",
+        "source_id": "L0018"
+      }
+    ],
+    "rationale": "Als geen van de routes onder c van toepassing is, zijn de aanvullende gegevens van die route niet op die grond vereist.",
+    "target_key": "R014"
+  },
+  "R015": {
+    "assessment": "LEGAL_MISMATCH",
+    "basis": [
+      {
+        "reason": "Bepaalt de gevallen waarin onderdeel c geldt.",
+        "source_id": "L0018"
+      },
+      {
+        "reason": "Verlangt in die gevallen ook de gegevens en bescheiden onder b.",
+        "source_id": "L0019"
+      },
+      {
+        "reason": "Verlangt daarnaast de risicoafstanden en rekenbestanden.",
+        "source_id": "L0020"
+      },
+      {
+        "reason": "Verlangt daarnaast de aandachtsgebiedafstanden en rekenbestanden.",
+        "source_id": "L0021"
+      }
+    ],
+    "rationale": "De aanvullende risico- en aandachtsgebiedgegevens kunnen deze controle zelfstandig positief maken zonder dat de gegevens onder b zijn vastgesteld. Dat is een afzonderlijk gebrek: onder c zijn die gegevens eveneens vereist, ook bij meer dan 50 m³ en bij ten hoogste 50 m³ met een doorzet boven 600 m³.",
+    "target_key": "R015"
+  },
+  "R016": {
+    "assessment": "LEGAL_MISMATCH",
+    "basis": [
+      {
+        "reason": "Begrenst de vergunningplicht tot opslag in meer dan twee tanks met een inhoud van meer dan 150 liter.",
+        "source_id": "L0003"
+      },
+      {
+        "reason": "Plaatst de gegevensvereisten bij de vergunningaanvraag.",
+        "source_id": "L0005"
+      },
+      {
+        "reason": "Verlangt het aantal tanks en gegevens per tank.",
+        "source_id": "L0007"
+      },
+      {
+        "reason": "Verlangt per tank de hoeveelheid die ten hoogste wordt opgeslagen.",
+        "source_id": "L0008"
+      },
+      {
+        "reason": "Verlangt daarnaast de tankgrootte.",
+        "source_id": "L0009"
+      },
+      {
+        "reason": "Verlangt de aanduiding bovengronds of ondergronds.",
+        "source_id": "L0010"
+      }
+    ],
+    "rationale": "De eindcontrole kan positief zijn op basis van een antwoord bij het tankoverzicht zonder afzonderlijke opgave van de maximale opgeslagen hoeveelheid per tank, hoewel de wet die naast de tankgrootte verlangt. De gevonden algemene aanvraagvereisten ondersteunen gegevens over locatiebegrenzing binnen hun toepassingsbereik, maar stellen de toepasselijkheid op deze vergunningaanvraag niet zelfstandig vast. Ook de grondslag voor de onvoorwaardelijke controle van overige omgevingsplangegevens is niet vastgesteld. De controle betreft indieningsgegevens bij een aanvraag en stelt niet zelfstandig de vergunningplicht of vergunningverlening vast.",
+    "target_key": "R016"
+  },
+  "R017": {
+    "assessment": "SOURCE_GAP",
+    "basis": [
+      {
+        "reason": "Verbindt de gegevensvereisten aan een vergunningaanvraag, zonder een niet-herkende antwoordtekst als negatieve aanvraagvaststelling aan te merken.",
+        "source_id": "L0005"
+      }
+    ],
+    "rationale": "De regel geeft zelfstandig een negatieve einduitkomst bij een niet-null aanvraagonderwerp zonder een van de herkende teksten. Zo'n string stelt niet vast dat de aanvraag buiten de betrokken gevallen valt of een negatief antwoord is gegeven. De wettelijke grondslag voor deze negatieve uitkomst is niet vastgesteld; zij is te onderscheiden van het uitblijven van een uitkomst.",
+    "target_key": "R017"
+  }
+}
