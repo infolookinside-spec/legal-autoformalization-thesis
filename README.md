@@ -7,7 +7,7 @@ This snapshot consolidates the available research code and evidence for benchmar
 ## Layout
 
 - `benchmark/`: stage 1 inventory and known missing original components.
-- `rgsa/`: preserved runtime source tree, prompts, source catalogues, reference graphs and verification evidence. This includes private material. Historical run ZIPs are delivered separately to avoid GitHub file-size limits.
+- `rgsa/`: retained runtime, prompts, source catalogues, reference graphs, verification evidence and cumulative regression tests. Superseded inventories and original release notes are kept under `provenance/rgsa_history/`. This includes private material. Historical run ZIPs are delivered separately to avoid GitHub file-size limits.
 - `dataset/formalization_inputs/`: ONLY permitted model-specific generation inputs (legal corpus, interface contract, adaptations).
 - `dataset/private/`: withheld evidence; never pass to generation.
 - `complexity/source_and_task/`: deterministic source and full-task measurement, baselines, inputs and results.
@@ -32,7 +32,7 @@ No network, API credentials or LLM calls are needed for metrics. The wrapper run
 
 ## RGSA replay
 
-Read `rgsa/README.md` for the targeted v5.0.12 patch and run instructions. Its original `SHA256SUMS` includes the omitted historical run archives. Restore those from the separately supplied `thesis_run_evidence_v512.zip` under `rgsa/runs/` if checking the original tree; the archive uses prefix `rgsa_v512/runs/`. The v5.0.11 full audit plus v5.0.12 seven-model patch constitute the retained run evidence. LLM replay requires the original environment, model availability and local API configuration; it is not deterministic. Do not commit credentials.
+Read `rgsa/README.md` for the targeted v5.0.12 patch and run instructions. The current directory checksum manifest covers its tracked files; the original release manifest and notes are in `provenance/rgsa_history/rgsa/`. For exact original tree verification, restore the original tree from commit `8922a5d` and the omitted run archives from `thesis_run_evidence_v512.zip` (archive prefix `rgsa_v512/runs/`). The v5.0.11 full audit plus v5.0.12 seven-model patch constitute the retained run evidence. LLM replay requires the original environment, model availability and local API configuration; it is not deterministic. Do not commit credentials.
 
 ## Scope and limitations
 
