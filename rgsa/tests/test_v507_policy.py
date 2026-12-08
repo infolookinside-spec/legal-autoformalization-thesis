@@ -4,10 +4,10 @@ These are not a legal re-assessment of the Graus models or a live LLM run.
 import copy, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
-import v50_runtime as v
-import v50_joint as j
-import v50_adaptation as ad
-import v50_prompt_context as pc
+import pipeline as v
+import joint_grounding as j
+import adaptation as ad
+import prompt_context as pc
 import runtime
 import test_v50_runtime as fx
 from test_v50_runtime import args,unpack,joint_reply,joint_review,adaptation_review,provision_reply
@@ -147,7 +147,7 @@ class ScopedAdaptation(unittest.TestCase):
             if role=='v50_joint_solver':return joint_reply(body)
             if role=='v50_joint_review':return joint_review(issues=[issue(ce='CE001')])
             self.fail('Unexpected adaptation after hard gate')
-        with patch('v50_runtime.prepare_freeze',return_value=(None,[],[{'kind':'EXTERNAL_OUTPUT_CONTRACT_REQUIRED'}])):
+        with patch('pipeline.prepare_freeze',return_value=(None,[],[{'kind':'EXTERNAL_OUTPUT_CONTRACT_REQUIRED'}])):
             status,p,events,_=self.run_fixture(fixture)
         self.assertIsNone(p);self.assertEqual(status['reason'],'JOINT_FREEZE_SOURCE_OR_INTERFACE_GATE');self.assertTrue(any(e['kind']=='JOINT_COUNTEREXAMPLE_DEFERRED' for e in events))
 

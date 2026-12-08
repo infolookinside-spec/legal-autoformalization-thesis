@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - Trillingen",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - Trillingen",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - Trillingen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - Trillingen",
+          "typeRef": "feel:boolean",
+          "id": "_6449107"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_311649"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - Trillingen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_5236710"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - Trillingen",
+      "inputs": [
+        "vergunningplicht trillingen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningplicht trillingen GS",
+          "typeRef": "feel:boolean",
+          "id": "_9930069"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1163799"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningplicht trillingen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9732461"
+        },
+        {
+          "when": {
+            "vergunningplicht trillingen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9870670"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht trillingen GS",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_9398096"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1549107"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1352460"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9519302"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - Trillingen",
+      "Outcome - Trillingen"
+    ],
+    [
+      "vergunningplicht trillingen GS",
+      "Toestemmingen - Vergunningplicht - Trillingen"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vergunningplicht trillingen GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

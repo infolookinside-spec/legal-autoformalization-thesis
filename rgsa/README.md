@@ -1,42 +1,30 @@
 # Reference-Guided Source Preparation (RGSA)
 
-**Runtime:** v5.0.12. **Frozen dataset:** v5.0.12.2 (in `../dataset/`).
+Consolidated runtime derived from v5.0.12. Frozen formalization inputs v5.0.12.2 are under `../dataset/`. The final data combine the v5.0.11 full audit, a seven-model v5.0.12 patch and subsequent human-approved amendments. They are not a uniform new v5.0.12 LLM audit.
 
-This directory contains the retained research implementation and its source-preparation evidence. The final dataset combines the v5.0.11 full audit with the v5.0.12 targeted seven-model patch and subsequent human-approved amendments. It is not a new uniform v5.0.12 LLM audit. The original release notes and archive manifest are preserved in `../provenance/rgsa_history/rgsa/`.
-
-## Where to start
+## Components
 
 | Component | Purpose |
 |---|---|
-| `rgsa.py`, `v50_runtime.py` | Production CLI and orchestration |
-| `v50_joint.py`, `v50_adaptation.py`, `v50_retrieval.py` | Joint grounding, interface analysis, retrieval and adaptation |
-| `v50_preflight.py`, `compress_dmn_v5.py`, `compression_v5/` | Verified reference graph compression and target inventories |
-| `prompts/v50_*.txt` | Production solver and reviewer prompts |
-| `prepared/`, `national_review/`, `source_policy_v362.json`, `verification_v362/` | Prepared reference packages, legislative catalogues, verified source policy and evidence |
-| `verification_v50_preflight/`, `verification_v512/` | Final preflight and patch verification receipts |
-| `replay_seeds/`, `adaptation_replay.py` | Historical replay and regression fixtures; required for exact replay |
-| `tests/` | Cumulative offline regression suite (not obsolete runtime versions) |
+| `rgsa.py`, `pipeline.py`, `runtime.py` | Current CLI, orchestration, API transport and journaling |
+| `joint_grounding.py`, `retrieval.py`, `adaptation.py` | Joint grounding/interface analysis, bounded retrieval and local provisions |
+| `preflight.py`, `compress_graph.py`, `compression_v5/` | Verified compressed graphs and target inventory |
+| `contracts/`, `validation.py` | Active semantic and structural validation contracts |
+| `source_paths.py`, `source_policy.py`, `../sources/` | Canonical source paths, source policy, prepared packages and historical legal evidence |
+| `prompts/` | Active solver/reviewer prompts, preserved verbatim |
+| `verification_v50_preflight/`, `verification_v512/` | Original verification receipts |
+| `tests/`, `replay_seeds/`, `adaptation_replay.py` | Regression and retained replay evidence |
 
-Older version suffixes on shared Python modules, source policies and evidence files are intentional: the final runtime imports these modules and verifies the recorded fingerprints. They are not independent obsolete versions of RGSA. Do not remove or rename them without a dependency and reproduction audit. Historical source-reconstruction and compatibility code is retained to support provenance.
+The source counter `legal_complexity.py` aliases the canonical implementation under `../complexity/`. The historical release description and manifest remain under `../provenance/rgsa_original_release.*`. Current module names have been consolidated; `refactor_bindings.json` records historical-to-current checksum bindings for receipt validation. Historical logs and immutable experimental artifacts are not edited. Older version identifiers inside evidence, policies and seed provenance refer to the original experiment rather than alternative active runtimes.
 
-## Offline checks
-
-From this directory, in the RGSA Python environment:
+## Offline and live use
 
 ```sh
-python -m unittest discover -s tests -p 'test*.py'
-sha256sum -c SHA256SUMS
+# From repository root
+(cd rgsa && python -m unittest discover -s tests -p 'test*.py')
+python rgsa/rgsa.py audit --dry-run --out work/rgsa_dry_run
 ```
 
-The manifest covers the tracked files in this reorganized directory, excluding the manifest itself. The original release manifest remains unchanged in provenance, including historical run paths. The original run archives are distributed separately (`thesis_run_evidence_v512.zip`).
+Dry runs prepare requests but do not call the LLM. They use the supplied verified source catalogue and reference packages. The current dataset preparation procedure uses `gpt-6.1-terra`, solver initial reasoning high above 50 targets and medium otherwise, independent review, and bounded repair and adaptation budgets. See `python rgsa/rgsa.py audit --help`. To perform a new live audit, use a fresh output directory and appropriate local API credentials, model availability and the documented experimental settings. The original run settings and journals remain in the separate historical evidence archive; do not overwrite them. A new run can differ because LLM processing is nondeterministic.
 
-## Run the retained production pipeline
-
-Use `python rgsa.py audit --help` for the available parameters. A dry run performs no paid API requests:
-
-```sh
-python rgsa.py audit --dry-run --out /tmp/rgsa-dry-run \
-  --select 'Outcome - BouwwerkVeranderen'
-```
-
-A live audit requires the original environment, compatible model access and local API configuration. See the preserved release notes for the exact seven-model patch command and historical context. Do not overwrite or resume the frozen historical run directories. Never pass this directory or private reference artifacts to either formalization strategy; use only the three model-specific public artifacts in `../dataset/formalization_inputs/`.
+Source acquisition and human legal verification are not entirely automatic. The canonical source snapshots, prepared catalogues and original evidence are included so the formalization experiment can be reproduced without repeating acquisition. Never pass this directory or private artifacts to a formalization strategy; use only the three permitted model-specific files under `../dataset/formalization_inputs/`.

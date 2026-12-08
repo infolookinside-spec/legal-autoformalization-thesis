@@ -7,8 +7,8 @@ closed string domain, frontend reachability, null admission or a behavioral
 partition. Retain the existing independently proven fixed-input projection.
 """
 import copy
-import contract_v33 as vocabulary
-import contract_v34 as grouping
+import contracts.vocabulary as vocabulary
+import contracts.grouping as grouping
 import runtime
 
 POLICY = 'REFERENCE_DOMAIN_SCOPED_V1'

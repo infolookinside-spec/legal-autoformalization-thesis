@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - LozenGemVoorzInzamelAfvalw",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - LozenGemVoorzInzamelAfvalw",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - LozenGemVoorzInzamelAfvalw"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - LozenGemVoorzInzamelAfvalw",
+          "typeRef": "feel:boolean",
+          "id": "_2551626"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2043496"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - LozenGemVoorzInzamelAfvalw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_6484182"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - LozenGemVoorzInzamelAfvalw",
+      "inputs": [
+        "vaste waarde vergunningplichtig LozenGemVoorzInzamelAfvalw"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde vergunningplichtig LozenGemVoorzInzamelAfvalw",
+          "typeRef": "feel:boolean",
+          "id": "_6458080"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2003008"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde vergunningplichtig LozenGemVoorzInzamelAfvalw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2673961"
+        },
+        {
+          "when": {
+            "vaste waarde vergunningplichtig LozenGemVoorzInzamelAfvalw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6329075"
+        }
+      ]
+    },
+    {
+      "id": "vaste waarde vergunningplichtig LozenGemVoorzInzamelAfvalw",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_2077196"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5539229"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7600718"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_732268"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - LozenGemVoorzInzamelAfvalw",
+      "Outcome - LozenGemVoorzInzamelAfvalw"
+    ],
+    [
+      "vaste waarde vergunningplichtig LozenGemVoorzInzamelAfvalw",
+      "Toestemmingen - Vergunningplicht - LozenGemVoorzInzamelAfvalw"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vaste waarde vergunningplichtig LozenGemVoorzInzamelAfvalw"
+    ]
+  ],
+  "conversion_warnings": []
+}

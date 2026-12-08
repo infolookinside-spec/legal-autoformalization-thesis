@@ -3,6 +3,7 @@
 The raw RTF, paragraph addresses and scope are retained. The extraction is not
 an independent verification or a legal temporal-applicability decision.
 """
+import source_paths
 import collections, datetime, hashlib, json, re, sqlite3
 from pathlib import Path
 from urllib.parse import quote
@@ -44,7 +45,7 @@ def term_match(s):
 def extract(path):
     # Reuse the RTF literal decoder already used for national source comparison;
     # unlike unrtf's plain-text conversion it preserves escaped en dashes.
-    from group_b_rtf_probe import decode
+    from rtf_decoder import decode
     raw=path.read_bytes();s=raw.decode('latin1');ms=list(PAR.finditer(s));did=path.name[:11]
     if did not in LAWS:raise ValueError('Unexpected historical act: '+path.name)
     def data(i):
@@ -134,7 +135,7 @@ def extract(path):
     return rows,report
 
 def build(root):
-    root=Path(root);raw=root/'historical_laws_2023';dbpath=root/'rgsa_keyword_catalog/legal_search.sqlite';mp=dbpath.with_suffix('.manifest.json');manifest=json.loads(mp.read_text());files=sorted(raw.glob('*.rtf'))
+    root=Path(root);raw=source_paths.historical(root);dbpath=source_paths.keyword_index(root)/'legal_search.sqlite';mp=dbpath.with_suffix('.manifest.json');manifest=json.loads(mp.read_text());files=sorted(raw.glob('*.rtf'))
     if len(files)!=len(LAWS) or {p.name[:11] for p in files}!=set(LAWS):raise ValueError('Incomplete or ambiguous historical source set')
     rows=[];reports=[]
     for p in files:
@@ -148,7 +149,7 @@ def build(root):
     manifest['historical_definition_policy']='Explicit definition entries only; RTF-normalized text, original scope and byte address. Discovery only until verification and explicit historical applicability.'
     for r in reports:manifest['counts']['HIST:'+r['document_id']+':'+KIND]=r['entries']
     manifest['records']+=len(rows);mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    (root/'historical_definition_extraction.private.json').write_text(json.dumps({'date':DATE,'total':len(rows),'sources':reports},ensure_ascii=False,indent=2)+'\n')
+    (source_paths.verification(root)/'historical_definition_extraction.private.json').write_text(json.dumps({'date':DATE,'total':len(rows),'sources':reports},ensure_ascii=False,indent=2)+'\n')
     return reports
 
 def make_record(row,manifest):

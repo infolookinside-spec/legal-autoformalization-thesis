@@ -8,6 +8,7 @@ frozen dataset split are never edited. No proof evidence or removed rule IDs
 is sent to an LLM; this is a private preprocessing receipt, not a normative
 assessment or a reference adaptation.
 """
+import refactor_binding
 from pathlib import Path
 from collections import Counter
 import runtime, fixed_inputs, reference_input_behavior as behavior
@@ -86,7 +87,7 @@ def load(root,behavior_registry=None):
     root=Path(root);reg=behavior.read(root/FILE);b=behavior_registry if behavior_registry is not None else behavior.load(root)
     check(reg.get('policy')==REPLAY_POLICY and reg.get('scope')==SCOPE and reg.get('method')=='DETERMINISTIC_DMN_RECONSTRUCTION_FROM_COMPACT_GOLDEN_GRID' and reg.get('complete_all_models') is True,'Invalid/incomplete reachability registry')
     check(reg.get('baseline_archive_sha256')==b['archive_sha256'] and reg.get('input_behavior_registry_file_sha256')==behavior.sha((root/behavior.FILE).read_bytes()),'Reachability registry has different benchmark provenance')
-    check(reg.get('audit_implementation_sha256')==behavior.sha((root/'replay_compact_grid.py').read_bytes()) and reg.get('unary_and_raw_audit_implementation_sha256')==behavior.sha((root/'audit_rule_reachability.py').read_bytes()),'Reachability audit implementation changed')
+    check(refactor_binding.matches(root, 'replay_compact_grid.py', reg.get('audit_implementation_sha256')) and refactor_binding.matches(root, 'audit_rule_reachability.py', reg.get('unary_and_raw_audit_implementation_sha256')),'Reachability audit implementation changed')
     check(isinstance(reg.get('models'),dict) and set(reg['models'])==set(b['models']),'Reachability model inventory differs')
     for mid,m in reg['models'].items():
         check(m.get('model_id')==mid,'Reachability model ID mismatch');validate_model(m,b['models'][mid])

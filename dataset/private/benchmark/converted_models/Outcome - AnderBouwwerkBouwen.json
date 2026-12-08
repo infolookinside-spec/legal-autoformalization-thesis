@@ -1,0 +1,2493 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - AnderBouwwerkBouwen",
+  "external_variables": [
+    {
+      "id": "impliciet antwoord - WoonschipPlaatsen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "impliciet antwoord - SteigerPlaatsen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "toepassingsbereik drijvend bouwwerk UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "drijvend bouwwerk direct indirect grond verbonden UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "drijvend bouwwerk schip vaart UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "ander bouwwerk bouwen op een erf UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "hoogte nieuw ander bouwwerk bouwen UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "oppervlakte nieuw bouwwerk bouwen UR",
+      "type": "feel:string",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - AnderBouwwerkBouwen",
+      "inputs": [
+        "Toepassingsbereik - AnderBouwwerkBouwen",
+        "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen",
+        "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_1254654"
+        },
+        {
+          "expression": "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7409611"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_8366141"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1624556"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_8357439"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_7560680"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_7613710"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_4725767"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - AnderBouwwerkBouwen",
+      "inputs": [
+        "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen",
+        "drijvend bouwwerk AnderBouwwerkBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_1817242"
+        },
+        {
+          "expression": "drijvend bouwwerk AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2780567"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2580700"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "drijvend bouwwerk AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4415664"
+        },
+        {
+          "when": {
+            "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "drijvend bouwwerk AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_343302"
+        },
+        {
+          "when": {
+            "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "drijvend bouwwerk AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2672691"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen",
+      "inputs": [
+        "impliciet antwoord - WoonschipPlaatsen GS",
+        "impliciet antwoord - SteigerPlaatsen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - WoonschipPlaatsen GS",
+          "typeRef": "feel:boolean",
+          "id": "_6211902"
+        },
+        {
+          "expression": "impliciet antwoord - SteigerPlaatsen GS",
+          "typeRef": "feel:boolean",
+          "id": "_8544426"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_383632"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "impliciet antwoord - SteigerPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6553568"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "impliciet antwoord - SteigerPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_869900"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "impliciet antwoord - SteigerPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7066236"
+        }
+      ]
+    },
+    {
+      "id": "impliciet antwoord - WoonschipPlaatsen GS",
+      "inputs": [
+        "impliciet antwoord - WoonschipPlaatsen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - WoonschipPlaatsen UR",
+          "typeRef": "feel:boolean",
+          "id": "_4814855"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_995936"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7586738"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5876871"
+        }
+      ]
+    },
+    {
+      "id": "impliciet antwoord - SteigerPlaatsen GS",
+      "inputs": [
+        "impliciet antwoord - SteigerPlaatsen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - SteigerPlaatsen UR",
+          "typeRef": "feel:boolean",
+          "id": "_7370784"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2768676"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - SteigerPlaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_933053"
+        },
+        {
+          "when": {
+            "impliciet antwoord - SteigerPlaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7252662"
+        }
+      ]
+    },
+    {
+      "id": "drijvend bouwwerk AnderBouwwerkBouwen",
+      "inputs": [
+        "toepassingsbereik drijvend bouwwerk",
+        "vragen rondom drijvend bouwwerk verbonden grond"
+      ],
+      "input_columns": [
+        {
+          "expression": "toepassingsbereik drijvend bouwwerk",
+          "typeRef": "feel:boolean",
+          "id": "_9214728"
+        },
+        {
+          "expression": "vragen rondom drijvend bouwwerk verbonden grond",
+          "typeRef": "feel:boolean",
+          "id": "_4192244"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3648111"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "toepassingsbereik drijvend bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vragen rondom drijvend bouwwerk verbonden grond": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7269506"
+        },
+        {
+          "when": {
+            "toepassingsbereik drijvend bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vragen rondom drijvend bouwwerk verbonden grond": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4116530"
+        },
+        {
+          "when": {
+            "toepassingsbereik drijvend bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen rondom drijvend bouwwerk verbonden grond": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9476700"
+        }
+      ]
+    },
+    {
+      "id": "toepassingsbereik drijvend bouwwerk",
+      "inputs": [
+        "toepassingsbereik drijvend bouwwerk UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "toepassingsbereik drijvend bouwwerk UR",
+          "typeRef": "feel:boolean",
+          "id": "_2142492"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1825813"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "toepassingsbereik drijvend bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3072206"
+        },
+        {
+          "when": {
+            "toepassingsbereik drijvend bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5085952"
+        }
+      ]
+    },
+    {
+      "id": "vragen rondom drijvend bouwwerk verbonden grond",
+      "inputs": [
+        "drijvend bouwwerk direct indirect grond verbonden",
+        "drijvend bouwwerk schip vaart"
+      ],
+      "input_columns": [
+        {
+          "expression": "drijvend bouwwerk direct indirect grond verbonden",
+          "typeRef": "feel:boolean",
+          "id": "_3641865"
+        },
+        {
+          "expression": "drijvend bouwwerk schip vaart",
+          "typeRef": "feel:boolean",
+          "id": "_1299790"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7368306"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "drijvend bouwwerk direct indirect grond verbonden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "drijvend bouwwerk schip vaart": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3012848"
+        },
+        {
+          "when": {
+            "drijvend bouwwerk direct indirect grond verbonden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "drijvend bouwwerk schip vaart": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5544724"
+        },
+        {
+          "when": {
+            "drijvend bouwwerk direct indirect grond verbonden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "drijvend bouwwerk schip vaart": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1840729"
+        }
+      ]
+    },
+    {
+      "id": "drijvend bouwwerk direct indirect grond verbonden",
+      "inputs": [
+        "drijvend bouwwerk direct indirect grond verbonden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "drijvend bouwwerk direct indirect grond verbonden UR",
+          "typeRef": "feel:boolean",
+          "id": "_5546827"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_856024"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "drijvend bouwwerk direct indirect grond verbonden UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6990786"
+        },
+        {
+          "when": {
+            "drijvend bouwwerk direct indirect grond verbonden UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4939984"
+        }
+      ]
+    },
+    {
+      "id": "drijvend bouwwerk schip vaart",
+      "inputs": [
+        "drijvend bouwwerk schip vaart UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "drijvend bouwwerk schip vaart UR",
+          "typeRef": "feel:boolean",
+          "id": "_9071062"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5456057"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "drijvend bouwwerk schip vaart UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2622809"
+        },
+        {
+          "when": {
+            "drijvend bouwwerk schip vaart UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8332982"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen",
+      "inputs": [
+        "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2",
+        "vergunningplicht drijvend bouwwerk schip vaart"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2",
+          "typeRef": "feel:boolean",
+          "id": "_455066"
+        },
+        {
+          "expression": "vergunningplicht drijvend bouwwerk schip vaart",
+          "typeRef": "feel:boolean",
+          "id": "_4469380"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3857550"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningplicht drijvend bouwwerk schip vaart": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_306246"
+        },
+        {
+          "when": {
+            "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningplicht drijvend bouwwerk schip vaart": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9920257"
+        },
+        {
+          "when": {
+            "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningplicht drijvend bouwwerk schip vaart": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8593428"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2",
+      "inputs": [
+        "impliciet antwoord - WoonschipPlaatsen GS",
+        "impliciet antwoord - SteigerPlaatsen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord - WoonschipPlaatsen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7271875"
+        },
+        {
+          "expression": "impliciet antwoord - SteigerPlaatsen GS",
+          "typeRef": "feel:boolean",
+          "id": "_705470"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_577830"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "impliciet antwoord - SteigerPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7525378"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "impliciet antwoord - SteigerPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5992975"
+        },
+        {
+          "when": {
+            "impliciet antwoord - WoonschipPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "impliciet antwoord - SteigerPlaatsen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8297244"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht drijvend bouwwerk schip vaart",
+      "inputs": [
+        "drijvend bouwwerk schip vaart UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "drijvend bouwwerk schip vaart UR",
+          "typeRef": "feel:boolean",
+          "id": "_7536167"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7211742"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "drijvend bouwwerk schip vaart UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9199151"
+        },
+        {
+          "when": {
+            "drijvend bouwwerk schip vaart UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7371348"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen",
+      "inputs": [
+        "voorbehoud AnderBouwwerkBouwen GS",
+        "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen",
+        "toestemmingvrij monument AnderBouwwerkBouwen",
+        "_in voor _of achtererfgebied BBL Artikel 2.15f r",
+        "hoger dan 1 m BBL Artikel 2.15f r 1_",
+        "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud AnderBouwwerkBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_5278267"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_6733792"
+        },
+        {
+          "expression": "toestemmingvrij monument AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_9310041"
+        },
+        {
+          "expression": "_in voor _of achtererfgebied BBL Artikel 2.15f r",
+          "typeRef": "feel:boolean",
+          "id": "_7070529"
+        },
+        {
+          "expression": "hoger dan 1 m BBL Artikel 2.15f r 1_",
+          "typeRef": "feel:boolean",
+          "id": "_5026967"
+        },
+        {
+          "expression": "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_",
+          "typeRef": "feel:boolean",
+          "id": "_3990981"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5317380"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_in voor _of achtererfgebied BBL Artikel 2.15f r": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "hoger dan 1 m BBL Artikel 2.15f r 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5372776"
+        },
+        {
+          "when": {
+            "voorbehoud AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in voor _of achtererfgebied BBL Artikel 2.15f r": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 1 m BBL Artikel 2.15f r 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2139534"
+        },
+        {
+          "when": {
+            "voorbehoud AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in voor _of achtererfgebied BBL Artikel 2.15f r": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 1 m BBL Artikel 2.15f r 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3989191"
+        },
+        {
+          "when": {
+            "voorbehoud AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_in voor _of achtererfgebied BBL Artikel 2.15f r": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 1 m BBL Artikel 2.15f r 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3302648"
+        },
+        {
+          "when": {
+            "voorbehoud AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in voor _of achtererfgebied BBL Artikel 2.15f r": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "hoger dan 1 m BBL Artikel 2.15f r 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2301993"
+        },
+        {
+          "when": {
+            "voorbehoud AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in voor _of achtererfgebied BBL Artikel 2.15f r": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 1 m BBL Artikel 2.15f r 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1774829"
+        },
+        {
+          "when": {
+            "voorbehoud AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in voor _of achtererfgebied BBL Artikel 2.15f r": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 1 m BBL Artikel 2.15f r 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4572931"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud AnderBouwwerkBouwen GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_5538100"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5614639"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2079411"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1061774"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_700599"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2550544"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6474410"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7785512"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1514460"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6306721"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_4407704"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6801834"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7874502"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7647661"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen",
+      "inputs": [
+        "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS",
+        "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS",
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_6136236"
+        },
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7770809"
+        },
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_8624383"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9219861"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8947013"
+        },
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6388122"
+        },
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3668087"
+        },
+        {
+          "when": {
+            "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6565331"
+        }
+      ]
+    },
+    {
+      "id": "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS",
+      "inputs": [
+        "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_9921912"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5268887"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7671706"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_335143"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS",
+      "inputs": [
+        "bouwwerk ook op erf aan de zijkant van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_305004"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8528222"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_638174"
+        },
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7027512"
+        }
+      ]
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS",
+      "inputs": [
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_3331374"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5475630"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5637339"
+        },
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6064658"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument AnderBouwwerkBouwen",
+      "inputs": [
+        "aanwezigheid monument AnderBouwwerkBouwen GS",
+        "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument AnderBouwwerkBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_3433746"
+        },
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_2802014"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2701073"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4909716"
+        },
+        {
+          "when": {
+            "aanwezigheid monument AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6320873"
+        },
+        {
+          "when": {
+            "aanwezigheid monument AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3978126"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument AnderBouwwerkBouwen GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_977910"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1245688"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7265229"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2382358"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_1598044"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2956744"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3887246"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4478023"
+        }
+      ]
+    },
+    {
+      "id": "_in voor _of achtererfgebied BBL Artikel 2.15f r",
+      "inputs": [
+        "ander bouwwerk bouwen op een erf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "ander bouwwerk bouwen op een erf UR",
+          "typeRef": "feel:boolean",
+          "id": "_4157254"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_747788"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ander bouwwerk bouwen op een erf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5984534"
+        },
+        {
+          "when": {
+            "ander bouwwerk bouwen op een erf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7634070"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 1 m BBL Artikel 2.15f r 1_",
+      "inputs": [
+        "hoger dan 1 m ander bouwwerk bouwen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoger dan 1 m ander bouwwerk bouwen CR",
+          "typeRef": "feel:boolean",
+          "id": "_6174742"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3409484"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoger dan 1 m ander bouwwerk bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4317301"
+        },
+        {
+          "when": {
+            "hoger dan 1 m ander bouwwerk bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7729564"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 1 m ander bouwwerk bouwen CR",
+      "inputs": [
+        "hoogte nieuw ander bouwwerk bouwen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoogte nieuw ander bouwwerk bouwen UR",
+          "typeRef": "feel:string",
+          "id": "_4909390"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8224281"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoogte nieuw ander bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "\"Hoger dan 1 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4959429"
+        },
+        {
+          "when": {
+            "hoogte nieuw ander bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Hoger dan 1 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6518133"
+        }
+      ]
+    },
+    {
+      "id": "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_",
+      "inputs": [
+        "oppervlakte _ meer dan 2 m2 nieuw bouwwerk bouwen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "oppervlakte _ meer dan 2 m2 nieuw bouwwerk bouwen CR",
+          "typeRef": "feel:boolean",
+          "id": "_9780362"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4832846"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "oppervlakte _ meer dan 2 m2 nieuw bouwwerk bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1403028"
+        },
+        {
+          "when": {
+            "oppervlakte _ meer dan 2 m2 nieuw bouwwerk bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_896305"
+        }
+      ]
+    },
+    {
+      "id": "oppervlakte _ meer dan 2 m2 nieuw bouwwerk bouwen CR",
+      "inputs": [
+        "oppervlakte nieuw bouwwerk bouwen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "oppervlakte nieuw bouwwerk bouwen UR",
+          "typeRef": "feel:string",
+          "id": "_4789814"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4882769"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "oppervlakte nieuw bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "\"meer dan 2 m2\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5440694"
+        },
+        {
+          "when": {
+            "oppervlakte nieuw bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"meer dan 2 m2\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1262065"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - AnderBouwwerkBouwen",
+      "Outcome - AnderBouwwerkBouwen"
+    ],
+    [
+      "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen",
+      "Outcome - AnderBouwwerkBouwen"
+    ],
+    [
+      "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen",
+      "Outcome - AnderBouwwerkBouwen"
+    ],
+    [
+      "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen",
+      "Toepassingsbereik - AnderBouwwerkBouwen"
+    ],
+    [
+      "drijvend bouwwerk AnderBouwwerkBouwen",
+      "Toepassingsbereik - AnderBouwwerkBouwen"
+    ],
+    [
+      "impliciet antwoord - WoonschipPlaatsen GS",
+      "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen"
+    ],
+    [
+      "impliciet antwoord - SteigerPlaatsen GS",
+      "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen"
+    ],
+    [
+      "impliciet antwoord - WoonschipPlaatsen UR",
+      "impliciet antwoord - WoonschipPlaatsen GS"
+    ],
+    [
+      "impliciet antwoord - SteigerPlaatsen UR",
+      "impliciet antwoord - SteigerPlaatsen GS"
+    ],
+    [
+      "toepassingsbereik drijvend bouwwerk",
+      "drijvend bouwwerk AnderBouwwerkBouwen"
+    ],
+    [
+      "vragen rondom drijvend bouwwerk verbonden grond",
+      "drijvend bouwwerk AnderBouwwerkBouwen"
+    ],
+    [
+      "toepassingsbereik drijvend bouwwerk UR",
+      "toepassingsbereik drijvend bouwwerk"
+    ],
+    [
+      "drijvend bouwwerk direct indirect grond verbonden",
+      "vragen rondom drijvend bouwwerk verbonden grond"
+    ],
+    [
+      "drijvend bouwwerk schip vaart",
+      "vragen rondom drijvend bouwwerk verbonden grond"
+    ],
+    [
+      "drijvend bouwwerk direct indirect grond verbonden UR",
+      "drijvend bouwwerk direct indirect grond verbonden"
+    ],
+    [
+      "drijvend bouwwerk schip vaart UR",
+      "drijvend bouwwerk schip vaart"
+    ],
+    [
+      "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2",
+      "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen"
+    ],
+    [
+      "vergunningplicht drijvend bouwwerk schip vaart",
+      "Toestemmingen Vergunningplicht - AnderBouwwerkBouwen"
+    ],
+    [
+      "impliciet antwoord - WoonschipPlaatsen GS",
+      "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2"
+    ],
+    [
+      "impliciet antwoord - SteigerPlaatsen GS",
+      "werkzaamheden drijvend bouwwerk AnderBouwwerkBouwen 2"
+    ],
+    [
+      "drijvend bouwwerk schip vaart UR",
+      "vergunningplicht drijvend bouwwerk schip vaart"
+    ],
+    [
+      "voorbehoud AnderBouwwerkBouwen GS",
+      "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen",
+      "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen"
+    ],
+    [
+      "toestemmingvrij monument AnderBouwwerkBouwen",
+      "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen"
+    ],
+    [
+      "_in voor _of achtererfgebied BBL Artikel 2.15f r",
+      "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen"
+    ],
+    [
+      "hoger dan 1 m BBL Artikel 2.15f r 1_",
+      "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen"
+    ],
+    [
+      "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_",
+      "Toestemmingen - Vergunningvrij - AnderBouwwerkBouwen"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud AnderBouwwerkBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen",
+      "toestemmingvrij beschermd stads _of dorpsgezicht AnderBouwwerkBouwen"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht AnderBouwwerkBouwen GS"
+    ],
+    [
+      "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht AnderBouwwerkBouwen"
+    ],
+    [
+      "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "erf aan achterkant van hoofdgebouw AnderBouwwerkBouwen GS"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "bouwwerk ook op erf aan de zijkant van het gebouw AnderBouwwerkBouwen GS"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied AnderBouwwerkBouwen GS"
+    ],
+    [
+      "aanwezigheid monument AnderBouwwerkBouwen GS",
+      "toestemmingvrij monument AnderBouwwerkBouwen"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS",
+      "toestemmingvrij monument AnderBouwwerkBouwen"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument AnderBouwwerkBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument AnderBouwwerkBouwen GS"
+    ],
+    [
+      "ander bouwwerk bouwen op een erf UR",
+      "_in voor _of achtererfgebied BBL Artikel 2.15f r"
+    ],
+    [
+      "hoger dan 1 m ander bouwwerk bouwen CR",
+      "hoger dan 1 m BBL Artikel 2.15f r 1_"
+    ],
+    [
+      "hoogte nieuw ander bouwwerk bouwen UR",
+      "hoger dan 1 m ander bouwwerk bouwen CR"
+    ],
+    [
+      "oppervlakte _ meer dan 2 m2 nieuw bouwwerk bouwen CR",
+      "oppervlakte _ meer dan 2 m2 BBL Artikel 2.15f r 2_"
+    ],
+    [
+      "oppervlakte nieuw bouwwerk bouwen UR",
+      "oppervlakte _ meer dan 2 m2 nieuw bouwwerk bouwen CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

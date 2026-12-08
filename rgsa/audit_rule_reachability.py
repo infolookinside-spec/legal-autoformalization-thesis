@@ -5,6 +5,7 @@ reconstructed decision against Drools results and the existing golden audit.
 Never writes or modifies an executable DMN or an RGSA legal registry.
 """
 from __future__ import annotations
+import source_paths
 import argparse, csv, gzip, hashlib, io, json, math, os, re, sys, time, zipfile
 from collections import Counter, deque
 from concurrent.futures import ProcessPoolExecutor
@@ -258,12 +259,12 @@ def analyze_batch(plan,book,matrix,projected):
 
 
 class Model:
-    def __init__(self,pkg,source_bytes,refrec,manifest,grid,intermediate,rgsa):
+    def __init__(self,pkg,source_bytes,refrec,manifest,grid,intermediate,legal_grounding):
         self.mid=pkg['model_id'];self.pkg=pkg;self.refrec=refrec;self.manifest=manifest;self.grid=grid;self.intermediate=intermediate
         rm=pkg['audit_only']['reference_model'];ix=rm['index'];self.ins=ix['inputs'];self.nodes=ix['nodes'];self.plan=build_plan(pkg)
         require(sha(source_bytes)==rm['sha256']==pkg['provenance']['source_sha256']==refrec['reference_sha256'],self.mid+': original XML hash mismatch')
-        require(rgsa['xml_index'](source_bytes)==ix,self.mid+': XML index differs from package')
-        require(refrec['package_signature']==rgsa['signature'](pkg),self.mid+': behavior registry package mismatch')
+        require(legal_grounding['xml_index'](source_bytes)==ix,self.mid+': XML index differs from package')
+        require(refrec['package_signature']==legal_grounding['signature'](pkg),self.mid+': behavior registry package mismatch')
         self.signature=refrec['package_signature'];self.xml_sha=rm['sha256'];self.index_sha=digest(ix)
         self.keys=manifest['keys'];self.domains=[tuple(thaw_code(v) for v in x) for x in manifest['values']]
         require(len(self.keys)==len(set(self.keys))==len(self.domains) and set(self.keys)=={i['name'] for i in self.ins},self.mid+': wrong baseline input keys')
@@ -354,11 +355,11 @@ class Model:
 
 def load_models(root,baseline,selection):
     sys.path.insert(0,str(root))
-    import rgsa_legacy,reference_input_behavior
-    helpers={'xml_index':rgsa_legacy.xml_index,'signature':reference_input_behavior.package_signature}
+    import source_preparation,reference_input_behavior
+    helpers={'xml_index':source_preparation.xml_index,'signature':reference_input_behavior.package_signature}
     regpath=root/'reference_input_behavior_registry.private.json';registry=read(regpath)
     require(sha(Path(baseline).read_bytes())==registry['archive_sha256'],'Baseline archive differs from RGSA input-behavior registry')
-    pkgs={p.stem:p for p in (root/'prepared/packages').glob('*.json')}
+    pkgs={p.stem:p for p in (source_paths.prepared(root)/'packages').glob('*.json')}
     require(set(pkgs)==set(registry['models']),'Prepared model inventory differs from behavior registry')
     selected=set(selection) if selection else set(pkgs);require(selected<=set(pkgs),'Unknown model: '+str(selected-set(pkgs)))
     models={}
@@ -373,7 +374,7 @@ def load_models(root,baseline,selection):
         for mid in sorted(selected):
             pkg=read(pkgs[mid]);require(pkg['model_id']==mid,'Package filename/identity mismatch')
             refrec=registry['models'][mid];mf=manifests[mid];b=z.read(prefix+'grid/'+mf['key']+'.i32');require(sha(b)==refrec['grid_sha256'],'Baseline array hash mismatch: '+mid)
-            grid=np.frombuffer(b,dtype='<i4');raw=(root/'prepared'/pkg['audit_only']['reference_model']['xml_path']).read_bytes()
+            grid=np.frombuffer(b,dtype='<i4');raw=(source_paths.prepared(root)/pkg['audit_only']['reference_model']['xml_path']).read_bytes()
             models[mid]=Model(pkg,raw,refrec,mf,grid,intermediates[mid],helpers)
     return models,registry,sha(regpath.read_bytes()),helpers
 
@@ -392,7 +393,7 @@ def preview_projection(root,models,results):
     import fixed_inputs
     rows=[]
     for mid,m in models.items():
-        raw=(root/'prepared'/m.pkg['audit_only']['reference_model']['xml_path']).read_bytes();mapping,_,receipt=fixed_inputs.project(m.pkg,raw)
+        raw=(source_paths.prepared(root)/m.pkg['audit_only']['reference_model']['xml_path']).read_bytes();mapping,_,receipt=fixed_inputs.project(m.pkg,raw)
         candidates={(r['node_id'],r['rule_id']) for r in results[mid]['rules'] if r['projected']['classification']=='UNREACHABLE'}
         shadow={(r['node_id'],r['rule_id']) for r in results[mid]['rules'] if r['projected']['classification']=='SHADOWED'}
         nodes=mapping['audit_only']['reference_model']['index']['nodes'];remaining={(n['id'],r['id']) for n in nodes for r in n['rules']};empty=[]

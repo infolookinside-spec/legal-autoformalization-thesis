@@ -1,0 +1,348 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - LPGTanken",
+  "external_variables": [
+    {
+      "id": "voertuigen _of werktuigen tanken met LPG UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - LPGTanken",
+      "inputs": [
+        "Toepassingsbereik - LPGTanken",
+        "Toestemmingen - Vergunningplicht - LPGTanken"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - LPGTanken",
+          "typeRef": "feel:boolean",
+          "id": "_7059783"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningplicht - LPGTanken",
+          "typeRef": "feel:boolean",
+          "id": "_1947470"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6930751"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - LPGTanken": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningplicht - LPGTanken": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_2099338"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - LPGTanken": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - LPGTanken": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_864411"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - LPGTanken": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - LPGTanken": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_3864041"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - LPGTanken",
+      "inputs": [
+        "voertuigen _of werktuigen tanken met LPG"
+      ],
+      "input_columns": [
+        {
+          "expression": "voertuigen _of werktuigen tanken met LPG",
+          "typeRef": "feel:boolean",
+          "id": "_4760184"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5703090"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voertuigen _of werktuigen tanken met LPG": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3103693"
+        },
+        {
+          "when": {
+            "voertuigen _of werktuigen tanken met LPG": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2572700"
+        }
+      ]
+    },
+    {
+      "id": "voertuigen _of werktuigen tanken met LPG",
+      "inputs": [
+        "voertuigen _of werktuigen tanken met LPG UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voertuigen _of werktuigen tanken met LPG UR",
+          "typeRef": "feel:boolean",
+          "id": "_8566814"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3950845"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voertuigen _of werktuigen tanken met LPG UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2011471"
+        },
+        {
+          "when": {
+            "voertuigen _of werktuigen tanken met LPG UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7039352"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - LPGTanken",
+      "inputs": [
+        "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1"
+      ],
+      "input_columns": [
+        {
+          "expression": "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_6470000"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2789383"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2719425"
+        },
+        {
+          "when": {
+            "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5570943"
+        }
+      ]
+    },
+    {
+      "id": "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_6362319"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5845572"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1483119"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1974530"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - LPGTanken",
+      "Outcome - LPGTanken"
+    ],
+    [
+      "Toestemmingen - Vergunningplicht - LPGTanken",
+      "Outcome - LPGTanken"
+    ],
+    [
+      "voertuigen _of werktuigen tanken met LPG",
+      "Toepassingsbereik - LPGTanken"
+    ],
+    [
+      "voertuigen _of werktuigen tanken met LPG UR",
+      "voertuigen _of werktuigen tanken met LPG"
+    ],
+    [
+      "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1",
+      "Toestemmingen - Vergunningplicht - LPGTanken"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "voertuigen _of werktuigen te tanken met LPG Op Artikel 22.263 Lid 1"
+    ]
+  ],
+  "conversion_warnings": []
+}

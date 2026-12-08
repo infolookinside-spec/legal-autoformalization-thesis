@@ -1,0 +1,1818 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - TuinmeubilairBouwen",
+  "external_variables": [
+    {
+      "id": "tuinmeubilair een dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "tuinmeubilair een vaste plaats erf UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "tuinmeubilair moeilijk te verplaatsen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "tuinmeubilair hoogte UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk bouwen op een erf UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - TuinmeubilairBouwen",
+      "inputs": [
+        "Toepassingsbereik - TuinmeubilairBouwen",
+        "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - TuinmeubilairBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_886169"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7617003"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9251205"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_2469024"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_6414125"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_1737238"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - TuinmeubilairBouwen",
+      "inputs": [
+        "dak tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik"
+      ],
+      "input_columns": [
+        {
+          "expression": "dak tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_9375017"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9846035"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dak tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9402952"
+        },
+        {
+          "when": {
+            "dak tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2990533"
+        }
+      ]
+    },
+    {
+      "id": "dak tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+      "inputs": [
+        "tuinmeubilair een dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "tuinmeubilair een dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_8814953"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9856295"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "tuinmeubilair een dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2886087"
+        },
+        {
+          "when": {
+            "tuinmeubilair een dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1033908"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen",
+      "inputs": [
+        "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+        "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+        "vereisten vergunningvrij TuinmeubilairBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_1905163"
+        },
+        {
+          "expression": "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_1147268"
+        },
+        {
+          "expression": "vereisten vergunningvrij TuinmeubilairBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2085681"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4123268"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vereisten vergunningvrij TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3804482"
+        },
+        {
+          "when": {
+            "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vereisten vergunningvrij TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6884890"
+        },
+        {
+          "when": {
+            "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vereisten vergunningvrij TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8103253"
+        },
+        {
+          "when": {
+            "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vereisten vergunningvrij TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8253666"
+        }
+      ]
+    },
+    {
+      "id": "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+      "inputs": [
+        "tuinmeubilair een vaste plaats erf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "tuinmeubilair een vaste plaats erf UR",
+          "typeRef": "feel:boolean",
+          "id": "_422825"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5908237"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "tuinmeubilair een vaste plaats erf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_736251"
+        },
+        {
+          "when": {
+            "tuinmeubilair een vaste plaats erf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4753289"
+        }
+      ]
+    },
+    {
+      "id": "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+      "inputs": [
+        "tuinmeubilair moeilijk te verplaatsen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "tuinmeubilair moeilijk te verplaatsen UR",
+          "typeRef": "feel:boolean",
+          "id": "_9331218"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1670616"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "tuinmeubilair moeilijk te verplaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6036193"
+        },
+        {
+          "when": {
+            "tuinmeubilair moeilijk te verplaatsen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7087713"
+        }
+      ]
+    },
+    {
+      "id": "vereisten vergunningvrij TuinmeubilairBouwen",
+      "inputs": [
+        "tuinmeubilair BBL Artikel 2.15f h",
+        "hoger _ dan 2_5 m BBL Artikel 2.15f h",
+        "toestemmingvrij monument TuinmeubilairBouwen",
+        "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen",
+        "voorbehoud TuinmeubilairBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "tuinmeubilair BBL Artikel 2.15f h",
+          "typeRef": "feel:boolean",
+          "id": "_4723316"
+        },
+        {
+          "expression": "hoger _ dan 2_5 m BBL Artikel 2.15f h",
+          "typeRef": "feel:boolean",
+          "id": "_4507652"
+        },
+        {
+          "expression": "toestemmingvrij monument TuinmeubilairBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7429200"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_1951210"
+        },
+        {
+          "expression": "voorbehoud TuinmeubilairBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_4990830"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1099542"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "tuinmeubilair BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "hoger _ dan 2_5 m BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3867866"
+        },
+        {
+          "when": {
+            "tuinmeubilair BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "hoger _ dan 2_5 m BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5592263"
+        },
+        {
+          "when": {
+            "tuinmeubilair BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger _ dan 2_5 m BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6081840"
+        },
+        {
+          "when": {
+            "tuinmeubilair BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger _ dan 2_5 m BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6770282"
+        },
+        {
+          "when": {
+            "tuinmeubilair BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger _ dan 2_5 m BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3830350"
+        },
+        {
+          "when": {
+            "tuinmeubilair BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger _ dan 2_5 m BBL Artikel 2.15f h": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4074616"
+        }
+      ]
+    },
+    {
+      "id": "tuinmeubilair BBL Artikel 2.15f h",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_6970288"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2374487"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1702776"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8478527"
+        }
+      ]
+    },
+    {
+      "id": "hoger _ dan 2_5 m BBL Artikel 2.15f h",
+      "inputs": [
+        "hoger dan 2_5 meter tuinmeubilair hoogte CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoger dan 2_5 meter tuinmeubilair hoogte CR",
+          "typeRef": "feel:boolean",
+          "id": "_9231570"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9784739"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoger dan 2_5 meter tuinmeubilair hoogte CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3773711"
+        },
+        {
+          "when": {
+            "hoger dan 2_5 meter tuinmeubilair hoogte CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7097583"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 2_5 meter tuinmeubilair hoogte CR",
+      "inputs": [
+        "tuinmeubilair hoogte UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "tuinmeubilair hoogte UR",
+          "typeRef": "feel:string",
+          "id": "_6765679"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9933818"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "tuinmeubilair hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "\"Hoger dan 2,5 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2348015"
+        },
+        {
+          "when": {
+            "tuinmeubilair hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Hoger dan 2,5 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6117220"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument TuinmeubilairBouwen",
+      "inputs": [
+        "aanwezigheid monument TuinmeubilairBouwen GS",
+        "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument TuinmeubilairBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7768693"
+        },
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_4677159"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5855874"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2307224"
+        },
+        {
+          "when": {
+            "aanwezigheid monument TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6266057"
+        },
+        {
+          "when": {
+            "aanwezigheid monument TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4342637"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument TuinmeubilairBouwen GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_6269406"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7640564"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2217023"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6535153"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_5242786"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3830105"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6319928"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9863426"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_1153067"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_8927038"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2524448"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5679550"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9363025"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2570741"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_8429252"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2443728"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9712517"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9844890"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen",
+      "inputs": [
+        "TuinmeubilairBouwen bouwen op een erf GS",
+        "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS",
+        "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS",
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "TuinmeubilairBouwen bouwen op een erf GS",
+          "typeRef": "feel:boolean",
+          "id": "_2943174"
+        },
+        {
+          "expression": "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_776959"
+        },
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_5820835"
+        },
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_913087"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8477118"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "TuinmeubilairBouwen bouwen op een erf GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6230373"
+        },
+        {
+          "when": {
+            "TuinmeubilairBouwen bouwen op een erf GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8946927"
+        },
+        {
+          "when": {
+            "TuinmeubilairBouwen bouwen op een erf GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2872703"
+        },
+        {
+          "when": {
+            "TuinmeubilairBouwen bouwen op een erf GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4982990"
+        },
+        {
+          "when": {
+            "TuinmeubilairBouwen bouwen op een erf GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4084816"
+        }
+      ]
+    },
+    {
+      "id": "TuinmeubilairBouwen bouwen op een erf GS",
+      "inputs": [
+        "bijbehorendbouwwerk bouwen op een erf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk bouwen op een erf UR",
+          "typeRef": "feel:boolean",
+          "id": "_5202591"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3189275"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwen op een erf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2309565"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwen op een erf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8963756"
+        }
+      ]
+    },
+    {
+      "id": "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS",
+      "inputs": [
+        "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_5943340"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9556745"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8350661"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3501329"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS",
+      "inputs": [
+        "bouwwerk ook op erf aan de zijkant van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_8532414"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7290892"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7052978"
+        },
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5755966"
+        }
+      ]
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS",
+      "inputs": [
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_1148887"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8339696"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4201141"
+        },
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4259319"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud TuinmeubilairBouwen GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_8906492"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4304784"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4039808"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6281961"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - TuinmeubilairBouwen",
+      "Outcome - TuinmeubilairBouwen"
+    ],
+    [
+      "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen",
+      "Outcome - TuinmeubilairBouwen"
+    ],
+    [
+      "dak tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+      "Toepassingsbereik - TuinmeubilairBouwen"
+    ],
+    [
+      "tuinmeubilair een dak UR",
+      "dak tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik"
+    ],
+    [
+      "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+      "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen"
+    ],
+    [
+      "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik",
+      "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen"
+    ],
+    [
+      "vereisten vergunningvrij TuinmeubilairBouwen",
+      "Toestemmingen - Vergunningvrij - TuinmeubilairBouwen"
+    ],
+    [
+      "tuinmeubilair een vaste plaats erf UR",
+      "vaste plaats op erf tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik"
+    ],
+    [
+      "tuinmeubilair moeilijk te verplaatsen UR",
+      "moeilijk te verplaatsen tuinmeubilair omgevingsplanactiviteiten artikel toepassingsbereik"
+    ],
+    [
+      "tuinmeubilair BBL Artikel 2.15f h",
+      "vereisten vergunningvrij TuinmeubilairBouwen"
+    ],
+    [
+      "hoger _ dan 2_5 m BBL Artikel 2.15f h",
+      "vereisten vergunningvrij TuinmeubilairBouwen"
+    ],
+    [
+      "toestemmingvrij monument TuinmeubilairBouwen",
+      "vereisten vergunningvrij TuinmeubilairBouwen"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen",
+      "vereisten vergunningvrij TuinmeubilairBouwen"
+    ],
+    [
+      "voorbehoud TuinmeubilairBouwen GS",
+      "vereisten vergunningvrij TuinmeubilairBouwen"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "tuinmeubilair BBL Artikel 2.15f h"
+    ],
+    [
+      "hoger dan 2_5 meter tuinmeubilair hoogte CR",
+      "hoger _ dan 2_5 m BBL Artikel 2.15f h"
+    ],
+    [
+      "tuinmeubilair hoogte UR",
+      "hoger dan 2_5 meter tuinmeubilair hoogte CR"
+    ],
+    [
+      "aanwezigheid monument TuinmeubilairBouwen GS",
+      "toestemmingvrij monument TuinmeubilairBouwen"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS",
+      "toestemmingvrij monument TuinmeubilairBouwen"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument TuinmeubilairBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument TuinmeubilairBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen",
+      "toestemmingvrij beschermd stads _of dorpsgezicht TuinmeubilairBouwen"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht TuinmeubilairBouwen GS"
+    ],
+    [
+      "TuinmeubilairBouwen bouwen op een erf GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen"
+    ],
+    [
+      "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht TuinmeubilairBouwen"
+    ],
+    [
+      "bijbehorendbouwwerk bouwen op een erf UR",
+      "TuinmeubilairBouwen bouwen op een erf GS"
+    ],
+    [
+      "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "erf aan achterkant van hoofdgebouw TuinmeubilairBouwen GS"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "bouwwerk ook op erf aan de zijkant van het gebouw TuinmeubilairBouwen GS"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied TuinmeubilairBouwen GS"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud TuinmeubilairBouwen GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

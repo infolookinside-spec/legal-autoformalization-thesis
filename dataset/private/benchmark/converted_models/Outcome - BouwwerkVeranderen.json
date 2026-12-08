@@ -1,0 +1,2525 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - BouwwerkVeranderen",
+  "external_variables": [
+    {
+      "id": "uitbreiding van _ bebouwde oppervlakte bouwwerk UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "uitbreiding van _ bouwvolume bouwwerk UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud voldoen aan omgevingsplan UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aantal woningen gelijk UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "woning bestemming mantelzorg UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bestemming woning huishouden twee personen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "andere bouwlaag gebruiken mantelzorg UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aantal bouwlagen mantelzorgwoning UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "inpandige wijzigingen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden op aan _in monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - BouwwerkVeranderen",
+      "inputs": [
+        "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningvrij - BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_9492531"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3592538"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_8676020"
+        },
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_8201737"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - BouwwerkVeranderen",
+      "inputs": [
+        "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_",
+        "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_",
+        "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_",
+        "aan omgevingsplan voldoen BouwwerkVeranderen",
+        "Voorwaarden Woning BouwwerkVeranderen",
+        "Beschermd stads _of dorpsgezicht BouwwerkVeranderen",
+        "Mogelijk vergunningvrij Monument BouwwerkVeranderen"
+      ],
+      "input_columns": [
+        {
+          "expression": "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_",
+          "typeRef": "feel:boolean",
+          "id": "_1650961"
+        },
+        {
+          "expression": "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_",
+          "typeRef": "feel:boolean",
+          "id": "_4504401"
+        },
+        {
+          "expression": "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_",
+          "typeRef": "feel:boolean",
+          "id": "_4915133"
+        },
+        {
+          "expression": "aan omgevingsplan voldoen BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_5946627"
+        },
+        {
+          "expression": "Voorwaarden Woning BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_6204096"
+        },
+        {
+          "expression": "Beschermd stads _of dorpsgezicht BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_9385270"
+        },
+        {
+          "expression": "Mogelijk vergunningvrij Monument BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_2869934"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9499523"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9794568"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6530896"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5778886"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2508404"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3524372"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7615655"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5827551"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aan omgevingsplan voldoen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden Woning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Mogelijk vergunningvrij Monument BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_886132"
+        }
+      ]
+    },
+    {
+      "id": "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_",
+      "inputs": [
+        "uitbreiding van _ bebouwde oppervlakte bouwwerk UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "uitbreiding van _ bebouwde oppervlakte bouwwerk UR",
+          "typeRef": "feel:boolean",
+          "id": "_3774027"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4655425"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9158537"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bebouwde oppervlakte bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8398028"
+        }
+      ]
+    },
+    {
+      "id": "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_",
+      "inputs": [
+        "uitbreiding van _ bouwvolume bouwwerk UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "uitbreiding van _ bouwvolume bouwwerk UR",
+          "typeRef": "feel:boolean",
+          "id": "_8906772"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5610159"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "uitbreiding van _ bouwvolume bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8165665"
+        },
+        {
+          "when": {
+            "uitbreiding van _ bouwvolume bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9349959"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_3566072"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4110859"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3264377"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5898289"
+        }
+      ]
+    },
+    {
+      "id": "aan omgevingsplan voldoen BouwwerkVeranderen",
+      "inputs": [
+        "voorbehoud voldoen aan omgevingsplan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud voldoen aan omgevingsplan UR",
+          "typeRef": "feel:boolean",
+          "id": "_9391901"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2180298"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_704860"
+        },
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9877087"
+        }
+      ]
+    },
+    {
+      "id": "Voorwaarden Woning BouwwerkVeranderen",
+      "inputs": [
+        "gelijkblijvend aantal woningen BouwwerkVeranderen",
+        "Woning komt erbij BouwwerkVeranderen"
+      ],
+      "input_columns": [
+        {
+          "expression": "gelijkblijvend aantal woningen BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_8638922"
+        },
+        {
+          "expression": "Woning komt erbij BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_3746938"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8133087"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gelijkblijvend aantal woningen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Woning komt erbij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9250957"
+        },
+        {
+          "when": {
+            "gelijkblijvend aantal woningen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Woning komt erbij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8574523"
+        },
+        {
+          "when": {
+            "gelijkblijvend aantal woningen BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Woning komt erbij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7180680"
+        }
+      ]
+    },
+    {
+      "id": "gelijkblijvend aantal woningen BouwwerkVeranderen",
+      "inputs": [
+        "aantal woningen blijft gelijk CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aantal woningen blijft gelijk CR",
+          "typeRef": "feel:boolean",
+          "id": "_6223864"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8866536"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aantal woningen blijft gelijk CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_561868"
+        },
+        {
+          "when": {
+            "aantal woningen blijft gelijk CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7260354"
+        }
+      ]
+    },
+    {
+      "id": "aantal woningen blijft gelijk CR",
+      "inputs": [
+        "aantal woningen gelijk UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aantal woningen gelijk UR",
+          "typeRef": "feel:string",
+          "id": "_7875737"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6022805"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aantal woningen gelijk UR": {
+              "kind": "unary_tests",
+              "feel": "\"Ja\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1257864"
+        },
+        {
+          "when": {
+            "aantal woningen gelijk UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Ja\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7993168"
+        }
+      ]
+    },
+    {
+      "id": "Woning komt erbij BouwwerkVeranderen",
+      "inputs": [
+        "woning komt er bij BouwwerkVeranderen",
+        "nieuwe woning bestemd voor mantelzorg",
+        "nieuwe woning bestemd voor een huishouden van maximaal twee personen",
+        "Bouwlagen mantelzorgwoning BouwwerkVeranderen"
+      ],
+      "input_columns": [
+        {
+          "expression": "woning komt er bij BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_9029685"
+        },
+        {
+          "expression": "nieuwe woning bestemd voor mantelzorg",
+          "typeRef": "feel:boolean",
+          "id": "_5113138"
+        },
+        {
+          "expression": "nieuwe woning bestemd voor een huishouden van maximaal twee personen",
+          "typeRef": "feel:boolean",
+          "id": "_4347659"
+        },
+        {
+          "expression": "Bouwlagen mantelzorgwoning BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_4023332"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5276672"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "woning komt er bij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "nieuwe woning bestemd voor mantelzorg": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "nieuwe woning bestemd voor een huishouden van maximaal twee personen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Bouwlagen mantelzorgwoning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1516871"
+        },
+        {
+          "when": {
+            "woning komt er bij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "nieuwe woning bestemd voor mantelzorg": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nieuwe woning bestemd voor een huishouden van maximaal twee personen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Bouwlagen mantelzorgwoning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2458192"
+        },
+        {
+          "when": {
+            "woning komt er bij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nieuwe woning bestemd voor mantelzorg": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "nieuwe woning bestemd voor een huishouden van maximaal twee personen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Bouwlagen mantelzorgwoning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_317777"
+        },
+        {
+          "when": {
+            "woning komt er bij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nieuwe woning bestemd voor mantelzorg": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nieuwe woning bestemd voor een huishouden van maximaal twee personen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Bouwlagen mantelzorgwoning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6857651"
+        },
+        {
+          "when": {
+            "woning komt er bij BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nieuwe woning bestemd voor mantelzorg": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nieuwe woning bestemd voor een huishouden van maximaal twee personen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Bouwlagen mantelzorgwoning BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8116333"
+        }
+      ]
+    },
+    {
+      "id": "woning komt er bij BouwwerkVeranderen",
+      "inputs": [
+        "nieuwe woning bij CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "nieuwe woning bij CR",
+          "typeRef": "feel:boolean",
+          "id": "_2367542"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9228404"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "nieuwe woning bij CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9642924"
+        },
+        {
+          "when": {
+            "nieuwe woning bij CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2667926"
+        }
+      ]
+    },
+    {
+      "id": "nieuwe woning bij CR",
+      "inputs": [
+        "aantal woningen gelijk UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aantal woningen gelijk UR",
+          "typeRef": "feel:string",
+          "id": "_9523158"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2870500"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aantal woningen gelijk UR": {
+              "kind": "unary_tests",
+              "feel": "\"Nee, er komt een woning bij\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7349255"
+        },
+        {
+          "when": {
+            "aantal woningen gelijk UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Nee, er komt een woning bij\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4570865"
+        }
+      ]
+    },
+    {
+      "id": "nieuwe woning bestemd voor mantelzorg",
+      "inputs": [
+        "woning bestemming mantelzorg UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "woning bestemming mantelzorg UR",
+          "typeRef": "feel:boolean",
+          "id": "_7929078"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3812172"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "woning bestemming mantelzorg UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_985002"
+        },
+        {
+          "when": {
+            "woning bestemming mantelzorg UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_576306"
+        }
+      ]
+    },
+    {
+      "id": "nieuwe woning bestemd voor een huishouden van maximaal twee personen",
+      "inputs": [
+        "bestemming woning huishouden twee personen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bestemming woning huishouden twee personen UR",
+          "typeRef": "feel:boolean",
+          "id": "_2969650"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1259522"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bestemming woning huishouden twee personen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3270457"
+        },
+        {
+          "when": {
+            "bestemming woning huishouden twee personen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6710058"
+        }
+      ]
+    },
+    {
+      "id": "Bouwlagen mantelzorgwoning BouwwerkVeranderen",
+      "inputs": [
+        "mantelzorgwoning niet meer dan 1 bouwlaag",
+        "mantelzorgwoning meer dan 1 bouwlaag"
+      ],
+      "input_columns": [
+        {
+          "expression": "mantelzorgwoning niet meer dan 1 bouwlaag",
+          "typeRef": "feel:boolean",
+          "id": "_2198230"
+        },
+        {
+          "expression": "mantelzorgwoning meer dan 1 bouwlaag",
+          "typeRef": "feel:boolean",
+          "id": "_2592186"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9384397"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "mantelzorgwoning niet meer dan 1 bouwlaag": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "mantelzorgwoning meer dan 1 bouwlaag": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5696204"
+        },
+        {
+          "when": {
+            "mantelzorgwoning niet meer dan 1 bouwlaag": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "mantelzorgwoning meer dan 1 bouwlaag": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8679115"
+        },
+        {
+          "when": {
+            "mantelzorgwoning niet meer dan 1 bouwlaag": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "mantelzorgwoning meer dan 1 bouwlaag": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4287151"
+        }
+      ]
+    },
+    {
+      "id": "mantelzorgwoning niet meer dan 1 bouwlaag",
+      "inputs": [
+        "andere bouwlaag gebruiken mantelzorg UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "andere bouwlaag gebruiken mantelzorg UR",
+          "typeRef": "feel:boolean",
+          "id": "_8957286"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7619336"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "andere bouwlaag gebruiken mantelzorg UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4982320"
+        },
+        {
+          "when": {
+            "andere bouwlaag gebruiken mantelzorg UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2443232"
+        }
+      ]
+    },
+    {
+      "id": "mantelzorgwoning meer dan 1 bouwlaag",
+      "inputs": [
+        "aantal bouwlagen mantelzorgwoning UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aantal bouwlagen mantelzorgwoning UR",
+          "typeRef": "feel:boolean",
+          "id": "_2091236"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2038396"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aantal bouwlagen mantelzorgwoning UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5051067"
+        },
+        {
+          "when": {
+            "aantal bouwlagen mantelzorgwoning UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9397468"
+        }
+      ]
+    },
+    {
+      "id": "Beschermd stads _of dorpsgezicht BouwwerkVeranderen",
+      "inputs": [
+        "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht",
+        "alleen werkzaamheden uitvoeren binnen gebouw",
+        "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht",
+          "typeRef": "feel:boolean",
+          "id": "_3113100"
+        },
+        {
+          "expression": "alleen werkzaamheden uitvoeren binnen gebouw",
+          "typeRef": "feel:boolean",
+          "id": "_8762000"
+        },
+        {
+          "expression": "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen",
+          "typeRef": "feel:boolean",
+          "id": "_8019298"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5509740"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "alleen werkzaamheden uitvoeren binnen gebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6003155"
+        },
+        {
+          "when": {
+            "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "alleen werkzaamheden uitvoeren binnen gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4338169"
+        },
+        {
+          "when": {
+            "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen werkzaamheden uitvoeren binnen gebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3502856"
+        },
+        {
+          "when": {
+            "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen werkzaamheden uitvoeren binnen gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3897689"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht",
+      "inputs": [
+        "rijksbeschermd stadsgezicht dorpsgezicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_5635760"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2715026"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7593161"
+        },
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9215730"
+        }
+      ]
+    },
+    {
+      "id": "alleen werkzaamheden uitvoeren binnen gebouw",
+      "inputs": [
+        "inpandige wijzigingen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "inpandige wijzigingen UR",
+          "typeRef": "feel:boolean",
+          "id": "_8044369"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5855643"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "inpandige wijzigingen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2500572"
+        },
+        {
+          "when": {
+            "inpandige wijzigingen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9689311"
+        }
+      ]
+    },
+    {
+      "id": "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen",
+      "inputs": [
+        "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS",
+        "alleen verandering gevel _of dak achterkant gebouw",
+        "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak",
+        "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied"
+      ],
+      "input_columns": [
+        {
+          "expression": "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS",
+          "typeRef": "feel:boolean",
+          "id": "_6982286"
+        },
+        {
+          "expression": "alleen verandering gevel _of dak achterkant gebouw",
+          "typeRef": "feel:boolean",
+          "id": "_7931025"
+        },
+        {
+          "expression": "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_7300743"
+        },
+        {
+          "expression": "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied",
+          "typeRef": "feel:boolean",
+          "id": "_3031012"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_437345"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "alleen verandering gevel _of dak achterkant gebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3210819"
+        },
+        {
+          "when": {
+            "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "alleen verandering gevel _of dak achterkant gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5049953"
+        },
+        {
+          "when": {
+            "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen verandering gevel _of dak achterkant gebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1132574"
+        },
+        {
+          "when": {
+            "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen verandering gevel _of dak achterkant gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5581420"
+        },
+        {
+          "when": {
+            "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen verandering gevel _of dak achterkant gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7977705"
+        }
+      ]
+    },
+    {
+      "id": "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_5560400"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7611421"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4308304"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_598647"
+        }
+      ]
+    },
+    {
+      "id": "alleen verandering gevel _of dak achterkant gebouw",
+      "inputs": [
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_9390221"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3070130"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_976579"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5252446"
+        }
+      ]
+    },
+    {
+      "id": "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak",
+      "inputs": [
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_3230346"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9815331"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2970722"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2511382"
+        }
+      ]
+    },
+    {
+      "id": "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied",
+      "inputs": [
+        "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_7413104"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7603537"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_511240"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3194713"
+        }
+      ]
+    },
+    {
+      "id": "Mogelijk vergunningvrij Monument BouwwerkVeranderen",
+      "inputs": [
+        "uitvoeren werkzaamheden op aan _of _in monument",
+        "voorbeschermd monument op perceel aanwezig"
+      ],
+      "input_columns": [
+        {
+          "expression": "uitvoeren werkzaamheden op aan _of _in monument",
+          "typeRef": "feel:boolean",
+          "id": "_5141946"
+        },
+        {
+          "expression": "voorbeschermd monument op perceel aanwezig",
+          "typeRef": "feel:boolean",
+          "id": "_3662130"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5342796"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "uitvoeren werkzaamheden op aan _of _in monument": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbeschermd monument op perceel aanwezig": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_889513"
+        },
+        {
+          "when": {
+            "uitvoeren werkzaamheden op aan _of _in monument": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbeschermd monument op perceel aanwezig": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3289480"
+        },
+        {
+          "when": {
+            "uitvoeren werkzaamheden op aan _of _in monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbeschermd monument op perceel aanwezig": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2811289"
+        }
+      ]
+    },
+    {
+      "id": "uitvoeren werkzaamheden op aan _of _in monument",
+      "inputs": [
+        "werkzaamheden uitvoeren op aan _of _in het monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden uitvoeren op aan _of _in het monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_6952691"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8762422"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4475237"
+        },
+        {
+          "when": {
+            "werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_367942"
+        }
+      ]
+    },
+    {
+      "id": "voorbeschermd monument op perceel aanwezig",
+      "inputs": [
+        "werkzaamheden op aan _in monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden op aan _in monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_3349018"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5892099"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9888927"
+        },
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_387406"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen",
+      "Outcome - BouwwerkVeranderen"
+    ],
+    [
+      "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_",
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+    ],
+    [
+      "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_",
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+    ],
+    [
+      "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_",
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+    ],
+    [
+      "aan omgevingsplan voldoen BouwwerkVeranderen",
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+    ],
+    [
+      "Voorwaarden Woning BouwwerkVeranderen",
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+    ],
+    [
+      "Beschermd stads _of dorpsgezicht BouwwerkVeranderen",
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+    ],
+    [
+      "Mogelijk vergunningvrij Monument BouwwerkVeranderen",
+      "Toestemmingen - Vergunningvrij - BouwwerkVeranderen"
+    ],
+    [
+      "uitbreiding van _ bebouwde oppervlakte bouwwerk UR",
+      "uitbreiding van _ bebouwde oppervlakte Op Artikel 22.28 i 1_"
+    ],
+    [
+      "uitbreiding van _ bouwvolume bouwwerk UR",
+      "uitbreiding van _ bouwvolume Op Artikel 22.28 i 2_"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "bouwwerk als bedoeld _in artikel 2.15f_ onder b tot en met r_ van _ Besluit bouwwerken leefomgeving dat niet voldoet aan _ voor dat bouwwerk _in die onderdelen gestelde eisen Op Artikel 22.28 i 3_"
+    ],
+    [
+      "voorbehoud voldoen aan omgevingsplan UR",
+      "aan omgevingsplan voldoen BouwwerkVeranderen"
+    ],
+    [
+      "gelijkblijvend aantal woningen BouwwerkVeranderen",
+      "Voorwaarden Woning BouwwerkVeranderen"
+    ],
+    [
+      "Woning komt erbij BouwwerkVeranderen",
+      "Voorwaarden Woning BouwwerkVeranderen"
+    ],
+    [
+      "aantal woningen blijft gelijk CR",
+      "gelijkblijvend aantal woningen BouwwerkVeranderen"
+    ],
+    [
+      "aantal woningen gelijk UR",
+      "aantal woningen blijft gelijk CR"
+    ],
+    [
+      "woning komt er bij BouwwerkVeranderen",
+      "Woning komt erbij BouwwerkVeranderen"
+    ],
+    [
+      "nieuwe woning bestemd voor mantelzorg",
+      "Woning komt erbij BouwwerkVeranderen"
+    ],
+    [
+      "nieuwe woning bestemd voor een huishouden van maximaal twee personen",
+      "Woning komt erbij BouwwerkVeranderen"
+    ],
+    [
+      "Bouwlagen mantelzorgwoning BouwwerkVeranderen",
+      "Woning komt erbij BouwwerkVeranderen"
+    ],
+    [
+      "nieuwe woning bij CR",
+      "woning komt er bij BouwwerkVeranderen"
+    ],
+    [
+      "aantal woningen gelijk UR",
+      "nieuwe woning bij CR"
+    ],
+    [
+      "woning bestemming mantelzorg UR",
+      "nieuwe woning bestemd voor mantelzorg"
+    ],
+    [
+      "bestemming woning huishouden twee personen UR",
+      "nieuwe woning bestemd voor een huishouden van maximaal twee personen"
+    ],
+    [
+      "mantelzorgwoning niet meer dan 1 bouwlaag",
+      "Bouwlagen mantelzorgwoning BouwwerkVeranderen"
+    ],
+    [
+      "mantelzorgwoning meer dan 1 bouwlaag",
+      "Bouwlagen mantelzorgwoning BouwwerkVeranderen"
+    ],
+    [
+      "andere bouwlaag gebruiken mantelzorg UR",
+      "mantelzorgwoning niet meer dan 1 bouwlaag"
+    ],
+    [
+      "aantal bouwlagen mantelzorgwoning UR",
+      "mantelzorgwoning meer dan 1 bouwlaag"
+    ],
+    [
+      "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht",
+      "Beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+    ],
+    [
+      "alleen werkzaamheden uitvoeren binnen gebouw",
+      "Beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+    ],
+    [
+      "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen",
+      "Beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+    ],
+    [
+      "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "werkzaamheden verricht _in rijksbeschermd stads _of dorpsgezicht"
+    ],
+    [
+      "inpandige wijzigingen UR",
+      "alleen werkzaamheden uitvoeren binnen gebouw"
+    ],
+    [
+      "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS",
+      "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+    ],
+    [
+      "alleen verandering gevel _of dak achterkant gebouw",
+      "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+    ],
+    [
+      "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak",
+      "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+    ],
+    [
+      "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied",
+      "Voorwaarden beschermd stads _of dorpsgezicht BouwwerkVeranderen"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "Werkzaamheden aan voorgevel _of zijgevel BouwwerkVeranderen GS"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "alleen verandering gevel _of dak achterkant gebouw"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "BouwwerkVeranderen bouwwerkzaamheden aan _of op de achtergevel _of het achterdakvlak"
+    ],
+    [
+      "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "gevel _of dak aan achterkant gebouw gekeerd naar openbaar toegankelijk gebied"
+    ],
+    [
+      "uitvoeren werkzaamheden op aan _of _in monument",
+      "Mogelijk vergunningvrij Monument BouwwerkVeranderen"
+    ],
+    [
+      "voorbeschermd monument op perceel aanwezig",
+      "Mogelijk vergunningvrij Monument BouwwerkVeranderen"
+    ],
+    [
+      "werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "uitvoeren werkzaamheden op aan _of _in monument"
+    ],
+    [
+      "werkzaamheden op aan _in monument UR",
+      "voorbeschermd monument op perceel aanwezig"
+    ]
+  ],
+  "conversion_warnings": []
+}

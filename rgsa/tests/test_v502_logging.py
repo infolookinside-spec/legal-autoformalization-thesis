@@ -1,7 +1,7 @@
 import contextlib, io, json, os, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
-import runtime, v50_runtime as v
+import runtime, pipeline as v
 import test_v50_runtime as fixture_module
 from test_v50_runtime import args, unpack, joint_reply, joint_review, adaptation_review
 

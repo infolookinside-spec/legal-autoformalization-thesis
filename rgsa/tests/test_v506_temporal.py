@@ -1,9 +1,9 @@
 import copy, unittest
-import v50_temporal as t
-import v50_runtime as v
-import v50_joint as j
-import v50_retrieval as r
-import v50_source_view as s
+import temporal_resolution as t
+import pipeline as v
+import joint_grounding as j
+import retrieval as r
+import source_view as s
 import compact_legal
 from test_v50_runtime import args,unpack,joint_reply,joint_review
 

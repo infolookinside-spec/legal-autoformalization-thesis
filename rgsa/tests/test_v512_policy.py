@@ -1,9 +1,9 @@
 """Offline regression for the scoped non-normative behaviour patch."""
 import tempfile, unittest
 from pathlib import Path
-import compress_dmn_v5 as c
-import v50_runtime as v
-import v50_joint as j
+import compress_graph as c
+import pipeline as v
+import joint_grounding as j
 import source_verification as sv
 import test_v50_runtime as fx
 

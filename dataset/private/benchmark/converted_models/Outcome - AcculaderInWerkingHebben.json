@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - AcculaderInWerkingHebben",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - AcculaderInWerkingHebben",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - AcculaderInWerkingHebben"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - AcculaderInWerkingHebben",
+          "typeRef": "feel:boolean",
+          "id": "_9739722"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6899699"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - AcculaderInWerkingHebben": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_1396979"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - AcculaderInWerkingHebben",
+      "inputs": [
+        "AcculaderInWerkingHebben vergunningplicht GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "AcculaderInWerkingHebben vergunningplicht GS",
+          "typeRef": "feel:boolean",
+          "id": "_1552177"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2145060"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "AcculaderInWerkingHebben vergunningplicht GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7697911"
+        },
+        {
+          "when": {
+            "AcculaderInWerkingHebben vergunningplicht GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9705502"
+        }
+      ]
+    },
+    {
+      "id": "AcculaderInWerkingHebben vergunningplicht GS",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_7603221"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4426097"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6659554"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5666989"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - AcculaderInWerkingHebben",
+      "Outcome - AcculaderInWerkingHebben"
+    ],
+    [
+      "AcculaderInWerkingHebben vergunningplicht GS",
+      "Toestemmingen - Vergunningplicht - AcculaderInWerkingHebben"
+    ],
+    [
+      "vaste waarde FALSE",
+      "AcculaderInWerkingHebben vergunningplicht GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

@@ -1,6 +1,6 @@
 import copy, unittest, json
 from pathlib import Path
-import v50_joint as j
+import joint_grounding as j
 import semantic_alignment as s
 import runtime
 

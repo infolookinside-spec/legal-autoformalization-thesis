@@ -1,0 +1,2071 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - SportSpeeltBouwen",
+  "external_variables": [
+    {
+      "id": "werkzaamheden op aan _in monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "sport _of speeltoestel particulier hoogte UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "speeltoestel elektrisch aangedreven privaat UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "sport _of speeltoestel tuin woning UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "sport _of speeltoestel publiek hoogte UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "speeltoestel elektrisch aangedreven publiek UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud voldoen aan omgevingsplan UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - SportSpeeltBouwen",
+      "inputs": [
+        "Toestemmingen - Vergunningvrij - SportSpeeltBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningvrij - SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_5965599"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9446624"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_2351430"
+        },
+        {
+          "when": {
+            "Toestemmingen - Vergunningvrij - SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_5092955"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - SportSpeeltBouwen",
+      "inputs": [
+        "Monument Vergunningvrij SportSpeeltBouwen",
+        "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen",
+        "Variant SportSpeeltBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Monument Vergunningvrij SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_8787207"
+        },
+        {
+          "expression": "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_1984021"
+        },
+        {
+          "expression": "Variant SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7372309"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3791117"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Monument Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Variant SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2179782"
+        },
+        {
+          "when": {
+            "Monument Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Variant SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2550453"
+        },
+        {
+          "when": {
+            "Monument Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Variant SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6678314"
+        },
+        {
+          "when": {
+            "Monument Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Variant SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_928535"
+        }
+      ]
+    },
+    {
+      "id": "Monument Vergunningvrij SportSpeeltBouwen",
+      "inputs": [
+        "monument op perceel SportSpeeltBouwen",
+        "werkzaamheden bij monument SportSpeeltBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "monument op perceel SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7525139"
+        },
+        {
+          "expression": "werkzaamheden bij monument SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7736974"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8339184"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "monument op perceel SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "werkzaamheden bij monument SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4593183"
+        },
+        {
+          "when": {
+            "monument op perceel SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "werkzaamheden bij monument SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4628391"
+        },
+        {
+          "when": {
+            "monument op perceel SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "werkzaamheden bij monument SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7393631"
+        }
+      ]
+    },
+    {
+      "id": "monument op perceel SportSpeeltBouwen",
+      "inputs": [
+        "werkzaamheden op aan _in monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden op aan _in monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_2809073"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4111084"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4083822"
+        },
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7271710"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden bij monument SportSpeeltBouwen",
+      "inputs": [
+        "werkzaamheden uitvoeren op aan _of _in het monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden uitvoeren op aan _of _in het monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_9972403"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3068310"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6639830"
+        },
+        {
+          "when": {
+            "werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9800741"
+        }
+      ]
+    },
+    {
+      "id": "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen",
+      "inputs": [
+        "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen",
+        "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7822354"
+        },
+        {
+          "expression": "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_1860369"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_329129"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6265978"
+        },
+        {
+          "when": {
+            "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3308928"
+        },
+        {
+          "when": {
+            "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_617695"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen",
+      "inputs": [
+        "rijksbeschermd stadsgezicht dorpsgezicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_7657665"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7269935"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9344756"
+        },
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6144861"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen",
+      "inputs": [
+        "erf achterkant hoofdgebouw SportSpeeltBouwen",
+        "op het erf aan de zijkant van het gebouw SportSpeeltBouwen",
+        "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf achterkant hoofdgebouw SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_371469"
+        },
+        {
+          "expression": "op het erf aan de zijkant van het gebouw SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_6494764"
+        },
+        {
+          "expression": "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_3023396"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8366780"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf achterkant hoofdgebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "op het erf aan de zijkant van het gebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1824872"
+        },
+        {
+          "when": {
+            "erf achterkant hoofdgebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "op het erf aan de zijkant van het gebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1852255"
+        },
+        {
+          "when": {
+            "erf achterkant hoofdgebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op het erf aan de zijkant van het gebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9837440"
+        },
+        {
+          "when": {
+            "erf achterkant hoofdgebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op het erf aan de zijkant van het gebouw SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1459142"
+        }
+      ]
+    },
+    {
+      "id": "erf achterkant hoofdgebouw SportSpeeltBouwen",
+      "inputs": [
+        "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_3414479"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3783626"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8982165"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7317601"
+        }
+      ]
+    },
+    {
+      "id": "op het erf aan de zijkant van het gebouw SportSpeeltBouwen",
+      "inputs": [
+        "bouwwerk ook op erf aan de zijkant van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_7115796"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3321932"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9957660"
+        },
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4132443"
+        }
+      ]
+    },
+    {
+      "id": "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen",
+      "inputs": [
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_3371960"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2905163"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8713505"
+        },
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5545008"
+        }
+      ]
+    },
+    {
+      "id": "Variant SportSpeeltBouwen",
+      "inputs": [
+        "SportSpeeltBouwen privaat",
+        "SportSpeeltBouwen publiek"
+      ],
+      "input_columns": [
+        {
+          "expression": "SportSpeeltBouwen privaat",
+          "typeRef": "feel:boolean",
+          "id": "_7432494"
+        },
+        {
+          "expression": "SportSpeeltBouwen publiek",
+          "typeRef": "feel:boolean",
+          "id": "_8825389"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2473290"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "SportSpeeltBouwen privaat": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "SportSpeeltBouwen publiek": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7874704"
+        },
+        {
+          "when": {
+            "SportSpeeltBouwen privaat": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "SportSpeeltBouwen publiek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6340914"
+        },
+        {
+          "when": {
+            "SportSpeeltBouwen privaat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "SportSpeeltBouwen publiek": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8041245"
+        }
+      ]
+    },
+    {
+      "id": "SportSpeeltBouwen privaat",
+      "inputs": [
+        "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+        "hoger dan 2_5 m hoogte sport _of speeltoestel privaat",
+        "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat",
+        "voor alleen particulier gebruik Op Artikel 22.27 d"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+          "typeRef": "feel:boolean",
+          "id": "_7510048"
+        },
+        {
+          "expression": "hoger dan 2_5 m hoogte sport _of speeltoestel privaat",
+          "typeRef": "feel:boolean",
+          "id": "_4235627"
+        },
+        {
+          "expression": "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat",
+          "typeRef": "feel:boolean",
+          "id": "_9577563"
+        },
+        {
+          "expression": "voor alleen particulier gebruik Op Artikel 22.27 d",
+          "typeRef": "feel:boolean",
+          "id": "_4497120"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2811329"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "hoger dan 2_5 m hoogte sport _of speeltoestel privaat": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voor alleen particulier gebruik Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8067145"
+        },
+        {
+          "when": {
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "hoger dan 2_5 m hoogte sport _of speeltoestel privaat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor alleen particulier gebruik Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8087181"
+        },
+        {
+          "when": {
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 2_5 m hoogte sport _of speeltoestel privaat": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor alleen particulier gebruik Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_332205"
+        },
+        {
+          "when": {
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 2_5 m hoogte sport _of speeltoestel privaat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voor alleen particulier gebruik Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4059257"
+        },
+        {
+          "when": {
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 2_5 m hoogte sport _of speeltoestel privaat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor alleen particulier gebruik Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8880141"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+      "inputs": [
+        "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f"
+      ],
+      "input_columns": [
+        {
+          "expression": "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+          "typeRef": "feel:boolean",
+          "id": "_4829812"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4490709"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1347887"
+        },
+        {
+          "when": {
+            "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7366267"
+        }
+      ]
+    },
+    {
+      "id": "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_2575422"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7673349"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1760234"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3834847"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 2_5 m hoogte sport _of speeltoestel privaat",
+      "inputs": [
+        "sport _of speeltoestel particulier hoogte CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "sport _of speeltoestel particulier hoogte CR",
+          "typeRef": "feel:boolean",
+          "id": "_8009040"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1899182"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "sport _of speeltoestel particulier hoogte CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5462913"
+        },
+        {
+          "when": {
+            "sport _of speeltoestel particulier hoogte CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4493704"
+        }
+      ]
+    },
+    {
+      "id": "sport _of speeltoestel particulier hoogte CR",
+      "inputs": [
+        "sport _of speeltoestel particulier hoogte UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "sport _of speeltoestel particulier hoogte UR",
+          "typeRef": "feel:string",
+          "id": "_8152965"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4450400"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "sport _of speeltoestel particulier hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "\"2,5 meter of lager\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6077100"
+        },
+        {
+          "when": {
+            "sport _of speeltoestel particulier hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"2,5 meter of lager\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9997062"
+        }
+      ]
+    },
+    {
+      "id": "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat",
+      "inputs": [
+        "speeltoestel elektrisch aangedreven privaat UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "speeltoestel elektrisch aangedreven privaat UR",
+          "typeRef": "feel:boolean",
+          "id": "_1679557"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4113592"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "speeltoestel elektrisch aangedreven privaat UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7417425"
+        },
+        {
+          "when": {
+            "speeltoestel elektrisch aangedreven privaat UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9092112"
+        }
+      ]
+    },
+    {
+      "id": "voor alleen particulier gebruik Op Artikel 22.27 d",
+      "inputs": [
+        "sport _of speeltoestel tuin woning UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "sport _of speeltoestel tuin woning UR",
+          "typeRef": "feel:boolean",
+          "id": "_3839342"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9148426"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "sport _of speeltoestel tuin woning UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7466500"
+        },
+        {
+          "when": {
+            "sport _of speeltoestel tuin woning UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3264499"
+        }
+      ]
+    },
+    {
+      "id": "SportSpeeltBouwen publiek",
+      "inputs": [
+        "hoger dan 4 m Op Artikel 22.27 d 1_",
+        "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_",
+        "sport _of speeltoestel Op Artikel 22.27 d",
+        "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoger dan 4 m Op Artikel 22.27 d 1_",
+          "typeRef": "feel:boolean",
+          "id": "_8919887"
+        },
+        {
+          "expression": "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_",
+          "typeRef": "feel:boolean",
+          "id": "_1797310"
+        },
+        {
+          "expression": "sport _of speeltoestel Op Artikel 22.27 d",
+          "typeRef": "feel:boolean",
+          "id": "_7593178"
+        },
+        {
+          "expression": "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen",
+          "typeRef": "feel:boolean",
+          "id": "_830604"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1180241"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoger dan 4 m Op Artikel 22.27 d 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "sport _of speeltoestel Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2439910"
+        },
+        {
+          "when": {
+            "hoger dan 4 m Op Artikel 22.27 d 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "sport _of speeltoestel Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7415312"
+        },
+        {
+          "when": {
+            "hoger dan 4 m Op Artikel 22.27 d 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "sport _of speeltoestel Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9716208"
+        },
+        {
+          "when": {
+            "hoger dan 4 m Op Artikel 22.27 d 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "sport _of speeltoestel Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8916928"
+        },
+        {
+          "when": {
+            "hoger dan 4 m Op Artikel 22.27 d 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "sport _of speeltoestel Op Artikel 22.27 d": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9432398"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 4 m Op Artikel 22.27 d 1_",
+      "inputs": [
+        "sport _of speeltoestel publiek hoogte CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "sport _of speeltoestel publiek hoogte CR",
+          "typeRef": "feel:boolean",
+          "id": "_6099953"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2703884"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "sport _of speeltoestel publiek hoogte CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5036227"
+        },
+        {
+          "when": {
+            "sport _of speeltoestel publiek hoogte CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5275872"
+        }
+      ]
+    },
+    {
+      "id": "sport _of speeltoestel publiek hoogte CR",
+      "inputs": [
+        "sport _of speeltoestel publiek hoogte UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "sport _of speeltoestel publiek hoogte UR",
+          "typeRef": "feel:string",
+          "id": "_2702434"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6304985"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "sport _of speeltoestel publiek hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "\"4 meter of lager\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_668280"
+        },
+        {
+          "when": {
+            "sport _of speeltoestel publiek hoogte UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"4 meter of lager\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1049805"
+        }
+      ]
+    },
+    {
+      "id": "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_",
+      "inputs": [
+        "speeltoestel elektrisch aangedreven publiek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "speeltoestel elektrisch aangedreven publiek UR",
+          "typeRef": "feel:boolean",
+          "id": "_6391936"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3250193"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "speeltoestel elektrisch aangedreven publiek UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5682607"
+        },
+        {
+          "when": {
+            "speeltoestel elektrisch aangedreven publiek UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1236063"
+        }
+      ]
+    },
+    {
+      "id": "sport _of speeltoestel Op Artikel 22.27 d",
+      "inputs": [
+        "sport _of speeltoestel tuin woning UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "sport _of speeltoestel tuin woning UR",
+          "typeRef": "feel:boolean",
+          "id": "_9916953"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2529015"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "sport _of speeltoestel tuin woning UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5620407"
+        },
+        {
+          "when": {
+            "sport _of speeltoestel tuin woning UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3598553"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen",
+      "inputs": [
+        "voorbehoud voldoen aan omgevingsplan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud voldoen aan omgevingsplan UR",
+          "typeRef": "feel:boolean",
+          "id": "_5966345"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2614470"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2598667"
+        },
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8852425"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningvrij - SportSpeeltBouwen",
+      "Outcome - SportSpeeltBouwen"
+    ],
+    [
+      "Monument Vergunningvrij SportSpeeltBouwen",
+      "Toestemmingen - Vergunningvrij - SportSpeeltBouwen"
+    ],
+    [
+      "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen",
+      "Toestemmingen - Vergunningvrij - SportSpeeltBouwen"
+    ],
+    [
+      "Variant SportSpeeltBouwen",
+      "Toestemmingen - Vergunningvrij - SportSpeeltBouwen"
+    ],
+    [
+      "monument op perceel SportSpeeltBouwen",
+      "Monument Vergunningvrij SportSpeeltBouwen"
+    ],
+    [
+      "werkzaamheden bij monument SportSpeeltBouwen",
+      "Monument Vergunningvrij SportSpeeltBouwen"
+    ],
+    [
+      "werkzaamheden op aan _in monument UR",
+      "monument op perceel SportSpeeltBouwen"
+    ],
+    [
+      "werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "werkzaamheden bij monument SportSpeeltBouwen"
+    ],
+    [
+      "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen",
+      "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen"
+    ],
+    [
+      "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen",
+      "Beschermd stadsgezicht Vergunningvrij SportSpeeltBouwen"
+    ],
+    [
+      "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "werkzaamheden _in beschermd stadsgezicht SportSpeeltBouwen"
+    ],
+    [
+      "erf achterkant hoofdgebouw SportSpeeltBouwen",
+      "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen"
+    ],
+    [
+      "op het erf aan de zijkant van het gebouw SportSpeeltBouwen",
+      "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen"
+    ],
+    [
+      "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen",
+      "voorwaarden vergunningvrij beschermd stadsgezicht SportSpeeltBouwen"
+    ],
+    [
+      "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "erf achterkant hoofdgebouw SportSpeeltBouwen"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "op het erf aan de zijkant van het gebouw SportSpeeltBouwen"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "gekeerd naar openbaar toegankelijk gebied SportSpeeltBouwen"
+    ],
+    [
+      "SportSpeeltBouwen privaat",
+      "Variant SportSpeeltBouwen"
+    ],
+    [
+      "SportSpeeltBouwen publiek",
+      "Variant SportSpeeltBouwen"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+      "SportSpeeltBouwen privaat"
+    ],
+    [
+      "hoger dan 2_5 m hoogte sport _of speeltoestel privaat",
+      "SportSpeeltBouwen privaat"
+    ],
+    [
+      "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat",
+      "SportSpeeltBouwen privaat"
+    ],
+    [
+      "voor alleen particulier gebruik Op Artikel 22.27 d",
+      "SportSpeeltBouwen privaat"
+    ],
+    [
+      "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+      "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f"
+    ],
+    [
+      "sport _of speeltoestel particulier hoogte CR",
+      "hoger dan 2_5 m hoogte sport _of speeltoestel privaat"
+    ],
+    [
+      "sport _of speeltoestel particulier hoogte UR",
+      "sport _of speeltoestel particulier hoogte CR"
+    ],
+    [
+      "speeltoestel elektrisch aangedreven privaat UR",
+      "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens privaat"
+    ],
+    [
+      "sport _of speeltoestel tuin woning UR",
+      "voor alleen particulier gebruik Op Artikel 22.27 d"
+    ],
+    [
+      "hoger dan 4 m Op Artikel 22.27 d 1_",
+      "SportSpeeltBouwen publiek"
+    ],
+    [
+      "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_",
+      "SportSpeeltBouwen publiek"
+    ],
+    [
+      "sport _of speeltoestel Op Artikel 22.27 d",
+      "SportSpeeltBouwen publiek"
+    ],
+    [
+      "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen",
+      "SportSpeeltBouwen publiek"
+    ],
+    [
+      "sport _of speeltoestel publiek hoogte CR",
+      "hoger dan 4 m Op Artikel 22.27 d 1_"
+    ],
+    [
+      "sport _of speeltoestel publiek hoogte UR",
+      "sport _of speeltoestel publiek hoogte CR"
+    ],
+    [
+      "speeltoestel elektrisch aangedreven publiek UR",
+      "alleen functionerend met behulp van _ zwaartekracht _of _ fysieke kracht van _ mens Op Artikel 22.27 d 2_"
+    ],
+    [
+      "sport _of speeltoestel tuin woning UR",
+      "sport _of speeltoestel Op Artikel 22.27 d"
+    ],
+    [
+      "voorbehoud voldoen aan omgevingsplan UR",
+      "voorbehoud voldoen aan omgevingsplan zonder welstand sportspeeltbouwen"
+    ]
+  ],
+  "conversion_warnings": []
+}

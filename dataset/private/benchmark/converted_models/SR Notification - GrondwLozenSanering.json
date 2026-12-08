@@ -1,0 +1,2056 @@
+{
+  "type": "SR_Notification",
+  "top_node": "Indieningsvereisten - Informatieplicht - GrondwLozenSanering",
+  "external_variables": [
+    {
+      "id": "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "beschrijving lozing grondwater sanering UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "verwachte datum veranderen lozing grondwater UR",
+      "type": "feel:date",
+      "domain": []
+    },
+    {
+      "id": "gewijzigde informatie lozing grondwater UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "verwachte datum start lozing grondwater sanering UR",
+      "type": "feel:date",
+      "domain": []
+    },
+    {
+      "id": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "type": "feel:date",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Indieningsvereisten - Informatieplicht - GrondwLozenSanering",
+      "inputs": [
+        "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+        "Informatieplicht starten uitvoeren GrondwLozenSanering",
+        "Informatieplicht veranderen GrondwLozenSanering",
+        "Informatieplicht starten GrondwLozenSanering",
+        "Informatieplicht uitvoeren GrondwLozenSanering"
+      ],
+      "input_columns": [
+        {
+          "expression": "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1702594"
+        },
+        {
+          "expression": "Informatieplicht starten uitvoeren GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_8614565"
+        },
+        {
+          "expression": "Informatieplicht veranderen GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_9347409"
+        },
+        {
+          "expression": "Informatieplicht starten GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_7402114"
+        },
+        {
+          "expression": "Informatieplicht uitvoeren GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_1209110"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9495939"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Informatieplicht starten uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Informatieplicht starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Informatieplicht uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5170926"
+        },
+        {
+          "when": {
+            "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Informatieplicht starten uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4684214"
+        },
+        {
+          "when": {
+            "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_698540"
+        },
+        {
+          "when": {
+            "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Informatieplicht starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2732338"
+        },
+        {
+          "when": {
+            "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Informatieplicht uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8174955"
+        },
+        {
+          "when": {
+            "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht uitvoeren GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7850283"
+        }
+      ]
+    },
+    {
+      "id": "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "Indieningsvereisten Informatieplicht - MilieubelastendeAct"
+      ],
+      "input_columns": [
+        {
+          "expression": "Indieningsvereisten Informatieplicht - MilieubelastendeAct",
+          "typeRef": "feel:boolean",
+          "id": "_2127452"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4733646"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1706755"
+        },
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2838949"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht - MilieubelastendeAct",
+      "inputs": [
+        "naam _of _ adres _ wijzigen Op Artikel 22.45",
+        "daardoor gewijzigde gegevens Op Artikel 22.45"
+      ],
+      "input_columns": [
+        {
+          "expression": "naam _of _ adres _ wijzigen Op Artikel 22.45",
+          "typeRef": "feel:boolean",
+          "id": "_8245026"
+        },
+        {
+          "expression": "daardoor gewijzigde gegevens Op Artikel 22.45",
+          "typeRef": "feel:boolean",
+          "id": "_4034621"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_359341"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "naam _of _ adres _ wijzigen Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "daardoor gewijzigde gegevens Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6830420"
+        },
+        {
+          "when": {
+            "naam _of _ adres _ wijzigen Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "daardoor gewijzigde gegevens Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4319171"
+        },
+        {
+          "when": {
+            "naam _of _ adres _ wijzigen Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "daardoor gewijzigde gegevens Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1944425"
+        }
+      ]
+    },
+    {
+      "id": "naam _of _ adres _ wijzigen Op Artikel 22.45",
+      "inputs": [
+        "informatieplicht veranderen activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht veranderen activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_2793749"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6272464"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4492009"
+        },
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3144264"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht veranderen activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_1915540"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4488560"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4670319"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5798497"
+        }
+      ]
+    },
+    {
+      "id": "daardoor gewijzigde gegevens Op Artikel 22.45",
+      "inputs": [
+        "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_5138041"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1648045"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6078654"
+        },
+        {
+          "when": {
+            "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7874117"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR",
+      "inputs": [
+        "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_9166352"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5792402"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2442857"
+        }
+      ]
+    },
+    {
+      "id": "Informatieplicht starten uitvoeren GrondwLozenSanering",
+      "inputs": [
+        "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+        "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1822738"
+        },
+        {
+          "expression": "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_8245704"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3777961"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6534354"
+        },
+        {
+          "when": {
+            "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1669296"
+        },
+        {
+          "when": {
+            "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5953407"
+        }
+      ]
+    },
+    {
+      "id": "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "informatieplicht starten uitvoeren activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_768079"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2133701"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6348371"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5676006"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht starten uitvoeren activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_730604"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7998956"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4268572"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8496755"
+        }
+      ]
+    },
+    {
+      "id": "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "beschrijving lozing grondwater sanering beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "beschrijving lozing grondwater sanering beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1001407"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1537489"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "beschrijving lozing grondwater sanering beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5790583"
+        },
+        {
+          "when": {
+            "beschrijving lozing grondwater sanering beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1192358"
+        }
+      ]
+    },
+    {
+      "id": "beschrijving lozing grondwater sanering beantwoord CR",
+      "inputs": [
+        "beschrijving lozing grondwater sanering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "beschrijving lozing grondwater sanering UR",
+          "typeRef": "feel:boolean",
+          "id": "_6885492"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1408696"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "beschrijving lozing grondwater sanering UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3380575"
+        }
+      ]
+    },
+    {
+      "id": "Informatieplicht veranderen GrondwLozenSanering",
+      "inputs": [
+        "veranderen activiteit informatieplicht GrondwLozenSanering",
+        "indieningsvereisten informatieplicht veranderen GrondwLozenSanering"
+      ],
+      "input_columns": [
+        {
+          "expression": "veranderen activiteit informatieplicht GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_6826618"
+        },
+        {
+          "expression": "indieningsvereisten informatieplicht veranderen GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_1940734"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_594654"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "veranderen activiteit informatieplicht GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "indieningsvereisten informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9430316"
+        },
+        {
+          "when": {
+            "veranderen activiteit informatieplicht GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "indieningsvereisten informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9444031"
+        },
+        {
+          "when": {
+            "veranderen activiteit informatieplicht GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "indieningsvereisten informatieplicht veranderen GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2756287"
+        }
+      ]
+    },
+    {
+      "id": "veranderen activiteit informatieplicht GrondwLozenSanering",
+      "inputs": [
+        "informatieplicht veranderen activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht veranderen activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_7805970"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4293373"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_493434"
+        },
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8477057"
+        }
+      ]
+    },
+    {
+      "id": "indieningsvereisten informatieplicht veranderen GrondwLozenSanering",
+      "inputs": [
+        "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht",
+        "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_2905292"
+        },
+        {
+          "expression": "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_8350998"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6399004"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9575721"
+        },
+        {
+          "when": {
+            "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2157105"
+        },
+        {
+          "when": {
+            "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3903985"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "verwachte datum veranderen lozing grondwater beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum veranderen lozing grondwater beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1581111"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3269581"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum veranderen lozing grondwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6966264"
+        },
+        {
+          "when": {
+            "verwachte datum veranderen lozing grondwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3449162"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum veranderen lozing grondwater beantwoord CR",
+      "inputs": [
+        "verwachte datum veranderen lozing grondwater UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum veranderen lozing grondwater UR",
+          "typeRef": "feel:date",
+          "id": "_8293530"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7845001"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum veranderen lozing grondwater UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5835134"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "gewijzigde informatie lozing grondwater beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde informatie lozing grondwater beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1215262"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_508035"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde informatie lozing grondwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_689592"
+        },
+        {
+          "when": {
+            "gewijzigde informatie lozing grondwater beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7224816"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde informatie lozing grondwater beantwoord CR",
+      "inputs": [
+        "gewijzigde informatie lozing grondwater UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde informatie lozing grondwater UR",
+          "typeRef": "feel:boolean",
+          "id": "_5075741"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5951452"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde informatie lozing grondwater UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9569480"
+        }
+      ]
+    },
+    {
+      "id": "Informatieplicht starten GrondwLozenSanering",
+      "inputs": [
+        "starten GrondwLozenSanering",
+        "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "starten GrondwLozenSanering",
+          "typeRef": "feel:boolean",
+          "id": "_6231221"
+        },
+        {
+          "expression": "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_2176724"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9154194"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3768080"
+        },
+        {
+          "when": {
+            "starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8804057"
+        },
+        {
+          "when": {
+            "starten GrondwLozenSanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1165235"
+        }
+      ]
+    },
+    {
+      "id": "starten GrondwLozenSanering",
+      "inputs": [
+        "informatieplicht starten activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_1014483"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8105474"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2030720"
+        },
+        {
+          "when": {
+            "informatieplicht starten activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9043062"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht starten activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_3212499"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6843167"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5627996"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4409998"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "verwachte datum start lozing grondwater sanering beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum start lozing grondwater sanering beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_7396783"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_581197"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum start lozing grondwater sanering beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5092222"
+        },
+        {
+          "when": {
+            "verwachte datum start lozing grondwater sanering beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8482320"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum start lozing grondwater sanering beantwoord CR",
+      "inputs": [
+        "verwachte datum start lozing grondwater sanering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum start lozing grondwater sanering UR",
+          "typeRef": "feel:date",
+          "id": "_3657959"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2596941"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum start lozing grondwater sanering UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4088061"
+        }
+      ]
+    },
+    {
+      "id": "Informatieplicht uitvoeren GrondwLozenSanering",
+      "inputs": [
+        "uitvoeren grondwater lozen sanering",
+        "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "uitvoeren grondwater lozen sanering",
+          "typeRef": "feel:boolean",
+          "id": "_2281090"
+        },
+        {
+          "expression": "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_6772842"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6804585"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "uitvoeren grondwater lozen sanering": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5958060"
+        },
+        {
+          "when": {
+            "uitvoeren grondwater lozen sanering": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4220732"
+        },
+        {
+          "when": {
+            "uitvoeren grondwater lozen sanering": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5289378"
+        }
+      ]
+    },
+    {
+      "id": "uitvoeren grondwater lozen sanering",
+      "inputs": [
+        "informatieplicht uitvoeren activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht uitvoeren activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_4115374"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3343768"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7847498"
+        },
+        {
+          "when": {
+            "informatieplicht uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2884829"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht uitvoeren activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_6679181"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4348814"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2145161"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3629090"
+        }
+      ]
+    },
+    {
+      "id": "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_5255001"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8938902"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2082319"
+        },
+        {
+          "when": {
+            "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8823411"
+        }
+      ]
+    },
+    {
+      "id": "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR",
+      "inputs": [
+        "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+          "typeRef": "feel:date",
+          "id": "_4045164"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9535102"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3397397"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+      "Indieningsvereisten - Informatieplicht - GrondwLozenSanering"
+    ],
+    [
+      "Informatieplicht starten uitvoeren GrondwLozenSanering",
+      "Indieningsvereisten - Informatieplicht - GrondwLozenSanering"
+    ],
+    [
+      "Informatieplicht veranderen GrondwLozenSanering",
+      "Indieningsvereisten - Informatieplicht - GrondwLozenSanering"
+    ],
+    [
+      "Informatieplicht starten GrondwLozenSanering",
+      "Indieningsvereisten - Informatieplicht - GrondwLozenSanering"
+    ],
+    [
+      "Informatieplicht uitvoeren GrondwLozenSanering",
+      "Indieningsvereisten - Informatieplicht - GrondwLozenSanering"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct",
+      "gegevens en bescheiden verstrekt over Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "naam _of _ adres _ wijzigen Op Artikel 22.45",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct"
+    ],
+    [
+      "daardoor gewijzigde gegevens Op Artikel 22.45",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct"
+    ],
+    [
+      "informatieplicht veranderen activiteit CR",
+      "naam _of _ adres _ wijzigen Op Artikel 22.45"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht veranderen activiteit CR"
+    ],
+    [
+      "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR",
+      "daardoor gewijzigde gegevens Op Artikel 22.45"
+    ],
+    [
+      "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+      "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR"
+    ],
+    [
+      "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht",
+      "Informatieplicht starten uitvoeren GrondwLozenSanering"
+    ],
+    [
+      "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht",
+      "Informatieplicht starten uitvoeren GrondwLozenSanering"
+    ],
+    [
+      "informatieplicht starten uitvoeren activiteit CR",
+      "begin van _ activiteit Op 5 Artikel 22.138 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht starten uitvoeren activiteit CR"
+    ],
+    [
+      "beschrijving lozing grondwater sanering beantwoord CR",
+      "aard en omvang van _ lozing Op 5 Artikel 22.138 Lid 1 a Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "beschrijving lozing grondwater sanering UR",
+      "beschrijving lozing grondwater sanering beantwoord CR"
+    ],
+    [
+      "veranderen activiteit informatieplicht GrondwLozenSanering",
+      "Informatieplicht veranderen GrondwLozenSanering"
+    ],
+    [
+      "indieningsvereisten informatieplicht veranderen GrondwLozenSanering",
+      "Informatieplicht veranderen GrondwLozenSanering"
+    ],
+    [
+      "informatieplicht veranderen activiteit CR",
+      "veranderen activiteit informatieplicht GrondwLozenSanering"
+    ],
+    [
+      "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht",
+      "indieningsvereisten informatieplicht veranderen GrondwLozenSanering"
+    ],
+    [
+      "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht",
+      "indieningsvereisten informatieplicht veranderen GrondwLozenSanering"
+    ],
+    [
+      "verwachte datum veranderen lozing grondwater beantwoord CR",
+      "gewijzigde gegevens verstrekt Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "verwachte datum veranderen lozing grondwater UR",
+      "verwachte datum veranderen lozing grondwater beantwoord CR"
+    ],
+    [
+      "gewijzigde informatie lozing grondwater beantwoord CR",
+      "gewijzigde gegevens Op 5 Artikel 22.138 Lid 2 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "gewijzigde informatie lozing grondwater UR",
+      "gewijzigde informatie lozing grondwater beantwoord CR"
+    ],
+    [
+      "starten GrondwLozenSanering",
+      "Informatieplicht starten GrondwLozenSanering"
+    ],
+    [
+      "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht",
+      "Informatieplicht starten GrondwLozenSanering"
+    ],
+    [
+      "informatieplicht starten activiteit CR",
+      "starten GrondwLozenSanering"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht starten activiteit CR"
+    ],
+    [
+      "verwachte datum start lozing grondwater sanering beantwoord CR",
+      "verwachte datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "verwachte datum start lozing grondwater sanering UR",
+      "verwachte datum start lozing grondwater sanering beantwoord CR"
+    ],
+    [
+      "uitvoeren grondwater lozen sanering",
+      "Informatieplicht uitvoeren GrondwLozenSanering"
+    ],
+    [
+      "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht",
+      "Informatieplicht uitvoeren GrondwLozenSanering"
+    ],
+    [
+      "informatieplicht uitvoeren activiteit CR",
+      "uitvoeren grondwater lozen sanering"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht uitvoeren activiteit CR"
+    ],
+    [
+      "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR",
+      "datum _ begin _ activiteit Op 5 Artikel 22.138 Lid 1 b Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

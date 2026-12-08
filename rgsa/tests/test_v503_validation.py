@@ -2,11 +2,11 @@
 import copy,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-import v50_runtime as v
-import v50_joint as j
-import v50_retrieval as ret
-import v50_adaptation as adapt
-import v50_validation as validation
+import pipeline as v
+import joint_grounding as j
+import retrieval as ret
+import adaptation as adapt
+import validation as validation
 import semantic_alignment as sem
 import reference_input_semantics as inp
 import runtime

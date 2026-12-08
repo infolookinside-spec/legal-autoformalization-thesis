@@ -1,0 +1,2677 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - Zonnecollector",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "locatie zonnecollector zonnepaneel UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "zonnecollector binnen dakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "collector paneel direct op dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "collector paneel hellingshoek UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "collector paneel afstand dakrand UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "collector paneel onderdeel installatie UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "installatie _in bouwwerk UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden naast vlakbij monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - Zonnecollector",
+      "inputs": [
+        "Toepassingsbereik - Zonnecollector",
+        "Toestemmingen Vergunningvrij - Zonnecollector"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - Zonnecollector",
+          "typeRef": "feel:boolean",
+          "id": "_5822508"
+        },
+        {
+          "expression": "Toestemmingen Vergunningvrij - Zonnecollector",
+          "typeRef": "feel:boolean",
+          "id": "_3468486"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2546145"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningvrij - Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_6401495"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_6908550"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_3534913"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - Zonnecollector",
+      "inputs": [
+        "collector voor warmteopwekking _of een paneel voor elektriciteitsopwekking BBL Artikel 2.15f d"
+      ],
+      "input_columns": [
+        {
+          "expression": "collector voor warmteopwekking _of een paneel voor elektriciteitsopwekking BBL Artikel 2.15f d",
+          "typeRef": "feel:boolean",
+          "id": "_4345040"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7435439"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "collector voor warmteopwekking _of een paneel voor elektriciteitsopwekking BBL Artikel 2.15f d": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5631143"
+        },
+        {
+          "when": {
+            "collector voor warmteopwekking _of een paneel voor elektriciteitsopwekking BBL Artikel 2.15f d": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2756651"
+        }
+      ]
+    },
+    {
+      "id": "collector voor warmteopwekking _of een paneel voor elektriciteitsopwekking BBL Artikel 2.15f d",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_3001837"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1244061"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1936968"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7247087"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - Zonnecollector",
+      "inputs": [
+        "zonnecollector plat _of schuin dak",
+        "vergunningvrij collector paneel installatie",
+        "toestemmingvrij monument Zonnecollector",
+        "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector",
+        "voorbehoud Zonnecollector GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "zonnecollector plat _of schuin dak",
+          "typeRef": "feel:boolean",
+          "id": "_6574256"
+        },
+        {
+          "expression": "vergunningvrij collector paneel installatie",
+          "typeRef": "feel:boolean",
+          "id": "_9774023"
+        },
+        {
+          "expression": "toestemmingvrij monument Zonnecollector",
+          "typeRef": "feel:boolean",
+          "id": "_6349046"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector",
+          "typeRef": "feel:boolean",
+          "id": "_2412577"
+        },
+        {
+          "expression": "voorbehoud Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_9222028"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4541850"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zonnecollector plat _of schuin dak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij collector paneel installatie": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1977975"
+        },
+        {
+          "when": {
+            "zonnecollector plat _of schuin dak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij collector paneel installatie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4606990"
+        },
+        {
+          "when": {
+            "zonnecollector plat _of schuin dak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij collector paneel installatie": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7057140"
+        },
+        {
+          "when": {
+            "zonnecollector plat _of schuin dak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij collector paneel installatie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5457433"
+        },
+        {
+          "when": {
+            "zonnecollector plat _of schuin dak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij collector paneel installatie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6517924"
+        },
+        {
+          "when": {
+            "zonnecollector plat _of schuin dak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij collector paneel installatie": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_638254"
+        }
+      ]
+    },
+    {
+      "id": "zonnecollector plat _of schuin dak",
+      "inputs": [
+        "vergunningvrij collector paneel schuin dak",
+        "vergunningvrij collector paneel plat dak"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningvrij collector paneel schuin dak",
+          "typeRef": "feel:boolean",
+          "id": "_889312"
+        },
+        {
+          "expression": "vergunningvrij collector paneel plat dak",
+          "typeRef": "feel:boolean",
+          "id": "_4190375"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4015693"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningvrij collector paneel schuin dak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij collector paneel plat dak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3772675"
+        },
+        {
+          "when": {
+            "vergunningvrij collector paneel schuin dak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij collector paneel plat dak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3640905"
+        },
+        {
+          "when": {
+            "vergunningvrij collector paneel schuin dak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij collector paneel plat dak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4063096"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij collector paneel schuin dak",
+      "inputs": [
+        "op een schuin dak BBL Artikel 2.15f d 1_",
+        "binnen _ dakvlak BBL Artikel 2.15f d 1_ i",
+        "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii",
+        "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii"
+      ],
+      "input_columns": [
+        {
+          "expression": "op een schuin dak BBL Artikel 2.15f d 1_",
+          "typeRef": "feel:boolean",
+          "id": "_1650591"
+        },
+        {
+          "expression": "binnen _ dakvlak BBL Artikel 2.15f d 1_ i",
+          "typeRef": "feel:boolean",
+          "id": "_6828114"
+        },
+        {
+          "expression": "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii",
+          "typeRef": "feel:boolean",
+          "id": "_4587073"
+        },
+        {
+          "expression": "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii",
+          "typeRef": "feel:boolean",
+          "id": "_2078231"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1270182"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "op een schuin dak BBL Artikel 2.15f d 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "binnen _ dakvlak BBL Artikel 2.15f d 1_ i": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8089066"
+        },
+        {
+          "when": {
+            "op een schuin dak BBL Artikel 2.15f d 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "binnen _ dakvlak BBL Artikel 2.15f d 1_ i": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5513340"
+        },
+        {
+          "when": {
+            "op een schuin dak BBL Artikel 2.15f d 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "binnen _ dakvlak BBL Artikel 2.15f d 1_ i": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1484952"
+        },
+        {
+          "when": {
+            "op een schuin dak BBL Artikel 2.15f d 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "binnen _ dakvlak BBL Artikel 2.15f d 1_ i": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9084626"
+        },
+        {
+          "when": {
+            "op een schuin dak BBL Artikel 2.15f d 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "binnen _ dakvlak BBL Artikel 2.15f d 1_ i": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_531393"
+        }
+      ]
+    },
+    {
+      "id": "op een schuin dak BBL Artikel 2.15f d 1_",
+      "inputs": [
+        "zonnecollector zonnepaneel schuin dak"
+      ],
+      "input_columns": [
+        {
+          "expression": "zonnecollector zonnepaneel schuin dak",
+          "typeRef": "feel:boolean",
+          "id": "_4964329"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4221042"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zonnecollector zonnepaneel schuin dak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_694896"
+        },
+        {
+          "when": {
+            "zonnecollector zonnepaneel schuin dak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3995453"
+        }
+      ]
+    },
+    {
+      "id": "zonnecollector zonnepaneel schuin dak",
+      "inputs": [
+        "locatie zonnecollector zonnepaneel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "locatie zonnecollector zonnepaneel UR",
+          "typeRef": "feel:string",
+          "id": "_9052674"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4009774"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "locatie zonnecollector zonnepaneel UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Op een schuin dak\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7031096"
+        },
+        {
+          "when": {
+            "locatie zonnecollector zonnepaneel UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Op een schuin dak\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9100469"
+        }
+      ]
+    },
+    {
+      "id": "binnen _ dakvlak BBL Artikel 2.15f d 1_ i",
+      "inputs": [
+        "zonnecollector binnen dakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zonnecollector binnen dakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_2878144"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3848081"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zonnecollector binnen dakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1952421"
+        },
+        {
+          "when": {
+            "zonnecollector binnen dakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5992415"
+        }
+      ]
+    },
+    {
+      "id": "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii",
+      "inputs": [
+        "collector paneel direct op dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "collector paneel direct op dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_2697469"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5212048"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "collector paneel direct op dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2123993"
+        },
+        {
+          "when": {
+            "collector paneel direct op dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6054887"
+        }
+      ]
+    },
+    {
+      "id": "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii",
+      "inputs": [
+        "collector paneel hellingshoek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "collector paneel hellingshoek UR",
+          "typeRef": "feel:boolean",
+          "id": "_1921154"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2691641"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "collector paneel hellingshoek UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4926224"
+        },
+        {
+          "when": {
+            "collector paneel hellingshoek UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8181154"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij collector paneel plat dak",
+      "inputs": [
+        "op een plat dak BBL Artikel 2.15f d 2_",
+        "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_"
+      ],
+      "input_columns": [
+        {
+          "expression": "op een plat dak BBL Artikel 2.15f d 2_",
+          "typeRef": "feel:boolean",
+          "id": "_2352069"
+        },
+        {
+          "expression": "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_",
+          "typeRef": "feel:boolean",
+          "id": "_2008855"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2083023"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "op een plat dak BBL Artikel 2.15f d 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5374851"
+        },
+        {
+          "when": {
+            "op een plat dak BBL Artikel 2.15f d 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5969395"
+        },
+        {
+          "when": {
+            "op een plat dak BBL Artikel 2.15f d 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1557566"
+        }
+      ]
+    },
+    {
+      "id": "op een plat dak BBL Artikel 2.15f d 2_",
+      "inputs": [
+        "collector paneel plat dak"
+      ],
+      "input_columns": [
+        {
+          "expression": "collector paneel plat dak",
+          "typeRef": "feel:boolean",
+          "id": "_8971913"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8718595"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "collector paneel plat dak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2540282"
+        },
+        {
+          "when": {
+            "collector paneel plat dak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2171459"
+        }
+      ]
+    },
+    {
+      "id": "collector paneel plat dak",
+      "inputs": [
+        "locatie zonnecollector zonnepaneel UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "locatie zonnecollector zonnepaneel UR",
+          "typeRef": "feel:string",
+          "id": "_3297787"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2248361"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "locatie zonnecollector zonnepaneel UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Op een plat dak\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1054677"
+        },
+        {
+          "when": {
+            "locatie zonnecollector zonnepaneel UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Op een plat dak\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4474244"
+        }
+      ]
+    },
+    {
+      "id": "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_",
+      "inputs": [
+        "collector paneel afstand zijkant dak groter dan"
+      ],
+      "input_columns": [
+        {
+          "expression": "collector paneel afstand zijkant dak groter dan",
+          "typeRef": "feel:boolean",
+          "id": "_4696990"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3004400"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "collector paneel afstand zijkant dak groter dan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1079755"
+        },
+        {
+          "when": {
+            "collector paneel afstand zijkant dak groter dan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4209391"
+        }
+      ]
+    },
+    {
+      "id": "collector paneel afstand zijkant dak groter dan",
+      "inputs": [
+        "collector paneel afstand dakrand UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "collector paneel afstand dakrand UR",
+          "typeRef": "feel:string",
+          "id": "_1898549"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3688735"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "collector paneel afstand dakrand UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Groter dan of gelijk aan de hoogte van de zonnecollector of het –paneel\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6154598"
+        },
+        {
+          "when": {
+            "collector paneel afstand dakrand UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Groter dan of gelijk aan de hoogte van de zonnecollector of het –paneel\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9967920"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij collector paneel installatie",
+      "inputs": [
+        "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_",
+        "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_"
+      ],
+      "input_columns": [
+        {
+          "expression": "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_",
+          "typeRef": "feel:boolean",
+          "id": "_6501957"
+        },
+        {
+          "expression": "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_",
+          "typeRef": "feel:boolean",
+          "id": "_1937856"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5954310"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2689482"
+        },
+        {
+          "when": {
+            "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9001207"
+        },
+        {
+          "when": {
+            "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3426490"
+        }
+      ]
+    },
+    {
+      "id": "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_",
+      "inputs": [
+        "collector paneel onderdeel installatie UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "collector paneel onderdeel installatie UR",
+          "typeRef": "feel:boolean",
+          "id": "_1795150"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1297026"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "collector paneel onderdeel installatie UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6707429"
+        },
+        {
+          "when": {
+            "collector paneel onderdeel installatie UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6804745"
+        }
+      ]
+    },
+    {
+      "id": "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_",
+      "inputs": [
+        "installatie _in bouwwerk UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "installatie _in bouwwerk UR",
+          "typeRef": "feel:boolean",
+          "id": "_5062522"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8591001"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "installatie _in bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1278192"
+        },
+        {
+          "when": {
+            "installatie _in bouwwerk UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6016861"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument Zonnecollector",
+      "inputs": [
+        "aanwezigheid monument Zonnecollector GS",
+        "vergunningvrij monument aanwezig zonnecollector"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_3329866"
+        },
+        {
+          "expression": "vergunningvrij monument aanwezig zonnecollector",
+          "typeRef": "feel:boolean",
+          "id": "_1744514"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2362759"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij monument aanwezig zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9650681"
+        },
+        {
+          "when": {
+            "aanwezigheid monument Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij monument aanwezig zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9749658"
+        },
+        {
+          "when": {
+            "aanwezigheid monument Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij monument aanwezig zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3558187"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument Zonnecollector GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_5424245"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6952268"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1127487"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9225031"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij monument aanwezig zonnecollector",
+      "inputs": [
+        "vergunningvrij bouwen monument aanwezig Zonnecollector GS",
+        "vergunningvrij bouwen monument nabij Zonnecollector GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningvrij bouwen monument aanwezig Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_2187172"
+        },
+        {
+          "expression": "vergunningvrij bouwen monument nabij Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_8709223"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8016989"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningvrij bouwen monument aanwezig Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen monument nabij Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1191788"
+        },
+        {
+          "when": {
+            "vergunningvrij bouwen monument aanwezig Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen monument nabij Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4044952"
+        },
+        {
+          "when": {
+            "vergunningvrij bouwen monument aanwezig Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen monument nabij Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5755370"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen monument aanwezig Zonnecollector GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_5537040"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3275217"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7311897"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1598715"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen monument nabij Zonnecollector GS",
+      "inputs": [
+        "werkzaamheden naast vlakbij monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden naast vlakbij monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_681179"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9638367"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1889897"
+        },
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1177509"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_3258132"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector",
+          "typeRef": "feel:boolean",
+          "id": "_4751922"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9493833"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_475586"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9886647"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8794202"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_5319126"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1649161"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1956669"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_445563"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector",
+      "inputs": [
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS",
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS",
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS",
+        "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_951965"
+        },
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_7160975"
+        },
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_4474678"
+        },
+        {
+          "expression": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS",
+          "typeRef": "feel:boolean",
+          "id": "_7635809"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1553421"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2508584"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8451935"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5647072"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5815329"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5587062"
+        }
+      ]
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS",
+      "inputs": [
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_3314610"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6766779"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1971408"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6370414"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_7167270"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6252089"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3677683"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7749662"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS",
+      "inputs": [
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_6037158"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3020313"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5742552"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1228981"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS",
+      "inputs": [
+        "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_1583839"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5937813"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9557863"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1953747"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud Zonnecollector GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_861655"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3646274"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_884887"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9272348"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - Zonnecollector",
+      "Outcome - Zonnecollector"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - Zonnecollector",
+      "Outcome - Zonnecollector"
+    ],
+    [
+      "collector voor warmteopwekking _of een paneel voor elektriciteitsopwekking BBL Artikel 2.15f d",
+      "Toepassingsbereik - Zonnecollector"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "collector voor warmteopwekking _of een paneel voor elektriciteitsopwekking BBL Artikel 2.15f d"
+    ],
+    [
+      "zonnecollector plat _of schuin dak",
+      "Toestemmingen Vergunningvrij - Zonnecollector"
+    ],
+    [
+      "vergunningvrij collector paneel installatie",
+      "Toestemmingen Vergunningvrij - Zonnecollector"
+    ],
+    [
+      "toestemmingvrij monument Zonnecollector",
+      "Toestemmingen Vergunningvrij - Zonnecollector"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector",
+      "Toestemmingen Vergunningvrij - Zonnecollector"
+    ],
+    [
+      "voorbehoud Zonnecollector GS",
+      "Toestemmingen Vergunningvrij - Zonnecollector"
+    ],
+    [
+      "vergunningvrij collector paneel schuin dak",
+      "zonnecollector plat _of schuin dak"
+    ],
+    [
+      "vergunningvrij collector paneel plat dak",
+      "zonnecollector plat _of schuin dak"
+    ],
+    [
+      "op een schuin dak BBL Artikel 2.15f d 1_",
+      "vergunningvrij collector paneel schuin dak"
+    ],
+    [
+      "binnen _ dakvlak BBL Artikel 2.15f d 1_ i",
+      "vergunningvrij collector paneel schuin dak"
+    ],
+    [
+      "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii",
+      "vergunningvrij collector paneel schuin dak"
+    ],
+    [
+      "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii",
+      "vergunningvrij collector paneel schuin dak"
+    ],
+    [
+      "zonnecollector zonnepaneel schuin dak",
+      "op een schuin dak BBL Artikel 2.15f d 1_"
+    ],
+    [
+      "locatie zonnecollector zonnepaneel UR",
+      "zonnecollector zonnepaneel schuin dak"
+    ],
+    [
+      "zonnecollector binnen dakvlak UR",
+      "binnen _ dakvlak BBL Artikel 2.15f d 1_ i"
+    ],
+    [
+      "collector paneel direct op dak UR",
+      "_in _of direct op _ dakvlak BBL Artikel 2.15f d 1_ ii"
+    ],
+    [
+      "collector paneel hellingshoek UR",
+      "hellingshoek gelijk aan hellingshoek dakvlak BBL Artikel 2.15f d 1_ iii"
+    ],
+    [
+      "op een plat dak BBL Artikel 2.15f d 2_",
+      "vergunningvrij collector paneel plat dak"
+    ],
+    [
+      "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_",
+      "vergunningvrij collector paneel plat dak"
+    ],
+    [
+      "collector paneel plat dak",
+      "op een plat dak BBL Artikel 2.15f d 2_"
+    ],
+    [
+      "locatie zonnecollector zonnepaneel UR",
+      "collector paneel plat dak"
+    ],
+    [
+      "collector paneel afstand zijkant dak groter dan",
+      "afstand tot _ zijkanten van _ dak ten minste gelijk aan hoogte collector _of paneel BBL Artikel 2.15f d 2_"
+    ],
+    [
+      "collector paneel afstand dakrand UR",
+      "collector paneel afstand zijkant dak groter dan"
+    ],
+    [
+      "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_",
+      "vergunningvrij collector paneel installatie"
+    ],
+    [
+      "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_",
+      "vergunningvrij collector paneel installatie"
+    ],
+    [
+      "collector paneel onderdeel installatie UR",
+      "als _ collector _of _ paneel niet één geheel vormt met _ installatie voor _ opslaan van _ water _of _ omzetten van _ opgewekte elektriciteit BBL Artikel 2.15f d 3_"
+    ],
+    [
+      "installatie _in bouwwerk UR",
+      "die installatie aan _ binnenzijde van _ bouwwerk is geplaatst BBL Artikel 2.15f d 3_"
+    ],
+    [
+      "aanwezigheid monument Zonnecollector GS",
+      "toestemmingvrij monument Zonnecollector"
+    ],
+    [
+      "vergunningvrij monument aanwezig zonnecollector",
+      "toestemmingvrij monument Zonnecollector"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument Zonnecollector GS"
+    ],
+    [
+      "vergunningvrij bouwen monument aanwezig Zonnecollector GS",
+      "vergunningvrij monument aanwezig zonnecollector"
+    ],
+    [
+      "vergunningvrij bouwen monument nabij Zonnecollector GS",
+      "vergunningvrij monument aanwezig zonnecollector"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "vergunningvrij bouwen monument aanwezig Zonnecollector GS"
+    ],
+    [
+      "werkzaamheden naast vlakbij monument UR",
+      "vergunningvrij bouwen monument nabij Zonnecollector GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector",
+      "toestemmingvrij beschermd stads _of dorpsgezicht Zonnecollector"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht Zonnecollector GS"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector"
+    ],
+    [
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht Zonnecollector"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak Zonnecollector GS"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak Zonnecollector GS"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak Zonnecollector GS"
+    ],
+    [
+      "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied Zonnecollector GS"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud Zonnecollector GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

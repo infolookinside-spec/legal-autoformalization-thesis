@@ -1,0 +1,1238 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GewoonOnderhoud",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "detaillering profilering vormgeving wijzigen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden bij UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "wijzigen kleur materiaalsoort UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "wijzigen kleur materiaalsoort stads _of dorpsgezicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GewoonOnderhoud",
+      "inputs": [
+        "Toepassingsbereik - GewoonOnderhoud",
+        "Toestemmingen - Vergunningvrij - GewoonOnderhoud"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - GewoonOnderhoud",
+          "typeRef": "feel:boolean",
+          "id": "_817225"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningvrij - GewoonOnderhoud",
+          "typeRef": "feel:boolean",
+          "id": "_9046061"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5652848"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_3301290"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_2428829"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_9952723"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - GewoonOnderhoud",
+      "inputs": [
+        "gewoon onderhoud BBL Artikel 2.15f a",
+        "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewoon onderhoud BBL Artikel 2.15f a",
+          "typeRef": "feel:boolean",
+          "id": "_478762"
+        },
+        {
+          "expression": "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a",
+          "typeRef": "feel:boolean",
+          "id": "_8873329"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3429759"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewoon onderhoud BBL Artikel 2.15f a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8706320"
+        },
+        {
+          "when": {
+            "gewoon onderhoud BBL Artikel 2.15f a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5343451"
+        },
+        {
+          "when": {
+            "gewoon onderhoud BBL Artikel 2.15f a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4412654"
+        }
+      ]
+    },
+    {
+      "id": "gewoon onderhoud BBL Artikel 2.15f a",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_8315741"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7117301"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5903909"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2726982"
+        }
+      ]
+    },
+    {
+      "id": "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a",
+      "inputs": [
+        "detaillering profilering vormgeving wijzigen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "detaillering profilering vormgeving wijzigen UR",
+          "typeRef": "feel:boolean",
+          "id": "_7187967"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7357074"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "detaillering profilering vormgeving wijzigen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6871647"
+        },
+        {
+          "when": {
+            "detaillering profilering vormgeving wijzigen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7985254"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - GewoonOnderhoud",
+      "inputs": [
+        "voorbehoud GewoonOnderhoud",
+        "toestemmingvrij monument GewoonOnderhoud",
+        "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud GewoonOnderhoud",
+          "typeRef": "feel:boolean",
+          "id": "_6379888"
+        },
+        {
+          "expression": "toestemmingvrij monument GewoonOnderhoud",
+          "typeRef": "feel:boolean",
+          "id": "_3307426"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud",
+          "typeRef": "feel:boolean",
+          "id": "_4106110"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_353153"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6437670"
+        },
+        {
+          "when": {
+            "voorbehoud GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3945953"
+        },
+        {
+          "when": {
+            "voorbehoud GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3257675"
+        },
+        {
+          "when": {
+            "voorbehoud GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7511346"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud GewoonOnderhoud",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_1239139"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3304850"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6241792"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6688740"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument GewoonOnderhoud",
+      "inputs": [
+        "aanwezigheid monument GewoonOnderhoud GS",
+        "vergunningvrij bouwen monument aanwezig GewoonOnderhoud",
+        "wijzigen kleur materiaalsoort GewoonOnderhoud"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument GewoonOnderhoud GS",
+          "typeRef": "feel:boolean",
+          "id": "_1429272"
+        },
+        {
+          "expression": "vergunningvrij bouwen monument aanwezig GewoonOnderhoud",
+          "typeRef": "feel:boolean",
+          "id": "_720803"
+        },
+        {
+          "expression": "wijzigen kleur materiaalsoort GewoonOnderhoud",
+          "typeRef": "feel:boolean",
+          "id": "_4847328"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1405227"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen monument aanwezig GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "wijzigen kleur materiaalsoort GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3933580"
+        },
+        {
+          "when": {
+            "aanwezigheid monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen monument aanwezig GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wijzigen kleur materiaalsoort GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4723588"
+        },
+        {
+          "when": {
+            "aanwezigheid monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen monument aanwezig GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "wijzigen kleur materiaalsoort GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8375243"
+        },
+        {
+          "when": {
+            "aanwezigheid monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen monument aanwezig GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wijzigen kleur materiaalsoort GewoonOnderhoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4304421"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument GewoonOnderhoud GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_7267544"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7648968"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9114014"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5234187"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen monument aanwezig GewoonOnderhoud",
+      "inputs": [
+        "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS",
+        "bouwwerkzaamheden bij monument GewoonOnderhoud GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS",
+          "typeRef": "feel:boolean",
+          "id": "_4113703"
+        },
+        {
+          "expression": "bouwwerkzaamheden bij monument GewoonOnderhoud GS",
+          "typeRef": "feel:boolean",
+          "id": "_6644411"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6836526"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden bij monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7072432"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden bij monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_589870"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden bij monument GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9625225"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_9665314"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4929606"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2678879"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1721108"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden bij monument GewoonOnderhoud GS",
+      "inputs": [
+        "bouwwerkzaamheden bij UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden bij UR",
+          "typeRef": "feel:boolean",
+          "id": "_2382841"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9382364"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden bij UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9998346"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden bij UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6928888"
+        }
+      ]
+    },
+    {
+      "id": "wijzigen kleur materiaalsoort GewoonOnderhoud",
+      "inputs": [
+        "wijzigen kleur materiaalsoort UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "wijzigen kleur materiaalsoort UR",
+          "typeRef": "feel:boolean",
+          "id": "_5599682"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8197871"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wijzigen kleur materiaalsoort UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2954385"
+        },
+        {
+          "when": {
+            "wijzigen kleur materiaalsoort UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4737297"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS",
+        "wijzigen kleur materiaalsoort stads dorpsgezicht GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS",
+          "typeRef": "feel:boolean",
+          "id": "_2546952"
+        },
+        {
+          "expression": "wijzigen kleur materiaalsoort stads dorpsgezicht GS",
+          "typeRef": "feel:boolean",
+          "id": "_5296010"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4977761"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "wijzigen kleur materiaalsoort stads dorpsgezicht GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7825772"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "wijzigen kleur materiaalsoort stads dorpsgezicht GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_390906"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "wijzigen kleur materiaalsoort stads dorpsgezicht GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8503213"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_2997336"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8285874"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9098976"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8779378"
+        }
+      ]
+    },
+    {
+      "id": "wijzigen kleur materiaalsoort stads dorpsgezicht GS",
+      "inputs": [
+        "wijzigen kleur materiaalsoort stads _of dorpsgezicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "wijzigen kleur materiaalsoort stads _of dorpsgezicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_3660982"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3355516"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "wijzigen kleur materiaalsoort stads _of dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9429354"
+        },
+        {
+          "when": {
+            "wijzigen kleur materiaalsoort stads _of dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2103690"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - GewoonOnderhoud",
+      "Outcome - GewoonOnderhoud"
+    ],
+    [
+      "Toestemmingen - Vergunningvrij - GewoonOnderhoud",
+      "Outcome - GewoonOnderhoud"
+    ],
+    [
+      "gewoon onderhoud BBL Artikel 2.15f a",
+      "Toepassingsbereik - GewoonOnderhoud"
+    ],
+    [
+      "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a",
+      "Toepassingsbereik - GewoonOnderhoud"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "gewoon onderhoud BBL Artikel 2.15f a"
+    ],
+    [
+      "detaillering profilering vormgeving wijzigen UR",
+      "daarbij detaillering_ profilering en vormgeving van _ bouwwerk _ wijzigen BBL Artikel 2.15f a"
+    ],
+    [
+      "voorbehoud GewoonOnderhoud",
+      "Toestemmingen - Vergunningvrij - GewoonOnderhoud"
+    ],
+    [
+      "toestemmingvrij monument GewoonOnderhoud",
+      "Toestemmingen - Vergunningvrij - GewoonOnderhoud"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud",
+      "Toestemmingen - Vergunningvrij - GewoonOnderhoud"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud GewoonOnderhoud"
+    ],
+    [
+      "aanwezigheid monument GewoonOnderhoud GS",
+      "toestemmingvrij monument GewoonOnderhoud"
+    ],
+    [
+      "vergunningvrij bouwen monument aanwezig GewoonOnderhoud",
+      "toestemmingvrij monument GewoonOnderhoud"
+    ],
+    [
+      "wijzigen kleur materiaalsoort GewoonOnderhoud",
+      "toestemmingvrij monument GewoonOnderhoud"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument GewoonOnderhoud GS"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS",
+      "vergunningvrij bouwen monument aanwezig GewoonOnderhoud"
+    ],
+    [
+      "bouwwerkzaamheden bij monument GewoonOnderhoud GS",
+      "vergunningvrij bouwen monument aanwezig GewoonOnderhoud"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument GewoonOnderhoud GS"
+    ],
+    [
+      "bouwwerkzaamheden bij UR",
+      "bouwwerkzaamheden bij monument GewoonOnderhoud GS"
+    ],
+    [
+      "wijzigen kleur materiaalsoort UR",
+      "wijzigen kleur materiaalsoort GewoonOnderhoud"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud"
+    ],
+    [
+      "wijzigen kleur materiaalsoort stads dorpsgezicht GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht GewoonOnderhoud"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht GewoonOnderhoud GS"
+    ],
+    [
+      "wijzigen kleur materiaalsoort stads _of dorpsgezicht UR",
+      "wijzigen kleur materiaalsoort stads dorpsgezicht GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

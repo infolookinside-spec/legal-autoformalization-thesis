@@ -1,0 +1,2414 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - Erfafscheiding",
+  "external_variables": [
+    {
+      "id": "materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Hoogte van de afscheiding erfafscheidinghoog UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "gebouw op het terrein erfafscheiding UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "functionele relatie met het gebouw erfafscheiding UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "erfafscheiding voorgevelrooilijn UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl werkzaamheden op aan _in monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden naast vlakbij monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - Erfafscheiding",
+      "inputs": [
+        "Toepassingsbereik - Erfafscheiding",
+        "Toestemmingen Vergunningvrij - Erfafscheiding"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - Erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_2385629"
+        },
+        {
+          "expression": "Toestemmingen Vergunningvrij - Erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_8107430"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2887159"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - Erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningvrij - Erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_5090883"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - Erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_3061674"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - Erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - Erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_8103681"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - Erfafscheiding",
+      "inputs": [
+        "erf _of perceelafscheiding Op Artikel 22.28 f"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf _of perceelafscheiding Op Artikel 22.28 f",
+          "typeRef": "feel:boolean",
+          "id": "_5102213"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6764809"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf _of perceelafscheiding Op Artikel 22.28 f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3273125"
+        },
+        {
+          "when": {
+            "erf _of perceelafscheiding Op Artikel 22.28 f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5115588"
+        }
+      ]
+    },
+    {
+      "id": "erf _of perceelafscheiding Op Artikel 22.28 f",
+      "inputs": [
+        "materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR",
+          "typeRef": "feel:boolean",
+          "id": "_4210371"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9979594"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2498027"
+        },
+        {
+          "when": {
+            "materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1653944"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - Erfafscheiding",
+      "inputs": [
+        "voorwaarden hoogte erfafscheiding",
+        "erfafscheiding monument",
+        "beschermd stadsgezicht erfafscheiding"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden hoogte erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_2812744"
+        },
+        {
+          "expression": "erfafscheiding monument",
+          "typeRef": "feel:boolean",
+          "id": "_8417299"
+        },
+        {
+          "expression": "beschermd stadsgezicht erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_7367155"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8499257"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden hoogte erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "erfafscheiding monument": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "beschermd stadsgezicht erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9479932"
+        },
+        {
+          "when": {
+            "voorwaarden hoogte erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "erfafscheiding monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "beschermd stadsgezicht erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7738228"
+        },
+        {
+          "when": {
+            "voorwaarden hoogte erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erfafscheiding monument": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "beschermd stadsgezicht erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3500563"
+        },
+        {
+          "when": {
+            "voorwaarden hoogte erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erfafscheiding monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "beschermd stadsgezicht erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7471215"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden hoogte erfafscheiding",
+      "inputs": [
+        "bij 1 m _of lager erfafscheiding",
+        "bij hoger dan 1 meter erfafscheiding"
+      ],
+      "input_columns": [
+        {
+          "expression": "bij 1 m _of lager erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_521372"
+        },
+        {
+          "expression": "bij hoger dan 1 meter erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_9011321"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8676788"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bij 1 m _of lager erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bij hoger dan 1 meter erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5111289"
+        },
+        {
+          "when": {
+            "bij 1 m _of lager erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bij hoger dan 1 meter erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1707729"
+        },
+        {
+          "when": {
+            "bij 1 m _of lager erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bij hoger dan 1 meter erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9686382"
+        }
+      ]
+    },
+    {
+      "id": "bij 1 m _of lager erfafscheiding",
+      "inputs": [
+        "hoger dan 1 m Op Artikel 22.28 f 1_",
+        "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoger dan 1 m Op Artikel 22.28 f 1_",
+          "typeRef": "feel:boolean",
+          "id": "_3430960"
+        },
+        {
+          "expression": "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+          "typeRef": "feel:boolean",
+          "id": "_2583344"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5266187"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoger dan 1 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1646517"
+        },
+        {
+          "when": {
+            "hoger dan 1 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5244110"
+        },
+        {
+          "when": {
+            "hoger dan 1 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3512394"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 1 m Op Artikel 22.28 f 1_",
+      "inputs": [
+        "Hoogte van de afscheiding erfafscheidinghoog CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Hoogte van de afscheiding erfafscheidinghoog CR",
+          "typeRef": "feel:boolean",
+          "id": "_5402039"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2852685"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Hoogte van de afscheiding erfafscheidinghoog CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_901264"
+        },
+        {
+          "when": {
+            "Hoogte van de afscheiding erfafscheidinghoog CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_768610"
+        }
+      ]
+    },
+    {
+      "id": "Hoogte van de afscheiding erfafscheidinghoog CR",
+      "inputs": [
+        "Hoogte van de afscheiding erfafscheidinghoog UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Hoogte van de afscheiding erfafscheidinghoog UR",
+          "typeRef": "feel:string",
+          "id": "_8464716"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9931933"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Hoogte van de afscheiding erfafscheidinghoog UR": {
+              "kind": "unary_tests",
+              "feel": "\"1 meter of lager dan 1 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4823725"
+        },
+        {
+          "when": {
+            "Hoogte van de afscheiding erfafscheidinghoog UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"1 meter of lager dan 1 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9775637"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+      "inputs": [
+        "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f"
+      ],
+      "input_columns": [
+        {
+          "expression": "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+          "typeRef": "feel:boolean",
+          "id": "_2137522"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1224829"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2545916"
+        },
+        {
+          "when": {
+            "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1266654"
+        }
+      ]
+    },
+    {
+      "id": "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_1333427"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2208316"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4067211"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1599271"
+        }
+      ]
+    },
+    {
+      "id": "bij hoger dan 1 meter erfafscheiding",
+      "inputs": [
+        "hoger dan 2 m Op Artikel 22.28 f 1_",
+        "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_",
+        "functionele relatie met het gebouw erfafscheiding",
+        "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_",
+        "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b",
+        "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoger dan 2 m Op Artikel 22.28 f 1_",
+          "typeRef": "feel:boolean",
+          "id": "_1478007"
+        },
+        {
+          "expression": "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_",
+          "typeRef": "feel:boolean",
+          "id": "_7549294"
+        },
+        {
+          "expression": "functionele relatie met het gebouw erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_8974321"
+        },
+        {
+          "expression": "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_",
+          "typeRef": "feel:boolean",
+          "id": "_851189"
+        },
+        {
+          "expression": "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b",
+          "typeRef": "feel:boolean",
+          "id": "_9085117"
+        },
+        {
+          "expression": "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b",
+          "typeRef": "feel:boolean",
+          "id": "_6213930"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_687632"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoger dan 2 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "functionele relatie met het gebouw erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_366621"
+        },
+        {
+          "when": {
+            "hoger dan 2 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "functionele relatie met het gebouw erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5468472"
+        },
+        {
+          "when": {
+            "hoger dan 2 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "functionele relatie met het gebouw erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4435385"
+        },
+        {
+          "when": {
+            "hoger dan 2 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "functionele relatie met het gebouw erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7165444"
+        },
+        {
+          "when": {
+            "hoger dan 2 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "functionele relatie met het gebouw erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5923592"
+        },
+        {
+          "when": {
+            "hoger dan 2 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "functionele relatie met het gebouw erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4481081"
+        },
+        {
+          "when": {
+            "hoger dan 2 m Op Artikel 22.28 f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "functionele relatie met het gebouw erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8941548"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 2 m Op Artikel 22.28 f 1_",
+      "inputs": [
+        "Hoogte van de afscheiding hoger dan 1 tot 2 meter CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Hoogte van de afscheiding hoger dan 1 tot 2 meter CR",
+          "typeRef": "feel:boolean",
+          "id": "_1165705"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2175253"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Hoogte van de afscheiding hoger dan 1 tot 2 meter CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9636026"
+        },
+        {
+          "when": {
+            "Hoogte van de afscheiding hoger dan 1 tot 2 meter CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4752597"
+        }
+      ]
+    },
+    {
+      "id": "Hoogte van de afscheiding hoger dan 1 tot 2 meter CR",
+      "inputs": [
+        "Hoogte van de afscheiding erfafscheidinghoog UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Hoogte van de afscheiding erfafscheidinghoog UR",
+          "typeRef": "feel:string",
+          "id": "_3497538"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8535786"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Hoogte van de afscheiding erfafscheidinghoog UR": {
+              "kind": "unary_tests",
+              "feel": "\"Meer dan 1 meter tot maximaal 2 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_781835"
+        },
+        {
+          "when": {
+            "Hoogte van de afscheiding erfafscheidinghoog UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Meer dan 1 meter tot maximaal 2 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4679692"
+        }
+      ]
+    },
+    {
+      "id": "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_",
+      "inputs": [
+        "gebouw op het terrein erfafscheiding UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gebouw op het terrein erfafscheiding UR",
+          "typeRef": "feel:boolean",
+          "id": "_7040184"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1115747"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gebouw op het terrein erfafscheiding UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_989115"
+        },
+        {
+          "when": {
+            "gebouw op het terrein erfafscheiding UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4346847"
+        }
+      ]
+    },
+    {
+      "id": "functionele relatie met het gebouw erfafscheiding",
+      "inputs": [
+        "functionele relatie met het gebouw erfafscheiding UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "functionele relatie met het gebouw erfafscheiding UR",
+          "typeRef": "feel:boolean",
+          "id": "_1524668"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7154499"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "functionele relatie met het gebouw erfafscheiding UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3458200"
+        },
+        {
+          "when": {
+            "functionele relatie met het gebouw erfafscheiding UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8990145"
+        }
+      ]
+    },
+    {
+      "id": "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_",
+      "inputs": [
+        "erfafscheiding voorgevelrooilijn UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "erfafscheiding voorgevelrooilijn UR",
+          "typeRef": "feel:boolean",
+          "id": "_6519133"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8814073"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erfafscheiding voorgevelrooilijn UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6991060"
+        },
+        {
+          "when": {
+            "erfafscheiding voorgevelrooilijn UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5218892"
+        }
+      ]
+    },
+    {
+      "id": "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_5899110"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4231581"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2026404"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6459481"
+        }
+      ]
+    },
+    {
+      "id": "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_9106725"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4868734"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9571862"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7599153"
+        }
+      ]
+    },
+    {
+      "id": "erfafscheiding monument",
+      "inputs": [
+        "op het perceel monument aanwezig erfafscheiding",
+        "voorwaarden wel monument aanwezig erfascheiding"
+      ],
+      "input_columns": [
+        {
+          "expression": "op het perceel monument aanwezig erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_6204747"
+        },
+        {
+          "expression": "voorwaarden wel monument aanwezig erfascheiding",
+          "typeRef": "feel:boolean",
+          "id": "_7664426"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1055396"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "op het perceel monument aanwezig erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorwaarden wel monument aanwezig erfascheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3367412"
+        },
+        {
+          "when": {
+            "op het perceel monument aanwezig erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorwaarden wel monument aanwezig erfascheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4507392"
+        },
+        {
+          "when": {
+            "op het perceel monument aanwezig erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden wel monument aanwezig erfascheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6995947"
+        }
+      ]
+    },
+    {
+      "id": "op het perceel monument aanwezig erfafscheiding",
+      "inputs": [
+        "Bbl werkzaamheden op aan _in monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl werkzaamheden op aan _in monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_2121291"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2478086"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1260632"
+        },
+        {
+          "when": {
+            "Bbl werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2620442"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden wel monument aanwezig erfascheiding",
+      "inputs": [
+        "op aan _of _in het monument erfafscheiding",
+        "nabij monument erfafscheiding GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "op aan _of _in het monument erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_5065187"
+        },
+        {
+          "expression": "nabij monument erfafscheiding GS",
+          "typeRef": "feel:boolean",
+          "id": "_7974565"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8896344"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "op aan _of _in het monument erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "nabij monument erfafscheiding GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7208721"
+        },
+        {
+          "when": {
+            "op aan _of _in het monument erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "nabij monument erfafscheiding GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4525241"
+        },
+        {
+          "when": {
+            "op aan _of _in het monument erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "nabij monument erfafscheiding GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4194701"
+        }
+      ]
+    },
+    {
+      "id": "op aan _of _in het monument erfafscheiding",
+      "inputs": [
+        "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_8434085"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8163008"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5826804"
+        },
+        {
+          "when": {
+            "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8810032"
+        }
+      ]
+    },
+    {
+      "id": "nabij monument erfafscheiding GS",
+      "inputs": [
+        "werkzaamheden naast vlakbij monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden naast vlakbij monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_6873222"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6122241"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9427687"
+        },
+        {
+          "when": {
+            "werkzaamheden naast vlakbij monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9393984"
+        }
+      ]
+    },
+    {
+      "id": "beschermd stadsgezicht erfafscheiding",
+      "inputs": [
+        "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht",
+        "voorwaarden beschermd stadsgezicht erfafscheiding"
+      ],
+      "input_columns": [
+        {
+          "expression": "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht",
+          "typeRef": "feel:boolean",
+          "id": "_4498416"
+        },
+        {
+          "expression": "voorwaarden beschermd stadsgezicht erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_7065864"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_404834"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorwaarden beschermd stadsgezicht erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5990209"
+        },
+        {
+          "when": {
+            "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorwaarden beschermd stadsgezicht erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7011132"
+        },
+        {
+          "when": {
+            "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden beschermd stadsgezicht erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6611254"
+        }
+      ]
+    },
+    {
+      "id": "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht",
+      "inputs": [
+        "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_8276316"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7657795"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6907836"
+        },
+        {
+          "when": {
+            "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8344274"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden beschermd stadsgezicht erfafscheiding",
+      "inputs": [
+        "erfafscheiding op het erf aan de achterkant van een hoofdgebouw",
+        "erfafscheiding op het erf aan de zijkant van het gebouw",
+        "gekeerd naar openbaar toegankelijk gebied erfafscheiding"
+      ],
+      "input_columns": [
+        {
+          "expression": "erfafscheiding op het erf aan de achterkant van een hoofdgebouw",
+          "typeRef": "feel:boolean",
+          "id": "_8749559"
+        },
+        {
+          "expression": "erfafscheiding op het erf aan de zijkant van het gebouw",
+          "typeRef": "feel:boolean",
+          "id": "_4136940"
+        },
+        {
+          "expression": "gekeerd naar openbaar toegankelijk gebied erfafscheiding",
+          "typeRef": "feel:boolean",
+          "id": "_5790578"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2323121"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erfafscheiding op het erf aan de achterkant van een hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "erfafscheiding op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gekeerd naar openbaar toegankelijk gebied erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1386480"
+        },
+        {
+          "when": {
+            "erfafscheiding op het erf aan de achterkant van een hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "erfafscheiding op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gekeerd naar openbaar toegankelijk gebied erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2440624"
+        },
+        {
+          "when": {
+            "erfafscheiding op het erf aan de achterkant van een hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erfafscheiding op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gekeerd naar openbaar toegankelijk gebied erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8473286"
+        },
+        {
+          "when": {
+            "erfafscheiding op het erf aan de achterkant van een hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "erfafscheiding op het erf aan de zijkant van het gebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gekeerd naar openbaar toegankelijk gebied erfafscheiding": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2729902"
+        }
+      ]
+    },
+    {
+      "id": "erfafscheiding op het erf aan de achterkant van een hoofdgebouw",
+      "inputs": [
+        "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_9356792"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7032458"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1451370"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6867437"
+        }
+      ]
+    },
+    {
+      "id": "erfafscheiding op het erf aan de zijkant van het gebouw",
+      "inputs": [
+        "bouwwerk ook op erf aan de zijkant van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_9396986"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1542087"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1655274"
+        },
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_674930"
+        }
+      ]
+    },
+    {
+      "id": "gekeerd naar openbaar toegankelijk gebied erfafscheiding",
+      "inputs": [
+        "bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_3421396"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6482039"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6545477"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1842645"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - Erfafscheiding",
+      "Outcome - Erfafscheiding"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - Erfafscheiding",
+      "Outcome - Erfafscheiding"
+    ],
+    [
+      "erf _of perceelafscheiding Op Artikel 22.28 f",
+      "Toepassingsbereik - Erfafscheiding"
+    ],
+    [
+      "materiaal erf afscheiding Binnenplanse vergunning omgevingsplanactiviteit bouwwerken UR",
+      "erf _of perceelafscheiding Op Artikel 22.28 f"
+    ],
+    [
+      "voorwaarden hoogte erfafscheiding",
+      "Toestemmingen Vergunningvrij - Erfafscheiding"
+    ],
+    [
+      "erfafscheiding monument",
+      "Toestemmingen Vergunningvrij - Erfafscheiding"
+    ],
+    [
+      "beschermd stadsgezicht erfafscheiding",
+      "Toestemmingen Vergunningvrij - Erfafscheiding"
+    ],
+    [
+      "bij 1 m _of lager erfafscheiding",
+      "voorwaarden hoogte erfafscheiding"
+    ],
+    [
+      "bij hoger dan 1 meter erfafscheiding",
+      "voorwaarden hoogte erfafscheiding"
+    ],
+    [
+      "hoger dan 1 m Op Artikel 22.28 f 1_",
+      "bij 1 m _of lager erfafscheiding"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud",
+      "bij 1 m _of lager erfafscheiding"
+    ],
+    [
+      "Hoogte van de afscheiding erfafscheidinghoog CR",
+      "hoger dan 1 m Op Artikel 22.28 f 1_"
+    ],
+    [
+      "Hoogte van de afscheiding erfafscheidinghoog UR",
+      "Hoogte van de afscheiding erfafscheidinghoog CR"
+    ],
+    [
+      "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f",
+      "Toestemmingen Vergunningvrij - BouwwerkBouwenBbl Voorbehoud"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "Onverminderd regels _in _ omgevingsplan over het _in stand houden van een bouwwerk die betrekking hebben op de ernstige ontsiering van het uiterlijk van dat bouwwerk_ BBL Artikel 2.15f"
+    ],
+    [
+      "hoger dan 2 m Op Artikel 22.28 f 1_",
+      "bij hoger dan 1 meter erfafscheiding"
+    ],
+    [
+      "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_",
+      "bij hoger dan 1 meter erfafscheiding"
+    ],
+    [
+      "functionele relatie met het gebouw erfafscheiding",
+      "bij hoger dan 1 meter erfafscheiding"
+    ],
+    [
+      "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_",
+      "bij hoger dan 1 meter erfafscheiding"
+    ],
+    [
+      "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b",
+      "bij hoger dan 1 meter erfafscheiding"
+    ],
+    [
+      "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b",
+      "bij hoger dan 1 meter erfafscheiding"
+    ],
+    [
+      "Hoogte van de afscheiding hoger dan 1 tot 2 meter CR",
+      "hoger dan 2 m Op Artikel 22.28 f 1_"
+    ],
+    [
+      "Hoogte van de afscheiding erfafscheidinghoog UR",
+      "Hoogte van de afscheiding hoger dan 1 tot 2 meter CR"
+    ],
+    [
+      "gebouw op het terrein erfafscheiding UR",
+      "op een erf _of perceel waarop al een gebouw staat waarmee de afscheiding _in functionele relatie staat Op Artikel 22.28 f 2_"
+    ],
+    [
+      "functionele relatie met het gebouw erfafscheiding UR",
+      "functionele relatie met het gebouw erfafscheiding"
+    ],
+    [
+      "erfafscheiding voorgevelrooilijn UR",
+      "achter de lijn die langs de voorkant van dat gebouw evenwijdig loopt met het aangrenzend openbaar toegankelijk gebied Op Artikel 22.28 f 3_"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding als bedoeld _in artikel 22.28_ onder f Op Artikel 22.35 b"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "bouwen_ _in stand houden en gebruiken van _ erf _of perceelafscheiding Op Artikel 22.35 b"
+    ],
+    [
+      "op het perceel monument aanwezig erfafscheiding",
+      "erfafscheiding monument"
+    ],
+    [
+      "voorwaarden wel monument aanwezig erfascheiding",
+      "erfafscheiding monument"
+    ],
+    [
+      "Bbl werkzaamheden op aan _in monument UR",
+      "op het perceel monument aanwezig erfafscheiding"
+    ],
+    [
+      "op aan _of _in het monument erfafscheiding",
+      "voorwaarden wel monument aanwezig erfascheiding"
+    ],
+    [
+      "nabij monument erfafscheiding GS",
+      "voorwaarden wel monument aanwezig erfascheiding"
+    ],
+    [
+      "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "op aan _of _in het monument erfafscheiding"
+    ],
+    [
+      "werkzaamheden naast vlakbij monument UR",
+      "nabij monument erfafscheiding GS"
+    ],
+    [
+      "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht",
+      "beschermd stadsgezicht erfafscheiding"
+    ],
+    [
+      "voorwaarden beschermd stadsgezicht erfafscheiding",
+      "beschermd stadsgezicht erfafscheiding"
+    ],
+    [
+      "Bbl rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "erfafscheiding _in een rijksbeschermd stads _of dorpsgezicht"
+    ],
+    [
+      "erfafscheiding op het erf aan de achterkant van een hoofdgebouw",
+      "voorwaarden beschermd stadsgezicht erfafscheiding"
+    ],
+    [
+      "erfafscheiding op het erf aan de zijkant van het gebouw",
+      "voorwaarden beschermd stadsgezicht erfafscheiding"
+    ],
+    [
+      "gekeerd naar openbaar toegankelijk gebied erfafscheiding",
+      "voorwaarden beschermd stadsgezicht erfafscheiding"
+    ],
+    [
+      "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "erfafscheiding op het erf aan de achterkant van een hoofdgebouw"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "erfafscheiding op het erf aan de zijkant van het gebouw"
+    ],
+    [
+      "bijbehorendbouwwerk bouwwerk gekeerd naar openbaar toegankelijk gebied UR",
+      "gekeerd naar openbaar toegankelijk gebied erfafscheiding"
+    ]
+  ],
+  "conversion_warnings": []
+}

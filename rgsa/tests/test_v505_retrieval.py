@@ -1,10 +1,10 @@
 """Structured address and private source-check metadata regression tests."""
 import copy, json, unittest
-import v50_runtime as v
-import v50_joint as j
-import v50_retrieval as ret
-import v50_source_view as sv
-import v50_search_address as addr
+import pipeline as v
+import joint_grounding as j
+import retrieval as ret
+import source_view as sv
+import search_address as addr
 import compact_legal
 from test_v50_runtime import args,unpack
 

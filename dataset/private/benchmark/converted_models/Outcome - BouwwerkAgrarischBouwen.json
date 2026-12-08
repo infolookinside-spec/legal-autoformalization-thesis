@@ -1,0 +1,2112 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - BouwwerkAgrarischBouwen",
+  "external_variables": [
+    {
+      "id": "bouwwerk een gebouw BouwwerkAgrarischBouwen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwen op erf BouwwerkAgrarischBouwen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwen _in achtererfgebied BouwwerkAgrarischBouwen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "silo _of ander bouwwerk bouwen UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "agrarisch bouwwerk hoger dan 2m UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud voldoen aan omgevingsplan UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "werkzaamheden op aan _in monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - BouwwerkAgrarischBouwen",
+      "inputs": [
+        "Toepassingsbereik - BouwwerkAgrarischBouwen",
+        "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - BouwwerkAgrarischBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_6181960"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_9208033"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6484320"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_8586210"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_6382596"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_1377105"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - BouwwerkAgrarischBouwen",
+      "inputs": [
+        "bouwwerk een gebouw BouwwerkAgrarischBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk een gebouw BouwwerkAgrarischBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7825450"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4446921"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk een gebouw BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2627634"
+        },
+        {
+          "when": {
+            "bouwwerk een gebouw BouwwerkAgrarischBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6992539"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk een gebouw BouwwerkAgrarischBouwen",
+      "inputs": [
+        "bouwwerk een gebouw BouwwerkAgrarischBouwen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk een gebouw BouwwerkAgrarischBouwen UR",
+          "typeRef": "feel:boolean",
+          "id": "_9269765"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9771491"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk een gebouw BouwwerkAgrarischBouwen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3735740"
+        },
+        {
+          "when": {
+            "bouwwerk een gebouw BouwwerkAgrarischBouwen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8387147"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen",
+      "inputs": [
+        "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g",
+        "bouwen op erf agrarisch bouwen",
+        "_in achtererfgebied Op Artikel 22.28 g",
+        "silo _of ander bouwwerk",
+        "voor agrarische bedrijfsvoering Op Artikel 22.28 g",
+        "voorbehoud Agrarisch",
+        "vragen monument stad _of dorpsgezicht agrarisch",
+        "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g",
+          "typeRef": "feel:boolean",
+          "id": "_686701"
+        },
+        {
+          "expression": "bouwen op erf agrarisch bouwen",
+          "typeRef": "feel:boolean",
+          "id": "_4416078"
+        },
+        {
+          "expression": "_in achtererfgebied Op Artikel 22.28 g",
+          "typeRef": "feel:boolean",
+          "id": "_8466289"
+        },
+        {
+          "expression": "silo _of ander bouwwerk",
+          "typeRef": "feel:boolean",
+          "id": "_7167057"
+        },
+        {
+          "expression": "voor agrarische bedrijfsvoering Op Artikel 22.28 g",
+          "typeRef": "feel:boolean",
+          "id": "_6684065"
+        },
+        {
+          "expression": "voorbehoud Agrarisch",
+          "typeRef": "feel:boolean",
+          "id": "_3704606"
+        },
+        {
+          "expression": "vragen monument stad _of dorpsgezicht agrarisch",
+          "typeRef": "feel:boolean",
+          "id": "_1350063"
+        },
+        {
+          "expression": "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf",
+          "typeRef": "feel:boolean",
+          "id": "_5358312"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6828857"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1993891"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5000229"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6515506"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4420844"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6080805"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5581503"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1317268"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5931295"
+        },
+        {
+          "when": {
+            "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwen op erf agrarisch bouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in achtererfgebied Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "silo _of ander bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor agrarische bedrijfsvoering Op Artikel 22.28 g": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud Agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vragen monument stad _of dorpsgezicht agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7949110"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_8024311"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1408711"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3689233"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6709351"
+        }
+      ]
+    },
+    {
+      "id": "bouwen op erf agrarisch bouwen",
+      "inputs": [
+        "bouwen op erf BouwwerkAgrarischBouwen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwen op erf BouwwerkAgrarischBouwen UR",
+          "typeRef": "feel:boolean",
+          "id": "_6282713"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_665619"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwen op erf BouwwerkAgrarischBouwen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3091670"
+        },
+        {
+          "when": {
+            "bouwen op erf BouwwerkAgrarischBouwen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4069929"
+        }
+      ]
+    },
+    {
+      "id": "_in achtererfgebied Op Artikel 22.28 g",
+      "inputs": [
+        "bouwen _in achtererfgebied BouwwerkAgrarischBouwen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwen _in achtererfgebied BouwwerkAgrarischBouwen UR",
+          "typeRef": "feel:boolean",
+          "id": "_2123316"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5513819"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwen _in achtererfgebied BouwwerkAgrarischBouwen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8784415"
+        },
+        {
+          "when": {
+            "bouwen _in achtererfgebied BouwwerkAgrarischBouwen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2915449"
+        }
+      ]
+    },
+    {
+      "id": "silo _of ander bouwwerk",
+      "inputs": [
+        "silo Op Artikel 22.28 g 1_",
+        "ander bouwwerk niet hoger dan 2m"
+      ],
+      "input_columns": [
+        {
+          "expression": "silo Op Artikel 22.28 g 1_",
+          "typeRef": "feel:boolean",
+          "id": "_7216188"
+        },
+        {
+          "expression": "ander bouwwerk niet hoger dan 2m",
+          "typeRef": "feel:boolean",
+          "id": "_8654295"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8100732"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "silo Op Artikel 22.28 g 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "ander bouwwerk niet hoger dan 2m": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8781441"
+        },
+        {
+          "when": {
+            "silo Op Artikel 22.28 g 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "ander bouwwerk niet hoger dan 2m": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4830974"
+        },
+        {
+          "when": {
+            "silo Op Artikel 22.28 g 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ander bouwwerk niet hoger dan 2m": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4822583"
+        }
+      ]
+    },
+    {
+      "id": "silo Op Artikel 22.28 g 1_",
+      "inputs": [
+        "silo bouwen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "silo bouwen CR",
+          "typeRef": "feel:boolean",
+          "id": "_3837194"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1350313"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "silo bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7372007"
+        },
+        {
+          "when": {
+            "silo bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5846014"
+        }
+      ]
+    },
+    {
+      "id": "silo bouwen CR",
+      "inputs": [
+        "silo _of ander bouwwerk bouwen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "silo _of ander bouwwerk bouwen UR",
+          "typeRef": "feel:string",
+          "id": "_7500792"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9119992"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "silo _of ander bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "\"Silo\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5054898"
+        },
+        {
+          "when": {
+            "silo _of ander bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Silo\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9453946"
+        }
+      ]
+    },
+    {
+      "id": "ander bouwwerk niet hoger dan 2m",
+      "inputs": [
+        "ander bouwwerk Op Artikel 22.28 g 2_",
+        "hoger dan 2 m Op Artikel 22.28 g 2_"
+      ],
+      "input_columns": [
+        {
+          "expression": "ander bouwwerk Op Artikel 22.28 g 2_",
+          "typeRef": "feel:boolean",
+          "id": "_5408861"
+        },
+        {
+          "expression": "hoger dan 2 m Op Artikel 22.28 g 2_",
+          "typeRef": "feel:boolean",
+          "id": "_9940806"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2218145"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ander bouwwerk Op Artikel 22.28 g 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "hoger dan 2 m Op Artikel 22.28 g 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_766331"
+        },
+        {
+          "when": {
+            "ander bouwwerk Op Artikel 22.28 g 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "hoger dan 2 m Op Artikel 22.28 g 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8572712"
+        },
+        {
+          "when": {
+            "ander bouwwerk Op Artikel 22.28 g 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "hoger dan 2 m Op Artikel 22.28 g 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8855497"
+        }
+      ]
+    },
+    {
+      "id": "ander bouwwerk Op Artikel 22.28 g 2_",
+      "inputs": [
+        "ander agrarisch bouwwerk CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "ander agrarisch bouwwerk CR",
+          "typeRef": "feel:boolean",
+          "id": "_4061623"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5139102"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ander agrarisch bouwwerk CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9268221"
+        },
+        {
+          "when": {
+            "ander agrarisch bouwwerk CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1357825"
+        }
+      ]
+    },
+    {
+      "id": "ander agrarisch bouwwerk CR",
+      "inputs": [
+        "silo _of ander bouwwerk bouwen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "silo _of ander bouwwerk bouwen UR",
+          "typeRef": "feel:string",
+          "id": "_5925073"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2768661"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "silo _of ander bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "\"Ander bouwwerk\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8908195"
+        },
+        {
+          "when": {
+            "silo _of ander bouwwerk bouwen UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Ander bouwwerk\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2912617"
+        }
+      ]
+    },
+    {
+      "id": "hoger dan 2 m Op Artikel 22.28 g 2_",
+      "inputs": [
+        "agrarisch bouwwerk hoger dan 2m UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "agrarisch bouwwerk hoger dan 2m UR",
+          "typeRef": "feel:boolean",
+          "id": "_5377028"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1811237"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "agrarisch bouwwerk hoger dan 2m UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7621456"
+        },
+        {
+          "when": {
+            "agrarisch bouwwerk hoger dan 2m UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2297177"
+        }
+      ]
+    },
+    {
+      "id": "voor agrarische bedrijfsvoering Op Artikel 22.28 g",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_5228575"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3793734"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8799294"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7585318"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud Agrarisch",
+      "inputs": [
+        "voorbehoud voldoen aan omgevingsplan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud voldoen aan omgevingsplan UR",
+          "typeRef": "feel:boolean",
+          "id": "_8649380"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8754859"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1293274"
+        },
+        {
+          "when": {
+            "voorbehoud voldoen aan omgevingsplan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4506725"
+        }
+      ]
+    },
+    {
+      "id": "vragen monument stad _of dorpsgezicht agrarisch",
+      "inputs": [
+        "werkzaamheden monument bouwwerk agrarisch",
+        "werkzaamheden bouwwerk agrarisch monument"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden monument bouwwerk agrarisch",
+          "typeRef": "feel:boolean",
+          "id": "_4381638"
+        },
+        {
+          "expression": "werkzaamheden bouwwerk agrarisch monument",
+          "typeRef": "feel:boolean",
+          "id": "_6547416"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6293072"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden monument bouwwerk agrarisch": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "werkzaamheden bouwwerk agrarisch monument": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7997670"
+        },
+        {
+          "when": {
+            "werkzaamheden monument bouwwerk agrarisch": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "werkzaamheden bouwwerk agrarisch monument": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5960095"
+        },
+        {
+          "when": {
+            "werkzaamheden monument bouwwerk agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "werkzaamheden bouwwerk agrarisch monument": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7344259"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden monument bouwwerk agrarisch",
+      "inputs": [
+        "werkzaamheden op aan _in monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "werkzaamheden op aan _in monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_2064446"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8621220"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5444254"
+        },
+        {
+          "when": {
+            "werkzaamheden op aan _in monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2558530"
+        }
+      ]
+    },
+    {
+      "id": "werkzaamheden bouwwerk agrarisch monument",
+      "inputs": [
+        "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+          "typeRef": "feel:boolean",
+          "id": "_8339754"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6876630"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6492567"
+        },
+        {
+          "when": {
+            "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1919342"
+        }
+      ]
+    },
+    {
+      "id": "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf",
+      "inputs": [
+        "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht",
+        "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht",
+          "typeRef": "feel:boolean",
+          "id": "_1170302"
+        },
+        {
+          "expression": "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht",
+          "typeRef": "feel:boolean",
+          "id": "_851091"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1014336"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5728017"
+        },
+        {
+          "when": {
+            "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_910530"
+        },
+        {
+          "when": {
+            "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1848328"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht",
+      "inputs": [
+        "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch",
+        "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch",
+          "typeRef": "feel:boolean",
+          "id": "_3006611"
+        },
+        {
+          "expression": "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk",
+          "typeRef": "feel:boolean",
+          "id": "_9607625"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3271503"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9228827"
+        },
+        {
+          "when": {
+            "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2879177"
+        },
+        {
+          "when": {
+            "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7953317"
+        }
+      ]
+    },
+    {
+      "id": "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch",
+      "inputs": [
+        "erf bouwwerk gekeerd openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_6988540"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4340752"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1133036"
+        },
+        {
+          "when": {
+            "erf bouwwerk gekeerd openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6793167"
+        }
+      ]
+    },
+    {
+      "id": "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk",
+      "inputs": [
+        "bouwwerk ook op erf aan de zijkant van het gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_7448995"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6060341"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_401008"
+        },
+        {
+          "when": {
+            "bouwwerk ook op erf aan de zijkant van het gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2782364"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht",
+      "inputs": [
+        "rijksbeschermd stadsgezicht dorpsgezicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rijksbeschermd stadsgezicht dorpsgezicht UR",
+          "typeRef": "feel:boolean",
+          "id": "_1921483"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3938104"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8328859"
+        },
+        {
+          "when": {
+            "rijksbeschermd stadsgezicht dorpsgezicht UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7935085"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - BouwwerkAgrarischBouwen",
+      "Outcome - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen",
+      "Outcome - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "bouwwerk een gebouw BouwwerkAgrarischBouwen",
+      "Toepassingsbereik - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "bouwwerk een gebouw BouwwerkAgrarischBouwen UR",
+      "bouwwerk een gebouw BouwwerkAgrarischBouwen"
+    ],
+    [
+      "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "bouwen op erf agrarisch bouwen",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "_in achtererfgebied Op Artikel 22.28 g",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "silo _of ander bouwwerk",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "voor agrarische bedrijfsvoering Op Artikel 22.28 g",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "voorbehoud Agrarisch",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "vragen monument stad _of dorpsgezicht agrarisch",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf",
+      "Toestemmingen - Vergunningvrij - BouwwerkAgrarischBouwen"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "bouwwerk_ geen gebouw zijnde Op Artikel 22.28 g"
+    ],
+    [
+      "bouwen op erf BouwwerkAgrarischBouwen UR",
+      "bouwen op erf agrarisch bouwen"
+    ],
+    [
+      "bouwen _in achtererfgebied BouwwerkAgrarischBouwen UR",
+      "_in achtererfgebied Op Artikel 22.28 g"
+    ],
+    [
+      "silo Op Artikel 22.28 g 1_",
+      "silo _of ander bouwwerk"
+    ],
+    [
+      "ander bouwwerk niet hoger dan 2m",
+      "silo _of ander bouwwerk"
+    ],
+    [
+      "silo bouwen CR",
+      "silo Op Artikel 22.28 g 1_"
+    ],
+    [
+      "silo _of ander bouwwerk bouwen UR",
+      "silo bouwen CR"
+    ],
+    [
+      "ander bouwwerk Op Artikel 22.28 g 2_",
+      "ander bouwwerk niet hoger dan 2m"
+    ],
+    [
+      "hoger dan 2 m Op Artikel 22.28 g 2_",
+      "ander bouwwerk niet hoger dan 2m"
+    ],
+    [
+      "ander agrarisch bouwwerk CR",
+      "ander bouwwerk Op Artikel 22.28 g 2_"
+    ],
+    [
+      "silo _of ander bouwwerk bouwen UR",
+      "ander agrarisch bouwwerk CR"
+    ],
+    [
+      "agrarisch bouwwerk hoger dan 2m UR",
+      "hoger dan 2 m Op Artikel 22.28 g 2_"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "voor agrarische bedrijfsvoering Op Artikel 22.28 g"
+    ],
+    [
+      "voorbehoud voldoen aan omgevingsplan UR",
+      "voorbehoud Agrarisch"
+    ],
+    [
+      "werkzaamheden monument bouwwerk agrarisch",
+      "vragen monument stad _of dorpsgezicht agrarisch"
+    ],
+    [
+      "werkzaamheden bouwwerk agrarisch monument",
+      "vragen monument stad _of dorpsgezicht agrarisch"
+    ],
+    [
+      "werkzaamheden op aan _in monument UR",
+      "werkzaamheden monument bouwwerk agrarisch"
+    ],
+    [
+      "Bbl werkzaamheden uitvoeren op aan _of _in het monument UR",
+      "werkzaamheden bouwwerk agrarisch monument"
+    ],
+    [
+      "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht",
+      "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf"
+    ],
+    [
+      "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht",
+      "keuze bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht erf"
+    ],
+    [
+      "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch",
+      "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht"
+    ],
+    [
+      "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk",
+      "voorwaarden bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht"
+    ],
+    [
+      "erf bouwwerk gekeerd openbaar toegankelijk gebied UR",
+      "erf bouwwerk openbaar toegankelijk bouwwerk agrarisch"
+    ],
+    [
+      "bouwwerk ook op erf aan de zijkant van het gebouw UR",
+      "op het erf aan de zijkant van het hoofdgebouw agrarisch bouwwerk"
+    ],
+    [
+      "rijksbeschermd stadsgezicht dorpsgezicht UR",
+      "bouwwerk agrarisch rijksbeschermd stadsgezicht dorpsgezicht"
+    ]
+  ],
+  "conversion_warnings": []
+}

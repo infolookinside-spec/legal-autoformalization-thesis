@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GeurProdAndereAct",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GeurProdAndereAct",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - GeurProdAndereAct"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - GeurProdAndereAct",
+          "typeRef": "feel:boolean",
+          "id": "_9560360"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3776392"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - GeurProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_8633197"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - GeurProdAndereAct",
+      "inputs": [
+        "vergunningplicht vaste waarde geurprod andere act"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningplicht vaste waarde geurprod andere act",
+          "typeRef": "feel:boolean",
+          "id": "_2162127"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7140785"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningplicht vaste waarde geurprod andere act": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1648114"
+        },
+        {
+          "when": {
+            "vergunningplicht vaste waarde geurprod andere act": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8285431"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht vaste waarde geurprod andere act",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_9287882"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8086008"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3870415"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6266280"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - GeurProdAndereAct",
+      "Outcome - GeurProdAndereAct"
+    ],
+    [
+      "vergunningplicht vaste waarde geurprod andere act",
+      "Toestemmingen - Vergunningplicht - GeurProdAndereAct"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vergunningplicht vaste waarde geurprod andere act"
+    ]
+  ],
+  "conversion_warnings": []
+}

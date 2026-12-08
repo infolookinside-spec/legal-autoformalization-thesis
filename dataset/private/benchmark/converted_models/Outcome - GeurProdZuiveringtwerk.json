@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GeurProdZuiveringtwerk",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GeurProdZuiveringtwerk",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - GeurProdZuiveringtwerk"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - GeurProdZuiveringtwerk",
+          "typeRef": "feel:boolean",
+          "id": "_1710776"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5478665"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - GeurProdZuiveringtwerk": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_2353849"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - GeurProdZuiveringtwerk",
+      "inputs": [
+        "vaste waarde vergunningplichtig GeurProdZuiveringtwerk GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde vergunningplichtig GeurProdZuiveringtwerk GS",
+          "typeRef": "feel:boolean",
+          "id": "_4101096"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5168624"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde vergunningplichtig GeurProdZuiveringtwerk GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8632737"
+        },
+        {
+          "when": {
+            "vaste waarde vergunningplichtig GeurProdZuiveringtwerk GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3926190"
+        }
+      ]
+    },
+    {
+      "id": "vaste waarde vergunningplichtig GeurProdZuiveringtwerk GS",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_2355649"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8091389"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2641949"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4651115"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - GeurProdZuiveringtwerk",
+      "Outcome - GeurProdZuiveringtwerk"
+    ],
+    [
+      "vaste waarde vergunningplichtig GeurProdZuiveringtwerk GS",
+      "Toestemmingen - Vergunningplicht - GeurProdZuiveringtwerk"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vaste waarde vergunningplichtig GeurProdZuiveringtwerk GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

@@ -1,0 +1,443 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - AntihagelkanonHebben",
+  "external_variables": [
+    {
+      "id": "schokgolf opwekken UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "gassen mengen en ontbranden UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - AntihagelkanonHebben",
+      "inputs": [
+        "Toepassingsbereik - AntihagelkanonHebben",
+        "Toestemmingen - Vergunningplicht - AntihagelkanonHebben"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - AntihagelkanonHebben",
+          "typeRef": "feel:boolean",
+          "id": "_2111985"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningplicht - AntihagelkanonHebben",
+          "typeRef": "feel:boolean",
+          "id": "_8502640"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1048369"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - AntihagelkanonHebben": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningplicht - AntihagelkanonHebben": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_4515593"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - AntihagelkanonHebben": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - AntihagelkanonHebben": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_7391332"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - AntihagelkanonHebben": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - AntihagelkanonHebben": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_9513691"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - AntihagelkanonHebben",
+      "inputs": [
+        "schokgolf opwekken"
+      ],
+      "input_columns": [
+        {
+          "expression": "schokgolf opwekken",
+          "typeRef": "feel:boolean",
+          "id": "_9753285"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_482750"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "schokgolf opwekken": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8737419"
+        },
+        {
+          "when": {
+            "schokgolf opwekken": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5955794"
+        }
+      ]
+    },
+    {
+      "id": "schokgolf opwekken",
+      "inputs": [
+        "schokgolf opwekken UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "schokgolf opwekken UR",
+          "typeRef": "feel:boolean",
+          "id": "_8297116"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_775348"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "schokgolf opwekken UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5433303"
+        },
+        {
+          "when": {
+            "schokgolf opwekken UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5541395"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - AntihagelkanonHebben",
+      "inputs": [
+        "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+        "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1"
+      ],
+      "input_columns": [
+        {
+          "expression": "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_7286805"
+        },
+        {
+          "expression": "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_8656190"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1250069"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6760897"
+        },
+        {
+          "when": {
+            "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1920125"
+        },
+        {
+          "when": {
+            "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2422467"
+        }
+      ]
+    },
+    {
+      "id": "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+      "inputs": [
+        "gassen mengen en ontbranden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gassen mengen en ontbranden UR",
+          "typeRef": "feel:boolean",
+          "id": "_2196066"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8651502"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gassen mengen en ontbranden UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4773696"
+        },
+        {
+          "when": {
+            "gassen mengen en ontbranden UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8007214"
+        }
+      ]
+    },
+    {
+      "id": "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1",
+      "inputs": [
+        "gassen mengen en ontbranden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gassen mengen en ontbranden UR",
+          "typeRef": "feel:boolean",
+          "id": "_1884551"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6573890"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gassen mengen en ontbranden UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8363883"
+        },
+        {
+          "when": {
+            "gassen mengen en ontbranden UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7021101"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - AntihagelkanonHebben",
+      "Outcome - AntihagelkanonHebben"
+    ],
+    [
+      "Toestemmingen - Vergunningplicht - AntihagelkanonHebben",
+      "Outcome - AntihagelkanonHebben"
+    ],
+    [
+      "schokgolf opwekken",
+      "Toepassingsbereik - AntihagelkanonHebben"
+    ],
+    [
+      "schokgolf opwekken UR",
+      "schokgolf opwekken"
+    ],
+    [
+      "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1",
+      "Toestemmingen - Vergunningplicht - AntihagelkanonHebben"
+    ],
+    [
+      "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1",
+      "Toestemmingen - Vergunningplicht - AntihagelkanonHebben"
+    ],
+    [
+      "gassen mengen en ontbranden UR",
+      "installatie _in werking te hebben waarin gassen worden gemengd en tot ontbranding worden gebracht Op Artikel 22.264 Lid 1"
+    ],
+    [
+      "gassen mengen en ontbranden UR",
+      "met als doel _ opwekken van _ schokgolf Op Artikel 22.264 Lid 1"
+    ]
+  ],
+  "conversion_warnings": []
+}

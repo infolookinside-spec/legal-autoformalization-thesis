@@ -1,0 +1,3266 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - DakraamAndereLichtvoorz",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "dak plat schuin dakraam UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "keuze dakvlak plaatsen dakraam UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "zijdakvlak openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "hoever steekt constructie uit UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "constructie steekt uit buiten dakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "afstand randen dakraam UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - DakraamAndereLichtvoorz",
+      "inputs": [
+        "Toepassingsbereik - DakraamAndereLichtvoorz",
+        "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - DakraamAndereLichtvoorz",
+          "typeRef": "feel:boolean",
+          "id": "_8318060"
+        },
+        {
+          "expression": "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz",
+          "typeRef": "feel:boolean",
+          "id": "_8812820"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6576798"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_5886749"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_5661102"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_641766"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - DakraamAndereLichtvoorz",
+      "inputs": [
+        "dakraam_ daklicht_ lichtstraat _of soortgelijke daglichtvoorziening _in een dak BBL Artikel 2.15f c"
+      ],
+      "input_columns": [
+        {
+          "expression": "dakraam_ daklicht_ lichtstraat _of soortgelijke daglichtvoorziening _in een dak BBL Artikel 2.15f c",
+          "typeRef": "feel:boolean",
+          "id": "_7814146"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5071511"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dakraam_ daklicht_ lichtstraat _of soortgelijke daglichtvoorziening _in een dak BBL Artikel 2.15f c": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9934948"
+        },
+        {
+          "when": {
+            "dakraam_ daklicht_ lichtstraat _of soortgelijke daglichtvoorziening _in een dak BBL Artikel 2.15f c": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_376924"
+        }
+      ]
+    },
+    {
+      "id": "dakraam_ daklicht_ lichtstraat _of soortgelijke daglichtvoorziening _in een dak BBL Artikel 2.15f c",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_7025458"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2542115"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_339013"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7708601"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz",
+      "inputs": [
+        "vergunningvrij dakraam plaatsen",
+        "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii",
+        "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii",
+        "toestemmingvrij monument DakraamAndereLichtvoorz",
+        "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz",
+        "voorbehoud DakraamAndereLichtvoorz GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningvrij dakraam plaatsen",
+          "typeRef": "feel:boolean",
+          "id": "_1846458"
+        },
+        {
+          "expression": "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii",
+          "typeRef": "feel:boolean",
+          "id": "_5680905"
+        },
+        {
+          "expression": "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii",
+          "typeRef": "feel:boolean",
+          "id": "_8281657"
+        },
+        {
+          "expression": "toestemmingvrij monument DakraamAndereLichtvoorz",
+          "typeRef": "feel:boolean",
+          "id": "_6152570"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz",
+          "typeRef": "feel:boolean",
+          "id": "_3071586"
+        },
+        {
+          "expression": "voorbehoud DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_5265846"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6374197"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5811802"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_728441"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8186894"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7952501"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2848299"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3962438"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1179787"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij dakraam plaatsen",
+      "inputs": [
+        "vergunningvrij dakraam plaatsen lid 1",
+        "vergunningvrij ander dakvlak"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningvrij dakraam plaatsen lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_8577794"
+        },
+        {
+          "expression": "vergunningvrij ander dakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_8131409"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3476909"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij ander dakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4318587"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij ander dakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7822278"
+        },
+        {
+          "when": {
+            "vergunningvrij dakraam plaatsen lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij ander dakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_885197"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij dakraam plaatsen lid 1",
+      "inputs": [
+        "vergunningvrije dakvlakken lid 1",
+        "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningvrije dakvlakken lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_9239381"
+        },
+        {
+          "expression": "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i",
+          "typeRef": "feel:boolean",
+          "id": "_7841693"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7233712"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningvrije dakvlakken lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5888901"
+        },
+        {
+          "when": {
+            "vergunningvrije dakvlakken lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5368537"
+        },
+        {
+          "when": {
+            "vergunningvrije dakvlakken lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6882260"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrije dakvlakken lid 1",
+      "inputs": [
+        "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_",
+        "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_",
+        "vergunningvrij zijdakvlak"
+      ],
+      "input_columns": [
+        {
+          "expression": "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_",
+          "typeRef": "feel:boolean",
+          "id": "_6606184"
+        },
+        {
+          "expression": "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_",
+          "typeRef": "feel:boolean",
+          "id": "_7133792"
+        },
+        {
+          "expression": "vergunningvrij zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_5967749"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4276951"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9765980"
+        },
+        {
+          "when": {
+            "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8361465"
+        },
+        {
+          "when": {
+            "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_552533"
+        },
+        {
+          "when": {
+            "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1155381"
+        }
+      ]
+    },
+    {
+      "id": "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_",
+      "inputs": [
+        "plat dak dakraam CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "plat dak dakraam CR",
+          "typeRef": "feel:boolean",
+          "id": "_4391160"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7550834"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "plat dak dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3062871"
+        },
+        {
+          "when": {
+            "plat dak dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9129239"
+        }
+      ]
+    },
+    {
+      "id": "plat dak dakraam CR",
+      "inputs": [
+        "dak plat schuin dakraam UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "dak plat schuin dakraam UR",
+          "typeRef": "feel:string",
+          "id": "_5310877"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7721912"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "dak plat schuin dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "\"Plat dak\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9206143"
+        },
+        {
+          "when": {
+            "dak plat schuin dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Plat dak\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2779539"
+        }
+      ]
+    },
+    {
+      "id": "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_",
+      "inputs": [
+        "keuze achterdakvlak plaatsen dakraam CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze achterdakvlak plaatsen dakraam CR",
+          "typeRef": "feel:boolean",
+          "id": "_3768777"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_485314"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze achterdakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5091408"
+        },
+        {
+          "when": {
+            "keuze achterdakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4266741"
+        }
+      ]
+    },
+    {
+      "id": "keuze achterdakvlak plaatsen dakraam CR",
+      "inputs": [
+        "keuze dakvlak plaatsen dakraam UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze dakvlak plaatsen dakraam UR",
+          "typeRef": "feel:string",
+          "id": "_5143549"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1784310"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze dakvlak plaatsen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "\"Achterkant\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_494496"
+        },
+        {
+          "when": {
+            "keuze dakvlak plaatsen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Achterkant\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1956018"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij zijdakvlak",
+      "inputs": [
+        "zijdakvlak BBL Artikel 2.15f c 1_",
+        "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijdakvlak BBL Artikel 2.15f c 1_",
+          "typeRef": "feel:boolean",
+          "id": "_7308187"
+        },
+        {
+          "expression": "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_",
+          "typeRef": "feel:boolean",
+          "id": "_2998908"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9885791"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijdakvlak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2515145"
+        },
+        {
+          "when": {
+            "zijdakvlak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3313065"
+        },
+        {
+          "when": {
+            "zijdakvlak BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_458030"
+        }
+      ]
+    },
+    {
+      "id": "zijdakvlak BBL Artikel 2.15f c 1_",
+      "inputs": [
+        "keuze zijdakvlak plaatsen dakraam CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze zijdakvlak plaatsen dakraam CR",
+          "typeRef": "feel:boolean",
+          "id": "_4114921"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5999975"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze zijdakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4246321"
+        },
+        {
+          "when": {
+            "keuze zijdakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5752251"
+        }
+      ]
+    },
+    {
+      "id": "keuze zijdakvlak plaatsen dakraam CR",
+      "inputs": [
+        "keuze dakvlak plaatsen dakraam UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze dakvlak plaatsen dakraam UR",
+          "typeRef": "feel:string",
+          "id": "_424419"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4403817"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze dakvlak plaatsen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "\"Zijkant\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4837361"
+        },
+        {
+          "when": {
+            "keuze dakvlak plaatsen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Zijkant\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8934742"
+        }
+      ]
+    },
+    {
+      "id": "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_",
+      "inputs": [
+        "zijdakvlak openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijdakvlak openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_3654859"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8858250"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijdakvlak openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3443619"
+        },
+        {
+          "when": {
+            "zijdakvlak openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2893748"
+        }
+      ]
+    },
+    {
+      "id": "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i",
+      "inputs": [
+        "constructie steekt minder dan 0.6 uit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "constructie steekt minder dan 0.6 uit CR",
+          "typeRef": "feel:boolean",
+          "id": "_6079000"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9844043"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "constructie steekt minder dan 0.6 uit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2078343"
+        },
+        {
+          "when": {
+            "constructie steekt minder dan 0.6 uit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7489325"
+        }
+      ]
+    },
+    {
+      "id": "constructie steekt minder dan 0.6 uit CR",
+      "inputs": [
+        "hoever steekt constructie uit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "hoever steekt constructie uit UR",
+          "typeRef": "feel:string",
+          "id": "_361106"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1182587"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "hoever steekt constructie uit UR": {
+              "kind": "unary_tests",
+              "feel": "\"0,6 meter of minder\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6379575"
+        },
+        {
+          "when": {
+            "hoever steekt constructie uit UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"0,6 meter of minder\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4569415"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij ander dakvlak",
+      "inputs": [
+        "voordakvlak _of naar openbaar toegankelijk zijdakvlak",
+        "niet plat dak dakraam",
+        "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i"
+      ],
+      "input_columns": [
+        {
+          "expression": "voordakvlak _of naar openbaar toegankelijk zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_5010019"
+        },
+        {
+          "expression": "niet plat dak dakraam",
+          "typeRef": "feel:boolean",
+          "id": "_9604223"
+        },
+        {
+          "expression": "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i",
+          "typeRef": "feel:boolean",
+          "id": "_9761371"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8111328"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voordakvlak _of naar openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "niet plat dak dakraam": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1490744"
+        },
+        {
+          "when": {
+            "voordakvlak _of naar openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "niet plat dak dakraam": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7545680"
+        },
+        {
+          "when": {
+            "voordakvlak _of naar openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "niet plat dak dakraam": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8683184"
+        },
+        {
+          "when": {
+            "voordakvlak _of naar openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "niet plat dak dakraam": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8764860"
+        }
+      ]
+    },
+    {
+      "id": "voordakvlak _of naar openbaar toegankelijk zijdakvlak",
+      "inputs": [
+        "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_",
+        "naar openbaar toegankelijk zijdakvlak lid 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_",
+          "typeRef": "feel:boolean",
+          "id": "_1414831"
+        },
+        {
+          "expression": "naar openbaar toegankelijk zijdakvlak lid 2",
+          "typeRef": "feel:boolean",
+          "id": "_4548735"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3176169"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "naar openbaar toegankelijk zijdakvlak lid 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4948208"
+        },
+        {
+          "when": {
+            "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "naar openbaar toegankelijk zijdakvlak lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9085443"
+        },
+        {
+          "when": {
+            "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "naar openbaar toegankelijk zijdakvlak lid 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2614315"
+        }
+      ]
+    },
+    {
+      "id": "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_",
+      "inputs": [
+        "voordakvlak plaatsen dakraam CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voordakvlak plaatsen dakraam CR",
+          "typeRef": "feel:boolean",
+          "id": "_1626500"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5333567"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voordakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7700020"
+        },
+        {
+          "when": {
+            "voordakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4366768"
+        }
+      ]
+    },
+    {
+      "id": "voordakvlak plaatsen dakraam CR",
+      "inputs": [
+        "keuze dakvlak plaatsen dakraam UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze dakvlak plaatsen dakraam UR",
+          "typeRef": "feel:string",
+          "id": "_3440567"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2499403"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze dakvlak plaatsen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "\"Voorkant\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5158402"
+        },
+        {
+          "when": {
+            "keuze dakvlak plaatsen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Voorkant\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3261812"
+        }
+      ]
+    },
+    {
+      "id": "naar openbaar toegankelijk zijdakvlak lid 2",
+      "inputs": [
+        "naar openbaar toegankelijk zijdakvlak",
+        "keuze zijdakvlak lid 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "naar openbaar toegankelijk zijdakvlak",
+          "typeRef": "feel:boolean",
+          "id": "_596535"
+        },
+        {
+          "expression": "keuze zijdakvlak lid 2",
+          "typeRef": "feel:boolean",
+          "id": "_3191070"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7126277"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "naar openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "keuze zijdakvlak lid 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6996497"
+        },
+        {
+          "when": {
+            "naar openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "keuze zijdakvlak lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1823155"
+        },
+        {
+          "when": {
+            "naar openbaar toegankelijk zijdakvlak": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "keuze zijdakvlak lid 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2996286"
+        }
+      ]
+    },
+    {
+      "id": "naar openbaar toegankelijk zijdakvlak",
+      "inputs": [
+        "zijdakvlak openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijdakvlak openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_8388796"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3427764"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijdakvlak openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2573119"
+        },
+        {
+          "when": {
+            "zijdakvlak openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6273888"
+        }
+      ]
+    },
+    {
+      "id": "keuze zijdakvlak lid 2",
+      "inputs": [
+        "keuze zijdakvlak plaatsen dakraam CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze zijdakvlak plaatsen dakraam CR",
+          "typeRef": "feel:boolean",
+          "id": "_8568325"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9425623"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze zijdakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8753373"
+        },
+        {
+          "when": {
+            "keuze zijdakvlak plaatsen dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7696764"
+        }
+      ]
+    },
+    {
+      "id": "niet plat dak dakraam",
+      "inputs": [
+        "plat dak dakraam CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "plat dak dakraam CR",
+          "typeRef": "feel:boolean",
+          "id": "_6123631"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7113594"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "plat dak dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6496984"
+        },
+        {
+          "when": {
+            "plat dak dakraam CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6006098"
+        }
+      ]
+    },
+    {
+      "id": "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i",
+      "inputs": [
+        "constructie steekt uit buiten dakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "constructie steekt uit buiten dakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_9750169"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5471300"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "constructie steekt uit buiten dakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6176865"
+        },
+        {
+          "when": {
+            "constructie steekt uit buiten dakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_329655"
+        }
+      ]
+    },
+    {
+      "id": "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii",
+      "inputs": [
+        "afstand randen dakraam meer dan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "afstand randen dakraam meer dan CR",
+          "typeRef": "feel:boolean",
+          "id": "_9671911"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6130534"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afstand randen dakraam meer dan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6769606"
+        },
+        {
+          "when": {
+            "afstand randen dakraam meer dan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3280709"
+        }
+      ]
+    },
+    {
+      "id": "afstand randen dakraam meer dan CR",
+      "inputs": [
+        "afstand randen dakraam UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "afstand randen dakraam UR",
+          "typeRef": "feel:string",
+          "id": "_4518326"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5613767"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afstand randen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "\"Meer dan 0,5 meter\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8557951"
+        },
+        {
+          "when": {
+            "afstand randen dakraam UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Meer dan 0,5 meter\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2140727"
+        }
+      ]
+    },
+    {
+      "id": "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii",
+      "inputs": [
+        "afstand randen dakraam meer dan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "afstand randen dakraam meer dan CR",
+          "typeRef": "feel:boolean",
+          "id": "_380699"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8389476"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afstand randen dakraam meer dan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8213481"
+        },
+        {
+          "when": {
+            "afstand randen dakraam meer dan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_913307"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument DakraamAndereLichtvoorz",
+      "inputs": [
+        "aanwezigheid monument DakraamAndereLichtvoorz GS",
+        "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_7893819"
+        },
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_4123899"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_530933"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8259993"
+        },
+        {
+          "when": {
+            "aanwezigheid monument DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8538670"
+        },
+        {
+          "when": {
+            "aanwezigheid monument DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6618270"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_3142921"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9054990"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6134509"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7448147"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_7909441"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8057837"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2350473"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2116173"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_9058603"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz",
+          "typeRef": "feel:boolean",
+          "id": "_9184911"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4386908"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5945604"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_565452"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7138170"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_3199233"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2819362"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5242749"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9328422"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS",
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS",
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS",
+        "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_5234550"
+        },
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_9930748"
+        },
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_3863313"
+        },
+        {
+          "expression": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS",
+          "typeRef": "feel:boolean",
+          "id": "_2621491"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_502155"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8046549"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1305088"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9256379"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6989878"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6745612"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_6014856"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9175997"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_728285"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4642652"
+        }
+      ]
+    },
+    {
+      "id": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_9815695"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7325292"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1071948"
+        },
+        {
+          "when": {
+            "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1203630"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_7571321"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3759364"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9233195"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9105847"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_3239509"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8895309"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6697526"
+        },
+        {
+          "when": {
+            "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1039947"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud DakraamAndereLichtvoorz GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_1384591"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7687892"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5900876"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9659923"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - DakraamAndereLichtvoorz",
+      "Outcome - DakraamAndereLichtvoorz"
+    ],
+    [
+      "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz",
+      "Outcome - DakraamAndereLichtvoorz"
+    ],
+    [
+      "dakraam_ daklicht_ lichtstraat _of soortgelijke daglichtvoorziening _in een dak BBL Artikel 2.15f c",
+      "Toepassingsbereik - DakraamAndereLichtvoorz"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "dakraam_ daklicht_ lichtstraat _of soortgelijke daglichtvoorziening _in een dak BBL Artikel 2.15f c"
+    ],
+    [
+      "vergunningvrij dakraam plaatsen",
+      "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz"
+    ],
+    [
+      "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii",
+      "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz"
+    ],
+    [
+      "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii",
+      "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz"
+    ],
+    [
+      "toestemmingvrij monument DakraamAndereLichtvoorz",
+      "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz",
+      "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz"
+    ],
+    [
+      "voorbehoud DakraamAndereLichtvoorz GS",
+      "Toestemmingen Vergunningvrij - DakraamAndereLichtvoorz"
+    ],
+    [
+      "vergunningvrij dakraam plaatsen lid 1",
+      "vergunningvrij dakraam plaatsen"
+    ],
+    [
+      "vergunningvrij ander dakvlak",
+      "vergunningvrij dakraam plaatsen"
+    ],
+    [
+      "vergunningvrije dakvlakken lid 1",
+      "vergunningvrij dakraam plaatsen lid 1"
+    ],
+    [
+      "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i",
+      "vergunningvrij dakraam plaatsen lid 1"
+    ],
+    [
+      "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_",
+      "vergunningvrije dakvlakken lid 1"
+    ],
+    [
+      "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_",
+      "vergunningvrije dakvlakken lid 1"
+    ],
+    [
+      "vergunningvrij zijdakvlak",
+      "vergunningvrije dakvlakken lid 1"
+    ],
+    [
+      "plat dak dakraam CR",
+      "bij plaatsing _in _ plat dak BBL Artikel 2.15f c 1_"
+    ],
+    [
+      "dak plat schuin dakraam UR",
+      "plat dak dakraam CR"
+    ],
+    [
+      "keuze achterdakvlak plaatsen dakraam CR",
+      "bij plaatsing _in het achterdakvlak BBL Artikel 2.15f c 1_"
+    ],
+    [
+      "keuze dakvlak plaatsen dakraam UR",
+      "keuze achterdakvlak plaatsen dakraam CR"
+    ],
+    [
+      "zijdakvlak BBL Artikel 2.15f c 1_",
+      "vergunningvrij zijdakvlak"
+    ],
+    [
+      "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_",
+      "vergunningvrij zijdakvlak"
+    ],
+    [
+      "keuze zijdakvlak plaatsen dakraam CR",
+      "zijdakvlak BBL Artikel 2.15f c 1_"
+    ],
+    [
+      "keuze dakvlak plaatsen dakraam UR",
+      "keuze zijdakvlak plaatsen dakraam CR"
+    ],
+    [
+      "zijdakvlak openbaar toegankelijk gebied UR",
+      "naar openbaar toegankelijk gebied gekeerd BBL Artikel 2.15f c 1_"
+    ],
+    [
+      "constructie steekt minder dan 0.6 uit CR",
+      "constructie steekt _ meer dan 0_6 m uit buiten _ dakvlak respectievelijk _ platte dak BBL Artikel 2.15f c 1_ i"
+    ],
+    [
+      "hoever steekt constructie uit UR",
+      "constructie steekt minder dan 0.6 uit CR"
+    ],
+    [
+      "voordakvlak _of naar openbaar toegankelijk zijdakvlak",
+      "vergunningvrij ander dakvlak"
+    ],
+    [
+      "niet plat dak dakraam",
+      "vergunningvrij ander dakvlak"
+    ],
+    [
+      "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i",
+      "vergunningvrij ander dakvlak"
+    ],
+    [
+      "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_",
+      "voordakvlak _of naar openbaar toegankelijk zijdakvlak"
+    ],
+    [
+      "naar openbaar toegankelijk zijdakvlak lid 2",
+      "voordakvlak _of naar openbaar toegankelijk zijdakvlak"
+    ],
+    [
+      "voordakvlak plaatsen dakraam CR",
+      "plaatsing _in _ ander dakvlak dan bedoeld onder 1_ BBL Artikel 2.15f c 2_"
+    ],
+    [
+      "keuze dakvlak plaatsen dakraam UR",
+      "voordakvlak plaatsen dakraam CR"
+    ],
+    [
+      "naar openbaar toegankelijk zijdakvlak",
+      "naar openbaar toegankelijk zijdakvlak lid 2"
+    ],
+    [
+      "keuze zijdakvlak lid 2",
+      "naar openbaar toegankelijk zijdakvlak lid 2"
+    ],
+    [
+      "zijdakvlak openbaar toegankelijk gebied UR",
+      "naar openbaar toegankelijk zijdakvlak"
+    ],
+    [
+      "keuze zijdakvlak plaatsen dakraam CR",
+      "keuze zijdakvlak lid 2"
+    ],
+    [
+      "plat dak dakraam CR",
+      "niet plat dak dakraam"
+    ],
+    [
+      "constructie steekt uit buiten dakvlak UR",
+      "constructie steekt _ uit buiten _ dakvlak BBL Artikel 2.15f c 2_ i"
+    ],
+    [
+      "afstand randen dakraam meer dan CR",
+      "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak _of _ platte dak BBL Artikel 2.15f c 1_ ii"
+    ],
+    [
+      "afstand randen dakraam UR",
+      "afstand randen dakraam meer dan CR"
+    ],
+    [
+      "afstand randen dakraam meer dan CR",
+      "zijkanten_ onder en bovenzijde meer dan 0_5 m van _ randen van _ dakvlak BBL Artikel 2.15f c 2_ ii"
+    ],
+    [
+      "aanwezigheid monument DakraamAndereLichtvoorz GS",
+      "toestemmingvrij monument DakraamAndereLichtvoorz"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS",
+      "toestemmingvrij monument DakraamAndereLichtvoorz"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument DakraamAndereLichtvoorz GS"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument DakraamAndereLichtvoorz GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz",
+      "toestemmingvrij beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht DakraamAndereLichtvoorz GS"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz"
+    ],
+    [
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht DakraamAndereLichtvoorz"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak DakraamAndereLichtvoorz GS"
+    ],
+    [
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak UR",
+      "Werkzaamheden dakvlak aan de voor _of zijkant _of plat dak DakraamAndereLichtvoorz GS"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak DakraamAndereLichtvoorz GS"
+    ],
+    [
+      "bijbehorendbouwwerk wijziging achterkant gekeerd naar openbaar toegankelijk gebied UR",
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied DakraamAndereLichtvoorz GS"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud DakraamAndereLichtvoorz GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

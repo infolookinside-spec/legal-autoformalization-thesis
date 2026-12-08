@@ -1,0 +1,3393 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - ZonweringBouwen",
+  "external_variables": [
+    {
+      "id": "Vaste Waarde TRUE",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "plaats zonwering UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "variant zonwering UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "luik rolluik _of rolhek geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "variant gevel luik rolluik _of rolhek UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan op _in monument bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden bij UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - ZonweringBouwen",
+      "inputs": [
+        "Toepassingsbereik - ZonweringBouwen",
+        "Toestemmingen - Vergunningvrij - ZonweringBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - ZonweringBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_3508932"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningvrij - ZonweringBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_6525248"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8573395"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningvrij - ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_566892"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_9551444"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningvrij - ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_4782453"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - ZonweringBouwen",
+      "inputs": [
+        "Nieuwe zonwering toepassingsbereik"
+      ],
+      "input_columns": [
+        {
+          "expression": "Nieuwe zonwering toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_2399876"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2676885"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Nieuwe zonwering toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4407415"
+        },
+        {
+          "when": {
+            "Nieuwe zonwering toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8232851"
+        }
+      ]
+    },
+    {
+      "id": "Nieuwe zonwering toepassingsbereik",
+      "inputs": [
+        "Vaste Waarde TRUE"
+      ],
+      "input_columns": [
+        {
+          "expression": "Vaste Waarde TRUE",
+          "typeRef": "feel:boolean",
+          "id": "_6570286"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_708853"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8056293"
+        },
+        {
+          "when": {
+            "Vaste Waarde TRUE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6503573"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningvrij - ZonweringBouwen",
+      "inputs": [
+        "aan _of _in _ gebouw BBL Artikel 2.15f f",
+        "ZonweringBouwen vergunnningvrij",
+        "toestemmingvrij monument ZonweringBouwen",
+        "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen",
+        "voorbehoud ZonweringBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "aan _of _in _ gebouw BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_6868558"
+        },
+        {
+          "expression": "ZonweringBouwen vergunnningvrij",
+          "typeRef": "feel:boolean",
+          "id": "_8485006"
+        },
+        {
+          "expression": "toestemmingvrij monument ZonweringBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_750224"
+        },
+        {
+          "expression": "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_2258645"
+        },
+        {
+          "expression": "voorbehoud ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_9705309"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2415480"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aan _of _in _ gebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "ZonweringBouwen vergunnningvrij": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij monument ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorbehoud ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6792725"
+        },
+        {
+          "when": {
+            "aan _of _in _ gebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "ZonweringBouwen vergunnningvrij": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9338027"
+        },
+        {
+          "when": {
+            "aan _of _in _ gebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ZonweringBouwen vergunnningvrij": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij monument ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5584290"
+        },
+        {
+          "when": {
+            "aan _of _in _ gebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ZonweringBouwen vergunnningvrij": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9858038"
+        },
+        {
+          "when": {
+            "aan _of _in _ gebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ZonweringBouwen vergunnningvrij": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorbehoud ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3837815"
+        },
+        {
+          "when": {
+            "aan _of _in _ gebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "ZonweringBouwen vergunnningvrij": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij monument ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorbehoud ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2397173"
+        }
+      ]
+    },
+    {
+      "id": "aan _of _in _ gebouw BBL Artikel 2.15f f",
+      "inputs": [
+        "aan _of _in een gebouw zonwering bouwen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aan _of _in een gebouw zonwering bouwen CR",
+          "typeRef": "feel:boolean",
+          "id": "_8418795"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5218592"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aan _of _in een gebouw zonwering bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4798270"
+        },
+        {
+          "when": {
+            "aan _of _in een gebouw zonwering bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4199914"
+        }
+      ]
+    },
+    {
+      "id": "aan _of _in een gebouw zonwering bouwen CR",
+      "inputs": [
+        "plaats zonwering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "plaats zonwering UR",
+          "typeRef": "feel:string",
+          "id": "_4142430"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5223837"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "plaats zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "\"Niet aan of in een gebouw\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5496979"
+        },
+        {
+          "when": {
+            "plaats zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Niet aan of in een gebouw\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6934687"
+        }
+      ]
+    },
+    {
+      "id": "ZonweringBouwen vergunnningvrij",
+      "inputs": [
+        "aan _of _in een ander hoofdgebouw",
+        "woning _of woongebouw BBL Artikel 2.15f f",
+        "zonwering BBL Artikel 2.15f f",
+        "achtergevel rolluik luik _of hek",
+        "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd"
+      ],
+      "input_columns": [
+        {
+          "expression": "aan _of _in een ander hoofdgebouw",
+          "typeRef": "feel:boolean",
+          "id": "_5530513"
+        },
+        {
+          "expression": "woning _of woongebouw BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_8903268"
+        },
+        {
+          "expression": "zonwering BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_3135776"
+        },
+        {
+          "expression": "achtergevel rolluik luik _of hek",
+          "typeRef": "feel:boolean",
+          "id": "_4219210"
+        },
+        {
+          "expression": "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd",
+          "typeRef": "feel:boolean",
+          "id": "_5800212"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5992611"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "woning _of woongebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zonwering BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "achtergevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6237741"
+        },
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "woning _of woongebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zonwering BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8781708"
+        },
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "woning _of woongebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zonwering BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9912706"
+        },
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "woning _of woongebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zonwering BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "achtergevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1976121"
+        },
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "woning _of woongebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zonwering BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_630354"
+        },
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "woning _of woongebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zonwering BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1136719"
+        }
+      ]
+    },
+    {
+      "id": "aan _of _in een ander hoofdgebouw",
+      "inputs": [
+        "ander hoofdgebouw BBL Artikel 2.15f f",
+        "rolhek_ luik _of rolluik BBL Artikel 2.15f f",
+        "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_",
+        "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_",
+        "openbaar zichtbare gevels rolluik luik _of hek"
+      ],
+      "input_columns": [
+        {
+          "expression": "ander hoofdgebouw BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_5979161"
+        },
+        {
+          "expression": "rolhek_ luik _of rolluik BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_2704169"
+        },
+        {
+          "expression": "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_",
+          "typeRef": "feel:boolean",
+          "id": "_8538237"
+        },
+        {
+          "expression": "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_",
+          "typeRef": "feel:boolean",
+          "id": "_5341519"
+        },
+        {
+          "expression": "openbaar zichtbare gevels rolluik luik _of hek",
+          "typeRef": "feel:boolean",
+          "id": "_5495443"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5788195"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "ander hoofdgebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "rolhek_ luik _of rolluik BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "openbaar zichtbare gevels rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8499894"
+        },
+        {
+          "when": {
+            "ander hoofdgebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "rolhek_ luik _of rolluik BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "openbaar zichtbare gevels rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4561619"
+        },
+        {
+          "when": {
+            "ander hoofdgebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "rolhek_ luik _of rolluik BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "openbaar zichtbare gevels rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8451354"
+        },
+        {
+          "when": {
+            "ander hoofdgebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "rolhek_ luik _of rolluik BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "openbaar zichtbare gevels rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9075986"
+        },
+        {
+          "when": {
+            "ander hoofdgebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "rolhek_ luik _of rolluik BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "openbaar zichtbare gevels rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5996960"
+        },
+        {
+          "when": {
+            "ander hoofdgebouw BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "rolhek_ luik _of rolluik BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "openbaar zichtbare gevels rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5952930"
+        }
+      ]
+    },
+    {
+      "id": "ander hoofdgebouw BBL Artikel 2.15f f",
+      "inputs": [
+        "aan _of _in een ander hoofdgebouw zonwering bouwen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aan _of _in een ander hoofdgebouw zonwering bouwen CR",
+          "typeRef": "feel:boolean",
+          "id": "_5554124"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2237666"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw zonwering bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1970139"
+        },
+        {
+          "when": {
+            "aan _of _in een ander hoofdgebouw zonwering bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8198774"
+        }
+      ]
+    },
+    {
+      "id": "aan _of _in een ander hoofdgebouw zonwering bouwen CR",
+      "inputs": [
+        "plaats zonwering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "plaats zonwering UR",
+          "typeRef": "feel:string",
+          "id": "_744437"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6782261"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "plaats zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "\"Aan of in een ander hoofdgebouw\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2002715"
+        },
+        {
+          "when": {
+            "plaats zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Aan of in een ander hoofdgebouw\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9423908"
+        }
+      ]
+    },
+    {
+      "id": "rolhek_ luik _of rolluik BBL Artikel 2.15f f",
+      "inputs": [
+        "rolhek luik _of rolluik CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rolhek luik _of rolluik CR",
+          "typeRef": "feel:boolean",
+          "id": "_1411703"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9237859"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rolhek luik _of rolluik CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6715838"
+        },
+        {
+          "when": {
+            "rolhek luik _of rolluik CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9607808"
+        }
+      ]
+    },
+    {
+      "id": "rolhek luik _of rolluik CR",
+      "inputs": [
+        "variant zonwering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "variant zonwering UR",
+          "typeRef": "feel:string",
+          "id": "_1735044"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7360809"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "variant zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "\"Rolhek of (rol)luik\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2140929"
+        },
+        {
+          "when": {
+            "variant zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Rolhek of (rol)luik\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8219707"
+        }
+      ]
+    },
+    {
+      "id": "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_",
+      "inputs": [
+        "luik rolluik _of rolhek geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "luik rolluik _of rolhek geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie UR",
+          "typeRef": "feel:boolean",
+          "id": "_424472"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7251643"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "luik rolluik _of rolhek geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3821861"
+        },
+        {
+          "when": {
+            "luik rolluik _of rolhek geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1109057"
+        }
+      ]
+    },
+    {
+      "id": "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_",
+      "inputs": [
+        "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen UR",
+          "typeRef": "feel:boolean",
+          "id": "_484928"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2184032"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5530348"
+        },
+        {
+          "when": {
+            "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7271646"
+        }
+      ]
+    },
+    {
+      "id": "openbaar zichtbare gevels rolluik luik _of hek",
+      "inputs": [
+        "voorwaarden zijgevel rolluik luik _of hek",
+        "_in _ voorgevel BBL Artikel 2.15f f"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorwaarden zijgevel rolluik luik _of hek",
+          "typeRef": "feel:boolean",
+          "id": "_7139666"
+        },
+        {
+          "expression": "_in _ voorgevel BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_1207245"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2928320"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorwaarden zijgevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_in _ voorgevel BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4911555"
+        },
+        {
+          "when": {
+            "voorwaarden zijgevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_in _ voorgevel BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5946316"
+        },
+        {
+          "when": {
+            "voorwaarden zijgevel rolluik luik _of hek": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in _ voorgevel BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7507951"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden zijgevel rolluik luik _of hek",
+      "inputs": [
+        "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f",
+        "zijgevel BBL Artikel 2.15f f"
+      ],
+      "input_columns": [
+        {
+          "expression": "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_2524729"
+        },
+        {
+          "expression": "zijgevel BBL Artikel 2.15f f",
+          "typeRef": "feel:boolean",
+          "id": "_8875701"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2985675"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijgevel BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6357910"
+        },
+        {
+          "when": {
+            "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijgevel BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2809871"
+        },
+        {
+          "when": {
+            "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijgevel BBL Artikel 2.15f f": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6558370"
+        }
+      ]
+    },
+    {
+      "id": "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f",
+      "inputs": [
+        "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR",
+          "typeRef": "feel:boolean",
+          "id": "_4243369"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4463398"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1309073"
+        },
+        {
+          "when": {
+            "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4481432"
+        }
+      ]
+    },
+    {
+      "id": "zijgevel BBL Artikel 2.15f f",
+      "inputs": [
+        "zijgevel luik rolluik _of rolhek CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijgevel luik rolluik _of rolhek CR",
+          "typeRef": "feel:boolean",
+          "id": "_1411111"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7979183"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijgevel luik rolluik _of rolhek CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1397069"
+        },
+        {
+          "when": {
+            "zijgevel luik rolluik _of rolhek CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8461456"
+        }
+      ]
+    },
+    {
+      "id": "zijgevel luik rolluik _of rolhek CR",
+      "inputs": [
+        "variant gevel luik rolluik _of rolhek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "variant gevel luik rolluik _of rolhek UR",
+          "typeRef": "feel:string",
+          "id": "_6137822"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6073985"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "variant gevel luik rolluik _of rolhek UR": {
+              "kind": "unary_tests",
+              "feel": "\"Zijgevel\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3459783"
+        },
+        {
+          "when": {
+            "variant gevel luik rolluik _of rolhek UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Zijgevel\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_442113"
+        }
+      ]
+    },
+    {
+      "id": "_in _ voorgevel BBL Artikel 2.15f f",
+      "inputs": [
+        "voorgevel luik rolluik _of rolhek CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorgevel luik rolluik _of rolhek CR",
+          "typeRef": "feel:boolean",
+          "id": "_3229829"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2252896"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorgevel luik rolluik _of rolhek CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8397374"
+        },
+        {
+          "when": {
+            "voorgevel luik rolluik _of rolhek CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3685757"
+        }
+      ]
+    },
+    {
+      "id": "voorgevel luik rolluik _of rolhek CR",
+      "inputs": [
+        "variant gevel luik rolluik _of rolhek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "variant gevel luik rolluik _of rolhek UR",
+          "typeRef": "feel:string",
+          "id": "_1868856"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1987850"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "variant gevel luik rolluik _of rolhek UR": {
+              "kind": "unary_tests",
+              "feel": "\"Voorgevel\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_955612"
+        },
+        {
+          "when": {
+            "variant gevel luik rolluik _of rolhek UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Voorgevel\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3348792"
+        }
+      ]
+    },
+    {
+      "id": "woning _of woongebouw BBL Artikel 2.15f f",
+      "inputs": [
+        "aan _of _in woning _of woongebouw zonwering bouwen CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aan _of _in woning _of woongebouw zonwering bouwen CR",
+          "typeRef": "feel:boolean",
+          "id": "_6933342"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5880697"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aan _of _in woning _of woongebouw zonwering bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1874564"
+        },
+        {
+          "when": {
+            "aan _of _in woning _of woongebouw zonwering bouwen CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8026502"
+        }
+      ]
+    },
+    {
+      "id": "aan _of _in woning _of woongebouw zonwering bouwen CR",
+      "inputs": [
+        "plaats zonwering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "plaats zonwering UR",
+          "typeRef": "feel:string",
+          "id": "_3230837"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3600605"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "plaats zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "\"Aan of in een woning of woongebouw\", \"Aan of in een ander gebouw\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8382347"
+        },
+        {
+          "when": {
+            "plaats zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Aan of in een woning of woongebouw\", \"Aan of in een ander gebouw\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1371840"
+        }
+      ]
+    },
+    {
+      "id": "zonwering BBL Artikel 2.15f f",
+      "inputs": [
+        "rolhek luik _of rolluik CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rolhek luik _of rolluik CR",
+          "typeRef": "feel:boolean",
+          "id": "_3549663"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1823015"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rolhek luik _of rolluik CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_379223"
+        },
+        {
+          "when": {
+            "rolhek luik _of rolluik CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3265712"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel rolluik luik _of hek",
+      "inputs": [
+        "achtergevel rolluik luik _of hek CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "achtergevel rolluik luik _of hek CR",
+          "typeRef": "feel:boolean",
+          "id": "_2392265"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1923121"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "achtergevel rolluik luik _of hek CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6306688"
+        },
+        {
+          "when": {
+            "achtergevel rolluik luik _of hek CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8097957"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel rolluik luik _of hek CR",
+      "inputs": [
+        "variant gevel luik rolluik _of rolhek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "variant gevel luik rolluik _of rolhek UR",
+          "typeRef": "feel:string",
+          "id": "_7321800"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8916965"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "variant gevel luik rolluik _of rolhek UR": {
+              "kind": "unary_tests",
+              "feel": "\"Achtergevel\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6372276"
+        },
+        {
+          "when": {
+            "variant gevel luik rolluik _of rolhek UR": {
+              "kind": "unary_tests",
+              "feel": "not(null,\"Achtergevel\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2835008"
+        }
+      ]
+    },
+    {
+      "id": "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd",
+      "inputs": [
+        "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd",
+        "zijgevel luik rolluik _of rolhek GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd",
+          "typeRef": "feel:boolean",
+          "id": "_1227891"
+        },
+        {
+          "expression": "zijgevel luik rolluik _of rolhek GS",
+          "typeRef": "feel:boolean",
+          "id": "_4348959"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9394838"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zijgevel luik rolluik _of rolhek GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8795692"
+        },
+        {
+          "when": {
+            "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zijgevel luik rolluik _of rolhek GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_797015"
+        },
+        {
+          "when": {
+            "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zijgevel luik rolluik _of rolhek GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4975861"
+        }
+      ]
+    },
+    {
+      "id": "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd",
+      "inputs": [
+        "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR",
+          "typeRef": "feel:boolean",
+          "id": "_3967630"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4981991"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4149209"
+        },
+        {
+          "when": {
+            "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2019814"
+        }
+      ]
+    },
+    {
+      "id": "zijgevel luik rolluik _of rolhek GS",
+      "inputs": [
+        "zijgevel luik rolluik _of rolhek CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "zijgevel luik rolluik _of rolhek CR",
+          "typeRef": "feel:boolean",
+          "id": "_5132879"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_884832"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "zijgevel luik rolluik _of rolhek CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5593316"
+        },
+        {
+          "when": {
+            "zijgevel luik rolluik _of rolhek CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4999563"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij monument ZonweringBouwen",
+      "inputs": [
+        "aanwezigheid monument ZonweringBouwen GS",
+        "vergunningvrij bouwen monument aanwezig ZonweringBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid monument ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_1014654"
+        },
+        {
+          "expression": "vergunningvrij bouwen monument aanwezig ZonweringBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_7805564"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5175897"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen monument aanwezig ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2777969"
+        },
+        {
+          "when": {
+            "aanwezigheid monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen monument aanwezig ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2721944"
+        },
+        {
+          "when": {
+            "aanwezigheid monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen monument aanwezig ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3342580"
+        }
+      ]
+    },
+    {
+      "id": "aanwezigheid monument ZonweringBouwen GS",
+      "inputs": [
+        "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_9819461"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2275475"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_758206"
+        },
+        {
+          "when": {
+            "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4718339"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen monument aanwezig ZonweringBouwen",
+      "inputs": [
+        "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS",
+        "bouwwerkzaamheden bij monument ZonweringBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_3483511"
+        },
+        {
+          "expression": "bouwwerkzaamheden bij monument ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_2376801"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7806388"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden bij monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4561958"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden bij monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1949228"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden bij monument ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5309533"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden aan op _in monument bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan op _in monument bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_6723661"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_396756"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2878978"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan op _in monument bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8475469"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden bij monument ZonweringBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden bij UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden bij UR",
+          "typeRef": "feel:boolean",
+          "id": "_5591083"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3059110"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden bij UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2844920"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden bij UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4145670"
+        }
+      ]
+    },
+    {
+      "id": "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS",
+        "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_1115366"
+        },
+        {
+          "expression": "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen",
+          "typeRef": "feel:boolean",
+          "id": "_4466106"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7933600"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1992385"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4192151"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_312220"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_1169614"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2025790"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9407121"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2378693"
+        }
+      ]
+    },
+    {
+      "id": "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS",
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS",
+        "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_1696495"
+        },
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_7273369"
+        },
+        {
+          "expression": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS",
+          "typeRef": "feel:boolean",
+          "id": "_6568293"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2515305"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1802848"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3502534"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6401286"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8715415"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+          "typeRef": "feel:boolean",
+          "id": "_5960247"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5994874"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1975305"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_411125"
+        }
+      ]
+    },
+    {
+      "id": "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS",
+      "inputs": [
+        "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+          "typeRef": "feel:boolean",
+          "id": "_7824293"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7214290"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6537104"
+        },
+        {
+          "when": {
+            "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2013404"
+        }
+      ]
+    },
+    {
+      "id": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS",
+      "inputs": [
+        "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_8775612"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4296941"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6217230"
+        },
+        {
+          "when": {
+            "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9125551"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud ZonweringBouwen GS",
+      "inputs": [
+        "voorbehoud welstand BouwwerkBouwenBbl UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud welstand BouwwerkBouwenBbl UR",
+          "typeRef": "feel:boolean",
+          "id": "_5624503"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7239934"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1539593"
+        },
+        {
+          "when": {
+            "voorbehoud welstand BouwwerkBouwenBbl UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4575658"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - ZonweringBouwen",
+      "Outcome - ZonweringBouwen"
+    ],
+    [
+      "Toestemmingen - Vergunningvrij - ZonweringBouwen",
+      "Outcome - ZonweringBouwen"
+    ],
+    [
+      "Nieuwe zonwering toepassingsbereik",
+      "Toepassingsbereik - ZonweringBouwen"
+    ],
+    [
+      "Vaste Waarde TRUE",
+      "Nieuwe zonwering toepassingsbereik"
+    ],
+    [
+      "aan _of _in _ gebouw BBL Artikel 2.15f f",
+      "Toestemmingen - Vergunningvrij - ZonweringBouwen"
+    ],
+    [
+      "ZonweringBouwen vergunnningvrij",
+      "Toestemmingen - Vergunningvrij - ZonweringBouwen"
+    ],
+    [
+      "toestemmingvrij monument ZonweringBouwen",
+      "Toestemmingen - Vergunningvrij - ZonweringBouwen"
+    ],
+    [
+      "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen",
+      "Toestemmingen - Vergunningvrij - ZonweringBouwen"
+    ],
+    [
+      "voorbehoud ZonweringBouwen GS",
+      "Toestemmingen - Vergunningvrij - ZonweringBouwen"
+    ],
+    [
+      "aan _of _in een gebouw zonwering bouwen CR",
+      "aan _of _in _ gebouw BBL Artikel 2.15f f"
+    ],
+    [
+      "plaats zonwering UR",
+      "aan _of _in een gebouw zonwering bouwen CR"
+    ],
+    [
+      "aan _of _in een ander hoofdgebouw",
+      "ZonweringBouwen vergunnningvrij"
+    ],
+    [
+      "woning _of woongebouw BBL Artikel 2.15f f",
+      "ZonweringBouwen vergunnningvrij"
+    ],
+    [
+      "zonwering BBL Artikel 2.15f f",
+      "ZonweringBouwen vergunnningvrij"
+    ],
+    [
+      "achtergevel rolluik luik _of hek",
+      "ZonweringBouwen vergunnningvrij"
+    ],
+    [
+      "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd",
+      "ZonweringBouwen vergunnningvrij"
+    ],
+    [
+      "ander hoofdgebouw BBL Artikel 2.15f f",
+      "aan _of _in een ander hoofdgebouw"
+    ],
+    [
+      "rolhek_ luik _of rolluik BBL Artikel 2.15f f",
+      "aan _of _in een ander hoofdgebouw"
+    ],
+    [
+      "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_",
+      "aan _of _in een ander hoofdgebouw"
+    ],
+    [
+      "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_",
+      "aan _of _in een ander hoofdgebouw"
+    ],
+    [
+      "openbaar zichtbare gevels rolluik luik _of hek",
+      "aan _of _in een ander hoofdgebouw"
+    ],
+    [
+      "aan _of _in een ander hoofdgebouw zonwering bouwen CR",
+      "ander hoofdgebouw BBL Artikel 2.15f f"
+    ],
+    [
+      "plaats zonwering UR",
+      "aan _of _in een ander hoofdgebouw zonwering bouwen CR"
+    ],
+    [
+      "rolhek luik _of rolluik CR",
+      "rolhek_ luik _of rolluik BBL Artikel 2.15f f"
+    ],
+    [
+      "variant zonwering UR",
+      "rolhek luik _of rolluik CR"
+    ],
+    [
+      "luik rolluik _of rolhek geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie UR",
+      "geplaatst aan _ binnenzijde van _ uitwendige scheidingsconstructie BBL Artikel 2.15f f 1_"
+    ],
+    [
+      "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen UR",
+      "voor ten minste 75 _ voorzien van glasheldere doorkijkopeningen BBL Artikel 2.15f f 2_"
+    ],
+    [
+      "voorwaarden zijgevel rolluik luik _of hek",
+      "openbaar zichtbare gevels rolluik luik _of hek"
+    ],
+    [
+      "_in _ voorgevel BBL Artikel 2.15f f",
+      "openbaar zichtbare gevels rolluik luik _of hek"
+    ],
+    [
+      "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f",
+      "voorwaarden zijgevel rolluik luik _of hek"
+    ],
+    [
+      "zijgevel BBL Artikel 2.15f f",
+      "voorwaarden zijgevel rolluik luik _of hek"
+    ],
+    [
+      "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR",
+      "naar openbaar toegankelijk gebied gekeerde BBL Artikel 2.15f f"
+    ],
+    [
+      "zijgevel luik rolluik _of rolhek CR",
+      "zijgevel BBL Artikel 2.15f f"
+    ],
+    [
+      "variant gevel luik rolluik _of rolhek UR",
+      "zijgevel luik rolluik _of rolhek CR"
+    ],
+    [
+      "voorgevel luik rolluik _of rolhek CR",
+      "_in _ voorgevel BBL Artikel 2.15f f"
+    ],
+    [
+      "variant gevel luik rolluik _of rolhek UR",
+      "voorgevel luik rolluik _of rolhek CR"
+    ],
+    [
+      "aan _of _in woning _of woongebouw zonwering bouwen CR",
+      "woning _of woongebouw BBL Artikel 2.15f f"
+    ],
+    [
+      "plaats zonwering UR",
+      "aan _of _in woning _of woongebouw zonwering bouwen CR"
+    ],
+    [
+      "rolhek luik _of rolluik CR",
+      "zonwering BBL Artikel 2.15f f"
+    ],
+    [
+      "achtergevel rolluik luik _of hek CR",
+      "achtergevel rolluik luik _of hek"
+    ],
+    [
+      "variant gevel luik rolluik _of rolhek UR",
+      "achtergevel rolluik luik _of hek CR"
+    ],
+    [
+      "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd",
+      "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd"
+    ],
+    [
+      "zijgevel luik rolluik _of rolhek GS",
+      "zijgevel rolhek _of luik niet naar openbaar gebied gekeerd"
+    ],
+    [
+      "zijgevel naar openbaar toegankelijk gebied gekeerd zonwering UR",
+      "zijgevel rolluik luik _of hek naar openbaar gebied gekeerd"
+    ],
+    [
+      "zijgevel luik rolluik _of rolhek CR",
+      "zijgevel luik rolluik _of rolhek GS"
+    ],
+    [
+      "aanwezigheid monument ZonweringBouwen GS",
+      "toestemmingvrij monument ZonweringBouwen"
+    ],
+    [
+      "vergunningvrij bouwen monument aanwezig ZonweringBouwen",
+      "toestemmingvrij monument ZonweringBouwen"
+    ],
+    [
+      "aanwezigheid beschermd voorbeschermd archeologisch monument bbl UR",
+      "aanwezigheid monument ZonweringBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS",
+      "vergunningvrij bouwen monument aanwezig ZonweringBouwen"
+    ],
+    [
+      "bouwwerkzaamheden bij monument ZonweringBouwen GS",
+      "vergunningvrij bouwen monument aanwezig ZonweringBouwen"
+    ],
+    [
+      "bouwwerkzaamheden aan op _in monument bbl UR",
+      "bouwwerkzaamheden _in aan op monument ZonweringBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden bij UR",
+      "bouwwerkzaamheden bij monument ZonweringBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS",
+      "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen"
+    ],
+    [
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen",
+      "toestemmingvrij beschermd stads _of dorpsgezicht ZonweringBouwen"
+    ],
+    [
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht bbl UR",
+      "bouwwerkzaamheden plaats rijksbeschermd stads dorpsgezicht ZonweringBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen"
+    ],
+    [
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS",
+      "vergunningvrij bouwen beschermd stads _of dorpsgezicht ZonweringBouwen"
+    ],
+    [
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak UR",
+      "bouwwerkzaamheden voorgevel zijgevel dakvlak voorkant zijkant gebouw plat dak ZonweringBouwen GS"
+    ],
+    [
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak UR",
+      "bouwwerkzaamheden aan achtergevel _of achterdakvlak ZonweringBouwen GS"
+    ],
+    [
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied UR",
+      "achtergevel _of achterdakvlak gekeerd naar openbaar toegankelijk gebied ZonweringBouwen GS"
+    ],
+    [
+      "voorbehoud welstand BouwwerkBouwenBbl UR",
+      "voorbehoud ZonweringBouwen GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

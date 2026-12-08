@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - Zwerfaval",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - Zwerfaval",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - Zwerfaval"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - Zwerfaval",
+          "typeRef": "feel:boolean",
+          "id": "_2352899"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3868544"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - Zwerfaval": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_9160292"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - Zwerfaval",
+      "inputs": [
+        "vaste waarde vergunningplicht zwerfafval GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde vergunningplicht zwerfafval GS",
+          "typeRef": "feel:boolean",
+          "id": "_8426147"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5210090"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde vergunningplicht zwerfafval GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7787232"
+        },
+        {
+          "when": {
+            "vaste waarde vergunningplicht zwerfafval GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7791354"
+        }
+      ]
+    },
+    {
+      "id": "vaste waarde vergunningplicht zwerfafval GS",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_6875854"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2352321"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7592560"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4059696"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - Zwerfaval",
+      "Outcome - Zwerfaval"
+    ],
+    [
+      "vaste waarde vergunningplicht zwerfafval GS",
+      "Toestemmingen - Vergunningplicht - Zwerfaval"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vaste waarde vergunningplicht zwerfafval GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 import tempfile
 import adaptation_replay as ar
-import v50_runtime as v
+import pipeline as v
 
 class ConditionalCompleteness(unittest.TestCase):
     def test_prompts(self):

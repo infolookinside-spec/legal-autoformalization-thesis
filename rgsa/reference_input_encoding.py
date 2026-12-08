@@ -2,8 +2,8 @@
 The interface vocabulary comes from the original DMN's direct input columns;
 STTR selection mode is administrative metadata, not frontend serialization.
 """
-import contract_v33 as vocabulary
-import contract_v34 as grouping
+import contracts.vocabulary as vocabulary
+import contracts.grouping as grouping
 import runtime
 
 ATTACHMENT='_reference_input_encoding'

@@ -1,0 +1,672 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - LozenTelenGewassen",
+  "external_variables": [
+    {
+      "id": "afvalwater van activiteiten bij soort bedrijf UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "afvalwater van activiteiten bij een bedrijf UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR",
+      "type": "feel:string",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - LozenTelenGewassen",
+      "inputs": [
+        "Toepassingsbereik - LozenTelenGewassen",
+        "Verplichtingen - Informatieplicht - LozenTelenGewassen"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - LozenTelenGewassen",
+          "typeRef": "feel:boolean",
+          "id": "_4453636"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - LozenTelenGewassen",
+          "typeRef": "feel:boolean",
+          "id": "_9868051"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3012149"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - LozenTelenGewassen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - LozenTelenGewassen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_2600515"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - LozenTelenGewassen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - LozenTelenGewassen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_7041605"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - LozenTelenGewassen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - LozenTelenGewassen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_3107629"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - LozenTelenGewassen",
+      "inputs": [
+        "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1",
+        "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1",
+        "afvalwater lozen van activiteiten bij bedrijf"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_4900092"
+        },
+        {
+          "expression": "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_8839339"
+        },
+        {
+          "expression": "afvalwater lozen van activiteiten bij bedrijf",
+          "typeRef": "feel:boolean",
+          "id": "_8923768"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2000220"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "afvalwater lozen van activiteiten bij bedrijf": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8498413"
+        },
+        {
+          "when": {
+            "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "afvalwater lozen van activiteiten bij bedrijf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_438875"
+        },
+        {
+          "when": {
+            "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "afvalwater lozen van activiteiten bij bedrijf": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5335032"
+        },
+        {
+          "when": {
+            "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "afvalwater lozen van activiteiten bij bedrijf": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6915806"
+        }
+      ]
+    },
+    {
+      "id": "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1",
+      "inputs": [
+        "soort bedrijf afvalwater van activiteiten CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort bedrijf afvalwater van activiteiten CR",
+          "typeRef": "feel:boolean",
+          "id": "_3662756"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1772681"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort bedrijf afvalwater van activiteiten CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7170198"
+        },
+        {
+          "when": {
+            "soort bedrijf afvalwater van activiteiten CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2608398"
+        }
+      ]
+    },
+    {
+      "id": "soort bedrijf afvalwater van activiteiten CR",
+      "inputs": [
+        "afvalwater van activiteiten bij soort bedrijf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "afvalwater van activiteiten bij soort bedrijf UR",
+          "typeRef": "feel:string",
+          "id": "_4339269"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3047907"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afvalwater van activiteiten bij soort bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Agrarisch loonwerkbedrijf\") or contains(?,\"Bedrijf dat gewassen teelt in een gebouw\") or contains(?,\"Glastuinbouwbedrijf\") or contains(?,\"Bedrijf dat gewassen teelt in de openlucht\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3742956"
+        },
+        {
+          "when": {
+            "afvalwater van activiteiten bij soort bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Agrarisch loonwerkbedrijf\") or contains(?,\"Bedrijf dat gewassen teelt in een gebouw\") or contains(?,\"Glastuinbouwbedrijf\") or contains(?,\"Bedrijf dat gewassen teelt in de openlucht\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3685621"
+        }
+      ]
+    },
+    {
+      "id": "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1",
+      "inputs": [
+        "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR",
+          "typeRef": "feel:boolean",
+          "id": "_4194939"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4675108"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5536350"
+        },
+        {
+          "when": {
+            "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6220534"
+        }
+      ]
+    },
+    {
+      "id": "afvalwater lozen van activiteiten bij bedrijf",
+      "inputs": [
+        "afvalwater van activiteiten bij een bedrijf UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "afvalwater van activiteiten bij een bedrijf UR",
+          "typeRef": "feel:boolean",
+          "id": "_2260195"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5894363"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afvalwater van activiteiten bij een bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6867793"
+        },
+        {
+          "when": {
+            "afvalwater van activiteiten bij een bedrijf UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7198515"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - LozenTelenGewassen",
+      "inputs": [
+        "lozen_ bedoeld _in de artikelen 22.169 Op Artikel 22.166 Lid 1"
+      ],
+      "input_columns": [
+        {
+          "expression": "lozen_ bedoeld _in de artikelen 22.169 Op Artikel 22.166 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_5721885"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2498446"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "lozen_ bedoeld _in de artikelen 22.169 Op Artikel 22.166 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8337463"
+        },
+        {
+          "when": {
+            "lozen_ bedoeld _in de artikelen 22.169 Op Artikel 22.166 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6590113"
+        }
+      ]
+    },
+    {
+      "id": "lozen_ bedoeld _in de artikelen 22.169 Op Artikel 22.166 Lid 1",
+      "inputs": [
+        "herkomst lozing afvalwater vuilwaterriool _of verspreiden over landbouwgrond CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "herkomst lozing afvalwater vuilwaterriool _of verspreiden over landbouwgrond CR",
+          "typeRef": "feel:boolean",
+          "id": "_9074691"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8310029"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "herkomst lozing afvalwater vuilwaterriool _of verspreiden over landbouwgrond CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9322498"
+        },
+        {
+          "when": {
+            "herkomst lozing afvalwater vuilwaterriool _of verspreiden over landbouwgrond CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4788141"
+        }
+      ]
+    },
+    {
+      "id": "herkomst lozing afvalwater vuilwaterriool _of verspreiden over landbouwgrond CR",
+      "inputs": [
+        "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR",
+          "typeRef": "feel:string",
+          "id": "_4979152"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5614190"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Telen van gewassen in een gebouw, anders dan een kas\") or contains(?,\"Sorteren van biologisch geteeld fruit\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3020867"
+        },
+        {
+          "when": {
+            "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Telen van gewassen in een gebouw, anders dan een kas\") or contains(?,\"Sorteren van biologisch geteeld fruit\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1255812"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - LozenTelenGewassen",
+      "Outcome - LozenTelenGewassen"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - LozenTelenGewassen",
+      "Outcome - LozenTelenGewassen"
+    ],
+    [
+      "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1",
+      "Toepassingsbereik - LozenTelenGewassen"
+    ],
+    [
+      "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1",
+      "Toepassingsbereik - LozenTelenGewassen"
+    ],
+    [
+      "afvalwater lozen van activiteiten bij bedrijf",
+      "Toepassingsbereik - LozenTelenGewassen"
+    ],
+    [
+      "soort bedrijf afvalwater van activiteiten CR",
+      "lozen_ bedoeld _in de artikelen _ 22.170 Op Artikel 22.166 Lid 1"
+    ],
+    [
+      "afvalwater van activiteiten bij soort bedrijf UR",
+      "soort bedrijf afvalwater van activiteiten CR"
+    ],
+    [
+      "lozen afvalwatervan van telen kweken spoelen sorteren _in riool _of verspreiden over landbouwgrond UR",
+      "lozen van afvalwater afkomstig van _ telen_ kweken_ spoelen _of sorteren van gewassen Op Artikel 22.165 Lid 1"
+    ],
+    [
+      "afvalwater van activiteiten bij een bedrijf UR",
+      "afvalwater lozen van activiteiten bij bedrijf"
+    ],
+    [
+      "lozen_ bedoeld _in de artikelen 22.169 Op Artikel 22.166 Lid 1",
+      "Verplichtingen - Informatieplicht - LozenTelenGewassen"
+    ],
+    [
+      "herkomst lozing afvalwater vuilwaterriool _of verspreiden over landbouwgrond CR",
+      "lozen_ bedoeld _in de artikelen 22.169 Op Artikel 22.166 Lid 1"
+    ],
+    [
+      "herkomst afvalwater lozen _in vuilwaterriool _of verspreiden over landbouwgrond UR",
+      "herkomst lozing afvalwater vuilwaterriool _of verspreiden over landbouwgrond CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

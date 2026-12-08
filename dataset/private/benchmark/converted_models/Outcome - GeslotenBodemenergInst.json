@@ -1,0 +1,548 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GeslotenBodemenergInst",
+  "external_variables": [
+    {
+      "id": "impliciet antwoord Bodemenergiesysteem aanleggen _of gebruiken UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "aanleg _of gebruik van gesloten bodemenergiesysteem UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "gesloten bodemenergiesysteem interferentiegebied UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "met _ bodemzijdig vermogen van 70 kW _of meer UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GeslotenBodemenergInst",
+      "inputs": [
+        "Toepassingsbereik - GeslotenBodemenergInst",
+        "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - GeslotenBodemenergInst",
+          "typeRef": "feel:boolean",
+          "id": "_6887805"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst",
+          "typeRef": "feel:boolean",
+          "id": "_7743156"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6183593"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - GeslotenBodemenergInst": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_4957865"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GeslotenBodemenergInst": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_5426722"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GeslotenBodemenergInst": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_609085"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - GeslotenBodemenergInst",
+      "inputs": [
+        "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik",
+        "gebruiken _of aanleggen gesloten bodemenergiesysteem"
+      ],
+      "input_columns": [
+        {
+          "expression": "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_1388328"
+        },
+        {
+          "expression": "gebruiken _of aanleggen gesloten bodemenergiesysteem",
+          "typeRef": "feel:boolean",
+          "id": "_9151209"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5612010"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gebruiken _of aanleggen gesloten bodemenergiesysteem": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8546812"
+        },
+        {
+          "when": {
+            "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gebruiken _of aanleggen gesloten bodemenergiesysteem": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7928513"
+        },
+        {
+          "when": {
+            "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gebruiken _of aanleggen gesloten bodemenergiesysteem": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_565837"
+        }
+      ]
+    },
+    {
+      "id": "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik",
+      "inputs": [
+        "impliciet antwoord Bodemenergiesysteem aanleggen _of gebruiken UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "impliciet antwoord Bodemenergiesysteem aanleggen _of gebruiken UR",
+          "typeRef": "feel:boolean",
+          "id": "_7431795"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3910343"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "impliciet antwoord Bodemenergiesysteem aanleggen _of gebruiken UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2765134"
+        },
+        {
+          "when": {
+            "impliciet antwoord Bodemenergiesysteem aanleggen _of gebruiken UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5303420"
+        }
+      ]
+    },
+    {
+      "id": "gebruiken _of aanleggen gesloten bodemenergiesysteem",
+      "inputs": [
+        "aanleg _of gebruik van gesloten bodemenergiesysteem UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "aanleg _of gebruik van gesloten bodemenergiesysteem UR",
+          "typeRef": "feel:boolean",
+          "id": "_6493555"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1155675"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "aanleg _of gebruik van gesloten bodemenergiesysteem UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3816037"
+        },
+        {
+          "when": {
+            "aanleg _of gebruik van gesloten bodemenergiesysteem UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3036686"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst",
+      "inputs": [
+        "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht",
+        "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1838943"
+        },
+        {
+          "expression": "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht",
+          "typeRef": "feel:boolean",
+          "id": "_9575953"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8980217"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_615770"
+        },
+        {
+          "when": {
+            "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4102111"
+        },
+        {
+          "when": {
+            "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9992471"
+        }
+      ]
+    },
+    {
+      "id": "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht",
+      "inputs": [
+        "gesloten bodemenergiesysteem interferentiegebied UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gesloten bodemenergiesysteem interferentiegebied UR",
+          "typeRef": "feel:boolean",
+          "id": "_9828871"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1429509"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gesloten bodemenergiesysteem interferentiegebied UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7814611"
+        },
+        {
+          "when": {
+            "gesloten bodemenergiesysteem interferentiegebied UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7843951"
+        }
+      ]
+    },
+    {
+      "id": "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht",
+      "inputs": [
+        "met _ bodemzijdig vermogen van 70 kW _of meer UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "met _ bodemzijdig vermogen van 70 kW _of meer UR",
+          "typeRef": "feel:boolean",
+          "id": "_8555801"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9958593"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "met _ bodemzijdig vermogen van 70 kW _of meer UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8925976"
+        },
+        {
+          "when": {
+            "met _ bodemzijdig vermogen van 70 kW _of meer UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3979757"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - GeslotenBodemenergInst",
+      "Outcome - GeslotenBodemenergInst"
+    ],
+    [
+      "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst",
+      "Outcome - GeslotenBodemenergInst"
+    ],
+    [
+      "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik",
+      "Toepassingsbereik - GeslotenBodemenergInst"
+    ],
+    [
+      "gebruiken _of aanleggen gesloten bodemenergiesysteem",
+      "Toepassingsbereik - GeslotenBodemenergInst"
+    ],
+    [
+      "impliciet antwoord Bodemenergiesysteem aanleggen _of gebruiken UR",
+      "gesloten bodemenergiesysteem aan te leggen _of te gebruiken Op 5 Artikel 22.260 Lid 1 Toepassingsbereik"
+    ],
+    [
+      "aanleg _of gebruik van gesloten bodemenergiesysteem UR",
+      "gebruiken _of aanleggen gesloten bodemenergiesysteem"
+    ],
+    [
+      "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht",
+      "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst"
+    ],
+    [
+      "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht",
+      "Toestemmingen - Vergunningplicht - GeslotenBodemenergInst"
+    ],
+    [
+      "gesloten bodemenergiesysteem interferentiegebied UR",
+      "_in _ interferentiegebied dat is aangewezen _in dit omgevingsplan _of bij gemeentelijke verordening _of omgevingsverordening Op 5 Artikel 22.260 Lid 1 a Toestemmingen Vergunningplicht"
+    ],
+    [
+      "met _ bodemzijdig vermogen van 70 kW _of meer UR",
+      "met _ bodemzijdig vermogen van 70 kW _of meer Op 5 Artikel 22.260 Lid 1 b Toestemmingen Vergunningplicht"
+    ]
+  ],
+  "conversion_warnings": []
+}

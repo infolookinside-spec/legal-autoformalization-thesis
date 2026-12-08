@@ -1,0 +1,803 @@
+{
+  "type": "SR_Notification",
+  "top_node": "Indieningsvereisten - Informatieplicht - GeluidProdWindturbine",
+  "external_variables": [
+    {
+      "id": "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "informatieplicht gewijzigde gegevens geluidonderzoek UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "geluidonderzoek UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Indieningsvereisten - Informatieplicht - GeluidProdWindturbine",
+      "inputs": [
+        "Op het bepalen Op Artikel 22.76"
+      ],
+      "input_columns": [
+        {
+          "expression": "Op het bepalen Op Artikel 22.76",
+          "typeRef": "feel:boolean",
+          "id": "_2345447"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2120784"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Op het bepalen Op Artikel 22.76": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9958073"
+        },
+        {
+          "when": {
+            "Op het bepalen Op Artikel 22.76": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2644365"
+        }
+      ]
+    },
+    {
+      "id": "Op het bepalen Op Artikel 22.76",
+      "inputs": [
+        "Indieningsvereisten - Informatieplicht - GeluidProdAct",
+        "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct"
+      ],
+      "input_columns": [
+        {
+          "expression": "Indieningsvereisten - Informatieplicht - GeluidProdAct",
+          "typeRef": "feel:boolean",
+          "id": "_7085619"
+        },
+        {
+          "expression": "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct",
+          "typeRef": "feel:boolean",
+          "id": "_3115061"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2426586"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Indieningsvereisten - Informatieplicht - GeluidProdAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2025233"
+        },
+        {
+          "when": {
+            "Indieningsvereisten - Informatieplicht - GeluidProdAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8029716"
+        },
+        {
+          "when": {
+            "Indieningsvereisten - Informatieplicht - GeluidProdAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9274359"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten - Informatieplicht - GeluidProdAct",
+      "inputs": [
+        "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2",
+        "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2"
+      ],
+      "input_columns": [
+        {
+          "expression": "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2",
+          "typeRef": "feel:boolean",
+          "id": "_1778290"
+        },
+        {
+          "expression": "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2",
+          "typeRef": "feel:boolean",
+          "id": "_1122315"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8807562"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6914423"
+        },
+        {
+          "when": {
+            "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4126626"
+        },
+        {
+          "when": {
+            "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9744603"
+        }
+      ]
+    },
+    {
+      "id": "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2",
+      "inputs": [
+        "informatieplicht veranderen activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht veranderen activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_478850"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4607874"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7549492"
+        },
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9245554"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht veranderen activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_4336020"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_685124"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4662905"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1596232"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2",
+      "inputs": [
+        "informatieplicht gewijzigde gegevens geluidonderzoek beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht gewijzigde gegevens geluidonderzoek beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1057676"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2214952"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht gewijzigde gegevens geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2031490"
+        },
+        {
+          "when": {
+            "informatieplicht gewijzigde gegevens geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3667628"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht gewijzigde gegevens geluidonderzoek beantwoord CR",
+      "inputs": [
+        "informatieplicht gewijzigde gegevens geluidonderzoek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht gewijzigde gegevens geluidonderzoek UR",
+          "typeRef": "feel:boolean",
+          "id": "_6441088"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3678413"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht gewijzigde gegevens geluidonderzoek UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8988434"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct",
+      "inputs": [
+        "begin van _ activiteit Op Artikel 22.59 Lid 1",
+        "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1"
+      ],
+      "input_columns": [
+        {
+          "expression": "begin van _ activiteit Op Artikel 22.59 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_7401400"
+        },
+        {
+          "expression": "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1",
+          "typeRef": "feel:boolean",
+          "id": "_5848865"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1437974"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "begin van _ activiteit Op Artikel 22.59 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8324186"
+        },
+        {
+          "when": {
+            "begin van _ activiteit Op Artikel 22.59 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2024867"
+        },
+        {
+          "when": {
+            "begin van _ activiteit Op Artikel 22.59 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9075997"
+        }
+      ]
+    },
+    {
+      "id": "begin van _ activiteit Op Artikel 22.59 Lid 1",
+      "inputs": [
+        "informatieplicht starten uitvoeren activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_6954456"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4663396"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3119356"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3061630"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht starten uitvoeren activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_3232494"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1525746"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1444698"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8752084"
+        }
+      ]
+    },
+    {
+      "id": "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1",
+      "inputs": [
+        "geluidonderzoek beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "geluidonderzoek beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_557119"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_307238"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_485244"
+        },
+        {
+          "when": {
+            "geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3524930"
+        }
+      ]
+    },
+    {
+      "id": "geluidonderzoek beantwoord CR",
+      "inputs": [
+        "geluidonderzoek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "geluidonderzoek UR",
+          "typeRef": "feel:boolean",
+          "id": "_6629623"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6286459"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "geluidonderzoek UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8626255"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Op het bepalen Op Artikel 22.76",
+      "Indieningsvereisten - Informatieplicht - GeluidProdWindturbine"
+    ],
+    [
+      "Indieningsvereisten - Informatieplicht - GeluidProdAct",
+      "Op het bepalen Op Artikel 22.76"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct",
+      "Op het bepalen Op Artikel 22.76"
+    ],
+    [
+      "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2",
+      "Indieningsvereisten - Informatieplicht - GeluidProdAct"
+    ],
+    [
+      "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2",
+      "Indieningsvereisten - Informatieplicht - GeluidProdAct"
+    ],
+    [
+      "informatieplicht veranderen activiteit CR",
+      "activiteit op _ andere manier _ verricht dan op grond van _ gegevens _in _ rapport van _ geluidonderzoek Op Artikel 22.59 Lid 2"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht veranderen activiteit CR"
+    ],
+    [
+      "informatieplicht gewijzigde gegevens geluidonderzoek beantwoord CR",
+      "gewijzigde gegevens verstrekt Op Artikel 22.59 Lid 2"
+    ],
+    [
+      "informatieplicht gewijzigde gegevens geluidonderzoek UR",
+      "informatieplicht gewijzigde gegevens geluidonderzoek beantwoord CR"
+    ],
+    [
+      "begin van _ activiteit Op Artikel 22.59 Lid 1",
+      "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct"
+    ],
+    [
+      "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1",
+      "Indieningsvereisten Informatieplicht - Starten uitvoeren GeluidProdAct"
+    ],
+    [
+      "informatieplicht starten uitvoeren activiteit CR",
+      "begin van _ activiteit Op Artikel 22.59 Lid 1"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht starten uitvoeren activiteit CR"
+    ],
+    [
+      "geluidonderzoek beantwoord CR",
+      "rapport van _ geluidonderzoek_ bedoeld _in artikel 22.58 Op Artikel 22.59 Lid 1"
+    ],
+    [
+      "geluidonderzoek UR",
+      "geluidonderzoek beantwoord CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

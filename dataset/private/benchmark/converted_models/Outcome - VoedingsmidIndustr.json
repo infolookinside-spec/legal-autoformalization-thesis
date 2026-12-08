@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - VoedingsmidIndustr",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - VoedingsmidIndustr",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - VoedingsmidIndustr"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - VoedingsmidIndustr",
+          "typeRef": "feel:boolean",
+          "id": "_1306980"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4474712"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - VoedingsmidIndustr": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_5644024"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - VoedingsmidIndustr",
+      "inputs": [
+        "vergunningplicht VoedingsmidIndustr GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningplicht VoedingsmidIndustr GS",
+          "typeRef": "feel:boolean",
+          "id": "_3818576"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3187287"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningplicht VoedingsmidIndustr GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3682642"
+        },
+        {
+          "when": {
+            "vergunningplicht VoedingsmidIndustr GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6146113"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht VoedingsmidIndustr GS",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_9642463"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9853006"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2647422"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_861225"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - VoedingsmidIndustr",
+      "Outcome - VoedingsmidIndustr"
+    ],
+    [
+      "vergunningplicht VoedingsmidIndustr GS",
+      "Toestemmingen - Vergunningplicht - VoedingsmidIndustr"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vergunningplicht VoedingsmidIndustr GS"
+    ]
+  ],
+  "conversion_warnings": []
+}

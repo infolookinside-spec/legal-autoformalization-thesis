@@ -1,13 +1,14 @@
+import source_paths
 import copy, json, unittest
 from pathlib import Path
-import v50_preflight as v
+import preflight as v
 import reference_input_behavior as b
 
 class CompressionPreflight(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         root=v.ROOT; cls.mid='Outcome - BouwwerkVeranderen'
-        cls.pkg=v.read(root/'prepared/packages'/f'{cls.mid}.json')
+        cls.pkg=v.read(source_paths.prepared(root)/'packages'/f'{cls.mid}.json')
         cls.g=v.read(root/'compression_v5/graphs'/f'{cls.mid}.json')
         cls.p=v.read(root/'compression_v5/private'/f'{cls.mid}.json')
         cls.ev=b.load(root)['models'][cls.mid]

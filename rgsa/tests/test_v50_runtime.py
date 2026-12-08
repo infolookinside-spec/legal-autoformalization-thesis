@@ -1,15 +1,16 @@
 """Offline end-to-end tests with real prepared graphs/sources, synthetic LLM replies.
 Fixtures test contracts and runtime, never the correctness of legal assessments.
 """
+import source_paths
 import copy, json, os, tempfile, unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-import v50_runtime as v
-import v50_joint as j
-import v50_retrieval as ret
-import v50_adaptation as adapt
-import runtime, rgsa, source_verification as sv
+import pipeline as v
+import joint_grounding as j
+import retrieval as ret
+import adaptation as adapt
+import runtime, legal_grounding, source_verification as sv
 import compact_legal
 
 
@@ -53,7 +54,7 @@ class Runtime(unittest.TestCase):
         self.fail('Unexpected call '+role)
     def test_strict_replay_and_no_benchmark(self):
         a=args();cfg=self.config(a)
-        with tempfile.TemporaryDirectory() as d,patch('compress_dmn_v5.compress',side_effect=AssertionError('runtime recompression')),patch('compress_dmn_v5.verify',side_effect=AssertionError('runtime benchmark')):
+        with tempfile.TemporaryDirectory() as d,patch('compress_graph.compress',side_effect=AssertionError('runtime recompression')),patch('compress_graph.verify',side_effect=AssertionError('runtime benchmark')):
             c=v.context(self.root,self.pp,self.small.plan['model_id'],a,self.env)
             status,p=v.execute(c,a,cfg,Path(d),self.cat,transport=self.simple)
             self.assertEqual(status['status'],sv.READY);self.assertEqual(status['journal']['llm_calls'],2);self.assertEqual(set(p),{'legal_corpus.json','interface_contract.json'})
@@ -188,7 +189,7 @@ class Runtime(unittest.TestCase):
         def fixture(role,body):
             if role=='v50_joint_review':return joint_review(issues=[issue])
             return self.simple(role,body)
-        with tempfile.TemporaryDirectory() as d,patch('v50_runtime.prepare_freeze',return_value=(None,[],[{'kind':'EXTERNAL_OUTPUT_CONTRACT_REQUIRED'}])):
+        with tempfile.TemporaryDirectory() as d,patch('pipeline.prepare_freeze',return_value=(None,[],[{'kind':'EXTERNAL_OUTPUT_CONTRACT_REQUIRED'}])):
             status,p=v.execute(self.small,a,cfg,Path(d),self.cat,transport=fixture);self.assertIsNone(p);self.assertEqual(status['reason'],'JOINT_FREEZE_SOURCE_OR_INTERFACE_GATE')
     def test_exhaustion_preserves_unresolved_io_and_non_normative(self):
         a=args(rounds=0);cfg=self.config(a)
@@ -240,7 +241,7 @@ class Runtime(unittest.TestCase):
             with patch('runtime.urllib.request.urlopen',side_effect=AssertionError('No HTTP on replay or export')):
                 self.assertEqual(v.verify_candidate(self.root,self.pp,folder,mid,env=self.env)[0],status)
                 q=v.read(folder/sv.QUEUE);att=sv.attestation_template(q);attfile=Path(d)/'attestations.json';v.dump(attfile,att)
-                f=SimpleNamespace(prepared=str(self.root/'prepared'),preflight=str(self.pp),audit=str(out),select=mid,provisional_sha=status['approval_sha256'],verification_file=str(attfile))
+                f=SimpleNamespace(prepared=str(source_paths.prepared(self.root)),preflight=str(self.pp),audit=str(out),select=mid,provisional_sha=status['approval_sha256'],verification_file=str(attfile))
                 with self.assertRaises(ValueError):v.finalize_sources(f)
                 for item in att:item.update(text_verified=True,structure_verified=True,historical_alignment_verified=True,reviewer='OFFLINE TEST ONLY',evidence='Synthetic transport fixture')
                 v.dump(attfile,att);v.finalize_sources(f);ready=v.read(folder/'status.json');self.assertEqual(ready['status'],sv.READY)

@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - ElektrWindturbine",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - ElektrWindturbine",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - ElektrWindturbine"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - ElektrWindturbine",
+          "typeRef": "feel:boolean",
+          "id": "_4081590"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9174785"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - ElektrWindturbine": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_7748416"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - ElektrWindturbine",
+      "inputs": [
+        "vaste waarde vergunningplichtig ElektrWindturbine"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde vergunningplichtig ElektrWindturbine",
+          "typeRef": "feel:boolean",
+          "id": "_2372142"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4767588"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde vergunningplichtig ElektrWindturbine": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3034482"
+        },
+        {
+          "when": {
+            "vaste waarde vergunningplichtig ElektrWindturbine": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2677959"
+        }
+      ]
+    },
+    {
+      "id": "vaste waarde vergunningplichtig ElektrWindturbine",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_8723999"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5336067"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2929055"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5478951"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - ElektrWindturbine",
+      "Outcome - ElektrWindturbine"
+    ],
+    [
+      "vaste waarde vergunningplichtig ElektrWindturbine",
+      "Toestemmingen - Vergunningplicht - ElektrWindturbine"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vaste waarde vergunningplichtig ElektrWindturbine"
+    ]
+  ],
+  "conversion_warnings": []
+}

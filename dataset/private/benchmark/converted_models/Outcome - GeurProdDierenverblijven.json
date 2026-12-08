@@ -1,0 +1,175 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GeurProdDierenverblijven",
+  "external_variables": [
+    {
+      "id": "vaste waarde FALSE",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GeurProdDierenverblijven",
+      "inputs": [
+        "Toestemmingen - Vergunningplicht - GeurProdDierenverblijven"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toestemmingen - Vergunningplicht - GeurProdDierenverblijven",
+          "typeRef": "feel:boolean",
+          "id": "_3886830"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6536966"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toestemmingen - Vergunningplicht - GeurProdDierenverblijven": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_6507340"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - GeurProdDierenverblijven",
+      "inputs": [
+        "vergunningplicht vaste waarde geurprod dierenverblijven"
+      ],
+      "input_columns": [
+        {
+          "expression": "vergunningplicht vaste waarde geurprod dierenverblijven",
+          "typeRef": "feel:boolean",
+          "id": "_4900077"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5011122"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vergunningplicht vaste waarde geurprod dierenverblijven": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3427310"
+        },
+        {
+          "when": {
+            "vergunningplicht vaste waarde geurprod dierenverblijven": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9517511"
+        }
+      ]
+    },
+    {
+      "id": "vergunningplicht vaste waarde geurprod dierenverblijven",
+      "inputs": [
+        "vaste waarde FALSE"
+      ],
+      "input_columns": [
+        {
+          "expression": "vaste waarde FALSE",
+          "typeRef": "feel:boolean",
+          "id": "_1986932"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9695498"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2892623"
+        },
+        {
+          "when": {
+            "vaste waarde FALSE": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9902705"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toestemmingen - Vergunningplicht - GeurProdDierenverblijven",
+      "Outcome - GeurProdDierenverblijven"
+    ],
+    [
+      "vergunningplicht vaste waarde geurprod dierenverblijven",
+      "Toestemmingen - Vergunningplicht - GeurProdDierenverblijven"
+    ],
+    [
+      "vaste waarde FALSE",
+      "vergunningplicht vaste waarde geurprod dierenverblijven"
+    ]
+  ],
+  "conversion_warnings": []
+}

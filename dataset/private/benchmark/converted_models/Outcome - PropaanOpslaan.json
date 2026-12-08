@@ -1,0 +1,448 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - PropaanOpslaan",
+  "external_variables": [
+    {
+      "id": "propaan _of propeen opslaan meerdere opslagtanks UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "opslagtank inhoud meer dan 150 liter UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "voorbehoud Vergunningplicht - PropaanOpslaan UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - PropaanOpslaan",
+      "inputs": [
+        "Toepassingsbereik - PropaanOpslaan",
+        "Toestemmingen - Vergunningplicht - PropaanOpslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - PropaanOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_9880813"
+        },
+        {
+          "expression": "Toestemmingen - Vergunningplicht - PropaanOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_1717578"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5129893"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Toestemmingen - Vergunningplicht - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_7026620"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Vergunningplicht\""
+            }
+          },
+          "rule_id": "_6173363"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Toestemmingen - Vergunningplicht - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_5687334"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - PropaanOpslaan",
+      "inputs": [
+        "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik",
+        "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik"
+      ],
+      "input_columns": [
+        {
+          "expression": "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_7093921"
+        },
+        {
+          "expression": "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_4997293"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2724061"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2451239"
+        },
+        {
+          "when": {
+            "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3356635"
+        },
+        {
+          "when": {
+            "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1940754"
+        }
+      ]
+    },
+    {
+      "id": "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik",
+      "inputs": [
+        "propaan _of propeen opslaan meerdere opslagtanks UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "propaan _of propeen opslaan meerdere opslagtanks UR",
+          "typeRef": "feel:boolean",
+          "id": "_5176160"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5587949"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "propaan _of propeen opslaan meerdere opslagtanks UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6232005"
+        },
+        {
+          "when": {
+            "propaan _of propeen opslaan meerdere opslagtanks UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_449182"
+        }
+      ]
+    },
+    {
+      "id": "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik",
+      "inputs": [
+        "opslagtank inhoud meer dan 150 liter UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "opslagtank inhoud meer dan 150 liter UR",
+          "typeRef": "feel:boolean",
+          "id": "_6056834"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8737470"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "opslagtank inhoud meer dan 150 liter UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1616039"
+        },
+        {
+          "when": {
+            "opslagtank inhoud meer dan 150 liter UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4810905"
+        }
+      ]
+    },
+    {
+      "id": "Toestemmingen - Vergunningplicht - PropaanOpslaan",
+      "inputs": [
+        "voorbehoud Vergunningplicht - PropaanOpslaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud Vergunningplicht - PropaanOpslaan",
+          "typeRef": "feel:boolean",
+          "id": "_1390591"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7826504"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud Vergunningplicht - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_863251"
+        },
+        {
+          "when": {
+            "voorbehoud Vergunningplicht - PropaanOpslaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1307085"
+        }
+      ]
+    },
+    {
+      "id": "voorbehoud Vergunningplicht - PropaanOpslaan",
+      "inputs": [
+        "voorbehoud Vergunningplicht - PropaanOpslaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "voorbehoud Vergunningplicht - PropaanOpslaan UR",
+          "typeRef": "feel:boolean",
+          "id": "_6351598"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4336814"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "voorbehoud Vergunningplicht - PropaanOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8360942"
+        },
+        {
+          "when": {
+            "voorbehoud Vergunningplicht - PropaanOpslaan UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5636628"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - PropaanOpslaan",
+      "Outcome - PropaanOpslaan"
+    ],
+    [
+      "Toestemmingen - Vergunningplicht - PropaanOpslaan",
+      "Outcome - PropaanOpslaan"
+    ],
+    [
+      "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik",
+      "Toepassingsbereik - PropaanOpslaan"
+    ],
+    [
+      "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik",
+      "Toepassingsbereik - PropaanOpslaan"
+    ],
+    [
+      "propaan _of propeen opslaan meerdere opslagtanks UR",
+      "_in meer dan twee opslagtanks Op 5 Artikel 22.262 Lid 1 Toepassingsbereik"
+    ],
+    [
+      "opslagtank inhoud meer dan 150 liter UR",
+      "propaan _of propeen op te slaan Op 5 Artikel 22.262 Lid 1 Toepassingsbereik"
+    ],
+    [
+      "voorbehoud Vergunningplicht - PropaanOpslaan",
+      "Toestemmingen - Vergunningplicht - PropaanOpslaan"
+    ],
+    [
+      "voorbehoud Vergunningplicht - PropaanOpslaan UR",
+      "voorbehoud Vergunningplicht - PropaanOpslaan"
+    ]
+  ],
+  "conversion_warnings": []
+}

@@ -4,9 +4,9 @@ from pathlib import Path
 from unittest.mock import patch
 import static_presence as sp
 import reference_input_behavior as behavior
-import v50_runtime as v
-import v50_joint as j
-import v50_adaptation as ad
+import pipeline as v
+import joint_grounding as j
+import adaptation as ad
 import runtime
 import test_v50_runtime as fx
 

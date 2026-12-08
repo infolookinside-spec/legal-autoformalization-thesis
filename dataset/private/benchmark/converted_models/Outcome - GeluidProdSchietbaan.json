@@ -1,0 +1,1872 @@
+{
+  "type": "Outcome",
+  "top_node": "Outcome - GeluidProdSchietbaan",
+  "external_variables": [
+    {
+      "id": "soort schietbaan UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "soort buitenschietbaan UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "binnenschietbaan gebouw open zijde UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "schietbaan gesloten afdekking UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "afstand binnenschietbaan tot dichtstbijzijnde geluidgevoelige gebouw UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Outcome - GeluidProdSchietbaan",
+      "inputs": [
+        "Toepassingsbereik - GeluidProdSchietbaan",
+        "Verplichtingen - Informatieplicht - GeluidProdSchietbaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "Toepassingsbereik - GeluidProdSchietbaan",
+          "typeRef": "feel:boolean",
+          "id": "_9204664"
+        },
+        {
+          "expression": "Verplichtingen - Informatieplicht - GeluidProdSchietbaan",
+          "typeRef": "feel:boolean",
+          "id": "_3502064"
+        }
+      ],
+      "hit_policy": "COLLECT",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7036865"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Toepassingsbereik - GeluidProdSchietbaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Verplichtingen - Informatieplicht - GeluidProdSchietbaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"NietVanToepassing\""
+            }
+          },
+          "rule_id": "_9826546"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GeluidProdSchietbaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - GeluidProdSchietbaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Toestemmingsvrij\""
+            }
+          },
+          "rule_id": "_4884109"
+        },
+        {
+          "when": {
+            "Toepassingsbereik - GeluidProdSchietbaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Verplichtingen - Informatieplicht - GeluidProdSchietbaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "\"Informatieplicht\""
+            }
+          },
+          "rule_id": "_3498691"
+        }
+      ]
+    },
+    {
+      "id": "Toepassingsbereik - GeluidProdSchietbaan",
+      "inputs": [
+        "keuze Militair springterrein GS",
+        "toepassingsbereik buitenschietbaan",
+        "toepassingsbereik binnenschietbaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze Militair springterrein GS",
+          "typeRef": "feel:boolean",
+          "id": "_4396248"
+        },
+        {
+          "expression": "toepassingsbereik buitenschietbaan",
+          "typeRef": "feel:boolean",
+          "id": "_9660941"
+        },
+        {
+          "expression": "toepassingsbereik binnenschietbaan",
+          "typeRef": "feel:boolean",
+          "id": "_6537890"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9428921"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze Militair springterrein GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toepassingsbereik buitenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "toepassingsbereik binnenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3642260"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toepassingsbereik buitenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toepassingsbereik binnenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4471954"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toepassingsbereik buitenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "toepassingsbereik binnenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3353028"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toepassingsbereik buitenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "toepassingsbereik binnenschietbaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3978119"
+        }
+      ]
+    },
+    {
+      "id": "keuze Militair springterrein GS",
+      "inputs": [
+        "keuze Militair springterrein CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze Militair springterrein CR",
+          "typeRef": "feel:boolean",
+          "id": "_8930013"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2756792"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze Militair springterrein CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8397736"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5251605"
+        }
+      ]
+    },
+    {
+      "id": "keuze Militair springterrein CR",
+      "inputs": [
+        "soort schietbaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort schietbaan UR",
+          "typeRef": "feel:string",
+          "id": "_6949163"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_368928"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "\"Militair springterrein\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5027102"
+        },
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Militair springterrein\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9984068"
+        }
+      ]
+    },
+    {
+      "id": "toepassingsbereik buitenschietbaan",
+      "inputs": [
+        "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik",
+        "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik"
+      ],
+      "input_columns": [
+        {
+          "expression": "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_7748796"
+        },
+        {
+          "expression": "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_3442195"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9324042"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5654591"
+        },
+        {
+          "when": {
+            "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2608036"
+        },
+        {
+          "when": {
+            "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2939551"
+        }
+      ]
+    },
+    {
+      "id": "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik",
+      "inputs": [
+        "andere buitenschietbaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "andere buitenschietbaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_4484127"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8186989"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "andere buitenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8101775"
+        },
+        {
+          "when": {
+            "andere buitenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6011480"
+        }
+      ]
+    },
+    {
+      "id": "andere buitenschietbaan CR",
+      "inputs": [
+        "soort buitenschietbaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort buitenschietbaan UR",
+          "typeRef": "feel:string",
+          "id": "_2761217"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3630569"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort buitenschietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "\"Andere buitenschietbaan\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1709304"
+        },
+        {
+          "when": {
+            "soort buitenschietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Andere buitenschietbaan\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7548971"
+        }
+      ]
+    },
+    {
+      "id": "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "inputs": [
+        "buitenschietbaan keuze CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "buitenschietbaan keuze CR",
+          "typeRef": "feel:boolean",
+          "id": "_4867017"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4080173"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "buitenschietbaan keuze CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3081334"
+        },
+        {
+          "when": {
+            "buitenschietbaan keuze CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_888078"
+        }
+      ]
+    },
+    {
+      "id": "buitenschietbaan keuze CR",
+      "inputs": [
+        "soort schietbaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort schietbaan UR",
+          "typeRef": "feel:string",
+          "id": "_5203005"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2754341"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "\"Buitenschietbaan\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6089700"
+        },
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Buitenschietbaan\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9190982"
+        }
+      ]
+    },
+    {
+      "id": "toepassingsbereik binnenschietbaan",
+      "inputs": [
+        "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+        "voorwaarden binnen toepassingsbereik binnen schietbaan"
+      ],
+      "input_columns": [
+        {
+          "expression": "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_5485571"
+        },
+        {
+          "expression": "voorwaarden binnen toepassingsbereik binnen schietbaan",
+          "typeRef": "feel:boolean",
+          "id": "_6117195"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_842974"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "voorwaarden binnen toepassingsbereik binnen schietbaan": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_869060"
+        },
+        {
+          "when": {
+            "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "voorwaarden binnen toepassingsbereik binnen schietbaan": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9209960"
+        },
+        {
+          "when": {
+            "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "voorwaarden binnen toepassingsbereik binnen schietbaan": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2324022"
+        }
+      ]
+    },
+    {
+      "id": "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "inputs": [
+        "keuze binnenschietbaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze binnenschietbaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_5059064"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8104139"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze binnenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5908682"
+        },
+        {
+          "when": {
+            "keuze binnenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1755861"
+        }
+      ]
+    },
+    {
+      "id": "keuze binnenschietbaan CR",
+      "inputs": [
+        "soort schietbaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort schietbaan UR",
+          "typeRef": "feel:string",
+          "id": "_3896049"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2367629"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "\"Binnenschietbaan\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_610160"
+        },
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Binnenschietbaan\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9921779"
+        }
+      ]
+    },
+    {
+      "id": "voorwaarden binnen toepassingsbereik binnen schietbaan",
+      "inputs": [
+        "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+        "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik"
+      ],
+      "input_columns": [
+        {
+          "expression": "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_3570235"
+        },
+        {
+          "expression": "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+          "typeRef": "feel:boolean",
+          "id": "_5428735"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3532028"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7183357"
+        },
+        {
+          "when": {
+            "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8330708"
+        },
+        {
+          "when": {
+            "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2462973"
+        }
+      ]
+    },
+    {
+      "id": "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "inputs": [
+        "binnenschietbaan gebouw open zijde UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "binnenschietbaan gebouw open zijde UR",
+          "typeRef": "feel:boolean",
+          "id": "_8556421"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3844925"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "binnenschietbaan gebouw open zijde UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7355875"
+        },
+        {
+          "when": {
+            "binnenschietbaan gebouw open zijde UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9914578"
+        }
+      ]
+    },
+    {
+      "id": "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "inputs": [
+        "schietbaan gesloten afdekking UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "schietbaan gesloten afdekking UR",
+          "typeRef": "feel:boolean",
+          "id": "_6721414"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9951301"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "schietbaan gesloten afdekking UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5699347"
+        },
+        {
+          "when": {
+            "schietbaan gesloten afdekking UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2986698"
+        }
+      ]
+    },
+    {
+      "id": "Verplichtingen - Informatieplicht - GeluidProdSchietbaan",
+      "inputs": [
+        "keuze Militair springterrein info GS",
+        "binnenschietbaan informatieplicht",
+        "buitenschietbaan informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze Militair springterrein info GS",
+          "typeRef": "feel:boolean",
+          "id": "_9288180"
+        },
+        {
+          "expression": "binnenschietbaan informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_5456203"
+        },
+        {
+          "expression": "buitenschietbaan informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_4664739"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3592589"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze Militair springterrein info GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "binnenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "buitenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6895287"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein info GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "binnenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "buitenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4376222"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein info GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "binnenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "buitenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3371296"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein info GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "binnenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "buitenschietbaan informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2050977"
+        }
+      ]
+    },
+    {
+      "id": "keuze Militair springterrein info GS",
+      "inputs": [
+        "keuze Militair springterrein CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "keuze Militair springterrein CR",
+          "typeRef": "feel:boolean",
+          "id": "_5572857"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6086278"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "keuze Militair springterrein CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6810614"
+        },
+        {
+          "when": {
+            "keuze Militair springterrein CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_359071"
+        }
+      ]
+    },
+    {
+      "id": "binnenschietbaan informatieplicht",
+      "inputs": [
+        "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht",
+        "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1492600"
+        },
+        {
+          "expression": "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1024301"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4583193"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7006770"
+        },
+        {
+          "when": {
+            "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2853255"
+        },
+        {
+          "when": {
+            "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3191941"
+        }
+      ]
+    },
+    {
+      "id": "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht",
+      "inputs": [
+        "binnenschietbaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "binnenschietbaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_8836926"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6880005"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "binnenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2973548"
+        },
+        {
+          "when": {
+            "binnenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1232959"
+        }
+      ]
+    },
+    {
+      "id": "binnenschietbaan CR",
+      "inputs": [
+        "soort schietbaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort schietbaan UR",
+          "typeRef": "feel:string",
+          "id": "_697037"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4114221"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "\"Binnenschietbaan\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3102219"
+        },
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Binnenschietbaan\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9192551"
+        }
+      ]
+    },
+    {
+      "id": "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht",
+      "inputs": [
+        "afstand binnenschietbaan tot dichtstbijzijnde geluidgevoelige gebouw UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "afstand binnenschietbaan tot dichtstbijzijnde geluidgevoelige gebouw UR",
+          "typeRef": "feel:boolean",
+          "id": "_7993996"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8849736"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "afstand binnenschietbaan tot dichtstbijzijnde geluidgevoelige gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2233964"
+        },
+        {
+          "when": {
+            "afstand binnenschietbaan tot dichtstbijzijnde geluidgevoelige gebouw UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3601294"
+        }
+      ]
+    },
+    {
+      "id": "buitenschietbaan informatieplicht",
+      "inputs": [
+        "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht",
+        "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_9438130"
+        },
+        {
+          "expression": "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_1372242"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9200482"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2680774"
+        },
+        {
+          "when": {
+            "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9225915"
+        },
+        {
+          "when": {
+            "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_652050"
+        }
+      ]
+    },
+    {
+      "id": "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht",
+      "inputs": [
+        "andere buitenschietbaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "andere buitenschietbaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_4711049"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9054321"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "andere buitenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4637178"
+        },
+        {
+          "when": {
+            "andere buitenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_525089"
+        }
+      ]
+    },
+    {
+      "id": "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht",
+      "inputs": [
+        "buitenschietbaan CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "buitenschietbaan CR",
+          "typeRef": "feel:boolean",
+          "id": "_3660704"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2427536"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "buitenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7519959"
+        },
+        {
+          "when": {
+            "buitenschietbaan CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_702639"
+        }
+      ]
+    },
+    {
+      "id": "buitenschietbaan CR",
+      "inputs": [
+        "soort schietbaan UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "soort schietbaan UR",
+          "typeRef": "feel:string",
+          "id": "_5535631"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_815479"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "\"Buitenschietbaan\""
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3275057"
+        },
+        {
+          "when": {
+            "soort schietbaan UR": {
+              "kind": "unary_tests",
+              "feel": "not(null, \"Buitenschietbaan\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2032477"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Toepassingsbereik - GeluidProdSchietbaan",
+      "Outcome - GeluidProdSchietbaan"
+    ],
+    [
+      "Verplichtingen - Informatieplicht - GeluidProdSchietbaan",
+      "Outcome - GeluidProdSchietbaan"
+    ],
+    [
+      "keuze Militair springterrein GS",
+      "Toepassingsbereik - GeluidProdSchietbaan"
+    ],
+    [
+      "toepassingsbereik buitenschietbaan",
+      "Toepassingsbereik - GeluidProdSchietbaan"
+    ],
+    [
+      "toepassingsbereik binnenschietbaan",
+      "Toepassingsbereik - GeluidProdSchietbaan"
+    ],
+    [
+      "keuze Militair springterrein CR",
+      "keuze Militair springterrein GS"
+    ],
+    [
+      "soort schietbaan UR",
+      "keuze Militair springterrein CR"
+    ],
+    [
+      "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik",
+      "toepassingsbereik buitenschietbaan"
+    ],
+    [
+      "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "toepassingsbereik buitenschietbaan"
+    ],
+    [
+      "andere buitenschietbaan CR",
+      "traditioneel schieten door schutterijen _of schuttersgilden Op 5 Artikel 22.79 Lid 2 Toepassingsbereik"
+    ],
+    [
+      "soort buitenschietbaan UR",
+      "andere buitenschietbaan CR"
+    ],
+    [
+      "buitenschietbaan keuze CR",
+      "_in de buitenlucht _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik"
+    ],
+    [
+      "soort schietbaan UR",
+      "buitenschietbaan keuze CR"
+    ],
+    [
+      "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "toepassingsbereik binnenschietbaan"
+    ],
+    [
+      "voorwaarden binnen toepassingsbereik binnen schietbaan",
+      "toepassingsbereik binnenschietbaan"
+    ],
+    [
+      "keuze binnenschietbaan CR",
+      "_in een gebouw _ schietbaan Op 5 Artikel 22.79 Lid 1 Toepassingsbereik"
+    ],
+    [
+      "soort schietbaan UR",
+      "keuze binnenschietbaan CR"
+    ],
+    [
+      "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "voorwaarden binnen toepassingsbereik binnen schietbaan"
+    ],
+    [
+      "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik",
+      "voorwaarden binnen toepassingsbereik binnen schietbaan"
+    ],
+    [
+      "binnenschietbaan gebouw open zijde UR",
+      "gebouw met _ open zijde Op 5 Artikel 22.79 Lid 1 Toepassingsbereik"
+    ],
+    [
+      "schietbaan gesloten afdekking UR",
+      "zonder gesloten afdekking Op 5 Artikel 22.79 Lid 1 Toepassingsbereik"
+    ],
+    [
+      "keuze Militair springterrein info GS",
+      "Verplichtingen - Informatieplicht - GeluidProdSchietbaan"
+    ],
+    [
+      "binnenschietbaan informatieplicht",
+      "Verplichtingen - Informatieplicht - GeluidProdSchietbaan"
+    ],
+    [
+      "buitenschietbaan informatieplicht",
+      "Verplichtingen - Informatieplicht - GeluidProdSchietbaan"
+    ],
+    [
+      "keuze Militair springterrein CR",
+      "keuze Militair springterrein info GS"
+    ],
+    [
+      "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht",
+      "binnenschietbaan informatieplicht"
+    ],
+    [
+      "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht",
+      "binnenschietbaan informatieplicht"
+    ],
+    [
+      "binnenschietbaan CR",
+      "binnenschietbaan Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht"
+    ],
+    [
+      "soort schietbaan UR",
+      "binnenschietbaan CR"
+    ],
+    [
+      "afstand binnenschietbaan tot dichtstbijzijnde geluidgevoelige gebouw UR",
+      "als _ afstand van _ binnenschietbaan tot _ dichtstbijzijnde geluidgevoelige gebouw kleiner is dan 50 m Op 5 Artikel 22.60 Lid 1 g Verplichtingen Informatieplicht"
+    ],
+    [
+      "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht",
+      "buitenschietbaan informatieplicht"
+    ],
+    [
+      "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht",
+      "buitenschietbaan informatieplicht"
+    ],
+    [
+      "andere buitenschietbaan CR",
+      "als bedoeld _in artikel 22.77 Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht"
+    ],
+    [
+      "buitenschietbaan CR",
+      "buitenschietbaan Op 5 Artikel 22.60 Lid 1 h Verplichtingen Informatieplicht"
+    ],
+    [
+      "soort schietbaan UR",
+      "buitenschietbaan CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

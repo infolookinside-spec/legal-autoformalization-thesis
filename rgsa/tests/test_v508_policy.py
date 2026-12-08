@@ -1,6 +1,6 @@
 import tempfile, unittest
 from pathlib import Path
-import v50_runtime as v
+import pipeline as v
 import test_v50_runtime as fx
 
 class ConditionalAdaptation(unittest.TestCase):

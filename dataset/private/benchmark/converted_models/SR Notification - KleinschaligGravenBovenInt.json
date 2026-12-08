@@ -1,0 +1,469 @@
+{
+  "type": "SR_Notification",
+  "top_node": "Indieningsvereisten - Informatieplicht - KleinschaligGravenBovenInt",
+  "external_variables": [
+    {
+      "id": "begrenzing locatie activiteit variant 2 UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+      "type": "feel:date",
+      "domain": []
+    },
+    {
+      "id": "verwachte duur ervan KleinschaligGravenBovenInt UR",
+      "type": "feel:string",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Indieningsvereisten - Informatieplicht - KleinschaligGravenBovenInt",
+      "inputs": [
+        "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a",
+        "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b",
+        "verwachte duur ervan Op Artikel 22.128 Lid 1 c"
+      ],
+      "input_columns": [
+        {
+          "expression": "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a",
+          "typeRef": "feel:boolean",
+          "id": "_407188"
+        },
+        {
+          "expression": "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b",
+          "typeRef": "feel:boolean",
+          "id": "_1085581"
+        },
+        {
+          "expression": "verwachte duur ervan Op Artikel 22.128 Lid 1 c",
+          "typeRef": "feel:boolean",
+          "id": "_6991060"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_613837"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "verwachte duur ervan Op Artikel 22.128 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_788344"
+        },
+        {
+          "when": {
+            "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "verwachte duur ervan Op Artikel 22.128 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2974975"
+        },
+        {
+          "when": {
+            "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "verwachte duur ervan Op Artikel 22.128 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2333524"
+        },
+        {
+          "when": {
+            "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "verwachte duur ervan Op Artikel 22.128 Lid 1 c": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7938082"
+        }
+      ]
+    },
+    {
+      "id": "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a",
+      "inputs": [
+        "begrenzing locatie activiteit variant 2 beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "begrenzing locatie activiteit variant 2 beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_6422333"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7828076"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "begrenzing locatie activiteit variant 2 beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_311700"
+        },
+        {
+          "when": {
+            "begrenzing locatie activiteit variant 2 beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9508473"
+        }
+      ]
+    },
+    {
+      "id": "begrenzing locatie activiteit variant 2 beantwoord CR",
+      "inputs": [
+        "begrenzing locatie activiteit variant 2 UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "begrenzing locatie activiteit variant 2 UR",
+          "typeRef": "feel:boolean",
+          "id": "_9352785"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2205168"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "begrenzing locatie activiteit variant 2 UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7791420"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b",
+      "inputs": [
+        "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_8524540"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7081650"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8244486"
+        },
+        {
+          "when": {
+            "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2525603"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR",
+      "inputs": [
+        "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+          "typeRef": "feel:date",
+          "id": "_6075695"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5579521"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_871371"
+        }
+      ]
+    },
+    {
+      "id": "verwachte duur ervan Op Artikel 22.128 Lid 1 c",
+      "inputs": [
+        "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_2873188"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8244293"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9636242"
+        },
+        {
+          "when": {
+            "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6333868"
+        }
+      ]
+    },
+    {
+      "id": "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR",
+      "inputs": [
+        "verwachte duur ervan KleinschaligGravenBovenInt UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte duur ervan KleinschaligGravenBovenInt UR",
+          "typeRef": "feel:string",
+          "id": "_4191504"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2960268"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte duur ervan KleinschaligGravenBovenInt UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9432713"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a",
+      "Indieningsvereisten - Informatieplicht - KleinschaligGravenBovenInt"
+    ],
+    [
+      "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b",
+      "Indieningsvereisten - Informatieplicht - KleinschaligGravenBovenInt"
+    ],
+    [
+      "verwachte duur ervan Op Artikel 22.128 Lid 1 c",
+      "Indieningsvereisten - Informatieplicht - KleinschaligGravenBovenInt"
+    ],
+    [
+      "begrenzing locatie activiteit variant 2 beantwoord CR",
+      "begrenzing van _ locatie waarop _ activiteit wordt verricht Op Artikel 22.128 Lid 1 a"
+    ],
+    [
+      "begrenzing locatie activiteit variant 2 UR",
+      "begrenzing locatie activiteit variant 2 beantwoord CR"
+    ],
+    [
+      "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR",
+      "verwachte datum van _ begin van _ activiteit Op Artikel 22.128 Lid 1 b"
+    ],
+    [
+      "verwachte datum van begin van activiteit KleinschaligGravenBovenInt UR",
+      "verwachte datum van begin van activiteit KleinschaligGravenBovenInt beantwoord CR"
+    ],
+    [
+      "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR",
+      "verwachte duur ervan Op Artikel 22.128 Lid 1 c"
+    ],
+    [
+      "verwachte duur ervan KleinschaligGravenBovenInt UR",
+      "verwachte duur ervan KleinschaligGravenBovenInt beantwoord CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

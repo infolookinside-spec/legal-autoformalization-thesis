@@ -1,0 +1,1162 @@
+{
+  "type": "SR_Notification",
+  "top_node": "Indieningsvereisten - Informatieplicht - GeluidProdAndereAct",
+  "external_variables": [
+    {
+      "id": "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "rapport van een geluidonderzoek UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Gezoneerd industrieterrein UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "gewijzigde gegevens geluidonderzoek UR",
+      "type": "feel:boolean",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Indieningsvereisten - Informatieplicht - GeluidProdAndereAct",
+      "inputs": [
+        "Op het bepalen Op Artikel 22.72"
+      ],
+      "input_columns": [
+        {
+          "expression": "Op het bepalen Op Artikel 22.72",
+          "typeRef": "feel:boolean",
+          "id": "_4201157"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3739874"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Op het bepalen Op Artikel 22.72": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_609098"
+        },
+        {
+          "when": {
+            "Op het bepalen Op Artikel 22.72": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5723185"
+        }
+      ]
+    },
+    {
+      "id": "Op het bepalen Op Artikel 22.72",
+      "inputs": [
+        "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct",
+        "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct"
+      ],
+      "input_columns": [
+        {
+          "expression": "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct",
+          "typeRef": "feel:boolean",
+          "id": "_878774"
+        },
+        {
+          "expression": "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct",
+          "typeRef": "feel:boolean",
+          "id": "_6797260"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4870284"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5170894"
+        },
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6898492"
+        },
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2430578"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct",
+      "inputs": [
+        "begin van activiteit starten _of uitvoeren GS",
+        "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct"
+      ],
+      "input_columns": [
+        {
+          "expression": "begin van activiteit starten _of uitvoeren GS",
+          "typeRef": "feel:boolean",
+          "id": "_7241928"
+        },
+        {
+          "expression": "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct",
+          "typeRef": "feel:boolean",
+          "id": "_8408880"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4275983"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "begin van activiteit starten _of uitvoeren GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1188068"
+        },
+        {
+          "when": {
+            "begin van activiteit starten _of uitvoeren GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9215682"
+        },
+        {
+          "when": {
+            "begin van activiteit starten _of uitvoeren GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5266685"
+        }
+      ]
+    },
+    {
+      "id": "begin van activiteit starten _of uitvoeren GS",
+      "inputs": [
+        "informatieplicht starten uitvoeren activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_2422138"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5728565"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6711399"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1857638"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht starten uitvoeren activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_8071552"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5555724"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4399955"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8559849"
+        }
+      ]
+    },
+    {
+      "id": "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct",
+      "inputs": [
+        "rapport geluidonderzoek GS",
+        "Gezoneerd industrieterrein starten _of uitvoeren activiteit"
+      ],
+      "input_columns": [
+        {
+          "expression": "rapport geluidonderzoek GS",
+          "typeRef": "feel:boolean",
+          "id": "_8352035"
+        },
+        {
+          "expression": "Gezoneerd industrieterrein starten _of uitvoeren activiteit",
+          "typeRef": "feel:boolean",
+          "id": "_7600586"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9943695"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rapport geluidonderzoek GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Gezoneerd industrieterrein starten _of uitvoeren activiteit": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3367169"
+        },
+        {
+          "when": {
+            "rapport geluidonderzoek GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Gezoneerd industrieterrein starten _of uitvoeren activiteit": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3528862"
+        },
+        {
+          "when": {
+            "rapport geluidonderzoek GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Gezoneerd industrieterrein starten _of uitvoeren activiteit": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3949202"
+        }
+      ]
+    },
+    {
+      "id": "rapport geluidonderzoek GS",
+      "inputs": [
+        "rapport van een geluidonderzoek beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rapport van een geluidonderzoek beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_5104733"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5577453"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rapport van een geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9251952"
+        },
+        {
+          "when": {
+            "rapport van een geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5719179"
+        }
+      ]
+    },
+    {
+      "id": "rapport van een geluidonderzoek beantwoord CR",
+      "inputs": [
+        "rapport van een geluidonderzoek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "rapport van een geluidonderzoek UR",
+          "typeRef": "feel:boolean",
+          "id": "_2238540"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_953266"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "rapport van een geluidonderzoek UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2414518"
+        }
+      ]
+    },
+    {
+      "id": "Gezoneerd industrieterrein starten _of uitvoeren activiteit",
+      "inputs": [
+        "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS",
+        "gegevens activiteit uitvoeren gezoneerd industrieterrein GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS",
+          "typeRef": "feel:boolean",
+          "id": "_1012536"
+        },
+        {
+          "expression": "gegevens activiteit uitvoeren gezoneerd industrieterrein GS",
+          "typeRef": "feel:boolean",
+          "id": "_6125054"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4052430"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gegevens activiteit uitvoeren gezoneerd industrieterrein GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_955833"
+        },
+        {
+          "when": {
+            "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gegevens activiteit uitvoeren gezoneerd industrieterrein GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7666099"
+        },
+        {
+          "when": {
+            "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gegevens activiteit uitvoeren gezoneerd industrieterrein GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9577336"
+        }
+      ]
+    },
+    {
+      "id": "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS",
+      "inputs": [
+        "Gezoneerd industrieterrein UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Gezoneerd industrieterrein UR",
+          "typeRef": "feel:boolean",
+          "id": "_1232757"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_4276060"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Gezoneerd industrieterrein UR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2939460"
+        },
+        {
+          "when": {
+            "Gezoneerd industrieterrein UR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1971755"
+        }
+      ]
+    },
+    {
+      "id": "gegevens activiteit uitvoeren gezoneerd industrieterrein GS",
+      "inputs": [
+        "gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_7910532"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3357936"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5216034"
+        },
+        {
+          "when": {
+            "gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1896631"
+        }
+      ]
+    },
+    {
+      "id": "gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR",
+      "inputs": [
+        "gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR",
+          "typeRef": "feel:boolean",
+          "id": "_7478359"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6640370"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9202773"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct",
+      "inputs": [
+        "veranderen activiteit informatieplicht GS",
+        "gewijzigde gegevens rapport geluidonderzoek GS"
+      ],
+      "input_columns": [
+        {
+          "expression": "veranderen activiteit informatieplicht GS",
+          "typeRef": "feel:boolean",
+          "id": "_5911428"
+        },
+        {
+          "expression": "gewijzigde gegevens rapport geluidonderzoek GS",
+          "typeRef": "feel:boolean",
+          "id": "_6925743"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9217465"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "veranderen activiteit informatieplicht GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gewijzigde gegevens rapport geluidonderzoek GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7820923"
+        },
+        {
+          "when": {
+            "veranderen activiteit informatieplicht GS": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gewijzigde gegevens rapport geluidonderzoek GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7323585"
+        },
+        {
+          "when": {
+            "veranderen activiteit informatieplicht GS": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gewijzigde gegevens rapport geluidonderzoek GS": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2536642"
+        }
+      ]
+    },
+    {
+      "id": "veranderen activiteit informatieplicht GS",
+      "inputs": [
+        "informatieplicht veranderen activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht veranderen activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_8013805"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9730744"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8865329"
+        },
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6892446"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht veranderen activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_9515701"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6338198"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3063118"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5839964"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde gegevens rapport geluidonderzoek GS",
+      "inputs": [
+        "gewijzigde gegevens geluidonderzoek beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde gegevens geluidonderzoek beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1990674"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_966211"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde gegevens geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_3110688"
+        },
+        {
+          "when": {
+            "gewijzigde gegevens geluidonderzoek beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3721994"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde gegevens geluidonderzoek beantwoord CR",
+      "inputs": [
+        "gewijzigde gegevens geluidonderzoek UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde gegevens geluidonderzoek UR",
+          "typeRef": "feel:boolean",
+          "id": "_5753885"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1024263"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde gegevens geluidonderzoek UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2209022"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Op het bepalen Op Artikel 22.72",
+      "Indieningsvereisten - Informatieplicht - GeluidProdAndereAct"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct",
+      "Op het bepalen Op Artikel 22.72"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct",
+      "Op het bepalen Op Artikel 22.72"
+    ],
+    [
+      "begin van activiteit starten _of uitvoeren GS",
+      "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct"
+    ],
+    [
+      "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct",
+      "Indieningsvereisten Informatieplicht - Starten uitvoeren activiteit GeluidProdAct alleen voor GeluidProdAndereAct"
+    ],
+    [
+      "informatieplicht starten uitvoeren activiteit CR",
+      "begin van activiteit starten _of uitvoeren GS"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht starten uitvoeren activiteit CR"
+    ],
+    [
+      "rapport geluidonderzoek GS",
+      "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct"
+    ],
+    [
+      "Gezoneerd industrieterrein starten _of uitvoeren activiteit",
+      "Gegevens en bescheiden starten uitvoeren GeluidProdAct alleen voor GeluidProdAndereAct"
+    ],
+    [
+      "rapport van een geluidonderzoek beantwoord CR",
+      "rapport geluidonderzoek GS"
+    ],
+    [
+      "rapport van een geluidonderzoek UR",
+      "rapport van een geluidonderzoek beantwoord CR"
+    ],
+    [
+      "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS",
+      "Gezoneerd industrieterrein starten _of uitvoeren activiteit"
+    ],
+    [
+      "gegevens activiteit uitvoeren gezoneerd industrieterrein GS",
+      "Gezoneerd industrieterrein starten _of uitvoeren activiteit"
+    ],
+    [
+      "Gezoneerd industrieterrein UR",
+      "activiteit starten _of uitvoeren op een gezoneerd industrieterrein GS"
+    ],
+    [
+      "gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR",
+      "gegevens activiteit uitvoeren gezoneerd industrieterrein GS"
+    ],
+    [
+      "gegevens activiteit uitvoeren op een gezoneerd industrieterrein UR",
+      "gegevens activiteit uitvoeren op een gezoneerd industrieterrein beantwoord CR"
+    ],
+    [
+      "veranderen activiteit informatieplicht GS",
+      "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct"
+    ],
+    [
+      "gewijzigde gegevens rapport geluidonderzoek GS",
+      "Indieningsvereisten Informatieplicht - Veranderen activiteit GeluidProdAct alleen voor GeluidProdAndereAct"
+    ],
+    [
+      "informatieplicht veranderen activiteit CR",
+      "veranderen activiteit informatieplicht GS"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht veranderen activiteit CR"
+    ],
+    [
+      "gewijzigde gegevens geluidonderzoek beantwoord CR",
+      "gewijzigde gegevens rapport geluidonderzoek GS"
+    ],
+    [
+      "gewijzigde gegevens geluidonderzoek UR",
+      "gewijzigde gegevens geluidonderzoek beantwoord CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

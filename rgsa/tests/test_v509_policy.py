@@ -3,7 +3,7 @@ import contextlib, copy, io, json, os, shutil, tempfile, unittest, urllib.error
 from pathlib import Path
 from unittest.mock import patch
 import adaptation_replay as ar
-import runtime, v50_runtime as v
+import runtime, pipeline as v
 import test_v50_runtime as fx
 import test_runtime as tr
 

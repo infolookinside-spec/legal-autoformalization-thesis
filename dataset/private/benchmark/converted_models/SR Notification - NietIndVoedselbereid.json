@@ -1,0 +1,2487 @@
+{
+  "type": "SR_Notification",
+  "top_node": "Indieningsvereisten - Informatieplicht - NietIndVoedselbereid",
+  "external_variables": [
+    {
+      "id": "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "beschrijving activiteit indienen informatieplicht UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "indeling niet-industriële voedselbereiding UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "type": "feel:date",
+      "domain": []
+    },
+    {
+      "id": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+      "type": "feel:string",
+      "domain": []
+    },
+    {
+      "id": "gewijzigde informatie verandering _of uitbreiding activiteit UR",
+      "type": "feel:boolean",
+      "domain": []
+    },
+    {
+      "id": "datum activiteiten veranderen uitbreiden UR",
+      "type": "feel:date",
+      "domain": []
+    },
+    {
+      "id": "verwachte datum starten activiteit informatieplicht Bruidsschat UR",
+      "type": "feel:date",
+      "domain": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Indieningsvereisten - Informatieplicht - NietIndVoedselbereid",
+      "inputs": [
+        "informatieplicht starten uitvoeren NietIndVoedselbereid",
+        "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+        "Informatieplicht starten NietIndVoedselbereid"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren NietIndVoedselbereid",
+          "typeRef": "feel:boolean",
+          "id": "_4313587"
+        },
+        {
+          "expression": "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_9626854"
+        },
+        {
+          "expression": "Informatieplicht starten NietIndVoedselbereid",
+          "typeRef": "feel:boolean",
+          "id": "_4778809"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1315780"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Informatieplicht starten NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4947402"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3304987"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Informatieplicht starten NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3540740"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Informatieplicht starten NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7613007"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht starten uitvoeren NietIndVoedselbereid",
+      "inputs": [
+        "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+        "aanvullende gegevens starten uitvoeren NietIndVoedselbereid"
+      ],
+      "input_columns": [
+        {
+          "expression": "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_3319501"
+        },
+        {
+          "expression": "aanvullende gegevens starten uitvoeren NietIndVoedselbereid",
+          "typeRef": "feel:boolean",
+          "id": "_2554549"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2953732"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "aanvullende gegevens starten uitvoeren NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1670294"
+        },
+        {
+          "when": {
+            "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "aanvullende gegevens starten uitvoeren NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4027776"
+        },
+        {
+          "when": {
+            "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "aanvullende gegevens starten uitvoeren NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7728634"
+        }
+      ]
+    },
+    {
+      "id": "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "informatieplicht starten uitvoeren activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_6479063"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2338171"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6479764"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5935736"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht starten uitvoeren activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_6675678"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5756790"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8131713"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\") or contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5005140"
+        }
+      ]
+    },
+    {
+      "id": "aanvullende gegevens starten uitvoeren NietIndVoedselbereid",
+      "inputs": [
+        "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht",
+        "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht",
+        "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_7050148"
+        },
+        {
+          "expression": "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_9561987"
+        },
+        {
+          "expression": "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_9042776"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7996279"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2692852"
+        },
+        {
+          "when": {
+            "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_304804"
+        },
+        {
+          "when": {
+            "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5812106"
+        },
+        {
+          "when": {
+            "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5574835"
+        }
+      ]
+    },
+    {
+      "id": "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "beschrijving activiteit indienen informatieplicht beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "beschrijving activiteit indienen informatieplicht beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_9161369"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3612911"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "beschrijving activiteit indienen informatieplicht beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6278053"
+        },
+        {
+          "when": {
+            "beschrijving activiteit indienen informatieplicht beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_6540199"
+        }
+      ]
+    },
+    {
+      "id": "beschrijving activiteit indienen informatieplicht beantwoord CR",
+      "inputs": [
+        "beschrijving activiteit indienen informatieplicht UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "beschrijving activiteit indienen informatieplicht UR",
+          "typeRef": "feel:string",
+          "id": "_9562723"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7314618"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "beschrijving activiteit indienen informatieplicht UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5852975"
+        }
+      ]
+    },
+    {
+      "id": "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "indeling niet-industriële voedselbereiding beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "indeling niet-industriële voedselbereiding beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_2194605"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1608887"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "indeling niet-industriële voedselbereiding beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2085639"
+        },
+        {
+          "when": {
+            "indeling niet-industriële voedselbereiding beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_562775"
+        }
+      ]
+    },
+    {
+      "id": "indeling niet-industriële voedselbereiding beantwoord CR",
+      "inputs": [
+        "indeling niet-industriële voedselbereiding UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "indeling niet-industriële voedselbereiding UR",
+          "typeRef": "feel:boolean",
+          "id": "_5022349"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1111668"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "indeling niet-industriële voedselbereiding UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9332147"
+        }
+      ]
+    },
+    {
+      "id": "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_9836170"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5087237"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1672831"
+        },
+        {
+          "when": {
+            "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_4975035"
+        }
+      ]
+    },
+    {
+      "id": "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR",
+      "inputs": [
+        "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR",
+          "typeRef": "feel:boolean",
+          "id": "_8834910"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9079941"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8415370"
+        }
+      ]
+    },
+    {
+      "id": "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct",
+        "Indieningsvereisten Informatieplicht - MilieubelastendeAct",
+        "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen",
+        "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden"
+      ],
+      "input_columns": [
+        {
+          "expression": "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct",
+          "typeRef": "feel:boolean",
+          "id": "_8385350"
+        },
+        {
+          "expression": "Indieningsvereisten Informatieplicht - MilieubelastendeAct",
+          "typeRef": "feel:boolean",
+          "id": "_7515714"
+        },
+        {
+          "expression": "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen",
+          "typeRef": "feel:boolean",
+          "id": "_8052361"
+        },
+        {
+          "expression": "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden",
+          "typeRef": "feel:boolean",
+          "id": "_9573058"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1115350"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1790555"
+        },
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8856275"
+        },
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2801242"
+        },
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7649804"
+        },
+        {
+          "when": {
+            "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_3359695"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct",
+      "inputs": [
+        "informatieplicht bij uitvoeren",
+        "Datum start activiteit - MilieubelastendeAct"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht bij uitvoeren",
+          "typeRef": "feel:boolean",
+          "id": "_7242148"
+        },
+        {
+          "expression": "Datum start activiteit - MilieubelastendeAct",
+          "typeRef": "feel:boolean",
+          "id": "_1108378"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_5449291"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht bij uitvoeren": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "Datum start activiteit - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9996317"
+        },
+        {
+          "when": {
+            "informatieplicht bij uitvoeren": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "Datum start activiteit - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9029337"
+        },
+        {
+          "when": {
+            "informatieplicht bij uitvoeren": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "Datum start activiteit - MilieubelastendeAct": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8988649"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht bij uitvoeren",
+      "inputs": [
+        "informatieplicht uitvoeren activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht uitvoeren activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_4695890"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6578698"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1769464"
+        },
+        {
+          "when": {
+            "informatieplicht uitvoeren activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1981322"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht uitvoeren activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_5668783"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_327968"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_912614"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Uitvoeren van een bestaande activiteit waarover u niet eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7747137"
+        }
+      ]
+    },
+    {
+      "id": "Datum start activiteit - MilieubelastendeAct",
+      "inputs": [
+        "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_2143821"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2235014"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9934912"
+        },
+        {
+          "when": {
+            "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8989728"
+        }
+      ]
+    },
+    {
+      "id": "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR",
+      "inputs": [
+        "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+          "typeRef": "feel:date",
+          "id": "_3669594"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_653835"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7674690"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht - MilieubelastendeAct",
+      "inputs": [
+        "naam _of _ adres _ wijzigen Op Artikel 22.45",
+        "daardoor gewijzigde gegevens Op Artikel 22.45"
+      ],
+      "input_columns": [
+        {
+          "expression": "naam _of _ adres _ wijzigen Op Artikel 22.45",
+          "typeRef": "feel:boolean",
+          "id": "_7402101"
+        },
+        {
+          "expression": "daardoor gewijzigde gegevens Op Artikel 22.45",
+          "typeRef": "feel:boolean",
+          "id": "_2098733"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8015243"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "naam _of _ adres _ wijzigen Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "daardoor gewijzigde gegevens Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1091409"
+        },
+        {
+          "when": {
+            "naam _of _ adres _ wijzigen Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "daardoor gewijzigde gegevens Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2200805"
+        },
+        {
+          "when": {
+            "naam _of _ adres _ wijzigen Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "daardoor gewijzigde gegevens Op Artikel 22.45": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7428285"
+        }
+      ]
+    },
+    {
+      "id": "naam _of _ adres _ wijzigen Op Artikel 22.45",
+      "inputs": [
+        "informatieplicht veranderen activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht veranderen activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_7228977"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8860624"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7659046"
+        },
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1949764"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht veranderen activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_3227784"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9513260"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8171745"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Veranderen of uitbreiden van een activiteit waarover u al eerder informatie heeft gegeven\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2665151"
+        }
+      ]
+    },
+    {
+      "id": "daardoor gewijzigde gegevens Op Artikel 22.45",
+      "inputs": [
+        "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_4306631"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3084278"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2878915"
+        },
+        {
+          "when": {
+            "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2897371"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR",
+      "inputs": [
+        "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_9083332"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6235774"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6275593"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen",
+      "inputs": [
+        "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen",
+        "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat"
+      ],
+      "input_columns": [
+        {
+          "expression": "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen",
+          "typeRef": "feel:boolean",
+          "id": "_9738809"
+        },
+        {
+          "expression": "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat",
+          "typeRef": "feel:boolean",
+          "id": "_6473903"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_9725356"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9209221"
+        },
+        {
+          "when": {
+            "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2994788"
+        },
+        {
+          "when": {
+            "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2743749"
+        }
+      ]
+    },
+    {
+      "id": "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen",
+      "inputs": [
+        "informatieplicht veranderen activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht veranderen activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_9031803"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3257641"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2176474"
+        },
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_7103334"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat",
+      "inputs": [
+        "gewijzigde informatie verandering _of uitbreiding activiteit beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde informatie verandering _of uitbreiding activiteit beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_7826905"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1813824"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde informatie verandering _of uitbreiding activiteit beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2039114"
+        },
+        {
+          "when": {
+            "gewijzigde informatie verandering _of uitbreiding activiteit beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9659004"
+        }
+      ]
+    },
+    {
+      "id": "gewijzigde informatie verandering _of uitbreiding activiteit beantwoord CR",
+      "inputs": [
+        "gewijzigde informatie verandering _of uitbreiding activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "gewijzigde informatie verandering _of uitbreiding activiteit UR",
+          "typeRef": "feel:boolean",
+          "id": "_5674170"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6089697"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "gewijzigde informatie verandering _of uitbreiding activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_1295156"
+        }
+      ]
+    },
+    {
+      "id": "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden",
+      "inputs": [
+        "bruidsschat veranderen uitbreiden voor datum uitvraag",
+        "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat"
+      ],
+      "input_columns": [
+        {
+          "expression": "bruidsschat veranderen uitbreiden voor datum uitvraag",
+          "typeRef": "feel:boolean",
+          "id": "_8446388"
+        },
+        {
+          "expression": "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat",
+          "typeRef": "feel:boolean",
+          "id": "_6496941"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1537198"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "bruidsschat veranderen uitbreiden voor datum uitvraag": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_789816"
+        },
+        {
+          "when": {
+            "bruidsschat veranderen uitbreiden voor datum uitvraag": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4840939"
+        },
+        {
+          "when": {
+            "bruidsschat veranderen uitbreiden voor datum uitvraag": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_7809913"
+        }
+      ]
+    },
+    {
+      "id": "bruidsschat veranderen uitbreiden voor datum uitvraag",
+      "inputs": [
+        "informatieplicht veranderen activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht veranderen activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_4359300"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_6739940"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_6261180"
+        },
+        {
+          "when": {
+            "informatieplicht veranderen activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_2129896"
+        }
+      ]
+    },
+    {
+      "id": "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat",
+      "inputs": [
+        "datum activiteiten veranderen uitbreiden beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "datum activiteiten veranderen uitbreiden beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_1097460"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7543728"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "datum activiteiten veranderen uitbreiden beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8595537"
+        },
+        {
+          "when": {
+            "datum activiteiten veranderen uitbreiden beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_5692868"
+        }
+      ]
+    },
+    {
+      "id": "datum activiteiten veranderen uitbreiden beantwoord CR",
+      "inputs": [
+        "datum activiteiten veranderen uitbreiden UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "datum activiteiten veranderen uitbreiden UR",
+          "typeRef": "feel:date",
+          "id": "_4049941"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1898483"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "datum activiteiten veranderen uitbreiden UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_8238791"
+        }
+      ]
+    },
+    {
+      "id": "Informatieplicht starten NietIndVoedselbereid",
+      "inputs": [
+        "starten NietIndVoedselbereid",
+        "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht"
+      ],
+      "input_columns": [
+        {
+          "expression": "starten NietIndVoedselbereid",
+          "typeRef": "feel:boolean",
+          "id": "_939275"
+        },
+        {
+          "expression": "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht",
+          "typeRef": "feel:boolean",
+          "id": "_9045836"
+        }
+      ],
+      "hit_policy": "ANY",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_7048752"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "starten NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "true"
+            },
+            "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_1024922"
+        },
+        {
+          "when": {
+            "starten NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "false"
+            },
+            "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "-"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_5990891"
+        },
+        {
+          "when": {
+            "starten NietIndVoedselbereid": {
+              "kind": "unary_tests",
+              "feel": "-"
+            },
+            "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_990766"
+        }
+      ]
+    },
+    {
+      "id": "starten NietIndVoedselbereid",
+      "inputs": [
+        "informatieplicht starten activiteit CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten activiteit CR",
+          "typeRef": "feel:boolean",
+          "id": "_9828516"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_2340012"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9639637"
+        },
+        {
+          "when": {
+            "informatieplicht starten activiteit CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_8801544"
+        }
+      ]
+    },
+    {
+      "id": "informatieplicht starten activiteit CR",
+      "inputs": [
+        "informatieplicht starten uitvoeren veranderen activiteit UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "informatieplicht starten uitvoeren veranderen activiteit UR",
+          "typeRef": "feel:string",
+          "id": "_7263184"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_3342628"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\")"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_4020519"
+        },
+        {
+          "when": {
+            "informatieplicht starten uitvoeren veranderen activiteit UR": {
+              "kind": "unary_tests",
+              "feel": "if ?=null then false else not(contains(?,\"Starten van een nieuwe activiteit of activiteit verplaatsen naar een ander adres\"))"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9168881"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht",
+      "inputs": [
+        "verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR",
+          "typeRef": "feel:boolean",
+          "id": "_3430251"
+        }
+      ],
+      "hit_policy": "UNIQUE",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_8382824"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "true"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_9364990"
+        },
+        {
+          "when": {
+            "verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR": {
+              "kind": "unary_tests",
+              "feel": "false"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "false"
+            }
+          },
+          "rule_id": "_9212428"
+        }
+      ]
+    },
+    {
+      "id": "verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR",
+      "inputs": [
+        "verwachte datum starten activiteit informatieplicht Bruidsschat UR"
+      ],
+      "input_columns": [
+        {
+          "expression": "verwachte datum starten activiteit informatieplicht Bruidsschat UR",
+          "typeRef": "feel:date",
+          "id": "_2326828"
+        }
+      ],
+      "hit_policy": "FIRST",
+      "aggregation": null,
+      "output_columns": [
+        {
+          "name": null,
+          "typeRef": null,
+          "id": "_1076583"
+        }
+      ],
+      "logic": [
+        {
+          "when": {
+            "verwachte datum starten activiteit informatieplicht Bruidsschat UR": {
+              "kind": "unary_tests",
+              "feel": "not(null)"
+            }
+          },
+          "then": {
+            "value": {
+              "kind": "feel_expression",
+              "feel": "true"
+            }
+          },
+          "rule_id": "_2004505"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "informatieplicht starten uitvoeren NietIndVoedselbereid",
+      "Indieningsvereisten - Informatieplicht - NietIndVoedselbereid"
+    ],
+    [
+      "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+      "Indieningsvereisten - Informatieplicht - NietIndVoedselbereid"
+    ],
+    [
+      "Informatieplicht starten NietIndVoedselbereid",
+      "Indieningsvereisten - Informatieplicht - NietIndVoedselbereid"
+    ],
+    [
+      "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht",
+      "informatieplicht starten uitvoeren NietIndVoedselbereid"
+    ],
+    [
+      "aanvullende gegevens starten uitvoeren NietIndVoedselbereid",
+      "informatieplicht starten uitvoeren NietIndVoedselbereid"
+    ],
+    [
+      "informatieplicht starten uitvoeren activiteit CR",
+      "begin van _ activiteit Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht starten uitvoeren activiteit CR"
+    ],
+    [
+      "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht",
+      "aanvullende gegevens starten uitvoeren NietIndVoedselbereid"
+    ],
+    [
+      "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht",
+      "aanvullende gegevens starten uitvoeren NietIndVoedselbereid"
+    ],
+    [
+      "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht",
+      "aanvullende gegevens starten uitvoeren NietIndVoedselbereid"
+    ],
+    [
+      "beschrijving activiteit indienen informatieplicht beantwoord CR",
+      "informatie over _ aard en omvang van _ activiteit en _ aard en omvang van _ daarbij behorende processen Op 5 Artikel 22.197 Lid 1 a Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "beschrijving activiteit indienen informatieplicht UR",
+      "beschrijving activiteit indienen informatieplicht beantwoord CR"
+    ],
+    [
+      "indeling niet-industriële voedselbereiding beantwoord CR",
+      "gegevens over _ indeling van _ locatie waarop _ activiteit wordt verricht Op 5 Artikel 22.197 Lid 1 b Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "indeling niet-industriële voedselbereiding UR",
+      "indeling niet-industriële voedselbereiding beantwoord CR"
+    ],
+    [
+      "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR",
+      "situatietekening met _ schaal van ten minste 1_ 10.000 waarop _ activiteit is aangegeven en die is voorzien van _ noordpijl Op 5 Artikel 22.197 Lid 1 c Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat UR",
+      "situatietekening locatie van werkzaamheden MilieubelastendeAct omgevingsplan bruidsschat beantwoord CR"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct",
+      "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct",
+      "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen",
+      "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden",
+      "gegevens en bescheiden verstrekt Op 5 Artikel 22.197 Lid 1 Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "informatieplicht bij uitvoeren",
+      "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct"
+    ],
+    [
+      "Datum start activiteit - MilieubelastendeAct",
+      "Indieningsvereisten Informatieplicht bij uitvoeren - MilieubelastendeAct"
+    ],
+    [
+      "informatieplicht uitvoeren activiteit CR",
+      "informatieplicht bij uitvoeren"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht uitvoeren activiteit CR"
+    ],
+    [
+      "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR",
+      "Datum start activiteit - MilieubelastendeAct"
+    ],
+    [
+      "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "Datum start activiteit - MilieubelastendeAct bij uitvoeren beantwoord CR"
+    ],
+    [
+      "naam _of _ adres _ wijzigen Op Artikel 22.45",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct"
+    ],
+    [
+      "daardoor gewijzigde gegevens Op Artikel 22.45",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct"
+    ],
+    [
+      "informatieplicht veranderen activiteit CR",
+      "naam _of _ adres _ wijzigen Op Artikel 22.45"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht veranderen activiteit CR"
+    ],
+    [
+      "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR",
+      "daardoor gewijzigde gegevens Op Artikel 22.45"
+    ],
+    [
+      "informatieplicht korte omschrijving veranderen uitbreiden activiteit UR",
+      "informatieplicht korte omschrijving veranderen uitbreiden activiteit beantwoord CR"
+    ],
+    [
+      "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen"
+    ],
+    [
+      "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat gewijzigde informatie veranderen uitbreiden bijvoegen"
+    ],
+    [
+      "informatieplicht veranderen activiteit CR",
+      "bruidsschat veranderen uitbreiden voor gewijzigde informatie bijvoegen"
+    ],
+    [
+      "gewijzigde informatie verandering _of uitbreiding activiteit beantwoord CR",
+      "gewijzigde informatie MilieubelastendeAct omgevingsplan bruidsschat"
+    ],
+    [
+      "gewijzigde informatie verandering _of uitbreiding activiteit UR",
+      "gewijzigde informatie verandering _of uitbreiding activiteit beantwoord CR"
+    ],
+    [
+      "bruidsschat veranderen uitbreiden voor datum uitvraag",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden"
+    ],
+    [
+      "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat",
+      "Indieningsvereisten Informatieplicht - MilieubelastendeAct bruidsschat datum veranderen uitbreiden"
+    ],
+    [
+      "informatieplicht veranderen activiteit CR",
+      "bruidsschat veranderen uitbreiden voor datum uitvraag"
+    ],
+    [
+      "datum activiteiten veranderen uitbreiden beantwoord CR",
+      "datum activiteiten veranderen MilieubelastendeAct omgevingsplan bruidsschat"
+    ],
+    [
+      "datum activiteiten veranderen uitbreiden UR",
+      "datum activiteiten veranderen uitbreiden beantwoord CR"
+    ],
+    [
+      "starten NietIndVoedselbereid",
+      "Informatieplicht starten NietIndVoedselbereid"
+    ],
+    [
+      "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht",
+      "Informatieplicht starten NietIndVoedselbereid"
+    ],
+    [
+      "informatieplicht starten activiteit CR",
+      "starten NietIndVoedselbereid"
+    ],
+    [
+      "informatieplicht starten uitvoeren veranderen activiteit UR",
+      "informatieplicht starten activiteit CR"
+    ],
+    [
+      "verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR",
+      "verwachte datum _ begin _ activiteit Op 5 Artikel 22.197 Lid 1 d Indieningsvereisten Informatieplicht"
+    ],
+    [
+      "verwachte datum starten activiteit informatieplicht Bruidsschat UR",
+      "verwachte datum starten activiteit informatieplicht Bruidsschat beantwoord CR"
+    ]
+  ],
+  "conversion_warnings": []
+}

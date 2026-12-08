@@ -2,14 +2,14 @@
 import copy
 import json
 import unittest
-import v50_joint as j
-import v50_prompt_context as pc
-import v50_adaptation as adaptation
+import joint_grounding as j
+import prompt_context as pc
+import adaptation as adaptation
 import reference_input_semantics as inp
 import reference_output_semantics as out
 import semantic_alignment as semantics
 import runtime
-import v50_preflight as preflight
+import preflight as preflight
 
 
 def expand_row(row,defaults):
