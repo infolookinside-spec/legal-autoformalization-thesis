@@ -1,0 +1,3255 @@
+{
+  "scope": "Direct artifact disclosure only; not semantic leakage or runtime isolation",
+  "counts": {
+    "interface_contract.json": 81,
+    "inputs": 607,
+    "outputs": 81,
+    "external_interface_match": 81,
+    "presence_only": 279,
+    "legal_corpus.json": 81,
+    "provisions": 795,
+    "legal_markup_fragments_validated": 93,
+    "reference_adaptations.json": 81,
+    "NORMATIVE_ADAPTATION": 560,
+    "SYNTHETIC_NORM": 55
+  },
+  "strings_scanned": 35331,
+  "json_values_visited": 54699,
+  "metadata_marker_matches": [
+    {
+      "path": "/inputs/*/domain/reference_scope/semantic_categories/*/type_ref",
+      "text": "feel:string",
+      "count": 80
+    },
+    {
+      "path": "/inputs/*/type_ref",
+      "text": "feel:boolean",
+      "count": 362
+    },
+    {
+      "path": "/inputs/*/type_ref",
+      "text": "feel:date",
+      "count": 62
+    },
+    {
+      "path": "/inputs/*/type_ref",
+      "text": "feel:number",
+      "count": 2
+    },
+    {
+      "path": "/inputs/*/type_ref",
+      "text": "feel:string",
+      "count": 169
+    },
+    {
+      "path": "/inputs/*/value_definitions/*/category/type_ref",
+      "text": "feel:string",
+      "count": 1
+    },
+    {
+      "path": "/output/type_ref",
+      "text": "feel:boolean",
+      "count": 45
+    },
+    {
+      "path": "/output/type_ref",
+      "text": "feel:string",
+      "count": 35
+    },
+    {
+      "path": "/policy/domain",
+      "text": "Preserve the immutable original-DMN reference domain and its structural value classes. STTR and law supply meaning only within that scope; neither expands or restricts it. Operational profiles describe only final-output sensitivity in the verified finite domain, conditioned on proven fixed inputs.",
+      "count": 81
+    },
+    {
+      "path": "/policy/non_leakage",
+      "text": "Controlled public L2 exposure: input sensitivity, external encoding and independently reviewed reconstructed external meaning only. Private semantic evidence consists of the verified compressed graph and compact original local label/encoding hints. No reference decision logic, scenario-output associations, test vectors or output distributions in the exported contract.",
+      "count": 81
+    }
+  ],
+  "distinct_internal_names": 1356,
+  "distinct_opaque_reference_ids": 26940,
+  "schema": {
+    "interface_contract.json": {
+      "": [
+        "dict"
+      ],
+      "/inputs": [
+        "list"
+      ],
+      "/inputs/*": [
+        "dict"
+      ],
+      "/inputs/*/definition": [
+        "str"
+      ],
+      "/inputs/*/domain": [
+        "dict"
+      ],
+      "/inputs/*/domain/explicit_values": [
+        "list"
+      ],
+      "/inputs/*/domain/explicit_values/*": [
+        "str"
+      ],
+      "/inputs/*/domain/extraction_status": [
+        "str"
+      ],
+      "/inputs/*/domain/kind": [
+        "str"
+      ],
+      "/inputs/*/domain/nullable": [
+        "str"
+      ],
+      "/inputs/*/domain/provenance": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope": [
+        "dict"
+      ],
+      "/inputs/*/domain/reference_scope/authority": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/closed_non_null_domain": [
+        "bool"
+      ],
+      "/inputs/*/domain/reference_scope/coverage": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/frontend_reachability": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/missing_input_admissibility": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/null_admissibility": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/policy": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/semantic_categories": [
+        "list"
+      ],
+      "/inputs/*/domain/reference_scope/semantic_categories/*": [
+        "bool",
+        "dict",
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/semantic_categories/*/kind": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/semantic_categories/*/literal": [
+        "str"
+      ],
+      "/inputs/*/domain/reference_scope/semantic_categories/*/type_ref": [
+        "str"
+      ],
+      "/inputs/*/domain/residual_category": [
+        "NoneType",
+        "str"
+      ],
+      "/inputs/*/domain/values": [
+        "list"
+      ],
+      "/inputs/*/domain/values/*": [
+        "bool"
+      ],
+      "/inputs/*/input_encoding": [
+        "dict"
+      ],
+      "/inputs/*/input_encoding/compound_string_coverage": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/compound_string_matching": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/direct_vocabulary_status": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/evidence_origin": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/explicit_literals": [
+        "list"
+      ],
+      "/inputs/*/input_encoding/explicit_literals/*": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/frontend_serialization": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/matching": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/policy": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/reference_exposure": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/representation": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/scope": [
+        "str"
+      ],
+      "/inputs/*/input_encoding/sttr_selection_modes": [
+        "list"
+      ],
+      "/inputs/*/input_encoding/sttr_selection_modes/*": [
+        "str"
+      ],
+      "/inputs/*/name": [
+        "str"
+      ],
+      "/inputs/*/operational_semantics": [
+        "dict"
+      ],
+      "/inputs/*/operational_semantics/boolean_polarity_sensitive": [
+        "NoneType",
+        "bool"
+      ],
+      "/inputs/*/operational_semantics/classification": [
+        "str"
+      ],
+      "/inputs/*/operational_semantics/evidence_origin": [
+        "str"
+      ],
+      "/inputs/*/operational_semantics/expected_domain_verified": [
+        "bool"
+      ],
+      "/inputs/*/operational_semantics/missing_tested": [
+        "bool"
+      ],
+      "/inputs/*/operational_semantics/missing_vs_null_sensitive": [
+        "NoneType"
+      ],
+      "/inputs/*/operational_semantics/null_tested": [
+        "bool"
+      ],
+      "/inputs/*/operational_semantics/presence_sensitive": [
+        "NoneType",
+        "bool"
+      ],
+      "/inputs/*/operational_semantics/reference_exposure": [
+        "str"
+      ],
+      "/inputs/*/operational_semantics/scope": [
+        "str"
+      ],
+      "/inputs/*/operational_semantics/value_independence_evidence": [
+        "str"
+      ],
+      "/inputs/*/operational_semantics/value_independence_scope": [
+        "str"
+      ],
+      "/inputs/*/operational_semantics/value_sensitive": [
+        "bool"
+      ],
+      "/inputs/*/semantic_constraints": [
+        "list"
+      ],
+      "/inputs/*/semantic_constraints/*": [
+        "str"
+      ],
+      "/inputs/*/semantic_origin": [
+        "str"
+      ],
+      "/inputs/*/semantic_reconstruction": [
+        "dict"
+      ],
+      "/inputs/*/semantic_reconstruction/frontend_meaning_verified": [
+        "bool"
+      ],
+      "/inputs/*/semantic_reconstruction/private_evidence_scope": [
+        "str"
+      ],
+      "/inputs/*/semantic_reconstruction/reference_exposure": [
+        "str"
+      ],
+      "/inputs/*/semantic_reconstruction/scope": [
+        "str"
+      ],
+      "/inputs/*/type_ref": [
+        "str"
+      ],
+      "/inputs/*/value_definitions": [
+        "list"
+      ],
+      "/inputs/*/value_definitions/*": [
+        "dict"
+      ],
+      "/inputs/*/value_definitions/*/category": [
+        "bool",
+        "dict",
+        "str"
+      ],
+      "/inputs/*/value_definitions/*/category/kind": [
+        "str"
+      ],
+      "/inputs/*/value_definitions/*/category/literal": [
+        "str"
+      ],
+      "/inputs/*/value_definitions/*/category/type_ref": [
+        "str"
+      ],
+      "/inputs/*/value_definitions/*/definition": [
+        "str"
+      ],
+      "/model_id": [
+        "str"
+      ],
+      "/output": [
+        "dict"
+      ],
+      "/output/definition": [
+        "str"
+      ],
+      "/output/external_contract": [
+        "dict"
+      ],
+      "/output/external_contract/allowed_labels": [
+        "list"
+      ],
+      "/output/external_contract/allowed_labels/*": [
+        "bool",
+        "str"
+      ],
+      "/output/external_contract/provenance": [
+        "str"
+      ],
+      "/output/external_contract/status": [
+        "str"
+      ],
+      "/output/external_contract/undetermined_convention": [
+        "str"
+      ],
+      "/output/name": [
+        "str"
+      ],
+      "/output/output_shape": [
+        "str"
+      ],
+      "/output/semantic_constraints": [
+        "list"
+      ],
+      "/output/semantic_constraints/*": [
+        "str"
+      ],
+      "/output/semantic_origin": [
+        "str"
+      ],
+      "/output/semantic_reconstruction": [
+        "dict"
+      ],
+      "/output/semantic_reconstruction/private_evidence_scope": [
+        "str"
+      ],
+      "/output/semantic_reconstruction/real_world_satisfaction_verified": [
+        "bool"
+      ],
+      "/output/semantic_reconstruction/reference_exposure": [
+        "str"
+      ],
+      "/output/semantic_reconstruction/scope": [
+        "str"
+      ],
+      "/output/type_ref": [
+        "str"
+      ],
+      "/output/value_definitions": [
+        "list"
+      ],
+      "/output/value_definitions/*": [
+        "dict"
+      ],
+      "/output/value_definitions/*/category": [
+        "bool",
+        "str"
+      ],
+      "/output/value_definitions/*/definition": [
+        "str"
+      ],
+      "/policy": [
+        "dict"
+      ],
+      "/policy/domain": [
+        "str"
+      ],
+      "/policy/non_leakage": [
+        "str"
+      ],
+      "/policy/principle": [
+        "str"
+      ],
+      "/policy/version": [
+        "str"
+      ]
+    },
+    "legal_corpus.json": {
+      "": [
+        "dict"
+      ],
+      "/contextual_provisions": [
+        "list"
+      ],
+      "/model_id": [
+        "str"
+      ],
+      "/official_documents": [
+        "list"
+      ],
+      "/provisions": [
+        "list"
+      ],
+      "/provisions/*": [
+        "dict"
+      ],
+      "/provisions/*/article_id": [
+        "str"
+      ],
+      "/provisions/*/article_number": [
+        "str"
+      ],
+      "/provisions/*/definition_scope": [
+        "str"
+      ],
+      "/provisions/*/definition_term": [
+        "str"
+      ],
+      "/provisions/*/document_id": [
+        "str"
+      ],
+      "/provisions/*/kind": [
+        "str"
+      ],
+      "/provisions/*/official_url": [
+        "str"
+      ],
+      "/provisions/*/parent_ids": [
+        "list"
+      ],
+      "/provisions/*/parent_ids/*": [
+        "str"
+      ],
+      "/provisions/*/source_id": [
+        "str"
+      ],
+      "/provisions/*/span_end": [
+        "int"
+      ],
+      "/provisions/*/span_start": [
+        "int"
+      ],
+      "/provisions/*/structural_markup": [
+        "str"
+      ],
+      "/provisions/*/text": [
+        "str"
+      ],
+      "/provisions/*/version": [
+        "str"
+      ]
+    },
+    "reference_adaptations.json": {
+      "": [
+        "dict"
+      ],
+      "/adaptations": [
+        "list"
+      ],
+      "/adaptations/*": [
+        "dict"
+      ],
+      "/adaptations/*/adaptation_id": [
+        "str"
+      ],
+      "/adaptations/*/instruction": [
+        "str"
+      ],
+      "/adaptations/*/source_ids": [
+        "list"
+      ],
+      "/adaptations/*/source_ids/*": [
+        "str"
+      ],
+      "/adaptations/*/type": [
+        "str"
+      ],
+      "/model_class": [
+        "str"
+      ],
+      "/model_id": [
+        "str"
+      ],
+      "/notice": [
+        "str"
+      ],
+      "/policy": [
+        "str"
+      ]
+    }
+  },
+  "files": [
+    {
+      "file": "formalization_inputs/models/Outcome - AfscheidingDakterras/interface_contract.json",
+      "sha256": "0d5ae811e2a7b1f5e4f930dcaeb77882f5252e6703ebe8c814882f2a50b03577"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AfscheidingDakterras/legal_corpus.json",
+      "sha256": "45f76382b3286aa84d7408641c6741933408c27de4e1300b2d2d8b0eeefea6b8"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AfscheidingDakterras/reference_adaptations.json",
+      "sha256": "fd2c9e9805ab38d7c64b590ba4954422f5e3351e94ea73910782d53efdfd809a"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AnderBouwwerkBouwen/interface_contract.json",
+      "sha256": "1386fe084269f3aecc0105d6060e0559f0191fa8982235b588db7999009e2e06"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AnderBouwwerkBouwen/legal_corpus.json",
+      "sha256": "88d7426141b1ed2ec7c2532aeff3df4ac319006814779b5e62658d762ab6e6b9"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AnderBouwwerkBouwen/reference_adaptations.json",
+      "sha256": "ab604a974c60e24393f97a7817804e63cf77c3f31dc78f7dabcc2742ed15121a"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AntihagelkanonHebben/interface_contract.json",
+      "sha256": "49969512ef72d160fff1eea33f90e85c9fcf7681731873bf167ff7bccfd7a7b1"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AntihagelkanonHebben/legal_corpus.json",
+      "sha256": "6a0a39cf19c92b64d35f795ea86121b3f12639c822e68cb2f91ae86b5c4e53aa"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AntihagelkanonHebben/reference_adaptations.json",
+      "sha256": "35da17aad71c2de23640f84c7f31445675a8a9ac7b72a1a8edee7ff3ad39b559"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkAgrarischBouwen/interface_contract.json",
+      "sha256": "a7b7192b05f9d18aed3a8f88a8bddbb823ee511ae05b9d6476887b20c73bb625"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkAgrarischBouwen/legal_corpus.json",
+      "sha256": "417f80aec9e8f924350913722568d019d38196f78f1cf7082e548a17bd84dc84"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkAgrarischBouwen/reference_adaptations.json",
+      "sha256": "37b33db863831036dae2bc55da7b48a96e1a36c2f145eb82b6c642404e9544e6"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkVeranderen/interface_contract.json",
+      "sha256": "ba43825bb74103e01296d6cb76cb69e1eb7a93d3fd8979115bedb5cbd90a5547"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkVeranderen/legal_corpus.json",
+      "sha256": "620d75585e788c329cacb889aea564259c55f448161d5a3e867af2a088b830bf"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkVeranderen/reference_adaptations.json",
+      "sha256": "ccb2802e106717f27a44a37ba145d7a1e4019db03e15b117bcc57f4b267c329a"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Dakkapel/interface_contract.json",
+      "sha256": "ae05702e3fac1ed16fbd48721aeb82106a0cda5df84f5d3011210d379ed39ecf"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Dakkapel/legal_corpus.json",
+      "sha256": "9db594736c2ac3e4ce2bc972e9a76cf0880dc945ba66188e821ec3fd697b519d"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Dakkapel/reference_adaptations.json",
+      "sha256": "45602fed81bbef049b5d6c559873976d891793cca9f20229f9746a98f1897e7a"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DakraamAndereLichtvoorz/interface_contract.json",
+      "sha256": "5b1501213b1979b8dc0d073a2d4444ce6a484aa3d2955dfcc8912ff49ac5df43"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DakraamAndereLichtvoorz/legal_corpus.json",
+      "sha256": "109ff86f5e6adb185b2858f369308478eafb42d8eb7c30896c7e9284f131c03d"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DakraamAndereLichtvoorz/reference_adaptations.json",
+      "sha256": "dab14066224ded9830461e8f025aaab02d5c5da8b12b3f2cd92bee55f78aefdc"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DierenSlachten/interface_contract.json",
+      "sha256": "da5abc44b183da119320c21e4f784af3dafbe1fb5e4d5bcafde7d0062d979114"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DierenSlachten/legal_corpus.json",
+      "sha256": "0547cbe31ec5753448e5815946fe98c4ee54761e0dbcd819a1d1a4482fbee548"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DierenSlachten/reference_adaptations.json",
+      "sha256": "2f5e3c084123b3557def3becd4a2f89867ffc2fd250015a31cd3ca07fdaa2076"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DierlijkeMestOpslaan/interface_contract.json",
+      "sha256": "aad454ca2c9ce5c0dcc69bade3a1e88c2c7a0b109c4374d5034e38426c484f3c"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DierlijkeMestOpslaan/legal_corpus.json",
+      "sha256": "290d323cc01dabd21a7d7d7787b43f0b7833df2de271cf9e3e7c3bd2cab48929"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - DierlijkeMestOpslaan/reference_adaptations.json",
+      "sha256": "0de8ce13e1ac3fcb88bffd21f9d9d94fcee7d85609aeab2057723b0a9ec449f4"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Erfafscheiding/interface_contract.json",
+      "sha256": "78b903efc40bceef1f432b5b17918a068179905ac11ed53b5f90f6f943d2371c"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Erfafscheiding/legal_corpus.json",
+      "sha256": "dac5159ea272e5893d5c9ad48215edf5da9091d2db6539d9b43e9a7173dda674"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Erfafscheiding/reference_adaptations.json",
+      "sha256": "7e2ca0b8ee17d84ed0a439f34f20f03bdf8daf8033136a33f2206e84d01c61fd"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - FokkenLandbHuisdieren/interface_contract.json",
+      "sha256": "16719ee56522c9d69766985c15cb5f4c9bf05560aee516375d1c491aca83cf14"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - FokkenLandbHuisdieren/legal_corpus.json",
+      "sha256": "534dfdb7fddde6bbf5c41716c1fa14e0c5fd26ad3b1ef78a09767de6e82ff0bd"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - FokkenLandbHuisdieren/reference_adaptations.json",
+      "sha256": "b0c1fbaa165048ae62989d223e52ac27e6eae781c160e611843988951f5d6b07"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeluidProdSchietbaan/interface_contract.json",
+      "sha256": "90bfbcf72cf715c9ced64347fc66cfedc25422a5488d55c4b0b6f1f227fba630"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeluidProdSchietbaan/legal_corpus.json",
+      "sha256": "0f072fc137987a84b91dd917d12dd85137025a1732dd9a434e9189ff2dac4900"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeluidProdSchietbaan/reference_adaptations.json",
+      "sha256": "513eadbc72a4497b8ff7bfabc5afaf858a69caf182419b673d5281ad65129f85"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeluidProdWindturbine/interface_contract.json",
+      "sha256": "e6e26faaf58530aae1a5089cd2f1477f154b5b41c3b694034e6c388ff734a745"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeluidProdWindturbine/legal_corpus.json",
+      "sha256": "69e6795eab3c08adb8fbf9753c130143b7ea5e86d059b526bf3a8937002b1892"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeluidProdWindturbine/reference_adaptations.json",
+      "sha256": "1763f50876d63326942e671dc32341c3cb685365a3032eb1cc70b6cf657702e8"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeslotenBodemenergInst/interface_contract.json",
+      "sha256": "1bf145a96680e45d415dea213a10c78b7bef1bb992fe228e7787063339739146"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeslotenBodemenergInst/legal_corpus.json",
+      "sha256": "88fc775095fb7299d1ca1552f46f3f425b7fa1dc6e66df8e0f1e4c5e23c789ef"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GeslotenBodemenergInst/reference_adaptations.json",
+      "sha256": "a6b6fdada70b03c4a5586951c4473701f3eba4b0c1e1a6d55ba796b283c5e622"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GewoonOnderhoud/interface_contract.json",
+      "sha256": "114782388936fcc7e5bf495b38b66df96fb5021177bf8c7c550ad8bb89cebaed"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GewoonOnderhoud/legal_corpus.json",
+      "sha256": "9b8212f6f28b09c1d1f4d174ab08fa6d540b1c980f919959812b80ae38c773fa"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GewoonOnderhoud/reference_adaptations.json",
+      "sha256": "6f9977fc5a30dd5d961370b4c031ebe9869442bebd9991481e76af178b00b9e2"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "sha256": "3d24b77f972c853d596b994ccda6a2d8435c0cda9c3cb3a1492de46aa5a781d7"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/legal_corpus.json",
+      "sha256": "c41c5d920601be76555d1e4ebfb39567d1c6a7bd3355a9a573463bc3c4e376e1"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/reference_adaptations.json",
+      "sha256": "78634843b58deb1053eb7b4d881eff61bbba561ee112672520c327f2d6d94074"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - HuishAfvalwLozen/interface_contract.json",
+      "sha256": "812b094b775cce2313582fe6372bee4e8ca950e1dc44d12aae0a2f4d9bfa2fa4"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - HuishAfvalwLozen/legal_corpus.json",
+      "sha256": "ae3dda82cf68fce9cc6e7861cb0b7ae6028cd2e07b10793e5a871df6ac562497"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - HuishAfvalwLozen/reference_adaptations.json",
+      "sha256": "83fa5672feb65d0269019c99383862d3de7fc7f47208d02d693ff1ae83f3632e"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KleinschaligGravenBovenInt/interface_contract.json",
+      "sha256": "7d4e63dc8b9ef1eda9ce571ed2b3dedecd8de7cd37986ccdeadb67c2c5244998"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KleinschaligGravenBovenInt/legal_corpus.json",
+      "sha256": "5ec3e0028dea83005ec034755b3149e2b7b7f72369b0a047855ebe807dfadd1c"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KleinschaligGravenBovenInt/reference_adaptations.json",
+      "sha256": "ca75855b4ed1e817d89e5a1bfb31e858feeb9912c0ade6af815a98d179e15bb5"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KozijnBouwen/interface_contract.json",
+      "sha256": "d275355b354e1381741ab6c61d6c9b25c886f212d2264bb61a7a4749524c671c"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KozijnBouwen/legal_corpus.json",
+      "sha256": "f3d3610be4e553df632e6f99aaba4580cd36a096a0b4c8fb819b5210cc4a2616"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KozijnBouwen/reference_adaptations.json",
+      "sha256": "9dab22be41c7d055c7f5ecdf459a13ca45a4b8d2360f7000cc83f937a79d703d"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KuilvoerOpslaan/interface_contract.json",
+      "sha256": "56e3647803b2c75437521d1fc086ba009c03fc1b528527747d58d92c485497e4"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KuilvoerOpslaan/legal_corpus.json",
+      "sha256": "b997235cae122240f1ba820c051f2d4b3a6957222c4c6de1b44f7852cfe55cea"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - KuilvoerOpslaan/reference_adaptations.json",
+      "sha256": "161a7479a93de2a984db082476111f28af9694a81eeb361ca7fcd1e225e39328"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LPGTanken/interface_contract.json",
+      "sha256": "0f248293c7a94f34ea412a435e84054ca8d2cd8b409d796e79bd1b34175d65a7"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LPGTanken/legal_corpus.json",
+      "sha256": "6e53898b2bd91adcfba30fdf2d44d10960c4b74cefb2b681b7373398e3804a89"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LPGTanken/reference_adaptations.json",
+      "sha256": "75004796e59e35472f447e89e599072e47fd6dfb6ba7304775f9d404f0cb055e"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenHemelwater/interface_contract.json",
+      "sha256": "f725f744efde5e9f3df7a9b3410bfc7d07553752c9796a9fe0f13727ed9ac8a6"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenHemelwater/legal_corpus.json",
+      "sha256": "dbcb770754ed96b9beb7088b51dd56a9b2954ce4e2e2a39aca50991b9ca72671"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenHemelwater/reference_adaptations.json",
+      "sha256": "434cb71e4a1b6ca0327dc936f5a79d5d994ccf5fc4652fdae318bb327334daf7"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenOpslaanGoederen/interface_contract.json",
+      "sha256": "54e9003abcbff7b24b829ac3959b457ac50ac2bbb5b2ecea66c7365e7d6fbb15"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenOpslaanGoederen/legal_corpus.json",
+      "sha256": "cc5e987201130bb7cb3deaa862db14f9638981bf363b0c000e0429b471e8081f"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenOpslaanGoederen/reference_adaptations.json",
+      "sha256": "89603edd1bcdfba2c41ec4aa85c927dd80469257bd6e2b3c1c64fb48666c2981"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenTelenGewassen/interface_contract.json",
+      "sha256": "f952721912fb10d9194f134d1b6493bdf8911fa52214b28f73169674e0e107e8"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenTelenGewassen/legal_corpus.json",
+      "sha256": "3082ac96a34590aa85b74df3cceefe483cc4c80e8a156039f8208c7ac1ae757f"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenTelenGewassen/reference_adaptations.json",
+      "sha256": "9d7588b890eaf9ac6095b506b70b34dd7d25efeabb65680f91607eb81dae3080"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - NietIndVoedselbereid/interface_contract.json",
+      "sha256": "ada6b310cf7656fb7edc446dbef0fb164c45d08b24102f92d374c8ee9bd93e88"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - NietIndVoedselbereid/legal_corpus.json",
+      "sha256": "7cb648ae5dd9410b0897e362e4010904f1eea77603510d46e2a7127eef67f689"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - NietIndVoedselbereid/reference_adaptations.json",
+      "sha256": "af45108b6e33948806486e459a868d186e3895d41e3dd905f98e81c39b985ad4"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Parkeergarage/interface_contract.json",
+      "sha256": "12c832dda1272956d7743b56ccdfe157e71f97ace4ceb360e376a92cd9b6dee8"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Parkeergarage/legal_corpus.json",
+      "sha256": "cd32f84eb4a67054c746d1866d9b4dce32d9791ca8cbd96f20d383eedc8dffaf"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Parkeergarage/reference_adaptations.json",
+      "sha256": "61b45fb97465d41c36156f9e3fcbd74480b3efa7a3ff43a813e641f038dc5f80"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - PolyesterharsVerw/interface_contract.json",
+      "sha256": "cde0c7dc934313bd4a2f991d4f5a3a6aa6983c4bf2054a0efc419390dd4db53d"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - PolyesterharsVerw/legal_corpus.json",
+      "sha256": "bc75261448bdfbc7aa04218ff66ca61d2f91c32cc3f8312da4aff68f086e2ba2"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - PolyesterharsVerw/reference_adaptations.json",
+      "sha256": "60957b6b62c3c11d1895446c63a0fab37aa43418c399000e95bc943e42ba611c"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - PropaanOpslaan/interface_contract.json",
+      "sha256": "20c23eabc434a2425cddd7d0cefcf6f9ba5bc7afc98db6c9c249169ac877215f"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - PropaanOpslaan/legal_corpus.json",
+      "sha256": "c48a435ecfefbb59002ed61aebfff8462d05daaf5cb40e9d092085974a9c67ad"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - PropaanOpslaan/reference_adaptations.json",
+      "sha256": "9c841d68fa28a592c719954c6e30ab196b8b5b16cc92d3a8f6037add07c342fc"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - RecreatiefNachtverblijfBouw/interface_contract.json",
+      "sha256": "cb6a050d5d86d4f3a36d699adfdf9748af12ad5111fe8bdde5bfef924b1e3d03"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - RecreatiefNachtverblijfBouw/legal_corpus.json",
+      "sha256": "bfac003626e6b82b803d2846e86869bfac84f1a24ab8717192f7b759923bd7de"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - RecreatiefNachtverblijfBouw/reference_adaptations.json",
+      "sha256": "cd9dcfe30bf0264c3bf5b3b1f033766d89184abde07e81f187b10d12dc0d6870"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - SportBuitenlucht/interface_contract.json",
+      "sha256": "04d1d0ddec032eee627ccdb33a249f5157f2bc82e2664d3c8f16b6dfbd9f6a09"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - SportBuitenlucht/legal_corpus.json",
+      "sha256": "2060ffb4a2869abefec74f35225cc8e6e02a3a56d3ff604723c33ac252db1f2f"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - SportBuitenlucht/reference_adaptations.json",
+      "sha256": "bc99c8435b138a58e7f83e0f05ca8e8248fbfb6eaefe04942f8909bec90fae63"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - SportSpeeltBouwen/interface_contract.json",
+      "sha256": "73d9c00037c1089b03b3f490fea2971e6e0bbbb1c6ee677ea7609e8b9925b652"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - SportSpeeltBouwen/legal_corpus.json",
+      "sha256": "8e40bcccdbb9781c9fd4dd7ac921cfdbd39be51b42d52a70f2d5086bb60ffeed"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - SportSpeeltBouwen/reference_adaptations.json",
+      "sha256": "eb8fc52f4c06c05c09d313f81f7568db8897156382ff563d8793accb5ce1463e"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - TuinmeubilairBouwen/interface_contract.json",
+      "sha256": "ce93d60462d06575c71683ed12323fcd58df91782b079bad7ceafc940ebba805"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - TuinmeubilairBouwen/legal_corpus.json",
+      "sha256": "2939f39cd4828e38da4ca9e147581405c936cad4e3d32baf5228bc45e3d8b736"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - TuinmeubilairBouwen/reference_adaptations.json",
+      "sha256": "b981f00342877cbfabcf81217bb91b8bfc84dcdc94506da5fbf5893b01adfa78"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - VlaggenmastBouwen/interface_contract.json",
+      "sha256": "f280d56f3541bbd0cea63bda269d04c2f78959875a5068e79051d2e688f46899"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - VlaggenmastBouwen/legal_corpus.json",
+      "sha256": "5754ea99a998f2f305336bc18e89196f0c163a73cf450ba60f27bc56490d1e66"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - VlaggenmastBouwen/reference_adaptations.json",
+      "sha256": "6aeccd6ff50a093aaccfe9298f8095761af3e9c94fb0679f4e2b5404ab85f9dc"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Zonnecollector/interface_contract.json",
+      "sha256": "764594f66dd462e678b29725f4e92b63f26c46b356c3a6a47ffbc97c85469078"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Zonnecollector/legal_corpus.json",
+      "sha256": "ab612cc803c411cd05cf9972a60d065099c2a720784e05297c120c885b0f7951"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Zonnecollector/reference_adaptations.json",
+      "sha256": "3ab3145a83fd6ab749fff03f7b77e34b23d4058788f80dd02ba28282b237b0a0"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZonweringBouwen/interface_contract.json",
+      "sha256": "d73cd0a6b18fca4c6c2e2c9828cd2da7586f8a2cd47240c99ee037d969d7f2fc"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZonweringBouwen/legal_corpus.json",
+      "sha256": "2ae0fa854688c39088683b188331ed862d90181337357cd7148bf28baa60335b"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZonweringBouwen/reference_adaptations.json",
+      "sha256": "39cf65c3d032c10165703b602a7f3781bce502ccc519db7a452abb85731d2b95"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZwembadBouwen/interface_contract.json",
+      "sha256": "3ca5caff8ebc78531da897ed945e71595d1e1027ab7d8ff585f846d31459360b"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZwembadBouwen/legal_corpus.json",
+      "sha256": "6385b453e91dbb4e2c5e89387d3eefb0fc8c2b77f7387fc966c3369208e65aed"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZwembadBouwen/reference_adaptations.json",
+      "sha256": "ec5dc2405e503f1fee4e9c1cd1accac29b0b7cce4e555efce38a6a6fffd8f62b"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - BetonUitwassen/interface_contract.json",
+      "sha256": "7bbd90db2b900a5f145b2d523e977b47ebabdd1f2c48de17bc3af84125e9a153"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - BetonUitwassen/legal_corpus.json",
+      "sha256": "4d63497498f086bfc20d23d4e7c1ed9c28036d98924cb1c570e3b7e27a2c5616"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - BetonUitwassen/reference_adaptations.json",
+      "sha256": "f93d6e13a70044330821c2d7cbf41db25dd5375271fc43964d04af2b21f126bb"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - DierenSlachten/interface_contract.json",
+      "sha256": "6c25613b754d832d115e4f85c6b8c12d5c5312a95126df95a6134c8c42c47ac1"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - DierenSlachten/legal_corpus.json",
+      "sha256": "b91205d08c7dc8661d085832fdf3c5a457c84a570175906639274afd283641ae"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - DierenSlachten/reference_adaptations.json",
+      "sha256": "5910a4b5a94f740a0ac78d8724de82dd856ecf29d1bd3d96366d2a98b6e5eacc"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - DierlijkeMestOpslaan/interface_contract.json",
+      "sha256": "4d9aa9cb16c9e644fe0795b88f763f22ab2e0b61a75a277314b9a9cec7647995"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - DierlijkeMestOpslaan/legal_corpus.json",
+      "sha256": "a0d66527be9527a94ab4a428632d85c79e2cc4868fdc6e0e1ac6c8cc91acbd99"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - DierlijkeMestOpslaan/reference_adaptations.json",
+      "sha256": "19594e6d2f153fa8ba289acf091385f4ea7ca816afc00e48add714fc7817779a"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FokkenLandbHuisdieren/interface_contract.json",
+      "sha256": "576a1452227ee6030b331b35b8635a4ac6fd1d6cef915a713d25f338d4155163"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FokkenLandbHuisdieren/legal_corpus.json",
+      "sha256": "086527e822ad88ff47d14a7e78d59d1790dde9184d8e1e02cda7b1f94a2836bb"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FokkenLandbHuisdieren/reference_adaptations.json",
+      "sha256": "fdd0a1d1c9b2e6b6d92b9dc8a6feb42318a4deda8a4e09ab9b751e29cc9bb45e"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FotoMateriaalOntw/interface_contract.json",
+      "sha256": "6e8ddfb761e6723e8c606ba860b7783ab971b5f984899c24d51a142df72bb40c"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FotoMateriaalOntw/legal_corpus.json",
+      "sha256": "ab3bbf96584b13f8769b0ae4c18b50aca5b52d360e79328267316a3e349fdc43"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FotoMateriaalOntw/reference_adaptations.json",
+      "sha256": "c50678222304aa9d08b7ae1a4166664dc9a12a19964d7eb0f43931ec11aa0bc1"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdAndereAct/interface_contract.json",
+      "sha256": "0b0cbe9ef9b03553479be468da9010d4ad36409fe33675d1094df2937579b360"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdAndereAct/legal_corpus.json",
+      "sha256": "a9a574a15ea04f4de6645086ca35f1c9458c4642db5496bd80cebc35a7efab94"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdAndereAct/reference_adaptations.json",
+      "sha256": "f27c8c14cf566d2ef4d4f618472a7e237f158e425a978208857971f88c4a2dd0"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdSchietbaan/interface_contract.json",
+      "sha256": "0a3d84576e61585d0153517dc97802ba0c3219c6ab97f51dd20eeac8e862c723"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdSchietbaan/legal_corpus.json",
+      "sha256": "089a1384025304ea99e8996f3e8af9fea644fa2acac2d2cc8f331c08ff7c084f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdSchietbaan/reference_adaptations.json",
+      "sha256": "60d1b84e88ae0284415821510df2e403afdb98273f076593e9135ce19334b728"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdWindturbine/interface_contract.json",
+      "sha256": "5d9e0c64a6bd129ece3a6ef2a7d59c6057fbb9f445ea870334148df76394e9b6"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdWindturbine/legal_corpus.json",
+      "sha256": "efe5b3341538ef212c51a5ebd73754b8ac67050c2bba6085a38e1fc0a9509b0e"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GeluidProdWindturbine/reference_adaptations.json",
+      "sha256": "04f65c137789085dd5ddfc74a1d1bb09e9e777cf4d667b262cb6ef23cb3812f8"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GrondwLozenSanering/interface_contract.json",
+      "sha256": "f1ff461db9652546468d73df8e038d918310c634dd5833fe58f74e207833997b"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GrondwLozenSanering/legal_corpus.json",
+      "sha256": "1bfa4e44810eda0e3bbda752163b4adcbf2456f879dcc77ed6e08c7b73ddc004"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - GrondwLozenSanering/reference_adaptations.json",
+      "sha256": "f08f86bd15571f9f15e46f06b9057373f0ad5cb53d68ddff9c819e5cece12ea9"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - HuishAfvalwLozen/interface_contract.json",
+      "sha256": "92142840becc60f5b5d8a83377b5e71c53b4c6250b1cdc87a24d1a3d56881d5e"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - HuishAfvalwLozen/legal_corpus.json",
+      "sha256": "adc180e791f7e04ea73a53753ec67ff52a6a810b6e50df1624254be030071ed2"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - HuishAfvalwLozen/reference_adaptations.json",
+      "sha256": "b59ee7167a756c401a154e694aabeceb225cb331f1c17c93635bb15e2d276a37"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KleinschaligGravenBovenInt/interface_contract.json",
+      "sha256": "bc6b2acf6dd5bcf558638836f238117b66a7b5f6a5bd92d61aa0e7bcc70803da"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KleinschaligGravenBovenInt/legal_corpus.json",
+      "sha256": "1ef6541d666816a06982bf196c8e6f620373d2342724723299259ceffbe5629c"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KleinschaligGravenBovenInt/reference_adaptations.json",
+      "sha256": "79817be7c92e157871b73d9d45054c1893ea441dec107b32986f4f1438e444c5"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KoelwaterLozen/interface_contract.json",
+      "sha256": "6d50ad17f4f9ab7357c15f267ce7e167d9e448030f67d1562671c760fef82943"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KoelwaterLozen/legal_corpus.json",
+      "sha256": "dbd7f13b1a5f01e1c8609c89abc9ca621a91598f2ca778cccffa39036ec582b4"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KoelwaterLozen/reference_adaptations.json",
+      "sha256": "8a736da7f0bd8ec9a415bb1887ec0901846611ce99cb644fa32be77da60be162"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KuilvoerOpslaan/interface_contract.json",
+      "sha256": "6c916a0b91cc754afaaa25ba794db2f20848ea57493cf0874e07cc32887e3016"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KuilvoerOpslaan/legal_corpus.json",
+      "sha256": "077650d5ebc27310140975273fa74c301793f95cfb6a96150e01fcf89dde3135"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KuilvoerOpslaan/reference_adaptations.json",
+      "sha256": "ec5d6b2ea39acb40bfda2e6bd60cab256c4bdc9391b6723fec625a2769f22cfc"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenCalamiteitOef/interface_contract.json",
+      "sha256": "bcac18f821d33e6d2dbd5da1a5fda22b8f5776e9350ce2e47ef93b8b277b2e15"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenCalamiteitOef/legal_corpus.json",
+      "sha256": "7a6da56af4db63f29dfe908e2ad00f5134ef6ec773bf84d9bc1d16b3ed201f5b"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenCalamiteitOef/reference_adaptations.json",
+      "sha256": "c85b89cc337d0dd1c58d4ef3e0bcdd8b003180082271295c62b259ae19381e37"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenHemelwater/interface_contract.json",
+      "sha256": "891107679d92e2febb6617493627bbd710d716c66e40a0dbdd46d77d3fcc18a8"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenHemelwater/legal_corpus.json",
+      "sha256": "edb7c97fd4f80c2fe151193720d843f6e50ebb5d68956f91e0bb32452f5e59ef"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenHemelwater/reference_adaptations.json",
+      "sha256": "4581824c1b044f99c4fc02936b695a4fcdf83b0eb731d493311d82b189ce7fcb"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenMakenBetonmortel/interface_contract.json",
+      "sha256": "1836fbac9ebd246741afc50b06d752e98486d777f4c455eab71d5c76b887189d"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenMakenBetonmortel/legal_corpus.json",
+      "sha256": "c82c4dae8efad988359dd1bf70dda7a49a444c52e584dd6d64b95aad01347ebf"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenMakenBetonmortel/reference_adaptations.json",
+      "sha256": "11c5368d2146e2bc27c75b9588a50fd04e101f6fdaa9b7b09d76c88f73b4cfa6"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenOpslaanGoederen/interface_contract.json",
+      "sha256": "1ab43e4c3154840752d5ddf26bb11198e12e0520d1dbe46d7f38a005e9dfc0e7"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenOpslaanGoederen/legal_corpus.json",
+      "sha256": "693d903c498e9e0353769cd34219d1fbeabc0dfd9da02c5e2af53eb54498ee1f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenOpslaanGoederen/reference_adaptations.json",
+      "sha256": "94cdd78c92f01186f54e6f04f5d4a2ad5bd85d727574a669e6de26f02f4aa22f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenTelenGewassen/interface_contract.json",
+      "sha256": "9923aab86e21c1a4b24d2693380574f637d3e1252c33dc393565454109256529"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenTelenGewassen/legal_corpus.json",
+      "sha256": "68d3780404f06299492e4b7ba4cfc52cf3e999450f7185e1f2d5b9be11afc88e"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenTelenGewassen/reference_adaptations.json",
+      "sha256": "dea3484d9243026af71347fa815f32352b77bf101cc332d5dd3c0a79da251eb7"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - NietIndVoedselbereid/interface_contract.json",
+      "sha256": "9fa2d3143d0e7cbeb2f5c0f01a49ec1a71ce29439696ece2e782b4d20f49bc5e"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - NietIndVoedselbereid/legal_corpus.json",
+      "sha256": "f7bd04a1caff413564104d759726a6d0566db945b63655ffa7c4eb0d1468160a"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - NietIndVoedselbereid/reference_adaptations.json",
+      "sha256": "06e89ae905bab71ede4c23a692748e9afa7ca4a3ec6927364caf8c03abbbfd03"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - Parkeergarage/interface_contract.json",
+      "sha256": "a3e33e1b15a0e270fefec0669a24def5d226f2e9827f0c8d4ef71e4f3ecbd791"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - Parkeergarage/legal_corpus.json",
+      "sha256": "8af3d0779a0cf6a8017240962af3c02460617bd7ba52d03e550dfacf65cdffa5"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - Parkeergarage/reference_adaptations.json",
+      "sha256": "c6b64ebbb5a767812e59dbcf3aa1b69a7e33e90056bddd7795183dfd5e678c45"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - RecrVisvijver/interface_contract.json",
+      "sha256": "53bf198d65a929a33a8a7a0bc5ba7ff9ec827c9498fe590d669bb42e93a28e4f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - RecrVisvijver/legal_corpus.json",
+      "sha256": "0db906cc058153ac3f368d091c31afa3a9705f5027775aca77ad3f819c49ff8d"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - RecrVisvijver/reference_adaptations.json",
+      "sha256": "9b37e0a51549067c2fcc2f20b1f9a80f5139771903cc412b31fcc6a1fb94bf8a"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - SportBuitenlucht/interface_contract.json",
+      "sha256": "57fe0629f05a2deebf4ae3d9a93c0767dd9db6733a10d3da7843e218dba03ca9"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - SportBuitenlucht/legal_corpus.json",
+      "sha256": "063b305e317fcb757d901cf0ffb590145f9dcd2d5e9b720eff98ff73ab753b55"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - SportBuitenlucht/reference_adaptations.json",
+      "sha256": "7e2987be476b8a134947ab322119bf5c61277dd173ce2b6e4c042506cb81c26e"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - TraditioneelSchieten/interface_contract.json",
+      "sha256": "611cc47cbf2466e16e173f734f8f4494742b93e7cdbae2344656ce9b17a7346a"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - TraditioneelSchieten/legal_corpus.json",
+      "sha256": "71a5e1b886a2a058df3612cdafc79d7babd1daab9c53d052beb9758dea9f8f7b"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - TraditioneelSchieten/reference_adaptations.json",
+      "sha256": "6b198744dd0c00c3e33cff17b96cb402c310a17a59f064439ce41351677eab7f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP/interface_contract.json",
+      "sha256": "223eedc88f5ffb7f7ae93a8963598af1d3834288c953a91482c61d3715a7b135"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP/legal_corpus.json",
+      "sha256": "99f86ebdd8f26d6a563e1f84aeff6a00029a9e9cc08cc15ca538f37aece90fa2"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP/reference_adaptations.json",
+      "sha256": "c58dd09a74edc3520dd26ae24543cb9328cb16b3fe0b31452ce3bf5a2d4974bc"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AlarminstallatieHebben/interface_contract.json",
+      "sha256": "b8432bbb45e12760f2564d99a113ccfd1eb798e9dcd03c233cc5f805f3449044"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AlarminstallatieHebben/legal_corpus.json",
+      "sha256": "1669cc4f6133b73a774be0edbd841bbc3faefdfb6482018a0fd637cce8d3cf6f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AlarminstallatieHebben/reference_adaptations.json",
+      "sha256": "94f6e30eafefd3d39fef40e6568e26a43c58d63224a590ab404f391ef950074a"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AntihagelkanonHebben/interface_contract.json",
+      "sha256": "ab09329c7bf8f1448f38fe99890794d2c3887d318b1ea06685dd4494b9991696"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AntihagelkanonHebben/legal_corpus.json",
+      "sha256": "5c46f54c43b524cb2f567f394c17b8b8681f1ef5fe8c4d74639a10a9d684923a"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AntihagelkanonHebben/reference_adaptations.json",
+      "sha256": "fb64781733e09ee1134c82224e748676874673167af8544429b151a470df5ad1"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkGebruiken/interface_contract.json",
+      "sha256": "a94f35dbf3dc50f85529382a4731138e40b378d893b44f30158c6cc35ddf39a1"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkGebruiken/legal_corpus.json",
+      "sha256": "151de745449ac07e70717dca3b4d7cd779db5f6c3e67195c210bf3b1f752e209"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkGebruiken/reference_adaptations.json",
+      "sha256": "796bd3132db657ee588f27a440b88572af84b01aae0328110f9b9113c1d2d1a2"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkSlopen/interface_contract.json",
+      "sha256": "bd28bb71179127609cc54737e449604541a7d0cd031729651037e15c06092612"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkSlopen/legal_corpus.json",
+      "sha256": "feaa2b2830a0ed11e43ac47f5da1b70bd99e0da682df61844603cd723c8d8cc2"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkSlopen/reference_adaptations.json",
+      "sha256": "c93b9baa390e28730696f81faf22cf38905ad8860ba372a561f6f1693f9f06be"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - DierlijkeMestOpslaan/interface_contract.json",
+      "sha256": "9af9b4a772d6a2b3ffebd3ab56693327582a6fbdf974dc1cf741172e4fe6816e"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - DierlijkeMestOpslaan/legal_corpus.json",
+      "sha256": "ac38e3c6bea45eaac02888171fce5ce49a6d40c0552f770a9201a8cc7230dfcb"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - DierlijkeMestOpslaan/reference_adaptations.json",
+      "sha256": "1f5a39c8bd61c6d7838703daf06f689578e964b660f04a09a5cae47c84253246"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GenetischGemOrganGebr/interface_contract.json",
+      "sha256": "5875465f9dad1f977ac57b7d36f000684b26970d7da8ad39efb987f240873caa"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GenetischGemOrganGebr/legal_corpus.json",
+      "sha256": "d9e68e48207f457b446a9e484b6f6f3b54215f868ef1ef103b74b2c691162716"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GenetischGemOrganGebr/reference_adaptations.json",
+      "sha256": "7bb595c6c7bf0cefca2b63273b2b1766384149da145d40a30a507077a36564c1"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GeslotenBodemenergInst/interface_contract.json",
+      "sha256": "4982ef0cd01b3f9591159f39fbe9f344df4e8185c3871653d44ab95fa359667d"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GeslotenBodemenergInst/legal_corpus.json",
+      "sha256": "26a648732bd54bb67a0a5661de8c42e7af78fc9fe33e7108346e619cbdc75886"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GeslotenBodemenergInst/reference_adaptations.json",
+      "sha256": "bb20f945191bb942a0e26bad3c64ae7341e6469f948b437f66c704e1a3f6ab94"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - HoutopstandVellen/interface_contract.json",
+      "sha256": "7adfd68dd49b8c6456a5bd6000b1d3caddeb7760023c9d9aef01e101eed06f69"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - HoutopstandVellen/legal_corpus.json",
+      "sha256": "f02b387dc67ec6d6bead43d82b5af09d4175a59040071fe314e8127838f3a421"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - HoutopstandVellen/reference_adaptations.json",
+      "sha256": "81c1176fdf9f91950b908cfd0ab302bb621d3ab764e50bce31b4b1427850bf88"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LPGTanken/interface_contract.json",
+      "sha256": "242440d145c613674f908df58e91b3c290eed61fb496b9606881bc77a70b4e26"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LPGTanken/legal_corpus.json",
+      "sha256": "3cddcf88841c760c1e4cd267a92938901c9388ec49f13b283f1ca55cf2a9713c"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LPGTanken/reference_adaptations.json",
+      "sha256": "3150b4ba99fe4bf4ea22fa06f9ef31fca071f43de4b9ef64056fda10af0876b8"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LaboratoriumBiolAgens/interface_contract.json",
+      "sha256": "80120bb7f7012adbefa06a0f2785b38067f02be268226ca93306d26b51b8f5af"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LaboratoriumBiolAgens/legal_corpus.json",
+      "sha256": "c437a66b60f7e547d62b3b6ac8accc5d006b80f087dfc6fe9c444dd8b8968fc4"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LaboratoriumBiolAgens/reference_adaptations.json",
+      "sha256": "e8aad5f7ab61ef33c36e1b58a1e0464fc4dfe8e6863b14d1627944e51ed2f8ed"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenOpInBodem/interface_contract.json",
+      "sha256": "c632353ec9de2fd6dfea87de08338508fb80428d3c8adf93dcd4c678bc514dcb"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenOpInBodem/legal_corpus.json",
+      "sha256": "5eb12554f6428f734fad84d8e4076cae7172475cff8c35903a6e689c8640a336"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenOpInBodem/reference_adaptations.json",
+      "sha256": "69622d8b58a5a8e3de9a861ff9ebc04a17f701e5e5823ba1e34dc892ab82ad58"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenSchoonwRiool/interface_contract.json",
+      "sha256": "26eaf7cd1268441d20c21c470a6acaa6a554b3f6c900597a66a3b27add4e7b0f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenSchoonwRiool/legal_corpus.json",
+      "sha256": "ba87852296f9214c6e8cb8278537152ed8ea41c55ff07ae7220a484c6ed80c21"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenSchoonwRiool/reference_adaptations.json",
+      "sha256": "28bb22e2cd1914d8eb50a46cc53a7995e0d62b37e098532fc7b5c5d5244f2d57"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MadenVliegInsectKweken/interface_contract.json",
+      "sha256": "ed4d35b1acbd59749b54fc9efc289f0e2408c64116e8162e73f7e57a36479ff2"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MadenVliegInsectKweken/legal_corpus.json",
+      "sha256": "31530ec7bfe0852bf72bc3ece36d70023745244cd0ad62ecf3352c4cee2264a2"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MadenVliegInsectKweken/reference_adaptations.json",
+      "sha256": "393256dcd94c97e1384ed9c554294ea9c498fd43f878f703311f81b1aa696f78"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MakenHandelsreclame/interface_contract.json",
+      "sha256": "4784c8059f871cc4dd92a26a957467b6f0ff35e54460af3f762a0ce46e2ef9eb"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MakenHandelsreclame/legal_corpus.json",
+      "sha256": "e4f68e217f7cb32d9f211d1f572d487888475d456a350f09c5119cdf635e083b"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MakenHandelsreclame/reference_adaptations.json",
+      "sha256": "27378377e64232a4948624f67ee2b6ccb107e5ba62d17aad78cd8d76f5469146"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PolyesterharsVerw/interface_contract.json",
+      "sha256": "47362c274eee06ec9a9df6335eab93cb0969f4755b61a21ed2bd6afabd134879"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PolyesterharsVerw/legal_corpus.json",
+      "sha256": "c3bb4c38454ce41fb756597cad89c1affa9877734f4dd4b1517c20dedbcabb7f"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PolyesterharsVerw/reference_adaptations.json",
+      "sha256": "3b642065e38721a9ff8d5e02a96a7aa38000c65641b8439261ed1b1e70e828b7"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PropaanOpslaan/interface_contract.json",
+      "sha256": "92763b7c7b99f00cec472bb6ca65379e72f3b81084c0940576f0c9fb7d47a904"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PropaanOpslaan/legal_corpus.json",
+      "sha256": "56e840e0543121a62ec59926bf71f0bc47b80f05d8ff67028f497933139b660d"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PropaanOpslaan/reference_adaptations.json",
+      "sha256": "24c7864d0a749e61263dd561356ca220ab939401d4662bbc9a3e7ef365557a2d"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - RoerendeZakenOpslaan/interface_contract.json",
+      "sha256": "5b3c90c342eb6762022640b64a4650ff5b20d0a1871eaa58de39c3c0d1581376"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - RoerendeZakenOpslaan/legal_corpus.json",
+      "sha256": "ee519729b383d1e8cf53a64825c17b2cc1a21b83d2ce6b19af6a84c0ae078938"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - RoerendeZakenOpslaan/reference_adaptations.json",
+      "sha256": "84af374734b62178e4addbe547c039a06f666a4e55d26c6922dc343e8013378a"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - SlopenBeschStadsgezicht/interface_contract.json",
+      "sha256": "26a9df856cc35f434df72b91f2ddce3101994497ac297493e7d1294fddb36836"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - SlopenBeschStadsgezicht/legal_corpus.json",
+      "sha256": "be8fe8a852f6b312ac9de111ff6b2f7b5f237ed6090ec255ee80361f52f5a516"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - SlopenBeschStadsgezicht/reference_adaptations.json",
+      "sha256": "029159a7f66d720f556e7d23f748aca03126eafdda6cf45e44f4a88f004ad5a8"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - UitwegMakenHebbenVeranderen/interface_contract.json",
+      "sha256": "7d1c68e3621482748573041da1e452908ce3a8fcae325513416e4cf4f1322929"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - UitwegMakenHebbenVeranderen/legal_corpus.json",
+      "sha256": "404eb03631e4c056b335945065563183a5fc29e3ebbe6acc4719df810255255d"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - UitwegMakenHebbenVeranderen/reference_adaptations.json",
+      "sha256": "d1e37ca3850e6067a17f6273aa5f0b912dbcb8435ad2a51c7ed64e441b73f183"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - WegSpoorwegAanleggenWijz/interface_contract.json",
+      "sha256": "12808e70c533e618332a08c9f85f2e8028197bee91e465f1c63f32bce8448df3"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - WegSpoorwegAanleggenWijz/legal_corpus.json",
+      "sha256": "f42d249d6545783805674fc8536ecdb7795c4745eb8053e5690e56c40f4ab3a5"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - WegSpoorwegAanleggenWijz/reference_adaptations.json",
+      "sha256": "9bc8cc79d58d36324ce1417d675efd3bad2e23cedab1c07b1e9f749721a49fcf"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - WerkzaamheidUitv/interface_contract.json",
+      "sha256": "0d4bb9496fbbea9da9f7eb6186d8be70caa0724eebdcef31e5f9b7f06bd9b548"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - WerkzaamheidUitv/legal_corpus.json",
+      "sha256": "de3d1277190e50d1ee4ab428b900ac4fb1aedcb6cd705c97105e86ef6ef7aa83"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - WerkzaamheidUitv/reference_adaptations.json",
+      "sha256": "baa3cbe39252a1851eca37301b237425c56babd79c87a4296acf687c1473d9a2"
+    }
+  ],
+  "reference_files": [
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - AfscheidingDakterras.json",
+      "sha256": "83c1f4cb5d45eeb4f43ba18cb806bedc780206218090d2670f4d06d8df786aa9"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - AfscheidingDakterras.json",
+      "sha256": "63129eb72582fe4060b6d5d34de977862798ee2ec4ec7fcc2864252dea93e936"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - AfscheidingDakterras.xml",
+      "sha256": "d2b72c25fa6303c5fa0f2620a9b87f4aeffd59a7d5b0f07dacfffe9abe3f2ff3"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - AnderBouwwerkBouwen.json",
+      "sha256": "bda75e999414a27e1b66722c90a9627156541ced0b4e3032bf2826f277899446"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - AnderBouwwerkBouwen.json",
+      "sha256": "7f742f00d520bc56034b6ddeddea2726824017fe665f728381534b5bc1b939c1"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - AnderBouwwerkBouwen.xml",
+      "sha256": "8fa79a087d611cf661b1574fb7d7c92c414a4ef72a0c6b533ea9c96587b29b23"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - AntihagelkanonHebben.json",
+      "sha256": "9845b6bcdb715defc0c2cfc56ac02e2f78db6c41a17f4da170e163cc0ff87342"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - AntihagelkanonHebben.json",
+      "sha256": "8e6422a652c2b4a064473ffa187bfec527fe96a88f5f50cdac8bbb407bb18817"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - AntihagelkanonHebben.xml",
+      "sha256": "dce6e85f56d8411f75ac727620f87acbb5bb84ca466ac7ab22763029000cbd6c"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - BouwwerkAgrarischBouwen.json",
+      "sha256": "12d7585c264531c83a0780047159f08bd09e483740f06d5b529736118828ce20"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - BouwwerkAgrarischBouwen.json",
+      "sha256": "155e3409f9804e856c8e1c91d397bdfdbe8d0a270dbfca4088f938f98ffcb1d5"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - BouwwerkAgrarischBouwen.xml",
+      "sha256": "43d399a1ff459fe1772a0a25041aedb3cf9e162ee529693494946c319ee6a9e8"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - BouwwerkVeranderen.json",
+      "sha256": "7fa733a4e01145958b20a130e31815da59bca4513ef89c39709b27a27ad1fba3"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - BouwwerkVeranderen.json",
+      "sha256": "a0e5f993444eb84207d2e9dcc7666501fe2d24288eb0544ce2013347a313e3ec"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - BouwwerkVeranderen.xml",
+      "sha256": "5e93fea4f3e268b62895bc12ff2e26785e468eda9e9c0a3997f4866f137cb1c7"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - Dakkapel.json",
+      "sha256": "fa897c96be868bdb6d68b317cac38ea9edaf5ec09754d39e0289d960a81195af"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - Dakkapel.json",
+      "sha256": "bea077d6d2b0874a6b541bafb97c5edfaefaf2807a741ddd70a899a6a01afc90"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - Dakkapel.xml",
+      "sha256": "fb14936e15a67e65f38966e000b88c707ede2b91acde8577b709e8b9f8611c09"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - DakraamAndereLichtvoorz.json",
+      "sha256": "2a41b80eb9b2d878c047a3f5b181f77644400b1874809d8eaad194e1006e54b3"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - DakraamAndereLichtvoorz.json",
+      "sha256": "bcb79e74c0149701774aa0d941e92fbcea2e6605655e8e5cecc93f0429027dc7"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - DakraamAndereLichtvoorz.xml",
+      "sha256": "cc83ae7a3396567db8962efb40ca27298c50b70a5385fe24a300c83d39448bd1"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - DierenSlachten.json",
+      "sha256": "a8af70b479dfc31f80e2c7ec52a261e24f3f3a9333acb405204d54078263ca75"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - DierenSlachten.json",
+      "sha256": "98dae8415b43a027d4b368760a578eaf2ef28f1dc50107888efd758052d59a10"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - DierenSlachten.xml",
+      "sha256": "b72358bafa7daaf2dd3bc26cc4083c8761deef1bab12c764f9470548090654ae"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - DierlijkeMestOpslaan.json",
+      "sha256": "0320d8695526da63d143ebeff98e0428e4a9c5e15669704b59850e9b626c5171"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - DierlijkeMestOpslaan.json",
+      "sha256": "46f00e68550a4fc6635f00bd7b458fbd58269574aa20bedd4ff4947019b91a8d"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - DierlijkeMestOpslaan.xml",
+      "sha256": "0d2a53793d5c929832830e3537e81163dba8776288f53e54674df02b64f4fd94"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - Erfafscheiding.json",
+      "sha256": "0d2967c7d2648e506effdc037e7a4fcb5482d73f049c7648e8daa0eed0007964"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - Erfafscheiding.json",
+      "sha256": "9708db6dbf371fd6f17feb19357d118d2cde5dc03351fe88d8a44124d435280a"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - Erfafscheiding.xml",
+      "sha256": "0c4460c33f1ca523978100b66485ba34a6a237787be1cfd046a3fac60aee0a9a"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - FokkenLandbHuisdieren.json",
+      "sha256": "b6a389895d418ae4afb09fbae11eb5a98a43bb82d284a27ceab9ab3eabb569c6"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - FokkenLandbHuisdieren.json",
+      "sha256": "a95a4728b18d0b2019c6562caa879371331946607f4d17a12dfbeee264e5b6c9"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - FokkenLandbHuisdieren.xml",
+      "sha256": "0141bd49c5c67e79fd639b4ee69091112b63d6862338ca3d0264a9f12e049abe"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - GeluidProdSchietbaan.json",
+      "sha256": "b9df7672b995143712d4da8423b05b5ed0c0bb9a1ca4c3d5c07f23663998e8e0"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - GeluidProdSchietbaan.json",
+      "sha256": "71cc331c9cf99d0293f1fcead152aee9c162315f33464fd5ed1516a14987e4ca"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - GeluidProdSchietbaan.xml",
+      "sha256": "bb9305e18286c460a4e999e7ce65a4e97b9dd0452d7f9caef28abf429e8ad182"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - GeluidProdWindturbine.json",
+      "sha256": "b9be525271bfa3a937127258e55f8b31ea5a0cc81708b159327f0d5247c4ec55"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - GeluidProdWindturbine.json",
+      "sha256": "de77677ffac027e50fbeae0608fe460608597daddd8ae246cbf584021f0de75e"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - GeluidProdWindturbine.xml",
+      "sha256": "ec6430a4394900ec7a4eabeb67f2f16b3c5a267bb1e47ca08ed005d40c81220f"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - GeslotenBodemenergInst.json",
+      "sha256": "5f287fce6dda61739ec23ac055f5d23335d547ab58594a74a20c9735fea166bc"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - GeslotenBodemenergInst.json",
+      "sha256": "6f2181e1759c9ae1f5717e78303694fa790d708f3c2898a914239fab1f6d022d"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - GeslotenBodemenergInst.xml",
+      "sha256": "ca4bbcc4c76fc58086730d0f88c5053ab7d7af9b2920ae03d5a93bed0ae58965"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - GewoonOnderhoud.json",
+      "sha256": "1713e21bf39c82c6a2c3c575d2fdeaf00ca8b8caa9ef6f019c0ca01384194bc4"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - GewoonOnderhoud.json",
+      "sha256": "c6995eeba9f2b79fa2f887530eaf797761e425a644e1c8765da8fc06390ea97a"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - GewoonOnderhoud.xml",
+      "sha256": "03cba3e3e96ccc30311b25535d8567ec744ebb6d268be5a865525cb05f6a21a6"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - GrondwLozenSanering.json",
+      "sha256": "912c9705e2b8a2f8a71d5e39e148c083ef36dc2cc7ccbf630e5a7644eb561562"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - GrondwLozenSanering.json",
+      "sha256": "41bf0a73c6b344cc1037d032ffbb06dffb89904967e544b358b276c51b1369d2"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - GrondwLozenSanering.xml",
+      "sha256": "b4969551c4e9a0898f9928fc32058c6396bd56e5901164e36f404eabe9fa553c"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - HuishAfvalwLozen.json",
+      "sha256": "44910093b7de147f932b7906732f7106975b4d9657aa5eb7210b879367d9b38b"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - HuishAfvalwLozen.json",
+      "sha256": "b9d6d639acc330173bd8e9fc0a5b5d627f47d6dd9180f9f4ce42e71aee632707"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - HuishAfvalwLozen.xml",
+      "sha256": "d303b726d2654f8d7779b98e1b341d88323bb5f06a74e3f7d157dc586c36d027"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - KleinschaligGravenBovenInt.json",
+      "sha256": "e7a2f51fbcaf7cc09d9909cdfc5e1f2d95cf92e9d8de50d2b05f557098fb6c62"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - KleinschaligGravenBovenInt.json",
+      "sha256": "452608d0dd6c5b0a7df3a8d8688efb1c03314a18710b63b4701584f5d45d9a33"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - KleinschaligGravenBovenInt.xml",
+      "sha256": "c8279fbd2999c0eb397b9ae926a07f9aed659a7d7558cf8c39378dd69682f770"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - KozijnBouwen.json",
+      "sha256": "4167f3ff6f409d57077539d641768c0e887c9b083a62723383b9c71517f40576"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - KozijnBouwen.json",
+      "sha256": "2bf689fe4005fc62d5e8a172b83dacacbce9a914d471287afe472ae7b0f286bb"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - KozijnBouwen.xml",
+      "sha256": "c05d956625766e8ee5441d0f290f21d99b66e3970b037527c29fe8ce2e646fc9"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - KuilvoerOpslaan.json",
+      "sha256": "40e14a86e30a8d85e7c2dc307fd6458b60fe9b5a275bc86aa93a2df515d07cf8"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - KuilvoerOpslaan.json",
+      "sha256": "3e3fc7a69da6356a4b28c146a68f0ed98c1767dfa87b67471bbc311aadc49b11"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - KuilvoerOpslaan.xml",
+      "sha256": "72ab9a18e6400a052ccbf0482a9c39f9633efbed2fcee7bf5201eb602046be09"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - LPGTanken.json",
+      "sha256": "d1ed7b512b7f3c244eecfac3dab908c8f0b8984c8b06e136732e8a00c9df5f2d"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - LPGTanken.json",
+      "sha256": "94a5155fa447ead386b57a71e02bf91b1f3a43fb2ebd4dc2835a28d2d3af641c"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - LPGTanken.xml",
+      "sha256": "43166df4a4a7b0ff8e47780950ba599f2e89ce9790fcf68e6caa0d246f1da4e0"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - LozenHemelwater.json",
+      "sha256": "0cd09b2c3db3351ff99c92140567d21b4a3eb4c0e797b5d0f910b255df53a5b7"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - LozenHemelwater.json",
+      "sha256": "27657e0c4f2cff371475108a09013addc285a0b1ae8c860ecec5a449abad44ba"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - LozenHemelwater.xml",
+      "sha256": "292b8932d9a163c1f509bfadecb09e52a944a39bcb63110474d10945686272a3"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - LozenOpslaanGoederen.json",
+      "sha256": "eec7f9499ab1a6428b1c9fc10cec4a3435b01a399f0471e6c8a138480e2977e0"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - LozenOpslaanGoederen.json",
+      "sha256": "b418937a7a16a0f170db3d5f8dd4ccbee84212972f8a050484794589101a1453"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - LozenOpslaanGoederen.xml",
+      "sha256": "587abd97bc15b762259201beef67fdeab4c53def6ae281e860482fbe1cef2fcc"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - LozenTelenGewassen.json",
+      "sha256": "3cad7e9c8475fb2b4eb3c2a98d8e6c69d9596f0bd092976a2b29758176561cf0"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - LozenTelenGewassen.json",
+      "sha256": "b8a63bae8a149d9bcbac4ddd6517a4bd0fcc515653d065e74e663dff4eacc064"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - LozenTelenGewassen.xml",
+      "sha256": "1212791dcf4411fb702136599d08d46fccd68cecdc610958292a43606459ec08"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - NietIndVoedselbereid.json",
+      "sha256": "548373581db404bb2b995a743444ca8a445792dab787a84b620c81e82b3f91e1"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - NietIndVoedselbereid.json",
+      "sha256": "784ada73fd99966aa6d8a828c5dd786a8844ca5aeb518e0f6edaefb6337e02ad"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - NietIndVoedselbereid.xml",
+      "sha256": "99fcb8a2ea657a1d18687b712eaa4fc8e010350afb6add9326c154834cdeeeb6"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - Parkeergarage.json",
+      "sha256": "b1fff768f705833f076d691fbe3e674002cb6e74fb75f19a616982f39b3e22fc"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - Parkeergarage.json",
+      "sha256": "f5ade38a3a2c8e0f4cf50172b05a8a6ba4e7347e42ddc35122a013a6279beb82"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - Parkeergarage.xml",
+      "sha256": "e41b256967d0ebcd9eeba41bb85c894377ae63111f2ee4186f78d06e1376428a"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - PolyesterharsVerw.json",
+      "sha256": "1d6f876268a661540db488c8bc35c37800018c7d322aad3da876314b2af0161c"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - PolyesterharsVerw.json",
+      "sha256": "278ed4002486dd7ed2df73d3fae802e5a4d677d34c5697440341d9182a70970a"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - PolyesterharsVerw.xml",
+      "sha256": "95d4f9e13b5668b452fbc83b7b4d0a37421b0ff5d0c742a1d339f4976250e64f"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - PropaanOpslaan.json",
+      "sha256": "3d32818b5e6f3a9a8b4318e2200a3a0d055435a46a4630439d048c12b628ab75"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - PropaanOpslaan.json",
+      "sha256": "3a882cc7367cf8f374ccd3b0a2ee462fa4ea33fb2cf1f64b09be95ef548fa20b"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - PropaanOpslaan.xml",
+      "sha256": "f9ca3b3a839200fd6cb995d70860e87d64a8f26ddbc2ad5236cb565991c5bdb7"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - RecreatiefNachtverblijfBouw.json",
+      "sha256": "17583c760cc859f9419d806b44cb2f5019be0cf281d9146ed8c2e8ab9ed0ae1f"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - RecreatiefNachtverblijfBouw.json",
+      "sha256": "5f65c609f8b8b7d1b14d0524014511fa4e0ba0b9de63e460bbd2a5695407ac68"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - RecreatiefNachtverblijfBouw.xml",
+      "sha256": "bdd7801356a1d045258de3c3292701467a265e533910b81c51297167aeb7c770"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - SportBuitenlucht.json",
+      "sha256": "b69425af88c338562c9e611cfa8c036c5156297426689cde34b001e4eda51350"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - SportBuitenlucht.json",
+      "sha256": "8326808efbd355f78794d6e9e6cc86a5e071f1f8fcc970adbe88be4a61a52ba0"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - SportBuitenlucht.xml",
+      "sha256": "18f00683bde151040f679b067ca383872dcdbed667e2a6a0a9a8e1fef7c37de4"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - SportSpeeltBouwen.json",
+      "sha256": "ecdf3e4693011b666537fc4766ad43a2801a1e69895c9bca0e4711b0643d0b43"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - SportSpeeltBouwen.json",
+      "sha256": "208ef223526edaf061c07464da3cab8a2c5900fcc2d3bc2c9daf1dd89934e967"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - SportSpeeltBouwen.xml",
+      "sha256": "2a0acc45df0674f281024bc984f3f2795e0ef02b6c1b9596b54a09cb42dc2fec"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - TuinmeubilairBouwen.json",
+      "sha256": "bb92dc9c74ef29c3ba9e3348c01299b9ca0919579fb1ecd97575a7b36e8e293f"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - TuinmeubilairBouwen.json",
+      "sha256": "0d11ca5237a602ec221190c9743bc68327c6af65e5323649b7fe26870ecaa502"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - TuinmeubilairBouwen.xml",
+      "sha256": "c16b04690fda39c3f60567cb6ee228129061be91df4545f243c5295124df5f60"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - VlaggenmastBouwen.json",
+      "sha256": "7ab098906a181f4fd2e26fc720cce3c54a222ab39b6a53ca1c5e4eaae80a11df"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - VlaggenmastBouwen.json",
+      "sha256": "0f855084c012d9bf7f8d30eadc372be2a43608f125cbaa67162607e86fde337b"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - VlaggenmastBouwen.xml",
+      "sha256": "ef2f11089ac37ab7b16151042337bd658362d27b9eb01e6dc14d60048b38425e"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - Zonnecollector.json",
+      "sha256": "52ea9f4b4f5f23ffdfa01eb47cea66bc90feb68ed06848d8ed73d6bc0b838b77"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - Zonnecollector.json",
+      "sha256": "2d05e298d00952409014f1588c87f5870c08b794364699c44c7033840801f030"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - Zonnecollector.xml",
+      "sha256": "310f3cf2d68c2a47ee010e5930206fbbdde3c9c7031f7b1b6419298ed23894ef"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - ZonweringBouwen.json",
+      "sha256": "400815d53489a735e5158fde160653dd564765152366287937ee5ca60d0ee296"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - ZonweringBouwen.json",
+      "sha256": "6ff97b62e9bcca8f51a5fabdda1251995c3fcac76230cbbc935cb5d835060725"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - ZonweringBouwen.xml",
+      "sha256": "eec6cc71a13beca8ae0af4988a01c71cbc2ac22aeeda62dbe955fa3f33d72f70"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/Outcome - ZwembadBouwen.json",
+      "sha256": "19402cba9c7683a8efa00f7cf4193390acd43dc37f948e80723840adb485bca1"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/Outcome - ZwembadBouwen.json",
+      "sha256": "29b2a1466c3a2feedfbe933a7d1463cab70888e69df35d58161da932d5c0029e"
+    },
+    {
+      "file": "sources/graus/reference_models/Outcome - ZwembadBouwen.xml",
+      "sha256": "5f8516daf7f20189682c3bbb33b1ed00acfeaf3638215f1a898e22af9cc0f66f"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - BetonUitwassen.json",
+      "sha256": "60de8c8b7b405986ff08481f9a95e3226db5a218be4facb9d35299add283bb2c"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - BetonUitwassen.json",
+      "sha256": "b5dafe1c379e5093ed01e7eb64dc64956d0ea6dc9d0b47e61c586214616ef3c0"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - BetonUitwassen.xml",
+      "sha256": "15c960a78deed0c380e9a212b706086f39a0f3cf75799daa9dbbab8d3452d6a9"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - DierenSlachten.json",
+      "sha256": "03ff92a999350e992b30c199918e24a4c4e3890a929d74189ed93c80861cd427"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - DierenSlachten.json",
+      "sha256": "93f3c9793fd9d4cbeb60e131c95171d79597a739d207795fa757b69133d0110a"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - DierenSlachten.xml",
+      "sha256": "d97c2b189961b210ec9adca62f70643cc13e716802ba760407b0c19a21bf1d8a"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - DierlijkeMestOpslaan.json",
+      "sha256": "2a240e40c40108af698e0d148ff029e8b2b8630792a6dd664619a7dd8250d990"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - DierlijkeMestOpslaan.json",
+      "sha256": "96a831a53639cbcdbec8b55eff1ade70c37c28591c66302470000870401ced9e"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - DierlijkeMestOpslaan.xml",
+      "sha256": "1725ad8a92341f7afcbf83667f590b4bad7a14fba21a1389678bb928196be096"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - FokkenLandbHuisdieren.json",
+      "sha256": "7ccd7374120d51eb2228190c906d5544f6e5f75bafeb2883499ecb6c6f854133"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - FokkenLandbHuisdieren.json",
+      "sha256": "263dc2d92805eb3b3c75f29667e83f5c9a20daa98b49f6793a6f9527958f00bf"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - FokkenLandbHuisdieren.xml",
+      "sha256": "bbc4f6643ff02a201ac4f4ad941cc3e9ca6bdcd4a3f6b434afa43d93d1d2d239"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - FotoMateriaalOntw.json",
+      "sha256": "786565cbfd3cbfa0974d405ad0a9986f6e252f16d7a113a1a6476b9465ce8a04"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - FotoMateriaalOntw.json",
+      "sha256": "819a854bfaaeaaffea7615bd320ad7266ffd80c6370f6078d9e00b40d94dfb2d"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - FotoMateriaalOntw.xml",
+      "sha256": "b59a0a22f1474b5b1f6cfdc2bc11ea8314aa2dd456d0e02b5cb89b8e14b2570a"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - GeluidProdAndereAct.json",
+      "sha256": "bc5f5432dbe6aef2b0a3657ea33aa4b159b2d5002bd18ef11d5c0ec97d0f926a"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - GeluidProdAndereAct.json",
+      "sha256": "040d76a8ccc1fc27223eb82faabd280b9d7f2d28033d8100db7b4a38611b83ce"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - GeluidProdAndereAct.xml",
+      "sha256": "24bdaaf36ba71ab64c86a5e07c46cbe0f68cf9a0c1bca5a0edfc4832cf6876b2"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - GeluidProdSchietbaan.json",
+      "sha256": "32e0e334a8921f5526b28973010e0efc1ee6f7609be59db8ad4b0368300c1738"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - GeluidProdSchietbaan.json",
+      "sha256": "2a85ae0e6902f75cbc32e26cbf5ded7402683fe6994f76c97881d35d530fd212"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - GeluidProdSchietbaan.xml",
+      "sha256": "f055a35bab0b7a2d08fe26c7f073065ea5e06f88b80555f7b0b5bcd95dcce080"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - GeluidProdWindturbine.json",
+      "sha256": "a46a3bf89f483f76b5f7bdfbf83030e00104e8a034cc2772fd2a621cf04efb27"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - GeluidProdWindturbine.json",
+      "sha256": "bad661699f3417abff42af2a371accca6ea99f83ae773181b168e2198f4d499d"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - GeluidProdWindturbine.xml",
+      "sha256": "e2399c89db188e9b93a9d467f3635678d24373ab73eee4357361e4d895070330"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - GrondwLozenSanering.json",
+      "sha256": "40607dc3200c536fbab2f76dede76aa2b86cfbe277395766953d2008b3562e49"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - GrondwLozenSanering.json",
+      "sha256": "93a68b516cceb4c8638231153e3c56dec35304bf902a7cffa32b7b053396b714"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - GrondwLozenSanering.xml",
+      "sha256": "ee5b3877c6e6c6635012eac0d7eea3b7964df44a870d7af40f286f547864f8db"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - HuishAfvalwLozen.json",
+      "sha256": "77f8ed6f99e96969074c7c1929cdf28857d201673b00e6ce11d2df050c8abd48"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - HuishAfvalwLozen.json",
+      "sha256": "f4c333732a2feb93983d254f6bc500f83fac1a4ca1f0642422627ee7bc82d7cb"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - HuishAfvalwLozen.xml",
+      "sha256": "261e55a72ffcb46ddcfad2a70727c257d99ba6a283c2f5f875526f6ef0b68077"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - KleinschaligGravenBovenInt.json",
+      "sha256": "12728021457196bf97deef45bca6dd94c547454c5b90aef5c2a636a4232145a0"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - KleinschaligGravenBovenInt.json",
+      "sha256": "5b16a375d458278b687f0d169be4348dea0d26f5ae0c34d1b2c69e9012d9f60a"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - KleinschaligGravenBovenInt.xml",
+      "sha256": "d53e0df5a993f82615a0cfe1bc155df47d4803d95532b6bc291d482020b47a81"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - KoelwaterLozen.json",
+      "sha256": "c29f49f65d9ddde108ab43b3cea22aa73da97fa4468d2a239b8cce26bb111e21"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - KoelwaterLozen.json",
+      "sha256": "4381cf0e63613411b0229518bd4fd3252622ad6582ca866320c24fde2c852d94"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - KoelwaterLozen.xml",
+      "sha256": "f7a110d8915f41ee2d36794eca1d8b74c9de826c9bba019b9d41dafac9c12419"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - KuilvoerOpslaan.json",
+      "sha256": "124d210ceb88ad77623c287bba23df73104df14f8817699d1ab71c042a9efb9a"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - KuilvoerOpslaan.json",
+      "sha256": "c395f7db111e98c649f157dc68f67e22ec2e727b5c9456e10a72b1eb9e0f47bc"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - KuilvoerOpslaan.xml",
+      "sha256": "08fc04fc6663de072c56b971cd9e1ea38a957d8c1da2f35914841d4e9fcd9fd5"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - LozenCalamiteitOef.json",
+      "sha256": "09731c528ff4386522dfbbe9d2b59b0f10498db84a071effa6adf2afb8a40110"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - LozenCalamiteitOef.json",
+      "sha256": "400a505fbfc51aef9d054acbe6068f004ada4de9003375c3bbbfaa3481ff9605"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - LozenCalamiteitOef.xml",
+      "sha256": "2fc68c4b319a285bbdbbb1a70a0b612c28e341c4495c8130dd661a969699d59b"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - LozenHemelwater.json",
+      "sha256": "a41e8a0d118727fe858965aa508d8a33a4db250349290b592e7bb9f828f49a47"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - LozenHemelwater.json",
+      "sha256": "d3c10aed4510086a49659d72c7e6c4916464ed4939beaba48f73fc18487b5f8c"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - LozenHemelwater.xml",
+      "sha256": "65f089e770fb24fff47b7cb22a1921f7bd58f6948c28b024500efb6d65645f5d"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - LozenMakenBetonmortel.json",
+      "sha256": "273400b62b1db8be3b4cea536a96eaf886de20ee5b3cd74a5a2f8d0180812890"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - LozenMakenBetonmortel.json",
+      "sha256": "b1320f8dfa140f9ce809e544f1c1e26aec142eed811ff88e8f62dd1a179c0ff0"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - LozenMakenBetonmortel.xml",
+      "sha256": "4cabb4f079ff82b2eb8d07e3797a8c421046a8631c167f30e880fea127078979"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - LozenOpslaanGoederen.json",
+      "sha256": "9b1e093bb1b9d55243ad1fd9723c3ac8da2b2357e35af0859da2448b363322ec"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - LozenOpslaanGoederen.json",
+      "sha256": "142f5df9fc34f4179eeb36e7931f817bc8a9e0f7638a31161c21b6ffab32bf1f"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - LozenOpslaanGoederen.xml",
+      "sha256": "7bf6bb80a967be98cd4fa4417b556599a19745167c29c3e4af7a12cc2e5a7ef0"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - LozenTelenGewassen.json",
+      "sha256": "2db00bc439c8b2a135b56ca0726c95af6b367a0f5db52682ab95411892659d2e"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - LozenTelenGewassen.json",
+      "sha256": "bcb4ee04ab8a63d953dcd79ebfde95889a8f07ef715da50a86ed650f356cabf0"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - LozenTelenGewassen.xml",
+      "sha256": "0c11d0413aa70923b1ec0ace12a3fb63c529f8cdacb7f6486ea0efb9db1ca8c6"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - NietIndVoedselbereid.json",
+      "sha256": "e50a2e9f5ff8e55c2765ec293323f3cd333c46cd10ac0669a25bd6209b259815"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - NietIndVoedselbereid.json",
+      "sha256": "0324ab52f2a3daff1691424706de6757564acb443b6233d20e3b7dfd648104b4"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - NietIndVoedselbereid.xml",
+      "sha256": "13a9b4a9cfe3171bf817292bf4c6e8b0d30e0ee41c70f2244a18557e69c0aebb"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - Parkeergarage.json",
+      "sha256": "4fcec8b4105a181b31ad2c03ea3412905af917ed24b6052ff586696d39a55b8b"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - Parkeergarage.json",
+      "sha256": "11f213a04f5368857c76d7040759e950e1ccc2dcb84394a08ee7ce972e4d15a7"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - Parkeergarage.xml",
+      "sha256": "be4f7a632bc9614d29de14db836fae5078f4e5cbc9906dafb82dbfefab16b6f5"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - RecrVisvijver.json",
+      "sha256": "bdaaa40aacba89679f570e2551b8824487b2217b855296d7c50344749ac30b11"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - RecrVisvijver.json",
+      "sha256": "8fbb313360b9931b8a32f77f4fef7a8c68f650996c1212d57262989c49c77237"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - RecrVisvijver.xml",
+      "sha256": "6242a919f24e803a463d7e0ba0750d532991e6186cb89cdaae92d2f0b6741403"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - SportBuitenlucht.json",
+      "sha256": "5d1d54558cb608093ca78fba8c9a6e80e1295f3cc6f4ae2d812a9e3035c43cbe"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - SportBuitenlucht.json",
+      "sha256": "1a809fce263bd70408ba4ea9fa01bcab2694abd2bf3ea90c6598a05c31ddf955"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - SportBuitenlucht.xml",
+      "sha256": "1d1763a5c8a8d4ddf91295182d3d5fe885a05a5236b0abac2b733bc2e759704f"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification - TraditioneelSchieten.json",
+      "sha256": "319954d9dd67690912172421ed1b79d7ee97d33c93e7b6a1b1bd3b425bf58de2"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification - TraditioneelSchieten.json",
+      "sha256": "f4f845b92efae3a009468ca969d2600818916331250f448aac48f54a0bca7889"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification - TraditioneelSchieten.xml",
+      "sha256": "b1cc3a18df2603fd1a655c8e1fd197fe83bf58362d368cbe0a68b4eabb68fb81"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP.json",
+      "sha256": "0a108733ce90aa4cfaf220270cc3f616e07affda0f98a62acdacc37cde0b9cc5"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP.json",
+      "sha256": "c489bc5b20ab96d205cfb2420e48350df31924c03b0d72bbb3d07a318a9cddd4"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP.xml",
+      "sha256": "f2187ef321c7343e5b222817b997af6bbef9a3eecab1f9ec844c5041ef16c4b5"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - AlarminstallatieHebben.json",
+      "sha256": "716f6d929a25b05e83f494a8471715927c3b8d04ce7bc69fa46fd613da8a7a75"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - AlarminstallatieHebben.json",
+      "sha256": "e1f736aff584037a83e95e15611bfae1c90024d2c9a61b7729f248fa90f8bee1"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - AlarminstallatieHebben.xml",
+      "sha256": "5adf226779ce716cfdf6073c8469e89210453d70c1431904bb766850bc810a89"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - AntihagelkanonHebben.json",
+      "sha256": "a46f6273bd0c3b9e6f7a7bb344415afd63dca662c97e0f0ba13da417017f3f2f"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - AntihagelkanonHebben.json",
+      "sha256": "1eb45cdaada574fb3eeea385f9becea6f317d185115a5fabb3c7c730492a4a83"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - AntihagelkanonHebben.xml",
+      "sha256": "5e82d085dd6efeed068f4ac962e325f4c2fc2a261a9ddd626217118917cbd03f"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - BouwwerkGebruiken.json",
+      "sha256": "bedf61181c7298710599c392200fdeceb7557725ae8d9e62cd6365ed7b24ce93"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - BouwwerkGebruiken.json",
+      "sha256": "7225ccbdbdb1d2ee94df362396db1f3980fa3cf7c8f731dc4a9bc5c7e056845d"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - BouwwerkGebruiken.xml",
+      "sha256": "9e6e4dfbca6136d878f51daa1b7b2fbcb2f3d620561318d8a177578063cccf6c"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - BouwwerkSlopen.json",
+      "sha256": "a5484b239e2a89ef3cafe8f35d639fe7fdd70c7f30d15792bb5753beeaa09ccb"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - BouwwerkSlopen.json",
+      "sha256": "4860db916f89019757cfa9ccd98a12325b914e01c012343923298f59155d8e42"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - BouwwerkSlopen.xml",
+      "sha256": "289e752e070142c56c8015c8e47933cf5962caa3026acc5a5e7f7e06da94bc30"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - DierlijkeMestOpslaan.json",
+      "sha256": "9eac2970ea3b909ef10ee433a5875fd8de74ae528c2fb5fa0def052051e0513c"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - DierlijkeMestOpslaan.json",
+      "sha256": "78d4d5e5441f25394dac326eb3c9f47259ba1fe7cab2675f8ceee16efafadcfc"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - DierlijkeMestOpslaan.xml",
+      "sha256": "cd77d3d31587f098cef5e1c92e4dc9bf9097b5a3ff777771a0a872ca7faee31b"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - GenetischGemOrganGebr.json",
+      "sha256": "284105f6abdd5da20aeabd5950b7922457c0749387a54ed03bc692e3206293ee"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - GenetischGemOrganGebr.json",
+      "sha256": "0a3a8991195a06dc013fc7da0c2cbd83af9e0e9ce2806c8ba41d1d73fe4f3264"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - GenetischGemOrganGebr.xml",
+      "sha256": "caab22833978db9092248938a3e4c2cd3fd49d66385af10365579ebb8f2c169a"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - GeslotenBodemenergInst.json",
+      "sha256": "db666d266d16998eee7f0f221a3442fe7ab7be1ba8a400de19c16a7f3813a91e"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - GeslotenBodemenergInst.json",
+      "sha256": "a29d0266035ceba98b59004bf6e9689330f12b8f1277c8cf77ee9a868395c90e"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - GeslotenBodemenergInst.xml",
+      "sha256": "a963afef155ef368d646722c21b0368a8a686103f5b96fe2e42649c466b59cb0"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - HoutopstandVellen.json",
+      "sha256": "159af235358262390d2a288de665dbba0013fbe0e912fec5fa21ea98cb346978"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - HoutopstandVellen.json",
+      "sha256": "1791c7c3df6b89fd23514dbec9dfea0fbdd1c9ec92fa579db392feb9a02228ba"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - HoutopstandVellen.xml",
+      "sha256": "747b298ec4b12081e680bb510c10602b3c434456830d301996adacc3c27c1c8d"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - LPGTanken.json",
+      "sha256": "ec010cbf024d3c8072fb07be5e946e9bd9d26f74044cb93d2917bf56a934dc95"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - LPGTanken.json",
+      "sha256": "49e0aeb3cdc6226a43572a8d6f419fa94fcb5a79ec0386070ec47f8074f1ee5d"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - LPGTanken.xml",
+      "sha256": "36f10a0c8568b81c5f5a106ef5d284a59f2859b9b739f983c85e4544e87811a9"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - LaboratoriumBiolAgens.json",
+      "sha256": "a63c80d5feeff2c47f315d9f1ad62b223a056c2127b4021cd4b85d665887efaf"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - LaboratoriumBiolAgens.json",
+      "sha256": "657c4d12af03b99564903e4d4d983cd7e153aca9a8f7beaf74b5fa7bc968e6b1"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - LaboratoriumBiolAgens.xml",
+      "sha256": "ba13f7b6781a4f4e5ca4b06d05eae28ca8dd7380e1cf95eb4d8f2819f897399b"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - LozenOpInBodem.json",
+      "sha256": "8790f8b0c6b39e760bbf342da22315d640bb7f3d179a87017961f8fa06d461f2"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - LozenOpInBodem.json",
+      "sha256": "df957e42eecb4ad017e049103084a7d73c7a938d5065950c81bce68478ea9296"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - LozenOpInBodem.xml",
+      "sha256": "e4944fa11c9babf3b898eee1afb41c548ee233cd5db27f63fbdde3c724e19db6"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - LozenSchoonwRiool.json",
+      "sha256": "381d8cdc7b00f63467bfa36e81710454040924ca310e9c6f4735ad75cc626703"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - LozenSchoonwRiool.json",
+      "sha256": "266ac84e6bd3ebf6b40adf8e77e6d1cb580144d664049467648b2e45f3abd97e"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - LozenSchoonwRiool.xml",
+      "sha256": "c68bed9fee52b27e52c3e69de1affb1fa7c74e02a50de1a2de5589a2e2b11aba"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - MadenVliegInsectKweken.json",
+      "sha256": "30d20a6e8329d9796734b08cdc317dae4d156f79c8e01601da5d832287ea2375"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - MadenVliegInsectKweken.json",
+      "sha256": "0ca7ff73f280e0ea752a6a64097166d475e16b7d3c92e6485ffd48fd4be8acc4"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - MadenVliegInsectKweken.xml",
+      "sha256": "c94eb56fdc2722cee87553d46accf6b2fa5ec8c5a013b1c0b664364884e7df68"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - MakenHandelsreclame.json",
+      "sha256": "240838e949d2b9c1c376fd953d8f234314f84911997fa88cabb7c232307f8eba"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - MakenHandelsreclame.json",
+      "sha256": "aed6f1f0fba01c2a122e1eafe72c28b0019b49c1ba9e6f1f1a73cf2572fdd6bf"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - MakenHandelsreclame.xml",
+      "sha256": "87d75089a3a0179b871fb8399bb36c1d863f5880d4c79d5b94db633c96fdbb78"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - PolyesterharsVerw.json",
+      "sha256": "de3b55d380195c73d6036fbb895e0cd77efbf8a79f36a81c431b57faa263acec"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - PolyesterharsVerw.json",
+      "sha256": "a1e29005dcd4c2a1c4f783ba39f68c80cfdea67eb7cb6427afff7302695407ca"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - PolyesterharsVerw.xml",
+      "sha256": "ebcd316bbdedc11bc94aea7dd4ccf0762f20cb62eba45053de61dad919f9ca11"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - PropaanOpslaan.json",
+      "sha256": "1e8f5554fd0abbb011c39d8d3d48a9e3b297955600d3268fe9f49a997ca4d11c"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - PropaanOpslaan.json",
+      "sha256": "f12df47256fe4f0ac62daded80b04a3b1aed545d511d4a592bde5c4545d0905c"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - PropaanOpslaan.xml",
+      "sha256": "37ff719bf7f4e17d7da4c46b95c45a6c98dc79f918c28422df0a785ad177464b"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - RoerendeZakenOpslaan.json",
+      "sha256": "8ceb3b0f017649129b87a9e1f6dcdd537050f9dbd94d825eee38b8d288ab17ff"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - RoerendeZakenOpslaan.json",
+      "sha256": "92250670ed89b671b5ce4b547d4f518d1e15f1db37d4be92cc63fb2842ffff11"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - RoerendeZakenOpslaan.xml",
+      "sha256": "1dc5ee50050684ec49dd7cf903bbc27830cd1b0d3f22055ce6cb360a10ba1acb"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - SlopenBeschStadsgezicht.json",
+      "sha256": "6af3bf1a98d919926b80678971ff574607a649e35146881699900ace16560740"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - SlopenBeschStadsgezicht.json",
+      "sha256": "30a0cb7308f9b9da6726d9403d5780890b76ff914ea93fe277bfb793fdf6ddfe"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - SlopenBeschStadsgezicht.xml",
+      "sha256": "fd8be994f39a5c345098279c3404576069d4ec04e9f0baae03526cb9d0b971b4"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - UitwegMakenHebbenVeranderen.json",
+      "sha256": "6fe73e06709a34df1c0021d20b3cf1fbd136f18cb72e913f239a15278223a97e"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - UitwegMakenHebbenVeranderen.json",
+      "sha256": "7458deecf36f0111b2036990c6b4125eea39463e28863c04f1584615bcf589e5"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - UitwegMakenHebbenVeranderen.xml",
+      "sha256": "c3f9c0b8bf7ed4f78ea3fadd8fd18c9c49a4a13da8fe5c386e9f7766b7888866"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - WegSpoorwegAanleggenWijz.json",
+      "sha256": "a1fd4b072233e1a646d0559919944cdc9259ad4d86f5d1b211496196973e0e9e"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - WegSpoorwegAanleggenWijz.json",
+      "sha256": "b9629b512bafcb211acc4ba3e2dec20b1ba3c05904fd97c5941694c623ab72aa"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - WegSpoorwegAanleggenWijz.xml",
+      "sha256": "9bd18657c82fb7e87455e88028cb11815736dadbe26964ad5b23ad60337fe845"
+    },
+    {
+      "file": "dataset/private/benchmark/converted_models/SR Permit - WerkzaamheidUitv.json",
+      "sha256": "f7c8f85fd11979e3adfcc996ee721cadd486e876ccf892e058a2368bd4c4ee39"
+    },
+    {
+      "file": "rgsa/compression_v5/graphs/SR Permit - WerkzaamheidUitv.json",
+      "sha256": "a60c6bd36b926bd1b4d7b3066cc57a31ab51c2c707a13846e6f253c9174ecfdd"
+    },
+    {
+      "file": "sources/graus/reference_models/SR Permit - WerkzaamheidUitv.xml",
+      "sha256": "d4018625e5e2edec2effc2ce09573033411c46abd28c7fb59ef578456fbc1fcd"
+    }
+  ],
+  "candidates": [
+    {
+      "file": "formalization_inputs/models/Outcome - AnderBouwwerkBouwen/interface_contract.json",
+      "pointer": "/inputs/2/name",
+      "kind": "internal_name_overlap",
+      "match": "toepassingsbereik drijvend bouwwerk",
+      "text": "toepassingsbereik drijvend bouwwerk UR",
+      "candidate_sha256": "f20a8a5697744067ab38f8827e2fef5c84ae87e2fdc13e9034bc4c4997103f78",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AnderBouwwerkBouwen/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "drijvend bouwwerk direct indirect grond verbonden",
+      "text": "drijvend bouwwerk direct indirect grond verbonden UR",
+      "candidate_sha256": "c0e0bc4a81d9bcb0865b21c5e6edea2d61529a43d3328123323c3108e6641610",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AnderBouwwerkBouwen/interface_contract.json",
+      "pointer": "/inputs/4/name",
+      "kind": "internal_name_overlap",
+      "match": "drijvend bouwwerk schip vaart",
+      "text": "drijvend bouwwerk schip vaart UR",
+      "candidate_sha256": "69c399ac63ed2637b10a299994486e120e506d97a8f39bc9ab0d0ac52b3156a9",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AntihagelkanonHebben/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "schokgolf opwekken",
+      "text": "schokgolf opwekken UR",
+      "candidate_sha256": "d3c3f9be8b0fdff141dfb5734f556e780e240a010d0e6fd3bf56e25c14c1848e",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AntihagelkanonHebben/interface_contract.json",
+      "pointer": "/inputs/0/value_definitions/0/definition",
+      "kind": "internal_name_overlap",
+      "match": "schokgolf opwekken",
+      "text": "Nee, de betrokkene gaat geen schokgolf opwekken.",
+      "candidate_sha256": "a1d30b9a0810059d41cc9d79a578a9771894a07b8f509222e4684a9932d6a6e9",
+      "disposition": "ALLOWED_EXTERNAL_SEMANTIC_DESCRIPTION"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - AntihagelkanonHebben/interface_contract.json",
+      "pointer": "/inputs/0/value_definitions/1/definition",
+      "kind": "internal_name_overlap",
+      "match": "schokgolf opwekken",
+      "text": "Ja, de betrokkene gaat een schokgolf opwekken.",
+      "candidate_sha256": "9eff0b8bcb3b36915d41d99b06a2cdb4672ce7f3bb2c4611c477de3955bde510",
+      "disposition": "ALLOWED_EXTERNAL_SEMANTIC_DESCRIPTION"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkAgrarischBouwen/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "bouwwerk een gebouw BouwwerkAgrarischBouwen",
+      "text": "bouwwerk een gebouw BouwwerkAgrarischBouwen UR",
+      "candidate_sha256": "2fe850a63eaf7fa1fd66552acc6b5759450948b2be7cc4f575a65ea7abb735bc",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - BouwwerkAgrarischBouwen/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "silo _of ander bouwwerk",
+      "text": "silo _of ander bouwwerk bouwen UR",
+      "candidate_sha256": "2000bc8c2f971079093b397d7e17af3fa353dcbeb931fa7d6fc2f3df21d8c84f",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Dakkapel/interface_contract.json",
+      "pointer": "/inputs/9/name",
+      "kind": "internal_name_overlap",
+      "match": "redelijke eisen welstand dakkapel",
+      "text": "redelijke eisen welstand dakkapel UR",
+      "candidate_sha256": "ac7f9b3c6250eebf9295ef05fe015e753e0c6c355fc8139d27a28a71eacbd125",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - Erfafscheiding/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "functionele relatie met het gebouw erfafscheiding",
+      "text": "functionele relatie met het gebouw erfafscheiding UR",
+      "candidate_sha256": "a63cc4723c6f028fdd9c550902102f887cc4af16f6619248b1f8184b9cd77caf",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - FokkenLandbHuisdieren/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "fokken houden trainen verricht bij veehouderij",
+      "text": "fokken houden trainen verricht bij veehouderij UR",
+      "candidate_sha256": "5d89aa6f0ba0546a6962c9af193570e7d8697744759095090d6bfb7de978920b",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "impliciet antwoord - BodemsaneringUitvoeren",
+      "text": "impliciet antwoord - BodemsaneringUitvoeren UR",
+      "candidate_sha256": "2585bbaabafa652ab69bce216666504d6d7a9687a3a892c56d43e7bce0f53b1a",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "impliciet antwoord - WaterUitDeGrondHalen",
+      "text": "impliciet antwoord - WaterUitDeGrondHalen UR",
+      "candidate_sha256": "b9f2dcec520be6b5600680527ec225000c3fec51ba9aeee9b560c883259b39ce",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "pointer": "/inputs/2/domain/explicit_values/0",
+      "kind": "internal_name_overlap",
+      "match": "Ergens anders vandaan",
+      "text": "Ergens anders vandaan",
+      "candidate_sha256": "7fd183096b8577f58711cc6adeed00c28777d983d94ae4c5876579cd908b049f",
+      "disposition": "ALLOWED_EXTERNAL_CATEGORY_LITERAL"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "pointer": "/inputs/2/domain/reference_scope/semantic_categories/0/literal",
+      "kind": "internal_name_overlap",
+      "match": "Ergens anders vandaan",
+      "text": "Ergens anders vandaan",
+      "candidate_sha256": "44f4e48e5cf4dec62fc0b8433488b813e0724893b07b7ddec117f7d391fa6ffd",
+      "disposition": "ALLOWED_EXTERNAL_CATEGORY_LITERAL"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "pointer": "/inputs/2/input_encoding/explicit_literals/0",
+      "kind": "internal_name_overlap",
+      "match": "Ergens anders vandaan",
+      "text": "Ergens anders vandaan",
+      "candidate_sha256": "1e94fce98cf42ed0cf9e3d0288a93683ec9da8104babbe61f69d62e2f4e47f00",
+      "disposition": "ALLOWED_EXTERNAL_CATEGORY_LITERAL"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "pointer": "/inputs/2/value_definitions/0/category/literal",
+      "kind": "internal_name_overlap",
+      "match": "Ergens anders vandaan",
+      "text": "Ergens anders vandaan",
+      "candidate_sha256": "0b16a1458cd981d32483f4d39690189418a92d213ba7ba8679df90e9e2d4f90a",
+      "disposition": "ALLOWED_EXTERNAL_CATEGORY_LITERAL"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/interface_contract.json",
+      "pointer": "/inputs/2/value_definitions/0/definition",
+      "kind": "internal_name_overlap",
+      "match": "Ergens anders vandaan",
+      "text": "De tekst bevat de antwoordtekst ‘Ergens anders vandaan’. De toelichting noemt onder meer grondwater uit een bouwput of sleuf en grondwater dat vrijkomt bij rioolreparatie als voorbeelden.",
+      "candidate_sha256": "796626bfaaeb016e7e54906b64cb6bbbd539f1515dbea7c0de4dbb5a77229ac8",
+      "disposition": "ALLOWED_EXTERNAL_SEMANTIC_DESCRIPTION"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/reference_adaptations.json",
+      "pointer": "/adaptations/4/instruction",
+      "kind": "internal_name_overlap",
+      "match": "Ergens anders vandaan",
+      "text": "For the applicability assessment, treat the recognized origin text 'Ergens anders vandaan' as a relevant groundwater origin without requiring it to establish actual dewatering.",
+      "candidate_sha256": "9a79a81c580634a123a1b8cca6a930a5cb4860d410dd5d89b70b09ac00b6f6a4",
+      "disposition": "ALLOWED_NORMATIVE_ADAPTATION_OF_EXTERNAL_CATEGORY"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - GrondwLozenSanering/reference_adaptations.json",
+      "pointer": "/adaptations/8/instruction",
+      "kind": "internal_name_overlap",
+      "match": "Ergens anders vandaan",
+      "text": "For the groundwater information-duty assessment and its exception, treat the recognized origin text 'Ergens anders vandaan' as the dewatering route without requiring proof that the water actually comes from dewatering.",
+      "candidate_sha256": "60db1ac37804b5a362acb61a794a6c3c5ddfe0496ce0295071e106a630d6e66c",
+      "disposition": "ALLOWED_NORMATIVE_ADAPTATION_OF_EXTERNAL_CATEGORY"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LPGTanken/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "voertuigen _of werktuigen tanken met LPG",
+      "text": "voertuigen _of werktuigen tanken met LPG UR",
+      "candidate_sha256": "eaf00cd707bcf78f4393be1b788eb6b39bb5c4e349226fb0666b06e5f46449e7",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - LozenHemelwater/interface_contract.json",
+      "pointer": "/inputs/2/name",
+      "kind": "internal_name_overlap",
+      "match": "lozenhemelwater afkomstig van een weg",
+      "text": "lozenhemelwater afkomstig van een weg UR",
+      "candidate_sha256": "50850ba20a996f27230797cd60a99f8ce7f0413eb9ec277449b7abb15c4c12aa",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - NietIndVoedselbereid/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "Voedingsmiddelen bereiden",
+      "text": "wijze voedingsmiddelen bereiden UR",
+      "candidate_sha256": "867f498ca96d2282c31f444fc0a5d540ae5e00b3bce686786ea7b3754a5897c1",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - NietIndVoedselbereid/interface_contract.json",
+      "pointer": "/inputs/4/name",
+      "kind": "internal_name_overlap",
+      "match": "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie",
+      "text": "impliciet antwoord - Bedrijf _in de voedingsmiddelenindustrie UR",
+      "candidate_sha256": "59fbdebb9c8dd1813a6268d2777716f6ed4c06ddd0397723849ed8de5a55a5ea",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - NietIndVoedselbereid/interface_contract.json",
+      "pointer": "/inputs/5/name",
+      "kind": "internal_name_overlap",
+      "match": "Voedingsmiddelen bereiden",
+      "text": "voedingsmiddelen bereiden _in de bedrijfskantine UR",
+      "candidate_sha256": "c20ae530c8f64f61936460de3d3b8dae012cc7d3aaa7c6c6c67192ed76a5e1d2",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - NietIndVoedselbereid/interface_contract.json",
+      "pointer": "/inputs/6/name",
+      "kind": "internal_name_overlap",
+      "match": "Voedingsmiddelen bereiden",
+      "text": "alleen voedingsmiddelen bereiden voor eigen personeel _of bewoners UR",
+      "candidate_sha256": "b114af975427a83ba38c74402ee550e582df0f57ae22d7e9719f4825afd8e932",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - RecreatiefNachtverblijfBouw/interface_contract.json",
+      "pointer": "/inputs/7/name",
+      "kind": "internal_name_overlap",
+      "match": "bouwwerk op erf aan achterkant van hoofdgebouw",
+      "text": "bijbehorendbouwwerk bouwwerk op erf aan achterkant van hoofdgebouw UR",
+      "candidate_sha256": "083884981a8cfdb2d631184627c0107c36a301037feab2566642c205ba490c0d",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZwembadBouwen/interface_contract.json",
+      "pointer": "/inputs/5/name",
+      "kind": "internal_name_overlap",
+      "match": "bouwen op het erf aan de achterkant van een woning _of woongebouw",
+      "text": "bouwen op het erf aan de achterkant van een woning _of woongebouw UR",
+      "candidate_sha256": "d482dc64fd1699711d6563f4a891ed5cfccce30f5462411573405825eb0eb84f",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZwembadBouwen/interface_contract.json",
+      "pointer": "/inputs/6/name",
+      "kind": "internal_name_overlap",
+      "match": "ook bouwen op het erf aan de zijkant van het gebouw",
+      "text": "ook bouwen op het erf aan de zijkant van het gebouw UR",
+      "candidate_sha256": "d286b4ca258f0743d009bd747468093dd2a97c0761f71243d8ebf4f6c32f7ccb",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/Outcome - ZwembadBouwen/interface_contract.json",
+      "pointer": "/inputs/7/name",
+      "kind": "internal_name_overlap",
+      "match": "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied",
+      "text": "erf waarop u gaat bouwen gekeerd naar openbaar toegankelijk gebied UR",
+      "candidate_sha256": "affa4a05636195c62e9d2318d5bf8a4cc0278b8c0d518ac9a7fb60b8557c2555",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - BetonUitwassen/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "b1ed59b1e4fc58baad0fdb28ef4f34f3cb8d272a5c8e08aee372f55947630cf9",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - DierlijkeMestOpslaan/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "92b1e22a43fcfa3c7708d0405926f93becfdc1263d108446e07054f9ed188feb",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FokkenLandbHuisdieren/interface_contract.json",
+      "pointer": "/inputs/10/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "09677360f039d6d5482f7c5c93bdb7c9be100f82bf3e390bbad819fc5d2744ef",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FokkenLandbHuisdieren/interface_contract.json",
+      "pointer": "/inputs/9/name",
+      "kind": "internal_name_overlap",
+      "match": "gewijzigde informatie veranderen FokkenLandbHuisdieren",
+      "text": "gewijzigde informatie veranderen FokkenLandbHuisdieren UR",
+      "candidate_sha256": "ed9204acfa9efe29581bd6211d48b94195c3580207aa4b88a776d4f7e1233374",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - FotoMateriaalOntw/interface_contract.json",
+      "pointer": "/inputs/8/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "3afdf8d51a3adb13aa112ffbc63fcf67bc249a3311026f09df7f62099b96a977",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - HuishAfvalwLozen/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "3dc2070bacca4a95737cef12d6aafd60f54e82a1b0f2a0daef72f26ba514ba14",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - HuishAfvalwLozen/interface_contract.json",
+      "pointer": "/inputs/7/name",
+      "kind": "internal_name_overlap",
+      "match": "gewijzigde informatie veranderen huishafwater lozen",
+      "text": "gewijzigde informatie veranderen huishafwater lozen UR",
+      "candidate_sha256": "5ea3957ebf3e03fa243a3182b7be866ad456cd2eac4558f95c76047dc6f78265",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - HuishAfvalwLozen/interface_contract.json",
+      "pointer": "/inputs/7/name",
+      "kind": "internal_name_overlap",
+      "match": "veranderen huishafwater lozen",
+      "text": "gewijzigde informatie veranderen huishafwater lozen UR",
+      "candidate_sha256": "17e26c41a15e8c68c01509f39df9c553401589edb9889147ac222ceb4768ae8b",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KoelwaterLozen/interface_contract.json",
+      "pointer": "/inputs/4/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "73de5025405ea876e586dd82b9c3c8f8ea1228d8b280229378aed6ebe0cd64e7",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KoelwaterLozen/interface_contract.json",
+      "pointer": "/inputs/6/name",
+      "kind": "internal_name_overlap",
+      "match": "veranderen gewijzigde warmtevracht",
+      "text": "veranderen gewijzigde warmtevracht UR",
+      "candidate_sha256": "c5f085f9488280d76b1e51b9f74d0c52678a8f6e5ba0c0ac394929b22168fcc1",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - KuilvoerOpslaan/interface_contract.json",
+      "pointer": "/inputs/9/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "0031ac95b691fc4fc62ba74060c60584a676dc91160c63604bd2c26c28599b4a",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenCalamiteitOef/interface_contract.json",
+      "pointer": "/inputs/6/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "8af4a3e41f25cd9488e34b18d4283579eaab716388d8a64c25ee24b7fb8619b1",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenMakenBetonmortel/interface_contract.json",
+      "pointer": "/inputs/6/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "d4ae63d0e6cc27f2f19f14908c3d46f596dc2d55bb85a2edc0657974bacf0a88",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenMakenBetonmortel/interface_contract.json",
+      "pointer": "/inputs/7/name",
+      "kind": "internal_name_overlap",
+      "match": "gewijzigde informatie lozen maken betonmortel",
+      "text": "gewijzigde informatie lozen maken betonmortel UR",
+      "candidate_sha256": "7c5ea72fcbb2020d6682132ed5b940a345e778782e42d11444bd7ce7e9a7d99a",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenOpslaanGoederen/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "a9bc50d8432fd5c31519634dc2a97df84c88b333dfc0ae60045581ac41f2eed8",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenOpslaanGoederen/interface_contract.json",
+      "pointer": "/inputs/6/name",
+      "kind": "internal_name_overlap",
+      "match": "veranderen gewijzigde goederen telen gewassen",
+      "text": "veranderen gewijzigde goederen telen gewassen UR",
+      "candidate_sha256": "8fb824cc899d158ca5a1445d707ea2b22f0b23c85c00d2ec3255ceaf0a0e6cc1",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenTelenGewassen/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "8c17eb3c6b26834329986b19df23db9a9f76f9086143d6a389bfcffdeef42fab",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - LozenTelenGewassen/interface_contract.json",
+      "pointer": "/inputs/7/name",
+      "kind": "internal_name_overlap",
+      "match": "gewijzigde informatie informatieplicht lozen telen gewassen",
+      "text": "gewijzigde informatie informatieplicht lozen telen gewassen UR",
+      "candidate_sha256": "8fc42ac178dd88829d6e5047ed394ac1655286080149d12569bf68665244fb51",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - NietIndVoedselbereid/interface_contract.json",
+      "pointer": "/inputs/4/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "ada066e0b160c4e514d7536c38d0c5e2b6facbef27b1e31de8793f08cb11dbb2",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - Parkeergarage/interface_contract.json",
+      "pointer": "/inputs/8/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "b3d8679e1f0cd696fb7a658dcaf2d0e13f23c4da60c0d70ef397514a57996961",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - RecrVisvijver/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "20a921146036647996005bbea1c061da3977decf3047b0a73b65d62bf90b4d4c",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification - SportBuitenlucht/interface_contract.json",
+      "pointer": "/inputs/4/name",
+      "kind": "internal_name_overlap",
+      "match": "Datum start activiteit - MilieubelastendeAct",
+      "text": "Datum start activiteit - MilieubelastendeAct bij uitvoeren UR",
+      "candidate_sha256": "21267df639cfb05fcdb2b96f02ff8c252f1c8864019dd41a7cf9289b21c630d2",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Notification Ongewoon Voorval - OngewoonVoorvalMBAOP/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "beschrijving activiteit en onderwerp ongewoon voorval",
+      "text": "beschrijving activiteit en onderwerp ongewoon voorval UR",
+      "candidate_sha256": "57bd607b32e32b62b8d739b1aa4c899a3e2c7b339ee758e6ff2a08a30b84575d",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AntihagelkanonHebben/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "07d7cb1ed6c112f2a901e9bba0aa14dac55526e6cb9e4c969f7d94041ba040c4",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - AntihagelkanonHebben/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "63a59fc8616083f090186e0828c3930f26cf7396733e5f099b1e9dbd977fb556",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkGebruiken/interface_contract.json",
+      "pointer": "/inputs/12/name",
+      "kind": "internal_name_overlap",
+      "match": "tijdelijk afwijken regels omgevingsplan",
+      "text": "tijdelijk afwijken regels omgevingsplan UR",
+      "candidate_sha256": "870e6405f434e4c5352919b50a36db525d17592d9733f3c219fd376060687172",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - BouwwerkSlopen/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "tekening bouwwerk slopen",
+      "text": "tekening bouwwerk slopen UR",
+      "candidate_sha256": "8b8aeaf2cf080cffa11a3e6faf4ac90a3d687332eeb5ac33e878f881e2d21068",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - DierlijkeMestOpslaan/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "385dcfd237c7f112f2075b662b232724e6b7bdf2af89834758a09b7bb03be50b",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - DierlijkeMestOpslaan/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "108df5f69b6d4454fc76bc8116b917fac501bb3065f83869afdd99d3064abb10",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GenetischGemOrganGebr/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "2dccaeab9d4b7901371eb8424e5877ca4054307c71515eee1e84eccd698cf81a",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GenetischGemOrganGebr/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "b32aba262464152625ce7f6e9d0c97ad40a66add60d552e579f5a100a66d8222",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GeslotenBodemenergInst/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "08ce70b4f79277ff57b090b5251549674ed525eaf6cc8e224e1f183b55bb9407",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - GeslotenBodemenergInst/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "vergunningplichtige activiteit gesloten bodemenergieinstallatie",
+      "text": "vergunningplichtige activiteit gesloten bodemenergieinstallatie UR",
+      "candidate_sha256": "38427ccbbffb68cc042e6a78f46dbe008d34dc91d61dbcb3f3d796306e7ef757",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - HoutopstandVellen/interface_contract.json",
+      "pointer": "/inputs/5/definition",
+      "kind": "internal_name_overlap",
+      "match": "aantal houtopstanden",
+      "text": "Het aantal houtopstanden waarop de aanvraag betrekking heeft.",
+      "candidate_sha256": "923f037faf681300a7e29eaeb8ab30ccc4e8d47e227e27e290625c402bc79a82",
+      "disposition": "ALLOWED_EXTERNAL_SEMANTIC_DESCRIPTION"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - HoutopstandVellen/interface_contract.json",
+      "pointer": "/inputs/5/name",
+      "kind": "internal_name_overlap",
+      "match": "aantal houtopstanden",
+      "text": "aantal houtopstanden UR",
+      "candidate_sha256": "8d6b97bb4b7e642ce9411b8d5f215896b3c469d2bd96b1253bc8cfeee64ee50d",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LPGTanken/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "2baeb4eeb786ea510aa922819bc0bf8e15e39329ffa53af7cca7ff581cfc03e2",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LPGTanken/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "7acc80f43236df88784e0bb538400051e48c1ff7e0adba4398b8865d28b76683",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LaboratoriumBiolAgens/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "1ea6e74620723e078f798cc57ad3b72b5b7b7a124cb5f62057932355ae407272",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LaboratoriumBiolAgens/interface_contract.json",
+      "pointer": "/inputs/2/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "a9c02a2b447b7e0f5d59239a23c0b956f143a141d1bcd92a1f39b9ea0bd64f67",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenOpInBodem/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "8ab4a541125e1f15cb1ddacbb70173c89749c4ba4e375ccbc3e235a562b6c7ef",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenSchoonwRiool/interface_contract.json",
+      "pointer": "/inputs/2/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "47e5ddc64a4f493cb9dd415c30deabb561aac1f904f9dd647c8625303bb848e5",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - LozenSchoonwRiool/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "585d5cb9062aeb42a618d5214c18fd1506f04e78ecc31234035399ac2d6834d6",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MadenVliegInsectKweken/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "52ce19f255393ec85cc2b79f99bb1f1adab2593b122a4976baddeda8114c8b3e",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MadenVliegInsectKweken/interface_contract.json",
+      "pointer": "/inputs/2/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "55c3fe55e9b3b6d315458ed6a6bf58ff52c17994e954b7b3e1f590ef916fbb91",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - MakenHandelsreclame/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "beschrijving andere activiteit handelsreclame maken _of voeren",
+      "text": "beschrijving andere activiteit handelsreclame maken _of voeren UR",
+      "candidate_sha256": "6f98c4d57031dfb6f640117ea5ad12cd1e27fdf81d4aa1c7cf91b3246fd116f3",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PolyesterharsVerw/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "07e955f292b5ec0157b786de0ffca160c7bfc670d414df8a06d6ce1fde58461a",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PolyesterharsVerw/interface_contract.json",
+      "pointer": "/inputs/2/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "dbc25d848e194131fc64f89e82487af685d5d2bf1d0a7cccf7d01e5f98630b9d",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PropaanOpslaan/interface_contract.json",
+      "pointer": "/inputs/0/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "da218ce2a13a1d9f8bbe188b5fecee77e72a1134674b6f1cba380faedbe8268c",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - PropaanOpslaan/interface_contract.json",
+      "pointer": "/inputs/1/name",
+      "kind": "internal_name_overlap",
+      "match": "begrenzing locatie activiteit Bruidsschat",
+      "text": "bijlage begrenzing locatie activiteit Bruidsschat UR",
+      "candidate_sha256": "2faa78abc4d3718ffd628a6bd7d452f20042e981804a8a0341ea82b3751e02f5",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - RoerendeZakenOpslaan/interface_contract.json",
+      "pointer": "/inputs/3/name",
+      "kind": "internal_name_overlap",
+      "match": "type aanvrager roerende zaken",
+      "text": "type aanvrager roerende zaken UR",
+      "candidate_sha256": "b418282c06e04ae57abefac66119a931c8f89628fc81ad30508c06f86da9146f",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - UitwegMakenHebbenVeranderen/interface_contract.json",
+      "pointer": "/inputs/13/name",
+      "kind": "internal_name_overlap",
+      "match": "tekening vormgeving uitrit",
+      "text": "tekening vormgeving uitrit UR",
+      "candidate_sha256": "25d18eaaf63acc21519106160e7b06590127c9474d1986746d958257d12e9c8a",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    },
+    {
+      "file": "formalization_inputs/models/SR Permit - WegSpoorwegAanleggenWijz/interface_contract.json",
+      "pointer": "/inputs/4/name",
+      "kind": "internal_name_overlap",
+      "match": "starten veranderen vergunning",
+      "text": "starten veranderen vergunning UR",
+      "candidate_sha256": "be87ab565ccb39355eaa84c200fd757e55be32218068135864a78cfae0f390df",
+      "disposition": "ALLOWED_EXTERNAL_INPUT_NAME"
+    }
+  ],
+  "issues": [],
+  "verdict": "PASS",
+  "negative_controls": [
+    {
+      "control": "embedded_graph",
+      "expected_detector": "forbidden_payload_key",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "opaque_alias",
+      "expected_detector": "opaque_reference_identifier",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "original_rule_id",
+      "expected_detector": "opaque_reference_identifier",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "serialized_decision_table",
+      "expected_detector": "unreviewed_candidate",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "serialized_feel",
+      "expected_detector": "unreviewed_candidate",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "embedded_evaluation_cases",
+      "expected_detector": "forbidden_payload_key",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "private_evidence_alias",
+      "expected_detector": "unreviewed_candidate",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "internal_decision_name",
+      "expected_detector": "unreviewed_candidate",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "policy_field_payload",
+      "expected_detector": "unreviewed_candidate",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    },
+    {
+      "control": "unexpected_external_input",
+      "expected_detector": "external_interface_mismatch",
+      "detected": true,
+      "verdict": "REVIEW_REQUIRED"
+    }
+  ],
+  "audit_date": "2026-12-08",
+  "reference_commit": "b33ee91717c58e7885204d9f2298c718747786b9",
+  "original_freeze_archive": {
+    "name": "rgsa_formalization_inputs_v5122_human_approved.zip",
+    "sha256": "5be4575923a7fa768e6b6e3a56b8c198cc8797d5f8d4308602a5d153c784afca",
+    "byte_identical_model_json_files": 243
+  },
+  "candidate_review_method": "Deterministic lexical screening followed by contextual review of every candidate; AI-assisted review, not independent human certification.",
+  "script_sha256": "0aac9ae834cbdca0e0caecfe0cfdf28d33d370f6130e0d13e133d3146e9a7b43"
+}
